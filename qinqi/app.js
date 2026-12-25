@@ -12,7 +12,7 @@ var au=new Audio(),onBtn=null;
 function play(id,btn,slow){
   if(onBtn)onBtn.classList.remove('on');
   onBtn=btn||null;if(btn)btn.classList.add('on');
-  au.pause();au.src='a/'+id+'.mp3';au.defaultPlaybackRate=au.playbackRate=slow?0.7:1;
+  au.pause();au.src='a/'+id+'.mp3?2';au.defaultPlaybackRate=au.playbackRate=slow?0.7:1;
   var r=au.play();if(r&&r.catch)r.catch(function(e){if(e&&e.name=='AbortError')return;off();toast('聲音沒出來。請確認網路有通，手機沒有關靜音。');});
 }
 function off(){if(onBtn)onBtn.classList.remove('on');onBtn=null;}
