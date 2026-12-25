@@ -35,7 +35,7 @@ P('FCF','爸爸的堂／表姊妹','堂（表）姑',{call:'akoo',sex:'f',tip:FA
 P('MCM','媽媽的堂／表兄弟','堂（表）舅',{call:'aku',sex:'m',tip:FAR},{});P('MCF','媽媽的堂／表姊妹','堂（表）姨',{call:'ai',sex:'f',tip:FAR},{});
 /* 父母輩 */
 var TANG={s:['TB1','TB2'],d:['TS1','TS2']},PIAU={s:['PB1','PB2'],d:['PS1','PS2']};
-P('FOB','爸爸的哥哥','伯父',{call:'apeh',sex:'m'},Object.assign({f:'FF',m:'FM',w:'FOBW',ob:'FOB',os:'FS',ys:'FS',yb:['F','FOB','FYB']},TANG));
+P('FOB','爸爸的哥哥','伯伯',{call:'apeh',sex:'m'},Object.assign({f:'FF',m:'FM',w:'FOBW',ob:'FOB',os:'FS',ys:'FS',yb:['F','FOB','FYB']},TANG));
 P('FOBW','爸爸的哥哥的太太','伯母',{call:'am',sex:'f'},Object.assign({h:'FOB'},TANG));
 P('FYB','爸爸的弟弟','叔叔',{call:'atsik',sex:'m'},Object.assign({f:'FF',m:'FM',w:'FYBW',yb:'FYB',os:'FS',ys:'FS',ob:['F','FOB','FYB']},TANG));
 P('FYBW','爸爸的弟弟的太太','嬸嬸',{call:'atsim',sex:'f'},Object.assign({h:'FYB'},TANG));
@@ -168,6 +168,13 @@ var RANKS=[[0,'不分'],[1,'大'],[2,'二'],[3,'三'],[4,'四'],[5,'五'],[6,'�
 function ranksFor(id){var c=N[id]&&N[id].call;if(!c)return [];var L=RANKS.filter(function(r){return r[0]==0||(TERMS['r'+r[0]+'-'+c]&&!(r[0]==9&&/^(apeh|am|pehkong|mpo)$/.test(c)));});return L.length>1?L:[];}   /* 伯伯上面還有比他小的，不會是最小 */
 function rankTerm(id,r){var c=mainTerm(N[id]),x='r'+r+'-'+c;return r&&N[id].call&&TERMS[x]?x:c;}
 
+/* ── 國語怎麼叫 ── N[].zh 是跟別人介紹時的國語；當面叫法不同的寫在 ZC。排行：二叔叔、小阿姨、大哥 */
+var ZC={HF:'爸爸',HM:'媽媽',WF:'爸爸',WM:'媽媽',HOB:'哥哥',WOB:'哥哥',HOBW:'嫂嫂',HOS:'姊姊',WOS:'姊姊',WOSH:'姊夫',FCMo:'伯伯',FCMy:'叔叔',FCF:'姑姑',MCM:'舅舅',MCF:'阿姨'};
+function zhName(id,r){var z=ZC[id]||N[id].zh;if(!r||rankTerm(id,r)==mainTerm(N[id]))return z;return{1:'大',2:'二',3:'三',4:'四',5:'五',6:'六',9:'小'}[r]+(/^(哥哥|嫂嫂|姊姊)$/.test(z)?z.charAt(0):z);}
+/* 別人叫我的那些詞，國語怎麼說。[男,女] 不同時用陣列 */
+var TZ={hausenn:'兒子',tsabookiann:'女兒',suna:'孫子',tsaboosun:'孫女',guasun:['外孫','外孫女'],kanasun:['曾孫','曾孫女'],tita:'姪子',titlu:'姪女',guesing:'外甥',guesinglu:'外甥女',siote:'弟弟',siomue:'妹妹',ahiann:'哥哥',atsi:'姊姊',tpsiote:'堂弟',tpsiomue:'堂妹',piausiote:'表弟',piausiomue:'表妹',siotsik:'小叔',siokoo:'小姑',kua:'小舅子',ia:'小姨子',khantshiu:'老婆',bou:'老婆',ang:'老公',sinpu:'媳婦',kiannsai:'女婿',siotsim:'弟媳',tehu:'弟媳',aso:'嫂嫂',muesai:'妹夫',tsihu:'姊夫',tuasesian:'連襟',tangsai:'妯娌',abah:'爸爸',abu:'媽媽',agong:'爺爺',ama:'奶奶',atsoo:['曾祖父','曾祖母'],apeh:'伯伯',atsik:'叔叔',akoo:'姑姑',aku:'舅舅',ai:'阿姨',tshinke:'親家公',tshennm:'親家母',khekiann:['乾兒子','乾女兒']};
+function zhBack(id,t,sex){if(/^GO2?$/.test(id))return t=='agong'?'外公':'外婆';if(/^P[BS]2$/.test(id))return t=='ahiann'?'表哥':'表姊';if(/^T[BS]2$/.test(id))return t=='ahiann'?'堂哥':'堂姊';var z=TZ[t]||'';return Array.isArray(z)?(sex?z[sex=='f'?1:0]:''):z;}
+
 /* 主要要大聲念的那個稱呼 */
 function mainTerm(p){return p.call||p.ref;}
-if(typeof module!='undefined')module.exports={N:N,find:find,walk:walk,canStep:canStep,GROUPS:GROUPS,STEP:STEP,mainTerm:mainTerm,BACK:BACK,DEG:DEG,degText:degText,gen:gen,ranksFor:ranksFor,rankTerm:rankTerm};
+if(typeof module!='undefined')module.exports={N:N,find:find,walk:walk,canStep:canStep,GROUPS:GROUPS,STEP:STEP,mainTerm:mainTerm,BACK:BACK,DEG:DEG,degText:degText,gen:gen,ranksFor:ranksFor,rankTerm:rankTerm,zhName:zhName,zhBack:zhBack,TZ:TZ};
