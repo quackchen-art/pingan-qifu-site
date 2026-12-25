@@ -82,7 +82,8 @@ details[open] summary:after{content:"－"}
 /* 我家的人 */
 .wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .kin{background:var(--paper);border-radius:12px;overflow:hidden;text-align:center;display:flex;flex-direction:column}
-.kin .t{display:flex;flex-direction:column;width:100%;flex:1}
+.kin .t{display:flex;flex-direction:column;align-items:stretch;width:100%;flex:1}
+.kin .nm,.kin .cl,.sh .m small,.sh .m .n{width:100%}
 .ph{display:grid;place-items:center;background:#C9DACF center/cover;font:900 6rem/1 var(--serif);color:var(--green)}
 .kin .ph{width:100%;aspect-ratio:1}
 .kin .nm{display:grid;place-items:center;font-size:1.8rem;padding:6px;line-height:1.35;flex:1}
@@ -100,7 +101,7 @@ details[open] summary:after{content:"－"}
 .sh .m b{font:900 3.2rem/1.2 var(--serif);color:var(--red2);display:block}
 .sh .m.on b{color:#8A5A00}
 .sh .m small{display:block;font-size:1.75rem;color:var(--soft)}
-.sh .m .n{font-weight:700;font-size:1.9rem}
+.sh .m .n{display:block;font-weight:700;font-size:1.9rem}
 .tick{display:grid;place-items:center;align-content:center;font-size:1.5rem;color:var(--soft);line-height:1.2}
 .tick i{width:34px;height:34px;border-radius:50%;border:3px solid #7F9A8B;display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff;font-size:20px;margin-bottom:3px}
 .tick[aria-pressed=true] i{background:var(--green);border-color:var(--green)}
@@ -169,5 +170,5 @@ footer a,.box a{color:var(--green)}
 <div id="rev"></div>
 <div id="dlg"></div>
 <div id="live" class="toast" role="status" hidden></div>
-<script src="terms.js?12252201"></script><script src="kin.js?12252201"></script><script src="cards.js?12252201"></script><script src="app.js?12252201"></script>
+<script src="terms.js?12252225"></script><script src="kin.js?12252225"></script><script src="cards.js?12252225"></script><script src="app.js?12252225"></script>
 </body></html>
