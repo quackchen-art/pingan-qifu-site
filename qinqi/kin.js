@@ -35,7 +35,7 @@ P('FCF','爸爸的堂／表姊妹','堂（表）姑',{call:'akoo',sex:'f',tip:FA
 P('MCM','媽媽的堂／表兄弟','堂（表）舅',{call:'aku',sex:'m',tip:FAR},{});P('MCF','媽媽的堂／表姊妹','堂（表）姨',{call:'ai',sex:'f',tip:FAR},{});
 /* 父母輩 */
 var TANG={s:['TB1','TB2'],d:['TS1','TS2']},PIAU={s:['PB1','PB2'],d:['PS1','PS2']};
-P('FOB','爸爸的哥哥','伯父',{call:'apeh',sex:'m',tip:'有好幾位的話加排行：大伯、二伯、三伯。'},Object.assign({f:'FF',m:'FM',w:'FOBW',ob:'FOB',os:'FS',ys:'FS',yb:['F','FOB','FYB']},TANG));
+P('FOB','爸爸的哥哥','伯父',{call:'apeh',sex:'m'},Object.assign({f:'FF',m:'FM',w:'FOBW',ob:'FOB',os:'FS',ys:'FS',yb:['F','FOB','FYB']},TANG));
 P('FOBW','爸爸的哥哥的太太','伯母',{call:'am',sex:'f'},Object.assign({h:'FOB'},TANG));
 P('FYB','爸爸的弟弟','叔叔',{call:'atsik',sex:'m'},Object.assign({f:'FF',m:'FM',w:'FYBW',yb:'FYB',os:'FS',ys:'FS',ob:['F','FOB','FYB']},TANG));
 P('FYBW','爸爸的弟弟的太太','嬸嬸',{call:'atsim',sex:'f'},Object.assign({h:'FYB'},TANG));
@@ -133,6 +133,41 @@ var GROUPS=[
  ['老婆家',['W','WF','WM','WOB','WYB','WOS','WOSH','WYS','WYSH']],
  ['晚輩',['S','SW','D','DH','GS','GD','GO','GH','GGS','NB','NG','NSB','NSG']],
  ['親家、乾爹乾媽',['CF','CM','CFF','CFM','KF','KM']]];
+/* ── 他怎麼叫我 ──
+   BACK[人]=[方式, 我是男生, 我是女生]；方式 c＝當面就這樣叫，n＝當面叫名字、跟別人介紹時才這樣說。可以是陣列（看年紀）。 */
+var BACK={};
+function K(ids,m,a,b){ids.split(' ').forEach(function(x){BACK[x]=[m,a,b];});}
+K('F M','n','hausenn','tsabookiann');
+K('FF FM FF_ob FF_obw FF_yb FF_ybw FF_si FF_sih FM_br FM_brw FM_si FM_sih MF_ob MF_obw MF_yb MF_ybw MF_si MF_sih MM_br MM_brw MM_si MM_sih','n','suna','tsaboosun');
+K('MF MM','n','guasun','guasun');K('ATM ATF','n','kanasun','kanasun');
+K('FOB FOBW FYB FYBW FS FSH FCMo FCMy FCF','n','tita','titlu');K('MB MBW MS MSH MCM MCF','n','guesing','guesinglu');
+K('OB OS','n','siote','siomue');K('YB YS TB2 TS2 PB2 PS2 TB2W TS2H PB2W PS2H YBW YSH HYB HYS WYB WYS','c','ahiann','atsi');
+K('TB1 TS1','n','tpsiote','tpsiomue');K('PB1 PS1','n','piausiote','piausiomue');
+K('TB1W TS1H PB1W PS1H','n',null,null);K('OBW','n','siotsik','siokoo');K('OSH','n','kua','ia');
+K('H','n','khantshiu','khantshiu');K('W','n','ang','ang');
+K('HF HM','n','sinpu','sinpu');K('WF WM','n','kiannsai','kiannsai');
+K('HOB HOBW','n','siotsim','siotsim');K('HYB HYBW HYS','c','aso','aso');K('HOS','n','tehu','tehu');
+K('WOB WOS','n','muesai','muesai');K('WYB WYS WYSH','c','tsihu','tsihu');K('WOSH','n','tuasesian','tuasesian');
+K('S D SW DH','c','abah','abu');K('GS GD GH','c','agong','ama');K('GO GO2','c','agong','ama');K('GGS','c','atsoo','atsoo');
+K('NB NG','c',['apeh','atsik'],'akoo');K('NSB NSG','c','aku','ai');
+K('CF CM CFF CFM','c','tshinke','tshennm');K('KF KM','n','khekiann','khekiann');
+/* ── 幾親等（民法 968～970 條）：[親等, b血親／i姻親, 直系1] ── */
+var DEG={};
+function Dg(ids,n,k,z){ids.split(' ').forEach(function(x){DEG[x]=[n,k,z];});}
+Dg('F M S D',1,'b',1);Dg('FF FM MF MM GS GD GO GO2',2,'b',1);Dg('ATM ATF GGS',3,'b',1);
+Dg('OB YB OS YS',2,'b');Dg('FOB FYB FS MB MS NB NG NSB NSG',3,'b');Dg('TB1 TB2 TS1 TS2 PB1 PB2 PS1 PS2 FF_ob FF_yb FF_si FM_br FM_si MF_ob MF_yb MF_si MM_br MM_si',4,'b');
+Dg('FCMo FCMy FCF MCM MCF',5,'b');
+Dg('SW DH HF HM WF WM',1,'i',1);Dg('GH',2,'i',1);Dg('OBW YBW OSH YSH HOB HYB HOS HYS WOB WYB WOS WYS HOBW HYBW WOSH WYSH',2,'i');
+Dg('FOBW FYBW FSH MBW MSH',3,'i');Dg('TB1W TB2W TS1H TS2H PB1W PB2W PS1H PS2H FF_obw FF_ybw FF_sih FM_brw FM_sih MF_obw MF_ybw MF_sih MM_brw MM_sih',4,'i');
+function degText(id){var d=DEG[id];if(id=='H'||id=='W')return '配偶（不算親等）';if(!d)return '';return '一二三四五'.charAt(d[0]-1)+'親等'+(d[2]?'直系':'旁系')+(d[1]=='b'?'血親':'姻親');}
+/* ── 輩分：3 曾祖…0 平輩…-3 曾孫，用來排序和挑祝福語 ── */
+var GEN={ATM:3,ATF:3,F:1,M:1,HF:1,HM:1,WF:1,WM:1,KF:1,KM:1,CF:0,CM:0,CFF:1,CFM:1,S:-1,D:-1,SW:-1,DH:-1,NB:-1,NG:-1,NSB:-1,NSG:-1,GS:-2,GD:-2,GO:-2,GO2:-2,GH:-2,GGS:-3};
+function gen(id){if(id in GEN)return GEN[id];if(/^(FF|FM|MF|MM)(_|$)/.test(id))return 2;if(/^(FOB|FYB|FS|MB|MS|FC|MC)/.test(id))return 1;return 0;}
+/* ── 排行：大、二、三…、屘（最小）。只有當面叫的那個字可以加排行 ── */
+var RANKS=[[0,'不分'],[1,'大'],[2,'二'],[3,'三'],[4,'四'],[5,'五'],[6,'六'],[9,'最小']];
+function ranksFor(id){var c=N[id]&&N[id].call;if(!c)return [];var L=RANKS.filter(function(r){return r[0]==0||(TERMS['r'+r[0]+'-'+c]&&!(r[0]==9&&/^(apeh|am|pehkong|mpo)$/.test(c)));});return L.length>1?L:[];}   /* 伯伯上面還有比他小的，不會是最小 */
+function rankTerm(id,r){var c=mainTerm(N[id]),x='r'+r+'-'+c;return r&&N[id].call&&TERMS[x]?x:c;}
+
 /* 主要要大聲念的那個稱呼 */
 function mainTerm(p){return p.call||p.ref;}
-if(typeof module!='undefined')module.exports={N:N,find:find,walk:walk,canStep:canStep,GROUPS:GROUPS,STEP:STEP,mainTerm:mainTerm};
+if(typeof module!='undefined')module.exports={N:N,find:find,walk:walk,canStep:canStep,GROUPS:GROUPS,STEP:STEP,mainTerm:mainTerm,BACK:BACK,DEG:DEG,degText:degText,gen:gen,ranksFor:ranksFor,rankTerm:rankTerm};
