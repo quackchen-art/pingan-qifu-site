@@ -2,7 +2,7 @@
 var $=function(s,r){return(r||document).querySelector(s);},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s));};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';';});};
 var B=window.AndroidBridge||null,APP=!!B;
-var SHARE='https://quackchen-art.github.io/pingan-qifu-site/qinqi/?openExternalBrowser=1',VER='12252225';
+var SHARE='https://quackchen-art.github.io/pingan-qifu-site/qinqi/?openExternalBrowser=1',VER='12252234';
 var SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
 function T(id){return TERMS[id]||['','',''];}
 /* ── 存檔：kin=[{id,p人,f跟著誰叫,d說明,n名字,c自己家的叫法,r排行,img照片,rec錄音,x今年不會見到,ok叫過了}] ── */
@@ -248,7 +248,7 @@ function pic(pr,title,text,note){
   dlg('<h2>'+title+'</h2><p id="pw">正在畫圖…</p>');
   pr.then(function(c){if(!$('#pw'))return;var u=c.toDataURL(APP?'image/jpeg':'image/png',.92),b64=u.split(',')[1];window.__pic=[c.width,c.height,u.length];
     dlg('<h2>'+title+'</h2>'+(note?'<p class="hint">'+note+'</p>':'')+'<img class="tall" alt="'+esc(title)+'" src="'+u+'">'+(APP?'':'<p class="hint">按「傳出去」沒反應的話，長按圖片也可以存。</p>')
-      +'<div class="row">'+(APP?(B.hasLine()?'<button class="btn red" id="s1">傳到 LINE</button>':'')+'<button class="btn'+(B.hasLine()?' alt':' red')+'" id="s2">用別的傳</button><button class="btn alt" id="s3">存到相簿</button>':'<button class="btn red" id="s4">傳出去</button>')+'<button class="btn alt" data-x="1">關閉</button></div>');
+      +'<div class="row">'+(APP?(B.hasLine()?'<button class="btn red" id="s1">傳到 LINE</button>':'')+'<button class="btn'+(B.hasLine()?' alt':' red')+'" id="s2">'+(B.hasLine()?'用別的傳':'傳出去')+'</button><button class="btn alt" id="s3">存到相簿</button>':'<button class="btn red" id="s4">傳出去</button>')+'<button class="btn alt" data-x="1">關閉</button></div>');
     if($('#s1'))$('#s1').onclick=function(){B.shareImage(b64,'',true);};if($('#s2'))$('#s2').onclick=function(){B.shareImage(b64,text+'\n'+SHARE,false);};
     if($('#s3'))$('#s3').onclick=function(){toast(B.saveToAlbum(b64,'qinqi-'+Date.now()+'.jpg')?'已經存到相簿。':'沒存成，請看一下手機空間。');};
     if($('#s4'))$('#s4').onclick=function(){fetch(u).then(function(r){return r.blob();}).then(function(b){give(b,'qinqi.png',title);});};
