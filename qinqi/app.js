@@ -2,7 +2,7 @@
 var $=function(s,r){return(r||document).querySelector(s);},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s));};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';';});};
 var B=window.AndroidBridge||null,APP=!!B;
-var SHARE='https://quackchen-art.github.io/pingan-qifu-site/qinqi/?openExternalBrowser=1',VER='12261308';
+var SHARE='https://quackchen-art.github.io/pingan-qifu-site/qinqi/?openExternalBrowser=1',VER='12261439';
 var SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
 function T(id){return TERMS[id]||['','',''];}
 /* ── 存檔：kin=[{id,p人,f跟著誰叫,d說明,n名字,c自己家的叫法,r排行,img照片,rec錄音,x今年不會見到,ok叫過了}] ── */
@@ -53,7 +53,7 @@ function duo(tw,zh,lab,still){var W=two(tw,zh),a=W[0],b=W[1],E=still?'div':'butt
     +'<'+E+' class="oth" '+(still?'':'data-play="'+b.s+'"')+'><i>'+b.l+'</i><span><b>'+b.h+'</b>'+b.r+'</span>'+(still?'':SPK)+'</'+E+'></div>';}
 /* ── 換頁 ── */
 var view='find',VS=['find','tree','home','sheet','wish','quiz'];
-function go(v){view=v;stop();VS.forEach(function(x){$('#v-'+x).hidden=x!=v;});$$('nav button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.v==(v=='sheet'?'home':v));});
+function go(v){view=v;stop();MZ={};MK={};VS.forEach(function(x){$('#v-'+x).hidden=x!=v;});$$('nav button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.v==(v=='sheet'?'home':v));});
   ({find:drawFind,tree:drawTree,home:drawHome,sheet:drawSheet,wish:drawWish,quiz:drawQuizHome})[v]();window.scrollTo(0,0);}
 $$('nav button').forEach(function(b){b.onclick=function(){GB=0;go(b.dataset.v);};});
 /* ── 查稱呼 ── */
@@ -76,7 +76,8 @@ function card(o){
   var id=o.p,p=N[id];if(id=='ME')return '<div class="who" style="border-radius:14px;margin:14px 0 0"><b>就是您自己</b></div>';
   var rs=ranksFor(id),m=rankTerm(id,o.r),t=T(m),byName=!p.call,h='',wh=o.d||p.who;
   var age=/^[TP][BS]1$/.test(id)?'比您大的，':/^[TP][BS]2$/.test(id)?'比您小的，':'';
-  h+=duo(m,zhName(id,o.r),age+(byName?'跟別人介紹時說':o.f?'跟著'+STEP[o.f]+'叫':'當面叫'))+'<div class="who">';
+  h+=duo(m,zhName(id,o.r),age+(byName?'跟別人介紹時說':o.f?'跟著'+STEP[o.f]+'叫':'當面叫'))
+    +'<div class="acts"><button class="btn" data-add="'+esc(JSON.stringify({p:id,f:o.f||'',d:o.f?wh:'',r:o.r||0}))+'">存這個人</button><button class="btn alt" data-slow="'+main1(id,o.r).s+'">慢慢念</button><button class="btn alt" data-one="'+esc(JSON.stringify([m,wh,byName?'跟別人介紹時說':'當面叫',zhName(id,o.r)]))+'" aria-label="做成圖傳出去">做成圖</button></div><div class="who">';
   if(rs.length)h+='<p class="kv">他排行第幾？</p><div class="chips rk n'+rs.length+'" data-rk="'+id+'">'+rs.map(function(r){return'<button data-r="'+r[0]+'" aria-pressed="'+(r[0]==(o.r||0))+'">'+r[1]+'</button>';}).join('')+'</div>';
   if(byName)h+='<p class="kv">當面叫名字就好。</p>';
   var ex=[];if(p.call&&p.ref&&p.ref!=p.call&&!o.f)ex.push(['跟別人介紹時說',p.ref,p.zh]);if(p.also)ex.push([p.also=='bou'?'也可以說':'兩人互相是',p.also,TZ[p.also]]);
@@ -84,7 +85,7 @@ function card(o){
   if(!o.f)h+='<div class="kv">'+backHtml(id)+'</div>';
   if(p.tip&&!o.f)h+='<p class="kv">'+p.tip+'</p>';
   h+='<p class="kv sub">'+wh+(!o.f&&ZC[id]&&!p.ref?'，國語介紹時說「'+p.zh+'」':'')+(!o.f&&degText(id)?'<br>'+degText(id):'')+'</p>';
-  h+='<div class="row"><button class="btn" data-add="'+esc(JSON.stringify({p:id,f:o.f||'',d:o.f?wh:'',r:o.r||0}))+'">存這個人</button><button class="btn alt" data-slow="'+main1(id,o.r).s+'">慢慢念</button><button class="btn alt" data-one="'+esc(JSON.stringify([m,wh,byName?'跟別人介紹時說':'當面叫',zhName(id,o.r)]))+'">做成圖傳出去</button></div></div>';
+  h+='</div>';
   return h;
 }
 /* 直接找的一列：兩種叫法都可以按，「看更多」開整張 */
@@ -107,8 +108,8 @@ function drawFind(){
   var q=$('#fq');if(q){q.oninput=function(){SQ=q.value;drawSr();};q.onfocus=function(){setTimeout(function(){window.scrollTo(0,Math.max(0,q.parentNode.getBoundingClientRect().top+window.scrollY-6));},60);};q.onkeydown=function(e){if(e.key=='Enter')q.blur();};$('#fqx').onclick=function(){stop();drawFind();};}
 }
 /* 按了一步以後：紅紙盡量整張看得到，但上面那排按鈕不能被捲走 */
-function fitFind(){var d=$('#v-find .duo'),t=$('#v-find .trail');if(!d||!t)return;if($$('#v-find .duo').length>1)d=$('.hear',d)||d;   /* 有兩張時，第一張的大字看得到就好 */
-  var top=Math.max(0,t.getBoundingClientRect().top+window.scrollY-6),need=d.getBoundingClientRect().bottom+window.scrollY-(window.innerHeight-96),y=window.scrollY;if(y<need)y=Math.min(top,need);if(y>top)y=top;if(Math.abs(y-window.scrollY)>1)window.scrollTo(0,y);}
+function fitFind(){var d=$('#v-find .duo'),t=$('#v-find .trail');if(!d||!t)return;if($$('#v-find .duo').length>1)d=$('.hear',d)||d;else d=$('#v-find .acts')||d;   /* 一張：連下面三個按鈕都看得到；兩張：第一張的大字看得到就好 */
+  var top=Math.max(0,t.getBoundingClientRect().top+window.scrollY-6),nv=$('nav'),need=d.getBoundingClientRect().bottom+window.scrollY-(d.classList.contains('acts')&&nv?nv.getBoundingClientRect().top-3:window.innerHeight-96),y=window.scrollY;if(y<need)y=Math.min(top,need);if(y>top)y=top;if(Math.abs(y-window.scrollY)>1)window.scrollTo(0,y);}
 /* ── 打字找：國語、台語的字都可以，也可以打「媽媽的弟弟」 ── */
 var SQ='',SI=null;
 var AL={FF:'祖父 阿公',FM:'祖母 阿媽',MF:'外祖父 姥爺',MM:'外祖母 姥姥',ATM:'太公 祖公',ATF:'太婆 祖媽',F:'父親 爸 老爸',M:'母親 媽 老媽',
@@ -403,7 +404,7 @@ function gplay(S){var F=$$('#v-quiz .duo'),B=[];F.slice(0,1).concat(F.slice(1,2)
   seq(S.map(function(s,i){return{id:s,gap:i%2?650:320,on:c(i)};}),null,function(){B.forEach(function(x){x.classList.remove('on');});});}
 function quitGame(){stop();RG=null;drawQuizHome();window.scrollTo(0,0);}
 /* ── 全家關係圖：先建好，玩的時候不用再輸入 ── */
-var TB=1;   /* 正在加誰的親人 */
+var TB=1,RC=[];   /* 正在加誰的親人；最近用過的幾位 */
 function tload(){var g=gload();if(!TR.ok(g.T))g.T=null;return g.T;}
 /* 沒寫名字的人：同一種親人有好幾位時，照大小叫大姊、二姊，才分得出來 */
 var ORD=['大','二','三','四','五','六','七','八','九','十'],SHORT={ob:'哥',yb:'弟',os:'姊',ys:'妹',s:'兒子',d:'女兒'};
@@ -436,9 +437,30 @@ function drawTree(){var T=tload(),v=$('#v-tree'),L=T?TR.ids(T):[];
   $('#ta').onclick=function(){taddDlg();};$('#tld').ontoggle=function(){TLO=this.open;};
   if($('#gb1'))$('#gb1').onclick=backGame;if($('#tgo'))$('#tgo').onclick=backGame;if($('#tpic'))$('#tpic').onclick=tmapPic;
   $('#tz').onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='全部的人都會清掉，確定？再按一次';return;}gload().T=null;TB=1;save();drawTree();window.scrollTo(0,0);};}
-/* 把圖放進框裡；重畫時留在原來的位置 */
-function mapIn(mb,T,mode,at){var M=tmap(T,mode),kz=Math.max(.82,Math.min(1.15,mb.clientWidth/M.w))*Math.min(1.25,load().set.fs||1),sv;mb.innerHTML=M.s;sv=$('svg',mb);sv.setAttribute('width',M.w*kz);sv.setAttribute('height',M.h*kz);
-  mb.scrollLeft=at?at[0]:M.me*kz-mb.clientWidth/2;mb.scrollTop=at?at[1]:(M.y+30)*kz-mb.clientHeight/2;
+/* 把圖放進框裡；重畫時留在原來的位置。圖比框大很多時：可以「看全圖」（縮成一張小地圖，點一個地方就放大到那裡），也可以兩指縮放 */
+var MZ={},MK={};
+function mapIn(mb,T,mode,at){var M=tmap(T,mode),id=mb.id,cw=mb.clientWidth,k0=Math.max(.82,Math.min(1.15,cw/M.w))*Math.min(1.25,load().set.fs||1),sv,mh=parseFloat(getComputedStyle(mb).maxHeight)||360,fw=cw/M.w,fit=Math.min(fw,mh/M.h),wide=fit<k0*.75,lo=Math.min(k0,Math.max(fit,k0*.45)),hi=k0*1.6,p0=null;
+  mb.innerHTML=M.s;sv=$('svg',mb);if(!wide)MZ[id]=MK[id]=0;
+  var zw=mb.nextElementSibling;if(!zw||!zw.classList.contains('mzw')){zw=document.createElement('div');zw.className='mzw';mb.insertAdjacentElement('afterend',zw);}
+  zw.hidden=!wide;zw.innerHTML='<button class="mzb"></button><span></span>';var zb=$('.mzb',zw);
+  function k(){return MK[id]||k0;}
+  function put(){var mini=!!MZ[id],z=k();mb.classList.toggle('mini',mini);
+    if(mini){sv.setAttribute('preserveAspectRatio','none');sv.setAttribute('width',Math.min(cw,M.w*fit*(fw<=mh/M.h?1:1)));sv.setAttribute('height',Math.min(mh,Math.max(M.h*fit,Math.min(170,M.h*k0))));if(fw>mh/M.h){sv.setAttribute('width',M.w*fit);sv.setAttribute('height',M.h*fit);}}
+    else{sv.removeAttribute('preserveAspectRatio');sv.setAttribute('width',M.w*z);sv.setAttribute('height',M.h*z);}
+    zb.textContent=mini?'回到原本大小':'看全圖';zb.setAttribute('aria-pressed',mini);zb.nextSibling.textContent=mini?'點圖上一個地方，就放大到那裡。':'';}
+  function to(x,y){var z=k();mb.scrollLeft=x*z-cw/2;mb.scrollTop=y*z-mb.clientHeight/2;}
+  put();if(MZ[id])mb.scrollLeft=mb.scrollTop=0;else if(at){mb.scrollLeft=at[0];mb.scrollTop=at[1];}else to(M.me,M.y+30);
+  zb.onclick=function(){mb.style.minHeight='';var z=k(),x=(mb.scrollLeft+cw/2)/z,y=(mb.scrollTop+mb.clientHeight/2)/z;if(MZ[id]){MZ[id]=0;put();to(mb._x||M.me,mb._y||M.y+30);}else{mb._x=x;mb._y=y;MZ[id]=1;MK[id]=0;put();mb.scrollLeft=mb.scrollTop=0;}};
+  /* 全圖時：點哪裡就放大到哪裡，不開視窗、不改誰參加 */
+  mb.addEventListener('click',function(e){if(!MZ[id])return;e.stopPropagation();e.preventDefault();var r=sv.getBoundingClientRect(),g=e.target.closest?e.target.closest('g[data-tp]'):null,x=(e.clientX-r.left)/r.width*M.w,y=(e.clientY-r.top)/r.height*M.h,q=g&&$('rect',g);
+    if(q){x=+q.getAttribute('x')+(+q.getAttribute('width'))/2;y=+q.getAttribute('y')+(+q.getAttribute('height'))/2;}MZ[id]=MK[id]=0;put();to(x,y);if(g){g.classList.add('hl');setTimeout(function(){g.classList.remove('hl');},1800);}},true);
+  /* 兩指縮放 */
+  function dist(e){var a=e.touches[0],b=e.touches[1];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);}
+  function pin(e){if(MZ[id]){MZ[id]=0;MK[id]=lo;put();}else mb.style.minHeight=mb.clientHeight+'px';   /* 縮放時框的高度不要跟著跳 */
+    p0={d:dist(e)||1,k:k()};}
+  mb.addEventListener('touchstart',function(e){if(e.touches.length!=2||!wide){p0=null;return;}pin(e);},{passive:true});
+  mb.addEventListener('touchmove',function(e){if(e.touches.length!=2||!wide)return;if(e.cancelable)e.preventDefault();if(!p0)return pin(e);var a=e.touches[0],b=e.touches[1],r=mb.getBoundingClientRect(),mx=(a.clientX+b.clientX)/2-r.left,my=(a.clientY+b.clientY)/2-r.top,ko=k(),kn=Math.max(lo,Math.min(hi,p0.k*dist(e)/p0.d)),px=(mb.scrollLeft+mx)/ko,py=(mb.scrollTop+my)/ko;MK[id]=kn;put();mb.scrollLeft=px*kn-mx;mb.scrollTop=py*kn-my;},{passive:false});
+  mb.addEventListener('touchend',function(e){if(e.touches.length<2)p0=null;},{passive:true});
   $$('g[data-tp]',mb).forEach(function(g){g.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();g.onclick();}};});}
 /* 誰參加：在圖上點。還沒開始玩、號碼也還沒告訴大家時，號碼從 1 排好 */
 function renum(T){if(T.mx||Object.keys(T.cnt).length)return tfix(T);TR.ids(T).forEach(function(i){T.P[i].no=0;});ton(T).forEach(function(i,k){T.P[i].no=k+1;});}
@@ -462,8 +484,13 @@ function pickBind(T,at){var mb=$('#mp2');mapIn(mb,T,'pick',at);
 /* 加一個人：先選是誰的親人，再選關係 */
 function taddDlg(msg){var T=tload(),L=TR.ids(T);if(!T.P[TB])TB=1;var st='',nv='';
   dlg('<h2>加一個人</h2>'+(msg?'<p class="okm">'+msg+'</p>':'')+'<div class="f">他是誰的親人？</div><div class="chips tb" id="tbs"></div><div id="trn"></div><div class="f" id="tq"></div><div class="steps" id="ts"></div><label class="f" for="tn">新加這位的名字（可以不寫）</label><input type="text" id="tn" maxlength="8" autocomplete="off" placeholder="例如：阿明"><div id="tw" role="alert"></div><div class="row stk"><button class="btn red" id="to1">加進來</button><button class="btn alt" id="td">好了</button></div>');
-  function chips(){$('#tbs').innerHTML=L.map(function(i){return'<button data-tb1="'+i+'" aria-pressed="'+(i==TB)+'">'+esc(tlab(T,i))+'</button>';}).join('');
-    $$('[data-tb1]').forEach(function(b){b.onclick=function(){TB=+b.dataset.tb1;$$('[data-tb1]').forEach(function(x){x.setAttribute('aria-pressed',x==b);});warn('');ren(0);steps();};});}
+  var many=L.length>6,more=false;
+  function quick(){var q=[TB].concat(RC.filter(function(i){return i!=TB&&T.P[i];})).filter(function(i,k,a){return a.indexOf(i)==k;}).slice(0,3);if(q.indexOf(1)<0)q.push(1);return q;}
+  function chips(){var S=many&&!more?quick():L,e=$('#tbs');e.className='chips tb'+(more?' all':'');
+    e.innerHTML=(more?'<input type="search" id="tbf" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="10" placeholder="打字找：阿明、舅媽" aria-label="打字找人">':'')+S.map(function(i){return'<button data-tb1="'+i+'" aria-pressed="'+(i==TB)+'" data-k="'+esc(tlab(T,i)+' '+(i==1?'我':trow(T,1,i).filter(Boolean).map(function(x){return x.zh+' '+T_(x.t)[0];}).join(' ')))+'">'+esc(tlab(T,i))+'</button>';}).join('')+(more?'<p class="hint" id="tbn" hidden>找不到。可以打名字，或打平常怎麼叫他。</p>':'')+(many&&!more?'<button id="tbm" class="mo">換別人（共 '+L.length+' 位）</button>':'');
+    $$('[data-tb1]').forEach(function(b){b.onclick=function(){TB=+b.dataset.tb1;if(more){more=false;chips();$('.dlg').scrollTop=0;}else $$('[data-tb1]').forEach(function(x){x.setAttribute('aria-pressed',x==b);});warn('');ren(0);steps();};});
+    if($('#tbm'))$('#tbm').onclick=function(){more=true;chips();var p=$('[data-tb1][aria-pressed=true]');if(p)p.scrollIntoView({block:'nearest'});};
+    if($('#tbf'))$('#tbf').oninput=function(){var q=sn(this.value),n=0;$$('[data-tb1]').forEach(function(b){var ok=!q||sn(b.dataset.k).indexOf(q)>=0;b.hidden=!ok;if(ok)n++;});$('#tbn').hidden=n>0;};}
   /* 選到的那位：在這裡就能幫他寫名字、改名字 */
   function ren(open){var p=T.P[TB],e=$('#trn');if(TB==1){e.innerHTML='';return;}
     if(!open){e.innerHTML='<button class="lnk" id="trb">✎ '+(p.n?'改「'+esc(p.n)+'」的名字':'幫「'+esc(tname(T,TB))+'」寫名字')+'</button>';$('#trb').onclick=function(){ren(1);$('#tri').focus();};return;}
@@ -480,7 +507,7 @@ function taddDlg(msg){var T=tload(),L=TR.ids(T);if(!T.P[TB])TB=1;var st='',nv=''
   /* 打了名字，還沒選關係：問清楚是誰的名字，不要默默不見 */
   function askName(n,quit){var o=TB!=1&&!T.P[TB].n;warn('<b>「'+esc(n)+'」是誰？</b>'+(o?'<button class="btn wide" id="w1">'+esc(tname(T,TB))+'的名字</button>':'')+'<button class="btn alt wide" id="w2">是新的人，我來選關係</button>'+(quit?'<button class="lnk" id="w3">不加了，關閉</button>':''));
     if(o)$('#w1').onclick=function(){toNew(n);};$('#w2').onclick=function(){warn('');$('#tq').scrollIntoView({block:'start'});toast('請選他是'+tname(T,TB)+'的什麼人');};if(quit)$('#w3').onclick=done;}
-  function go(){var r=TR.add(T,TB,st,nm(),1);if(!r)return;nv='';tord(T,r);}
+  function go(){var r=TR.add(T,TB,st,nm(),1);if(!r)return;nv='';RC=[r.id,TB].concat(RC).filter(function(i,k,a){return a.indexOf(i)==k;}).slice(0,6);tord(T,r);}
   chips();ren(0);steps();$('#tn').oninput=function(){nv=nm();};
   var pb=$('[data-tb1][aria-pressed=true]');if(pb)pb.scrollIntoView({block:'nearest'});$('.dlg').scrollTop=0;
   onClose=function(){if(nv)toast('「'+nv+'」沒有加進來。');redraw();};
@@ -722,7 +749,7 @@ var ua=navigator.userAgent;if(!APP&&/\bLine\/|FBAN|FBAV|Instagram/i.test(ua)){va
 go('find');
 if(APP){
   try{var F=JSON.parse(B.listPhotos()),use={},dr=localStorage.getItem('qinqi_draft')||'';load().kin.forEach(function(k){use[k.img]=use[k.rec]=1;});F.forEach(function(n){if(!use[n]&&dr.indexOf(n)<0)B.deletePhoto(n);});}catch(e){}
-  if(!load().set.seen){load().set.seen=1;save();dlg('<h2>過年回家，這位怎麼叫？</h2><p>選一下關係，國語、台語都念給您聽。</p><div class="empty" style="background:var(--mint);margin:10px 0"><p style="margin-top:0"><b>1.</b> 按「爸爸」「哥哥」，就聽到「伯伯」和「阿伯」</p><p><b>2.</b> 把家裡的人存起來，點照片就念</p><p style="margin-bottom:0"><b>3.</b> 出門前打開「過年小抄」複習一遍</p></div><p class="sub">家裡平常講：</p><div class="chips"><button data-lx="tw" aria-pressed="true">台語</button><button data-lx="zh">國語</button></div><p class="sub">您是：</p><div class="chips"><button data-sx="m" class="big1">男生</button><button data-sx="f">女生</button></div><p class="hint">用來告訴您「他怎麼叫您」，不說也可以。</p><div class="row"><button class="btn" data-x="1">開始</button></div>');
+  if(!load().set.seen){load().set.seen=1;save();dlg('<h2>過年回家，這位怎麼叫？</h2><p>按一下關係，國語、台語都念給您聽。</p><p class="sub">家裡平常講：</p><div class="chips"><button data-lx="tw" aria-pressed="true">台語</button><button data-lx="zh">國語</button></div><p class="sub">您是：</p><div class="chips"><button data-sx="m" class="big1">男生</button><button data-sx="f">女生</button></div><p class="hint">用來告訴您「他怎麼叫您」，不說也可以。</p><div class="row"><button class="btn" data-x="1">開始</button></div>');
     $$('[data-lx]').forEach(function(b){if(b.dataset.lx!='tw')b.style.backgroundColor='var(--mint)';b.onclick=function(){load().set.lg=b.dataset.lx;save();$$('[data-lx]').forEach(function(x){var on=x==b;x.setAttribute('aria-pressed',on);x.style.backgroundColor=on?'':'var(--mint)';});};});
     $$('[data-sx]').forEach(function(b){b.style.backgroundColor='var(--mint)';b.onclick=function(){load().set.sex=b.dataset.sx;save();$$('[data-sx]').forEach(function(x){var on=x==b;x.setAttribute('aria-pressed',on);x.style.backgroundColor=on?'':'var(--mint)';});};});}
   B.ready();
