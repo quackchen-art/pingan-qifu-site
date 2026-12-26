@@ -27,7 +27,7 @@ function ans(r,older){var m=(r.lo+r.hi)>>1;if(older)r.hi=m;else r.lo=m+1;if(r.lo
 function put(r){if(r.done)return;r.done=1;r.u.k.splice(r.lo,0,r.id);}
 /* 拿掉一個人：後面沒有靠他連起來的人才可以 */
 function free(T,i){return i!=1&&!ids(T).some(function(j){return T.P[j].by==i;});}
-function del(T,i){if(!free(T,i))return false;var p=T.P[i];if(p.sp)T.P[p.sp].sp=0;T.U.forEach(function(u){if(u.h==i)u.h=0;if(u.w==i)u.w=0;u.k=u.k.filter(function(k){return k!=i;});});T.U=T.U.filter(function(u){return u.k.length&&(u.k.length>1||u.h||u.w);});delete T.P[i];delete T.sc[i];delete T.cnt[i];return true;}
+function del(T,i){if(!free(T,i))return false;var p=T.P[i];if(p.sp)T.P[p.sp].sp=0;T.U.forEach(function(u){if(u.h==i)u.h=0;if(u.w==i)u.w=0;u.k=u.k.filter(function(k){return k!=i;});});T.U=T.U.filter(function(u){return u.k.length&&(u.k.length>1||u.h||u.w);});delete T.P[i];if(T.A)T.A=T.A.filter(function(k){return k!=i;});if(T.un)delete T.un[i];delete T.sc[i];delete T.cnt[i];return true;}
 /* 走一步 */
 function nb(T,i){var o=[],p=T.P[i],u=cu(T,i),z;if(u){if(u.h)o.push(['f',u.h]);if(u.w)o.push(['m',u.w]);z=u.k.indexOf(i);u.k.forEach(function(k,j){if(k!=i)o.push([(j<z?'o':'y')+(T.P[k].g=='m'?'b':'s'),k]);});}
   if(p.sp)o.push([T.P[p.sp].g=='m'?'h':'w',p.sp]);pu(T,i).forEach(function(q){q.k.forEach(function(k){o.push([T.P[k].g=='m'?'s':'d',k]);});});return o;}
@@ -35,7 +35,29 @@ function nb(T,i){var o=[],p=T.P[i],u=cu(T,i),z;if(u){if(u.h)o.push(['f',u.h]);if
 function paths(T,a,b){var L=[{p:[],n:[a]}],seen={};seen[a]=0;for(var d=1;d<14&&L.length;d++){var N2=[],hit=[];L.forEach(function(x){nb(T,x.n[x.n.length-1]).forEach(function(e){if(e[1] in seen&&seen[e[1]]<d)return;seen[e[1]]=d;var y={p:x.p.concat(e[0]),n:x.n.concat(e[1])};if(e[1]==b)hit.push(y);else if(N2.length<400)N2.push(y);});});if(hit.length)return hit.slice(0,12);L=N2;}return [];}
 /* 誰比較大：1 前面、-1 後面、0 不知道 */
 function key(a,b){return Math.min(a,b)+'-'+Math.max(a,b);}
-function cmp(T,a,b){var u=cu(T,a);if(u&&u.k.indexOf(b)>=0)return u.k.indexOf(a)<u.k.indexOf(b)?1:-1;var c=T.c[key(a,b)];return c?(c==a?1:-1):0;}
+function cmp(T,a,b){var u=cu(T,a),A=T.A||[],N=T.un||{};if(u&&u.k.indexOf(b)>=0)return u.k.indexOf(a)<u.k.indexOf(b)?1:-1;
+  if(A.indexOf(a)>=0&&A.indexOf(b)>=0&&!N[a]&&!N[b]&&grp(T,a).indexOf(b)>=0)return A.indexOf(a)<A.indexOf(b)?1:-1;
+  var c=T.c[key(a,b)];return c?(c==a?1:-1):0;}
+/* ── 平輩排年紀 ──
+   平輩＝往上同樣代數有共同長輩的人（兄弟姊妹、堂的、表的），一個連一個都算同一群；爸爸那邊和媽媽那邊的長輩不會混在一起。
+   T.A：大家由大到小；T.un[id]=1：跟堂表比還不確定（兄弟姊妹之間一定有順序） */
+function toks(T,i){var o={},L=[i],d=0;while(L.length&&d<9){var N2=[];L.forEach(function(p){var u=cu(T,p);if(!u)return;o[d+':'+T.U.indexOf(u)]=1;if(u.h)N2.push(u.h);if(u.w)N2.push(u.w);});L=N2;d++;}return o;}
+function grp(T,i){var I=ids(T),K={},o=[i],q=[i];I.forEach(function(p){K[p]=Object.keys(toks(T,p));});while(q.length){var a=q.shift();I.forEach(function(b){if(o.indexOf(b)<0&&K[a].some(function(t){return K[b].indexOf(t)>=0;})){o.push(b);q.push(b);}});}
+  var A=T.A||[];return o.sort(function(a,b){return A.indexOf(a)-A.indexOf(b);});}
+/* 全部的群（兩位以上） */
+function grps(T){var seen={},o=[];fix(T);ids(T).forEach(function(i){if(seen[i])return;var g=grp(T,i);g.forEach(function(k){seen[k]=1;});if(g.length>1)o.push(g);});return o;}
+/* 補齊 T.A：以前建好的圖沒有這個；兄弟姊妹照原本順序，其他先當作不確定 */
+function fix(T,skip){T.A=(T.A||[]).filter(function(i){return T.P[i];});T.un=T.un||{};
+  ids(T).forEach(function(i){if(i==skip||T.A.indexOf(i)>=0)return;var u=cu(T,i),z=u?u.k.indexOf(i):-1,at=-1,j;for(j=z-1;j>=0&&at<0;j--){at=T.A.indexOf(u.k[j]);if(at>=0)at++;}for(j=z+1;u&&z>=0&&j<u.k.length&&at<0;j++)at=T.A.indexOf(u.k[j]);
+    if(at<0)at=T.A.length;T.A.splice(at,0,i);if(grp(T,i).filter(function(k){return k!=skip;}).length>1)T.un[i]=1;});}
+/* 剛加的人可以放在哪幾個位置：說了是哥哥就一定在前面 */
+function peers(T,r){var u=r.u,tmp=u&&!r.done,b=[],a=[];fix(T,r.id);if(u){var z=r.done?u.k.indexOf(r.id):-1;b=u.k.slice(0,r.done?z:r.lo);a=u.k.slice(r.done?z+1:r.hi);}
+  if(tmp)u.k.push(r.id);var L=grp(T,r.id).filter(function(i){return i!=r.id;}),lo=0,hi=L.length;if(tmp)u.k.pop();
+  b.forEach(function(i){lo=Math.max(lo,L.indexOf(i)+1);});a.forEach(function(i){hi=Math.min(hi,L.indexOf(i));});return{L:L,lo:lo,hi:hi};}
+function place(T,r,L,g,unsure){L=L.slice();L.splice(g,0,r.id);if(r.u&&!r.done){r.done=1;r.u.k.push(r.id);}order(T,L);if(unsure)T.un[r.id]=1;else delete T.un[r.id];}
+/* 照 L（由大到小）排好，兄弟姊妹的稱呼跟著改 */
+function order(T,L){T.A=(T.A||[]).filter(function(i){return L.indexOf(i)<0;}).concat(L);T.un=T.un||{};T.U.forEach(function(u){u.k.sort(function(a,b){return T.A.indexOf(a)-T.A.indexOf(b);});});
+  L.forEach(function(i){var p=T.P[i],u=cu(T,i);if(/^[oy][bs]$/.test(p.st)&&u&&u.k.indexOf(p.by)>=0)p.st=(u.k.indexOf(i)<u.k.indexOf(p.by)?'o':'y')+(p.g=='m'?'b':'s');});}
 function setOld(T,a,b,o){T.c[key(a,b)]=o;}
 /* a 要怎麼叫 b：{id,f跟著誰叫,far遠親}、{nm叫名字}、{odd不好算}、{ask:[甲,乙]} 要先問誰比較大 */
 function call(T,a,b){
@@ -59,5 +81,5 @@ function call(T,a,b){
   if(G==2){var q=(p[0]+(p[1]=='m'?'m':'f')).toUpperCase(),br=q.charAt(1)=='F';if(br&&(ms?g=='f':g=='m')){c=ask(n[2]);if(c.ask)return c;return R(q+(c<0?'_ob':'_yb')+(ms?'w':''));}return R(q+'_'+(ms?(g=='m'?'sih':'brw'):g=='m'?'br':'si'));}
   return R(g=='m'?'ATM':'ATF');}
 function ok(T){return T&&T.P&&T.P[1]&&Array.isArray(T.U)&&T.q>1;}
-return{start:start,ids:ids,can:can,who:who,add:add,mid:mid,ans:ans,free:free,del:del,paths:paths,cmp:cmp,setOld:setOld,call:call,nextNo:nextNo,mix:mix,ok:ok,SG:SG};
+return{peers:peers,place:place,order:order,grp:grp,grps:grps,fix:fix,start:start,ids:ids,can:can,who:who,add:add,mid:mid,ans:ans,free:free,del:del,paths:paths,cmp:cmp,setOld:setOld,call:call,nextNo:nextNo,mix:mix,ok:ok,SG:SG};
 })();

@@ -108,13 +108,17 @@ p{margin:6px 0}
 .vn{display:flex;flex-direction:column;align-items:center}.vn small{font-size:1.9rem;font-weight:700;max-width:38vw;text-align:center;line-height:1.3}
 .tp{display:grid;grid-template-columns:64px 1fr 24px;align-items:center;width:100%;text-align:left;padding:8px 12px 8px 6px;border-top:1px solid #DDE7E1;line-height:1.35}.tp:first-child{border:0}.tp b{display:block;font-size:2.1rem}.tp small{color:var(--soft);font-size:1.7rem}.tp em{font-style:normal;color:var(--green);font-size:2.6rem}.tp>.di{justify-self:center}
 .score.sm2{font-size:min(7rem,17vw);white-space:nowrap}
-.mapb{background:var(--paper);border-radius:12px;overflow:auto;max-height:52vh;margin:10px 0 6px;-webkit-overflow-scrolling:touch}.mapb svg{display:block;width:auto;height:auto;margin:0 auto;fill:none;stroke:none;flex:none}.mapb g{cursor:pointer}
+.mapb{background:var(--paper);border-radius:12px;overflow:auto;max-height:52vh;margin:10px 0 6px;-webkit-overflow-scrolling:touch}.mapb svg{display:block;width:auto;height:auto;margin:0 auto;fill:none;stroke:none;flex:none}.mapb g{cursor:pointer}.mapb.tall{max-height:62vh}
 .pt2.pg button:nth-child(1){background:var(--red);color:#fff}.pt2.pg button:nth-child(1) b{color:var(--word)}.pt2.pg button:nth-child(2){background:#FFF3D6;color:var(--red2)}.pt2.pg button:nth-child(2) b{color:var(--red2)}
 .stk{position:sticky;bottom:-14px;background:#fff;padding:8px 0 12px;margin-bottom:-12px}.s3 .btn{flex:1 1 8rem}
 .off1{font-size:1.5rem;color:var(--soft);text-align:center}
 .chips.tb{max-height:30vh;overflow:auto}.chips.tb button{flex:0 1 auto;padding:4px 14px}.box .chips.tb button,.box [data-on],.box [data-on2]{background:var(--mint)}.box .chips button[aria-pressed=true]{background:var(--green)}
 .box .steps button{background:var(--mint)}.steps button[aria-pressed=true]{background:var(--red);color:#fff;border-bottom-color:var(--red2)}
 .okm{background:#D5EBDD;border-radius:10px;padding:8px 12px}
+.wrn{background:#FFF3CF;border:2px solid #D9A521;border-radius:12px;padding:10px 12px;margin-top:10px}.wrn .btn{margin-top:8px;min-height:56px}.wrn b{display:block}
+.ol{margin-top:8px}.or{display:flex;align-items:center;gap:10px;min-height:48px;background:var(--mint);border-radius:10px;padding:4px 10px;margin:4px 0}.or i{font:700 1.8rem/1 var(--sans,system-ui);color:var(--soft);min-width:2.2rem;text-align:center}.or b{flex:1;min-width:0;overflow-wrap:anywhere}.or small{color:var(--red2);font-weight:700;white-space:nowrap}.or .btn{flex:0 0 auto;min-height:48px;padding:4px 14px}.or.cur{background:#FFF3D6}.or .uk{color:#7A5200}
+.og{display:block;width:100%;min-height:48px;border:2px dashed var(--red);border-radius:10px;color:var(--red2);font-weight:700;background:#fff;margin:4px 0}
+.inl{display:flex;gap:8px}.inl input{flex:1;min-width:0}.inl .btn{flex:0 0 auto}
 .ta1{border-top:1px solid #DDE7E1;padding:10px 0}.ta1>span:first-child{font-weight:700;font-size:2.1rem}.ta1>span small{color:var(--soft);font-weight:400;margin-right:8px}.ta1 em{display:block;font-style:normal;color:var(--soft)}
 .gs{background:var(--paper);border-radius:12px;padding:10px 12px 4px;margin:8px 0}.gs>b{font-size:2.1rem}
 .rk1{display:grid;grid-template-columns:56px 1fr auto;align-items:center;padding:6px 16px 6px 6px;border-top:1px solid #DDE7E1;font-size:2.1rem}.rk1:first-child{border:0}.rk1>span:last-child{text-align:right;font-weight:700;color:var(--red2)}.rk1 small{display:block;font-weight:400;color:var(--soft);font-size:1.6rem}.pl1{text-align:center;color:var(--soft);font-weight:700}
@@ -202,7 +206,7 @@ details[open] summary:after{content:"－"}
 .score{font:900 9rem/1.1 var(--serif);color:var(--red2)}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav div{display:flex;max-width:600px;margin:0 auto}
-nav button{flex:1;min-height:66px;font-weight:700;font-size:min(1.8rem,21px,5.1vw);color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.2}
+nav button{flex:1;min-height:66px;font-weight:700;font-size:min(1.8rem,21px,4.75vw);color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.2}
 nav button[aria-selected=true]{color:var(--red2);box-shadow:inset 0 5px 0 var(--red)}
 svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* 彈窗 */
@@ -236,6 +240,7 @@ footer a,.box a{color:var(--green)}
 <header><div class="dou" aria-hidden="true"><b>親</b></div><div><h1>親戚台語怎麼叫</h1></div><button class="gear" id="gear" aria-label="設定"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></header>
 <div id="inapp" class="warn" hidden></div>
 <section id="v-find"></section>
+<section id="v-tree" hidden></section>
 <section id="v-home" hidden></section>
 <section id="v-sheet" hidden></section>
 <section id="v-wish" hidden></section>
@@ -244,6 +249,7 @@ footer a,.box a{color:var(--green)}
 </main>
 <nav><div role="tablist">
 <button role="tab" data-v="find"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>查稱呼</button>
+<button role="tab" data-v="tree"><svg viewBox="0 0 24 24"><rect x="8.5" y="3" width="7" height="5.5" rx="1.2"/><rect x="2.5" y="15.5" width="7" height="5.5" rx="1.2"/><rect x="14.5" y="15.5" width="7" height="5.5" rx="1.2"/><path d="M12 8.5V12M6 15.5V12h12v3.5"/></svg>關係圖</button>
 <button role="tab" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg>我家的人</button>
 <button role="tab" data-v="wish"><svg viewBox="0 0 24 24"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="M8.5 10h7M12 7.5v9M9 13.5h6"/></svg>吉祥話</button>
 <button role="tab" data-v="quiz"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M9 10.5h6"/></svg>叫叫看</button>
@@ -251,5 +257,5 @@ footer a,.box a{color:var(--green)}
 <div id="rev"></div>
 <div id="dlg"></div>
 <div id="live" class="toast" role="status" hidden></div>
-<script src="terms.js?12260405"></script><script src="kin.js?12260405"></script><script src="tree.js?12260405"></script><script src="zhwords.js?12260405"></script><script src="wish.js?12260405"></script><script src="cards.js?12260405"></script><script src="app.js?12260405"></script>
+<script src="terms.js?12260824"></script><script src="kin.js?12260824"></script><script src="tree.js?12260824"></script><script src="zhwords.js?12260824"></script><script src="wish.js?12260824"></script><script src="cards.js?12260824"></script><script src="app.js?12260824"></script>
 </body></html>
