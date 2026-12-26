@@ -2,7 +2,7 @@
 var $=function(s,r){return(r||document).querySelector(s);},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s));};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';';});};
 var B=window.AndroidBridge||null,APP=!!B;
-var SHARE='https://quackchen-art.github.io/pingan-qifu-site/qinqi/?openExternalBrowser=1',VER='12261113';
+var SHARE='https://quackchen-art.github.io/pingan-qifu-site/qinqi/?openExternalBrowser=1',VER='12261308';
 var SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
 function T(id){return TERMS[id]||['','',''];}
 /* ── 存檔：kin=[{id,p人,f跟著誰叫,d說明,n名字,c自己家的叫法,r排行,img照片,rec錄音,x今年不會見到,ok叫過了}] ── */
@@ -359,7 +359,7 @@ function drawWish(){WD={};
 }
 var MEET={'p-kionghi':'見面先恭喜','p-tsiah':'吃飽了嗎','p-kiukian':'好久不見','p-tsiokku':'好久沒看到您了','p-tuahan':'跟小孩說：快快長大','p-tosia':'謝謝','p-inglai':'有空再來坐','p-tngkhi':'我要回去了'};
 $('#v-wish').addEventListener('toggle',function(e){var g=e.target.dataset&&e.target.dataset.wg;if(g)wOpen[g]=e.target.open;},true);
-/* ── 叫叫看 ── */
+/* ── 玩遊戲（分頁原本叫「叫叫看」，2026-12-26 改名）── */
 var EASY=['FF','FM','FOB','FOBW','FYB','FYBW','FS','FSH','MB','MBW','MS','MSH','OB','OBW','OS','OSH'],
  HARD=['FF_ob','FF_obw','FF_yb','FF_ybw','FF_si','FM_br','FM_brw','FM_si','FM_sih','ATM','HF','HM','WF','WM','HYB','HOS','SW','DH','MF','NB','NSB','GGS','CF','CM','FSH','MBW','FOBW'];
 var Q=null,PT=null;
