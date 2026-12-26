@@ -30,7 +30,7 @@ function one(o){return font().then(function(){var W=1080,H=1080,m=mk(W,H),c=m[0]
   x.fillStyle=RED;x.fillRect(90,250,W-180,620);txt(x,g.l,126,312,42,SANS,DK,0,'left');
   txt(x,g.h,W/2,600,g.h.length>3?210:g.h.length>2?270:350,SERIF,DK,W-230);
   txt(x,g.zy,W/2,g.tl?720:750,72,SANS,'#fff',W-240);if(g.tl)txt(x,g.tl,W/2,808,56,SANS,'#fff',W-240);
-  txt(x,'親戚台語怎麼叫',W/2,965,50,SERIF,INK);foot(x,W,H-16);return c;});}
+  txt(x,'親戚怎麼叫',W/2,965,50,SERIF,INK);foot(x,W,H-16);return c;});}
 /* 整張稱呼表：rows=[[小標]|[誰,國語,台語漢字,注音]] */
 function sheet(title,rows,nm){return font().then(function(){var W=1080,rh=86,hh=74,H=258+rows.reduce(function(a,r){return a+(r.length==1?hh:rh);},0)+90,m=mk(W,H),c=m[0],x=m[1],y=188;
   x.fillStyle=RED;x.fillRect(0,0,W,160);txt(x,title,W/2,110,76,SERIF,DK,W-80);

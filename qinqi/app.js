@@ -2,7 +2,7 @@
 var $=function(s,r){return(r||document).querySelector(s);},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s));};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';';});};
 var B=window.AndroidBridge||null,APP=!!B;
-var SHARE='https://quackchen-art.github.io/pingan-qifu-site/qinqi/?openExternalBrowser=1',VER='12260824';
+var SHARE='https://quackchen-art.github.io/pingan-qifu-site/qinqi/?openExternalBrowser=1',VER='12260902';
 var SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
 function T(id){return TERMS[id]||['','',''];}
 /* ── 存檔：kin=[{id,p人,f跟著誰叫,d說明,n名字,c自己家的叫法,r排行,img照片,rec錄音,x今年不會見到,ok叫過了}] ── */
@@ -277,7 +277,7 @@ function give(blob,name,title){var f;try{f=new File([blob],name,{type:blob.type}
 function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('已經存到手機的「下載」。');}
 function sharePage(){var t='過年回家，這位要怎麼叫？國語、台語點一下就聽到，還有羊年台語吉祥話：';
   if(APP)return B.shareText(t+'\n'+SHARE,B.hasLine());
-  if(navigator.share)return navigator.share({title:'親戚台語怎麼叫',text:t,url:SHARE}).catch(function(){});
+  if(navigator.share)return navigator.share({title:'親戚怎麼叫',text:t,url:SHARE}).catch(function(){});
   var s=t+' '+SHARE;if(navigator.clipboard)navigator.clipboard.writeText(s).then(function(){toast('連結複製好了，貼到 LINE 就可以。');},function(){copyDlg(s);});else copyDlg(s);}
 function copyDlg(s){dlg('<h2>複製這段傳給家人</h2><p style="user-select:all;-webkit-user-select:all">'+esc(s)+'</p><div class="row"><button class="btn alt" data-x="1">關閉</button></div>');}
 /* ── 備份。App 和網頁用同一種檔案，網頁存的人可以搬到 App ── */
