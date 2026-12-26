@@ -2,7 +2,7 @@
 var $=function(s,r){return(r||document).querySelector(s);},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s));};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';';});};
 var B=window.AndroidBridge||null,APP=!!B;
-var SHARE='https://quackchen-art.github.io/pingan-qifu-site/qinqi/?openExternalBrowser=1',VER='12261439';
+var SHARE='https://quackchen-art.github.io/pingan-qifu-site/qinqi/?openExternalBrowser=1',VER='12270653';
 var SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
 function T(id){return TERMS[id]||['','',''];}
 /* ── 存檔：kin=[{id,p人,f跟著誰叫,d說明,n名字,c自己家的叫法,r排行,img照片,rec錄音,x今年不會見到,ok叫過了}] ── */
@@ -57,7 +57,12 @@ function go(v){view=v;stop();MZ={};MK={};VS.forEach(function(x){$('#v-'+x).hidde
   ({find:drawFind,tree:drawTree,home:drawHome,sheet:drawSheet,wish:drawWish,quiz:drawQuizHome})[v]();window.scrollTo(0,0);}
 $$('nav button').forEach(function(b){b.onclick=function(){GB=0;go(b.dataset.v);};});
 /* ── 查稱呼 ── */
-var path=[],openG=-1,rk=0;
+var path=[],openG=-1,rk=0,RS=[];   /* RS＝每走一步之前的排行，退一步時還原 */
+/* 夫妻同排行：選了「二」舅舅再按老婆，就是二舅媽。這個稱呼沒有這個排行就不加 */
+function hasR(r){return find(path).some(function(x){return ranksFor(x.id).some(function(q){return q[0]==r;});});}
+function stepIn(s){var r=rk;RS.push(r);path.push(s);rk=r&&/^[hw]$/.test(s)&&hasR(r)?r:0;}
+function stepOut(){var r=rk,b,h,s;if(!path.length)return;s=path[path.length-1];b=RS.pop()||0;h=!b||hasR(b);path.pop();rk=/^[hw]$/.test(s)&&h&&(!r||hasR(r))?r:b;}
+function noPath(){path=[];RS=[];rk=0;}
 function pw(w,o){var t=T(o[0]);return w.g=='tw'?{l:'台語',h:t[0],zy:t[2],tl:t[1]}:{l:'國語',h:w.h,zy:(ZW[w.h]||['',''])[1],tl:''};}
 function trail(){return '他是'+(path.length?'我的 '+path.map(function(s){return'<b>'+STEP[s]+'</b>';}).join(' 的 '):'我的誰？請按：');}
 function pathText(){return path.map(function(s){return STEP[s];}).join('的');}
@@ -131,8 +136,8 @@ $('#v-find').addEventListener('toggle',function(e){var g=e.target.dataset&&e.tar
 var shown=null;
 document.addEventListener('click',function(e){
   var b=e.target.closest('button');if(!b)return;var d=b.dataset;
-  if(d.s){path.push(d.s);rk=0;drawFind();var r=find(path);if(r.length==1&&r[0].id!='ME')play(main1(r[0].id,0).s,$('#v-find .chun'));fitFind();return;}
-  if(d.u){stop();rk=0;if(d.u=='1')path.pop();else path=[];drawFind();return;}
+  if(d.s){stepIn(d.s);drawFind();var r=find(path);if(r.length==1&&r[0].id!='ME')play(main1(r[0].id,rk).s,$('#v-find .chun'));fitFind();return;}
+  if(d.u){stop();if(d.u=='1')stepOut();else noPath();drawFind();return;}
   if(d.r&&b.parentNode.dataset.rk){var id=b.parentNode.dataset.rk;
     if(b.closest('#dlg')){if(shown){shown.r=+d.r;$('#cardbox').innerHTML=card(shown);play(main1(id,+d.r).s,$('#cardbox .chun'));}}
     else{rk=+d.r;drawFind();var cs=$$('#v-find .chun'),ix=find(path).map(function(x){return x.id;}).indexOf(id);play(main1(id,rk).s,cs[ix]);}return;}
@@ -158,7 +163,7 @@ function dlg(h){$('#live').hidden=true;if(!$('.dlg'))back=document.activeElement
 function closeDlg(){var c=onClose;onClose=null;shown=null;$('#dlg').innerHTML='';document.body.style.overflow='';if(back&&document.contains(back))back.focus({preventScroll:true});back=null;if(c)c();}
 document.addEventListener('keydown',function(e){if(e.key=='Escape')window.__back();});
 $('#dlg').addEventListener('click',function(e){if(e.target.classList.contains('dlg')&&!$('.box input[type=text]')){stop();closeDlg();}});
-window.__back=function(){if($('.dlg')){stop();closeDlg();return true;}if($('.rev')){endReview();return true;}if(view=='sheet'){go('home');return true;}if(view=='tree'&&GB){backGame();return true;}if(view=='quiz'&&GA&&gt()&&!/^(pick|set)$/.test(GA.at)){stop();GA={at:'pick'};drawDuel();window.scrollTo(0,0);return true;}if(view=='quiz'&&(Q||PT||RG||GA)){stop();drawQuizHome();return true;}if(view!='find'){go('find');return true;}if(SQ){stop();drawFind();return true;}if(path.length){stop();path.pop();rk=0;drawFind();window.scrollTo(0,0);return true;}return false;};
+window.__back=function(){if($('.dlg')){stop();closeDlg();return true;}if($('.rev')){endReview();return true;}if(view=='sheet'){go('home');return true;}if(view=='tree'&&GB){backGame();return true;}if(view=='quiz'&&GA&&gt()&&!/^(pick|set)$/.test(GA.at)){stop();GA={at:'pick'};drawDuel();window.scrollTo(0,0);return true;}if(view=='quiz'&&(Q||PT||RG||GA)){stop();drawQuizHome();return true;}if(view!='find'){go('find');return true;}if(SQ){stop();drawFind();return true;}if(path.length){stop();stepOut();drawFind();window.scrollTo(0,0);return true;}return false;};
 window.__stop=function(){stop();if($('.rev'))pauseReview();};
 /* ── 我家的人 ── */
 function kinBy(id){return allKin().filter(function(k){return k.id==id;})[0];}
@@ -225,7 +230,7 @@ function drawEdit(){
     var L=load().kin,old=L.slice(),o=ed.old,rm=[];delete k.v;if(o&&o.v)o=null;
     if(o){L[L.indexOf(o)]=k;if(o.img&&o.img!=k.img)rm.push(o.img);if(o.rec&&o.rec!=k.rec)rm.push(o.rec);}else L.push(k);
     if(!save()){mem.kin=old;return toast('存不下了。拿掉幾張照片，或用一般瀏覽器（不是無痕）再試。');}
-    rm.forEach(delFile);var nw=!o;onClose=null;try{localStorage.removeItem('qinqi_draft');}catch(e){}ed=null;path=[];closeDlg();go(view=='sheet'?'sheet':'home');toast(nw?'存好了，點照片就會念。':'改好了。');};
+    rm.forEach(delFile);var nw=!o;onClose=null;try{localStorage.removeItem('qinqi_draft');}catch(e){}ed=null;noPath();closeDlg();go(view=='sheet'?'sheet':'home');toast(nw?'存好了，點照片就會念。':'改好了。');};
   if($('#rm'))$('#rm').onclick=function(){if(!this.dataset.sure){this.dataset.sure=1;this.textContent='確定刪掉？再按一次';return;}var o=ed.old;mem.kin=mem.kin.filter(function(x){return x!=o;});save();dropNew();[o.img,o.rec].forEach(delFile);onClose=null;ed=null;closeDlg();go('home');toast(o.t&&treeHas(o.t)?'拿掉了。這位還在關係圖裡。':'刪掉了。');};
 }
 function pv(){var k=ed.k;$('#pv').style.backgroundImage=k.img?'url('+fileUrl(k.img)+')':'';$('#pv').textContent=k.img?'':'？';$('#pd').hidden=!k.img;}
