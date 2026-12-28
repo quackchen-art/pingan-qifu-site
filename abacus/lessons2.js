@@ -93,7 +93,7 @@
     if (bT) { parts.push([aT * 10, bT * 10]); if (aO) parts.push([aO, bT * 10]); }
     if (bO) { parts.push([aT * 10, bO]); if (aO) parts.push([aO, bO]); }
     var intro = bT
-      ? '把 ' + A + ' 拆成 ' + aT * 10 + ' 和 ' + aO + '，把 ' + B + ' 拆成 ' + bT * 10 + ' 和 ' + bO + '。一塊一塊乘，全部加起來！'
+      ? (A === B ? '兩個 ' + A + ' 都拆成 ' + aT * 10 + ' 和 ' + aO : '把 ' + A + ' 拆成 ' + aT * 10 + ' 和 ' + aO + '，把 ' + B + ' 拆成 ' + bT * 10 + ' 和 ' + bO) + '。一塊一塊乘，全部加起來！'
       : '把 ' + A + ' 拆成 ' + aT * 10 + ' 和 ' + aO + '。分開乘，再加起來！';
     out.push({ t: 'say', rods: rods, from: 0, eq: eq, res: res, text: story || intro, sub: story ? intro : undefined });
     parts.forEach(function (p, i) {

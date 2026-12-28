@@ -54,7 +54,8 @@
       this.push('5 比 ' + x + ' 多了 ' + f + '，撥回 ' + f + ' 顆。', 'ten5');
     }
   };
-  Sim.prototype.sub = function (r, x, lead) {
+  /* skip：連續退位時，中間那些是 0、借不到的位；整串只說一次，不要每退一位就重講一遍 */
+  Sim.prototype.sub = function (r, x, lead, skip, head) {
     var a = this.d[r], nm = this.name(r);
     if (r < 0) throw new Error('underflow');
     if (dSub(a, x)) {
@@ -68,7 +69,10 @@
       this.push('再把上面的 5 推回去。（' + x + ' 和 ' + f + ' 是 5 的好朋友）', 'five');
     } else {
       var c = 10 - x;
-      this.sub(r - 1, 1, (lead || nm + '減 ' + x) + '：這一位不夠減。先跟左邊的' + this.name(r - 1) + '借 1，撥掉 1 顆（借來的 1 到這一位就是 10）');
+      if (skip) skip.push(nm); else { skip = []; head = lead || nm + '減 ' + x; }
+      this.sub(r - 1, 1, skip.length
+        ? head + '：這一位不夠減，左邊的' + skip.join('和') + '是 0，也借不到。先跟' + this.name(r - 1) + '借 1，撥掉 1 顆（1 往右邊一位就是 10）'
+        : head + '：這一位不夠減。先跟左邊的' + this.name(r - 1) + '借 1，撥掉 1 顆（借來的 1 到這一位就是 10）', skip, head);
       this.addNoCarry(r, c, '借來的 10 減掉 ' + x + ' 還剩 ' + c + '，在' + nm + '加上 ' + c + '（' + x + ' 和 ' + c + ' 是 10 的好朋友）');
     }
   };

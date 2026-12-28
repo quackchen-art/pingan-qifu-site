@@ -228,7 +228,9 @@
     $('act').innerHTML = '';
     showNum(st);
     $('v-play').classList.toggle('quiz', st.t === 'read' || st.t === 'flash' || st.t === 'pick' || st.t === 'anzan');
-    speak(st.text + (st.sub ? '。' + st.sub : ''));
+    /* 珠子隱形（先看、藏起來才問）和閃算（閃完才問）：題目等珠子藏好／數字閃完再念，這裡先不念，免得同一句念兩次 */
+    if ((st.t === 'flash' && !st.blind) || st.t === 'anzan') shush();
+    else speak(st.text + (st.sub ? (/[。！？?…]\s*$/.test(st.text) ? '' : '。') + st.sub : ''));
     ({ say: stepSay, go: stepGo, read: stepRead, flash: stepFlash, pick: stepPick, anzan: stepAnzan })[st.t](st);
   }
 
@@ -611,7 +613,7 @@
   $('snd').onclick = function () {
     S.mute = !S.mute; save();
     $('snd').textContent = S.mute ? '🔇' : '🔊';
-    if (S.mute) shush(); else if (cur && cur.st) speak(cur.st.text);
+    if (S.mute) shush(); else if (cur && cur.st && !(((cur.st.t === 'flash' && !cur.st.blind) || cur.st.t === 'anzan') && !document.querySelector('#act .opts'))) speak(cur.st.text);
   };
   $('reset').onclick = function () {
     modal('<h3>重設進度？</h3><p>星星和勳章都會清掉，從第一關重新開始。</p><div class="row"><button id="mno">不要</button><button class="pri" id="myes">重設</button></div>');
@@ -620,7 +622,7 @@
   };
   window.addEventListener('resize', function () { if ($('v-award').classList.contains('on')) awFit(); if ($('v-play').classList.contains('on')) fitEq(); if (ab && cur && cur.st && cur.st.t === 'go' && !ab.locked) { var p = ab.svg.querySelector('.hint'); if (p) guideTo(cur.st.to); } });
 
-  window.__t = {
+  window.__t = { USE: USE, clean: clean, PRAISE: PRAISE,
     get S() { return S; }, get cur() { return cur; }, get ab() { return ab; }, FLAT: FLAT, PAY: PAY, paywall: paywall, paySheet: paySheet, play: play, home: home, calc: calc, award: award, AW: AW, setPhoto: setPhoto, calcKey: calcKey, calcGo: calcGo,
     nextBead: function () { return cur && cur.st && cur.st.t === 'go' ? ab.next(cur.st.to) : null; }
   };
