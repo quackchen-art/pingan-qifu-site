@@ -65,10 +65,27 @@ section.on{display:flex}
 .pad button.op{background:#FFE9A8;box-shadow:0 4px 0 #F2C445}
 .pad button.go{grid-column:span 4;background:#34B36B;color:#fff;box-shadow:0 5px 0 #23884F;font-size:24px}
 .pad button.del{background:#F3EEE6;font-size:22px}
-#eq.sm{font-size:26px}#eq.xs{font-size:20px}
 #v-calc.res #cgo{display:none}
 @media (max-height:700px){.pad button{padding:9px 0;font-size:24px}#cdisp{min-height:60px;font-size:32px}.help{padding:9px 12px}}
 @media (max-height:600px){#v-calc .talk{display:none}.pad{gap:6px}.pad button{padding:6px 0;font-size:22px}.chips button{padding:5px 10px;font-size:13px}#cdisp{min-height:52px;margin:4px 0 6px}#cres .ans{font-size:24px;margin:0 0 4px}#cres .ans b{font-size:34px}}
+
+/* 獎狀 */
+#awrap{flex:1 1 auto;min-height:180px;position:relative;margin:4px 0 10px}
+#acv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:160px;height:200px;border-radius:14px;box-shadow:0 6px 18px rgba(90,52,19,.25)}
+.frames{display:flex;gap:10px;justify-content:center;margin-bottom:8px}
+.frames button{width:40px;height:40px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #E6D6B8}
+.frames button.on{box-shadow:0 0 0 3px #FF8A1F}
+.arow{display:flex;gap:10px;margin-bottom:8px;justify-content:center}
+.arow .big{flex:1}.arow .ghostb{flex:1;align-self:stretch}
+.big.alt{background:#FF8A1F;box-shadow:0 6px 0 #D96A08}.big.alt:active{box-shadow:0 2px 0 #D96A08}
+.medals .md{cursor:pointer}
+.card input{width:100%;font:inherit;font-size:22px;padding:12px;border:3px solid #F2C445;border-radius:14px;text-align:center;margin-bottom:12px;color:#3B2A14}
+.hold{position:relative;overflow:hidden;width:100%;padding:16px;border-radius:16px;background:#F3EEE6;font-size:18px;font-weight:800;margin-bottom:10px}
+.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:#FFD27A;transition:none}
+.hold span{position:relative}
+.hold.go i{width:100%;transition:width 1.5s linear}
+#gt{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#3B2A14;color:#fff;font-size:17px;font-weight:700;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;white-space:nowrap}
+#gt.on{opacity:.95}
 
 /* 上課 */
 .bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -81,8 +98,8 @@ section.on{display:flex}
 .bub:before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:#fff;border-left:0}
 #use{display:block;margin-top:5px;font-size:16px;font-weight:700;color:#23884F;animation:pop .4s}
 .bub small{display:block;margin-top:4px;font-size:16px;font-weight:500;color:#8A6A45}
-#eq{height:62px;display:flex;align-items:center;justify-content:center;margin:8px 0 2px;font-size:38px;font-weight:800;letter-spacing:1px;color:#3B2A14}
-#eq .box{background:#fff;border:3px dashed #F2C445;border-radius:16px;padding:2px 18px}
+#eq{min-height:62px;display:flex;align-items:center;justify-content:center;margin:8px 0 2px;font-size:38px;font-weight:800;letter-spacing:1px;color:#3B2A14}
+#eq .box{white-space:nowrap;background:#fff;border:3px dashed #F2C445;border-radius:16px;padding:2px 18px}
 #eq .q{color:#FF8A1F}
 #eq .a{color:#34B36B;display:inline-block;animation:pop .45s}
 #eq:empty{display:none}
@@ -179,7 +196,7 @@ section.on{display:flex}
     <div class="medals" id="medals"></div>
     <div id="map"></div>
     <div class="st soon" id="soon"></div>
-    <div class="foot"><button id="reset">家長：重設進度</button><div>試玩版 0.2</div></div>
+    <div class="foot"><button id="reset">家長：重設進度</button><div>版本 0.9.0</div></div>
   </section>
 
   <section id="v-play">
@@ -200,6 +217,15 @@ section.on{display:flex}
     <div class="pad" id="pad"></div>
   </section>
 
+  <section id="v-award">
+    <div class="bar"><button id="aquit" aria-label="回首頁">✕</button><div class="ctitle">我的獎狀</div></div>
+    <div id="awrap"><canvas id="acv" width="1080" height="1350"></canvas></div>
+    <div class="frames" id="frames"></div>
+    <div class="arow"><button class="ghostb" id="aphoto">📸 拍照放進去</button><button class="ghostb" id="aname">✏️ 寫名字</button></div>
+    <div class="arow"><button class="big" id="aline">傳給家人</button><button class="big alt" id="asave">存起來</button></div>
+    <input type="file" id="afile" accept="image/*" capture="user" hidden>
+  </section>
+
   <section id="v-done">
     <div class="m" id="dm"></div>
     <h2 id="dt">過關！</h2>
@@ -209,11 +235,14 @@ section.on{display:flex}
   </section>
 </div>
 
+<div id="gt"></div>
 <div class="modal" id="mod"><div class="card" id="modc"></div></div>
 
 <script src="abacus.js"></script>
 <script src="lessons.js"></script>
 <script src="solver.js"></script>
+<script src="lessons2.js"></script>
+<script src="award.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

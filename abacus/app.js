@@ -46,17 +46,21 @@
     o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
   }
   var snd = {
-    tick: function () { tone(520, 0, 0.06, 'triangle', 0.25); tone(260, 0, 0.05, 'square', 0.05); },
+    tick: function () { tone(520, 0, 0.06, 'triangle', 0.25); tone(260, 0, 0.05, 'square', 0.05); try { if (B && B.buzz) B.buzz(12, 70); } catch (e) {} },
     bad: function () { tone(190, 0, 0.16, 'sine', 0.18); },
     ok: function () { tone(660, 0, 0.12, 'sine', 0.2); tone(990, 0.1, 0.2, 'sine', 0.2); },
     win: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.12, 0.25, 'triangle', 0.22); }); }
   };
+  var B = window.AndroidBridge || null;
+  function clean(text) { return String(text).replace(/<[^>]+>/g, '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/−/g, '減').replace(/\+/g, '加').replace(/×/g, '乘').replace(/÷/g, '除以').replace(/=/g, '等於').replace(/？/g, '多少'); }
+  function shush() { try { if (B && B.stopSpeak) B.stopSpeak(); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
   function speak(text) {
     try {
+      if (B && B.speak) { if (S.mute || !text) B.stopSpeak(); else B.speak(clean(text)); return; }
       if (!window.speechSynthesis) return;
       speechSynthesis.cancel();
       if (S.mute || !text) return;
-      var u = new SpeechSynthesisUtterance(String(text).replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/−/g, '減').replace(/\+/g, '加'));
+      var u = new SpeechSynthesisUtterance(clean(text));
       u.lang = 'zh-TW'; u.rate = 0.95; u.pitch = 1.15;
       speechSynthesis.speak(u);
     } catch (e) {}
@@ -64,7 +68,7 @@
 
   /* ---------- 畫面切換 ---------- */
   function show(v) {
-    ['v-home', 'v-play', 'v-done', 'v-calc'].forEach(function (id) { $(id).classList.toggle('on', id === v); });
+    ['v-home', 'v-play', 'v-done', 'v-calc', 'v-award'].forEach(function (id) { $(id).classList.toggle('on', id === v); });
     window.scrollTo(0, 0);
   }
   function modal(html) { $('modc').innerHTML = html; $('mod').classList.add('on'); }
@@ -81,8 +85,9 @@
     c.onclick = function () { play(ni < 0 ? 0 : ni); };
     $('medals').innerHTML = S.medals.map(function (id) {
       var st = L.filter(function (x) { return x.id === id; })[0];
-      return st ? '<div class="md">🏅 ' + st.medal + '</div>' : '';
+      return st ? '<div class="md" data-m="' + st.id + '">🏅 ' + st.medal + '</div>' : '';
     }).join('');
+    Array.prototype.forEach.call($('medals').querySelectorAll('.md'), function (e) { e.onclick = function () { snd.tick(); award(e.getAttribute('data-m')); }; });
     var h = '';
     L.forEach(function (st) {
       var got = 0;
@@ -98,6 +103,7 @@
     Array.prototype.forEach.call($('map').querySelectorAll('.lv'), function (b) {
       b.onclick = function () { var i = +b.getAttribute('data-i'); if (unlocked(i)) play(i); else { snd.bad(); b.classList.remove('shakeit'); } };
     });
+    $('soon').style.display = window.SOON.length ? '' : 'none';
     $('soon').innerHTML = '<h2><i>🚧</i>接下來會學到</h2>' + window.SOON.map(function (r) { return '<div class="row"><i>' + r[0] + '</i><div>' + r[1] + '<span>' + r[2] + '</span></div></div>'; }).join('');
     show('v-home');
   }
@@ -108,7 +114,7 @@
   function stopAll() {
     timers.forEach(clearTimeout); timers = [];
     clearTimeout(idleT);
-    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+    shush();
     hideFinger();
   }
 
@@ -154,11 +160,16 @@
     add4: ['出門旅行兩筆大花費加起來，就是這樣算！', '連四位數都難不倒你，結帳算總價沒問題！'],
     sub1: ['有 {a} 顆吃掉 {b} 顆還剩幾顆，就是這樣算！'],
     sub2: ['帶 {a} 元花掉 {b} 元還剩多少，就是這樣算！', '這就是算「找回多少錢」的方法！', '零用錢花掉一些還剩多少，你會算了！'],
-    sub3: ['付 {a} 元買 {b} 元的東西會找多少，就是這一招！']
+    sub3: ['付 {a} 元買 {b} 元的東西會找多少，就是這一招！'],
+    sub4: ['拿千元鈔票付帳會找多少，你已經會算了！'],
+    mul: ['學校的乘法作業，用這招驗算又快又準！', '買 {b} 個 {a} 元的東西要多少錢，就是這樣算！'],
+    div: ['{a} 元 {b} 個人平分，每人出多少，就是這樣算！', '學校的除法作業，可以這樣驗算！']
   };
   function useLine(st) {
     if (!st.eq || !st.ans || st.story) return '';
-    var m = st.eq.split(' '), key = (m[1] === '+' ? 'add' : 'sub') + Math.max(m[0].length, m[2].length), list = USE[key];
+    var m = st.eq.split(' ');
+    if (m.length !== 3) return '';
+    var key = m[1] === '×' ? 'mul' : m[1] === '÷' ? 'div' : (m[1] === '+' ? 'add' : 'sub') + Math.max(m[0].length, m[2].length), list = USE[key];
     if (!list) return '';
     return list[U.R(0, list.length - 1)].replace('{a}', m[0]).replace('{b}', m[2]);
   }
@@ -169,11 +180,20 @@
     n.textContent = ab.value();
   }
   function eqHTML(st, solved) {
-    if (st.eq) return '<span class="box">' + st.eq + ' = ' + (solved ? '<span class="a">' + st.to + '</span>' : '<span class="q">？</span>') + '</span>';
+    if (st.eqraw) return '<span class="box">' + st.eqraw + '</span>';
+    if (st.eq) return '<span class="box">' + st.eq + ' = ' + (solved ? '<span class="a">' + (st.res !== undefined ? st.res : st.to) + '</span>' : '<span class="q">？</span>') + '</span>';
     if (st.big !== undefined) return '<span class="lab">目標</span><span class="box">' + st.big + '</span>';
     return '';
   }
 
+  /* 算式太長就縮小字，不換行也不超出畫面 */
+  function fitEq() {
+    var e = $('eq'), b = e.querySelector('.box');
+    e.style.fontSize = '';
+    if (!b) return;
+    var fs = parseFloat(getComputedStyle(e).fontSize) || 38, g = 0;
+    while (b.offsetWidth > e.clientWidth - 2 && fs > 13 && g++ < 30) { fs -= 2; e.style.fontSize = fs + 'px'; }
+  }
   function next() {
     stopAll();
     cur.k++;
@@ -188,12 +208,12 @@
     $('pm').innerHTML = mascot('normal');
     $('bub').innerHTML = st.text + (st.sub ? '<small>' + st.sub + '</small>' : '');
     $('eq').innerHTML = eqHTML(st, !!st.solved);
-    $('eq').className = st.eq && st.eq.length > 22 ? 'xs' : st.eq && st.eq.length > 12 ? 'sm' : '';
+    fitEq();
     $('act').innerHTML = '';
     showNum(st);
-    $('v-play').classList.toggle('quiz', st.t === 'read' || st.t === 'flash');
+    $('v-play').classList.toggle('quiz', st.t === 'read' || st.t === 'flash' || st.t === 'pick');
     speak(st.text + (st.sub ? '。' + st.sub : ''));
-    ({ say: stepSay, go: stepGo, read: stepRead, flash: stepFlash })[st.t](st);
+    ({ say: stepSay, go: stepGo, read: stepRead, flash: stepFlash, pick: stepPick })[st.t](st);
   }
 
   function success(st) {
@@ -202,7 +222,7 @@
     snd.ok(); ab.pop();
     $('pm').innerHTML = mascot('happy');
     if (st.ans || st.t !== 'go') { toast(PRAISE[U.R(0, PRAISE.length - 1)]); }
-    if (st.eq && st.ans) $('eq').innerHTML = eqHTML(st, true);
+    if (st.eq && st.ans) { $('eq').innerHTML = eqHTML(st, true); fitEq(); }
     var use = useLine(st), wait = st.ans || st.t !== 'go' ? 1050 : 650;
     if (use && cur.useN < 3 && (cur.useN === 0 || Math.random() < 0.6)) {
       cur.useN++; wait = 2600;
@@ -265,13 +285,14 @@
     out = out.slice(0, 3); out.push(v);
     return U.shuffle(out);
   }
-  function showOptions(st, onRight) {
+  function showOptions(list, right, onRight) {
     var box = document.createElement('div'); box.className = 'opts';
-    options(st.val, ab.rods).forEach(function (x) {
+    cur.right = right;
+    list.forEach(function (x) {
       var b = document.createElement('button'); b.textContent = x; b.setAttribute('data-v', x);
       b.onclick = function () {
         if (b.classList.contains('no') || cur.answered) return;
-        if (x === st.val) { cur.answered = true; b.classList.add('yes'); onRight(); }
+        if (x === right) { cur.answered = true; b.classList.add('yes'); onRight(); }
         else { b.classList.add('no'); snd.bad(); cur.miss++; }
       };
       box.appendChild(b);
@@ -281,7 +302,10 @@
   }
   function stepRead(st) {
     ab.set(st.val);
-    showOptions(st, function () { success(st); });
+    showOptions(options(st.val, ab.rods), st.val, function () { success(st); });
+  }
+  function stepPick(st) {
+    showOptions(st.opts, st.ans, function () { if (st.done && st.eq) $('eq').innerHTML = eqHTML(st, true); success(st); });
   }
   function stepFlash(st) {
     ab.set(st.val);
@@ -289,8 +313,13 @@
     function hide() {
       ab.hideBeads(true);
       $('bub').innerHTML = st.text;
+      speak(st.text);
       $('act').innerHTML = '';
-      showOptions(st, function () { ab.hideBeads(false); success(st); });
+      var right = st.ans !== undefined ? st.ans : st.val;
+      showOptions(options(right, ab.rods), right, function () {
+        if (st.ans !== undefined) { ab.set(st.ans); if (st.eq) $('eq').innerHTML = eqHTML(st, true); }
+        ab.hideBeads(false); success(st);
+      });
       var a = document.createElement('button'); a.className = 'ghostb'; a.textContent = '👀 再看一次';
       a.onclick = function () { if (cur.answered) return; cur.miss++; $('act').innerHTML = ''; ab.hideBeads(false); $('bub').innerHTML = '看仔細喔…'; later(hide, st.ms + 400); };
       $('act').appendChild(a);
@@ -321,9 +350,10 @@
     snd.win(); confetti();
     speak(stars === 3 ? '完美過關！' : '過關！');
     if (medalNew) later(function () {
-      modal('<div class="ico">🏅</div><h3>拿到勳章！</h3><p>「' + st.medal + '」<br>' + st.icon + ' ' + st.title + ' 全部完成</p><div class="row"><button class="pri" id="mok">太好了！</button></div>');
+      modal('<div class="ico">🏅</div><h3>拿到勳章！</h3><p>「' + st.medal + '」<br>' + st.icon + ' ' + st.title + ' 全部完成</p><div class="row"><button id="mok">等一下</button><button class="pri" id="maw">做獎狀 📸</button></div>');
       snd.win();
       $('mok').onclick = closeModal;
+      $('maw').onclick = function () { closeModal(); award(st.id); };
     }, 1100);
     return first;
   }
@@ -402,23 +432,123 @@
     $('tohelp').onclick = function () { ctx(); cexp = ''; calc(); };
   })();
 
+  /* ---------- 獎狀 ---------- */
+  var AW = { id: null, frame: 1, photo: null };
+  var BLESS = ['出門算帳我最行！', '算盤高手就是我！', '越算越厲害！', '爸媽的算帳小幫手！'];
+  function gtoast(t) { var e = $('gt'); e.textContent = t; e.classList.add('on'); setTimeout(function () { e.classList.remove('on'); }, 1800); }
+  function today() { var d = new Date(); return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate(); }
+  function awDraw() {
+    var st = L.filter(function (x) { return x.id === AW.id; })[0];
+    if (!st) return;
+    window.Award.draw($('acv'), { frame: AW.frame, title: st.medal, name: S.name || '', photo: AW.photo, bless: BLESS[idxOf(st.levels[0].id) % BLESS.length], date: today(), sub: '珠珠學算盤・榮譽獎狀' });
+    $('frames').innerHTML = window.Award.frames.map(function (f, i) { return '<button data-f="' + i + '" class="' + (i === AW.frame ? 'on' : '') + '" style="background:linear-gradient(135deg,' + f.sw[0] + ' 50%,' + f.sw[1] + ' 50%)" aria-label="' + f.name + '"></button>'; }).join('');
+    Array.prototype.forEach.call($('frames').querySelectorAll('button'), function (b) { b.onclick = function () { snd.tick(); AW.frame = +b.getAttribute('data-f'); awDraw(); }; });
+  }
+  function award(id, keepPhoto) {
+    stopAll();
+    if (!keepPhoto || AW.id !== id) AW.photo = null;
+    AW.id = id;
+    try { localStorage.setItem(KEY + '_aw', id); } catch (e) {}
+    awDraw();
+    show('v-award');
+    awFit();
+  }
+  function awFit() {
+    var w = $('awrap'), c = $('acv'), k = Math.min(w.clientWidth / 1080, w.clientHeight / 1350);
+    if (k > 0) { c.style.width = Math.floor(1080 * k) + 'px'; c.style.height = Math.floor(1350 * k) + 'px'; }
+  }
+  function awLeave() { AW.photo = null; try { localStorage.removeItem(KEY + '_aw'); } catch (e) {} home(); }
+  function setPhoto(url) {
+    if (!url) return;
+    var im = new Image();
+    im.onload = function () { AW.photo = im; if ($('v-award').classList.contains('on')) awDraw(); };
+    im.src = url;
+  }
+  window.__photo = function (kind, url) { if (url) setPhoto(url); };
+  function awData() { return $('acv').toDataURL('image/jpeg', 0.9); }
+  /* 家長閘門：把東西傳出去之前，請大人按住 */
+  function gate(then) {
+    modal('<h3>請爸爸媽媽幫忙</h3><p>要把獎狀傳出去，請大人按住下面的按鈕。</p><button class="hold" id="hold"><i></i><span>大人按住 2 秒再放開</span></button><div class="row"><button id="mno">取消</button></div>');
+    var h = $('hold'), t0 = 0, tm = null;
+    /* 放開手指的那一下才往下走：系統的分享視窗要由「使用者的動作」直接觸發才打得開 */
+    function down(ev) { ev.preventDefault(); t0 = Date.now(); h.classList.add('go'); h.querySelector('span').textContent = '繼續按住…'; clearTimeout(tm); tm = setTimeout(function () { h.querySelector('span').textContent = '可以放開了 ✓'; }, 1500); }
+    function up() { var held = t0 && Date.now() - t0 >= 1500; clearTimeout(tm); t0 = 0; h.classList.remove('go'); if (held) { closeModal(); then(); } else h.querySelector('span').textContent = '大人按住 2 秒再放開'; }
+    function cancel() { clearTimeout(tm); t0 = 0; h.classList.remove('go'); h.querySelector('span').textContent = '大人按住 2 秒再放開'; }
+    h.addEventListener('pointerdown', down); h.addEventListener('pointerup', up); h.addEventListener('pointerleave', cancel); h.addEventListener('pointercancel', cancel);
+    h.__go = function () { closeModal(); then(); };
+    $('mno').onclick = closeModal;
+  }
+  function awFile() {
+    var url = awData(), bin = atob(url.split(',')[1]), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new File([arr], '珠珠學算盤獎狀.jpg', { type: 'image/jpeg' });
+  }
+  function awShare() {
+    if (B && B.shareImage) { B.shareImage(awData().split(',')[1], '', true); return; }
+    try {
+      var f = awFile();
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).catch(function (e) { if (!e || e.name !== 'AbortError') awSave(); }); return; }
+    } catch (e) {}
+    awSave();
+  }
+  function awSave() {
+    if (B && B.saveImage) { gtoast(B.saveImage(awData().split(',')[1]) ? '已經存到相簿了' : '沒有存成功，再試一次'); return; }
+    try {
+      var u = URL.createObjectURL(awFile()), a = document.createElement('a');
+      a.href = u; a.download = '珠珠學算盤獎狀.jpg'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+      gtoast('已經下載獎狀');
+    } catch (e) { gtoast('沒有存成功，再試一次'); }
+  }
+  $('aquit').onclick = function () { snd.tick(); awLeave(); };
+  $('aline').onclick = function () { snd.tick(); gate(awShare); };
+  $('asave').onclick = function () { snd.tick(); awSave(); };
+  $('aphoto').onclick = function () { snd.tick(); if (B && B.takePhoto) B.takePhoto('award', true); else $('afile').click(); };
+  $('afile').onchange = function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var r = new FileReader(); r.onload = function () { setPhoto(r.result); }; r.readAsDataURL(f); this.value = '';
+  };
+  $('aname').onclick = function () {
+    snd.tick();
+    modal('<h3>獎狀上的名字</h3><p>可以不寫。只會留在這台裝置上。</p><input id="nm" maxlength="8" placeholder="小名或名字" value="' + (S.name || '').replace(/"/g, '') + '"><div class="row"><button id="mno">取消</button><button class="pri" id="myes">好</button></div>');
+    $('mno').onclick = closeModal;
+    $('myes').onclick = function () { S.name = $('nm').value.replace(/[<>&"]/g, '').trim().slice(0, 8); save(); closeModal(); awDraw(); };
+  };
+
+  /* 手機的返回鍵 */
+  window.__back = function () {
+    if ($('mod').classList.contains('on')) { closeModal(); return true; }
+    if ($('v-award').classList.contains('on')) { awLeave(); return true; }
+    if ($('v-play').classList.contains('on')) { if (cur && cur.lv.help) calc(); else home(); return true; }
+    if ($('v-done').classList.contains('on') || $('v-calc').classList.contains('on')) { home(); return true; }
+    return false;
+  };
+  window.__stop = function () { shush(); };
+
   /* ---------- 其他按鈕 ---------- */
   $('quit').onclick = function () { snd.tick(); if (cur && cur.lv.help) calc(); else home(); };
   $('snd').onclick = function () {
     S.mute = !S.mute; save();
     $('snd').textContent = S.mute ? '🔇' : '🔊';
-    if (S.mute) { try { speechSynthesis.cancel(); } catch (e) {} } else if (cur && cur.st) speak(cur.st.text);
+    if (S.mute) shush(); else if (cur && cur.st) speak(cur.st.text);
   };
   $('reset').onclick = function () {
     modal('<h3>重設進度？</h3><p>星星和勳章都會清掉，從第一關重新開始。</p><div class="row"><button id="mno">不要</button><button class="pri" id="myes">重設</button></div>');
     $('mno').onclick = closeModal;
-    $('myes').onclick = function () { S = { stars: {}, medals: [], mute: S.mute }; save(); closeModal(); home(); };
+    $('myes').onclick = function () { S = { stars: {}, medals: [], mute: S.mute, name: S.name }; save(); closeModal(); home(); };
   };
-  window.addEventListener('resize', function () { if (ab && cur && cur.st && cur.st.t === 'go' && !ab.locked) { var p = ab.svg.querySelector('.hint'); if (p) guideTo(cur.st.to); } });
+  window.addEventListener('resize', function () { if ($('v-award').classList.contains('on')) awFit(); if ($('v-play').classList.contains('on')) fitEq(); if (ab && cur && cur.st && cur.st.t === 'go' && !ab.locked) { var p = ab.svg.querySelector('.hint'); if (p) guideTo(cur.st.to); } });
 
   window.__t = {
-    get S() { return S; }, get cur() { return cur; }, get ab() { return ab; }, FLAT: FLAT, play: play, home: home, calc: calc, calcKey: calcKey, calcGo: calcGo,
+    get S() { return S; }, get cur() { return cur; }, get ab() { return ab; }, FLAT: FLAT, play: play, home: home, calc: calc, award: award, AW: AW, setPhoto: setPhoto, calcKey: calcKey, calcGo: calcGo,
     nextBead: function () { return cur && cur.st && cur.st.t === 'go' ? ab.next(cur.st.to) : null; }
   };
   home();
+  try {
+    var pend = localStorage.getItem(KEY + '_aw');
+    if (pend && S.medals.indexOf(pend) >= 0 && B && B.takePending) {
+      var ph = B.takePending();
+      if (ph) { award(pend); setPhoto(ph); } else localStorage.removeItem(KEY + '_aw');
+    } else if (pend) localStorage.removeItem(KEY + '_aw');
+  } catch (e) {}
 })();

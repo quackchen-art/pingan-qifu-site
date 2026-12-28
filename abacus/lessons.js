@@ -268,12 +268,7 @@
   ];
 
   window.LESSONS = L;
-  window.SOON = [
-    ['🤝', '5 的好朋友', '下面不夠撥的時候，找 5 幫忙'],
-    ['🔟', '10 的好朋友', '滿十進位：餐廳、買東西真正的加法'],
-    ['💰', '找錢高手', '拿 100、500、1000 元付帳，會找多少'],
-    ['✖️', '二位數乘法', '拆開來乘、加起來'],
-    ['➗', '二位數除法', '裝得下幾個']
-  ];
-  window.LUTIL = { dAdd: dAdd, dSub: dSub, pairAdd: pairAdd, pairSub: pairSub, shuffle: shuffle, R: R };
+  window.SOON = [];
+  window.LUTIL = { dAdd: dAdd, dSub: dSub, pairAdd: pairAdd, pairSub: pairSub, shuffle: shuffle, R: R, pick: pick, distinct: distinct,
+    FOOD: FOOD, SHOP: SHOP, DISH: DISH, WHO: WHO, two: two, storyAdd: storyAdd, storySub: storySub };
 })();

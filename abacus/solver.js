@@ -38,9 +38,9 @@
     if (dSub(a, x)) { this.d[r] -= x; this.push(lead + '。', 'ten'); }
     else {
       this.d[r] -= 5;
-      this.push(lead + '：下面不夠撥，先把上面的 5 推回去。', 'ten');
+      this.push(lead + '：下面不夠撥，先把上面的 5 推回去。', 'ten5');
       this.d[r] += 5 - x;
-      this.push('5 比 ' + x + ' 多了 ' + (5 - x) + '，下面補回 ' + (5 - x) + ' 顆。', 'ten');
+      this.push('5 比 ' + x + ' 多了 ' + (5 - x) + '，下面補回 ' + (5 - x) + ' 顆。', 'ten5');
     }
   };
   Sim.prototype.addNoCarry = function (r, x, lead) {
@@ -49,9 +49,9 @@
     else {
       var f = 5 - x;
       this.d[r] += 5;
-      this.push(lead + '：下面不夠，上面那顆先下來。', 'ten');
+      this.push(lead + '：下面不夠，上面那顆先下來。', 'ten5');
       this.d[r] -= f;
-      this.push('5 比 ' + x + ' 多了 ' + f + '，撥回 ' + f + ' 顆。', 'ten');
+      this.push('5 比 ' + x + ' 多了 ' + f + '，撥回 ' + f + ' 顆。', 'ten5');
     }
   };
   Sim.prototype.sub = function (r, x, lead) {
