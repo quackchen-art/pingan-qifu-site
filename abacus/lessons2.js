@@ -148,6 +148,28 @@
   function mulPair1() { var A = R(12, 98); if (A % 10 === 0) A += R(2, 8); return [A, R(2, 9)]; }
   function mulPair2() { var A = R(11, 45); if (A % 10 === 0) A += 2; var B = R(11, 29); if (B % 10 === 0) B += 3; return [A, B]; }
 
+  /* 只看數字、不給算盤（算盤是空的框）：在腦袋裡撥 */
+  function think(rods, a, op, b, text, o) {
+    o = o || {};
+    return { t: 'flash', blind: true, rods: rods, val: a, ans: op === '+' ? a + b : a - b, ms: 2600, eq: o.eq || eqOf(a, op, b), res: op === '+' ? a + b : a - b, story: o.story,
+      text: text || '算盤隱形了！在腦袋裡撥出 ' + a + '，再' + (op === '+' ? '加 ' : '減 ') + b + '。', sub: o.sub };
+  }
+  /* 閃算：數字一個一個閃過去，在腦袋裡一路加 */
+  function anzan(nums, ms, rods) {
+    return { t: 'anzan', rods: rods || String(nums.reduce(function (x, y) { return x + y; }, 0)).length, nums: nums, ans: nums.reduce(function (x, y) { return x + y; }, 0), ms: ms || 1600, from: 0,
+      text: '答案是多少？' };
+  }
+  function thinkSum(list, prices, rods) {
+    var it = items(list, prices.length), sum = prices.reduce(function (x, y) { return x + y; }, 0);
+    return { t: 'flash', blind: true, rods: rods, val: prices[0], ans: sum, ms: 2600, eq: prices.join(' + '), res: sum, story: true,
+      text: it.map(function (x, i) { return x[0] + ' ' + x[1] + ' ' + prices[i] + ' 元'; }).join('、') + '。手邊沒有算盤，在腦袋裡算：一共多少？' };
+  }
+  function thinkChange(pay, x) {
+    var it = pick(U.SHOP.concat(U.FOOD));
+    return { t: 'flash', blind: true, rods: String(pay - x).length < 2 ? 2 : String(pay - 1).length, val: 0, ans: pay - x, ms: 0, noPeek: true, eq: pay + ' − ' + x, res: pay - x, story: true,
+      text: '買 ' + it[0] + ' ' + it[1] + ' ' + x + ' 元，付 ' + pay + ' 元。在腦袋裡算：要找多少？', sub: '前面湊 9，最後一個不是 0 的湊 10。' };
+  }
+
   /* ---------- 心算關：加到原有的站 ---------- */
   L[2].levels.push({ id: '3-5', title: '心算：腦袋裡的算盤', make: function () {
     var out = [{ t: 'say', rods: 1, from: 0, text: '真正的高手不用算盤，因為算盤在腦袋裡！看一眼，然後在腦袋裡撥。' }];
@@ -191,10 +213,10 @@
         { id: '6-4', title: '減法也請 5 幫忙', make: function () {
           var out = [
             { t: 'say', rods: 1, from: 5, eq: '5 − 1', res: 4, text: '現在是 5，要減 1。可是下面沒有珠子可以撥回去！' },
-            { t: 'say', eq: '5 − 1', res: 4, text: '一樣請 5 幫忙：先把上面的 5 推回去（減太多了），再把多減的補回來。' }
+            { t: 'say', eq: '5 − 1', res: 4, text: '一樣請 5 幫忙。減 1 就是「補 4、去 5」：先在下面補上好朋友 4，再把上面的 5 推回去。' }
           ];
           [[5, 1], [6, 3], [7, 4]].forEach(function (p) { out = out.concat(walk(1, p[0], '−', p[1])); });
-          for (var i = 0; i < 3; i++) { var p = gen(1, '−', [5, 8], [1, 4], ['direct', 'five'], 'five', [6, 2]); out.push(free(1, p[0], '−', p[1], '換你！減 ' + p[1] + '。', { sub: '5 推回去，補回 ' + (5 - p[1]) + '。' })); }
+          for (var i = 0; i < 3; i++) { var p = gen(1, '−', [5, 8], [1, 4], ['direct', 'five'], 'five', [6, 2]); out.push(free(1, p[0], '−', p[1], '換你！減 ' + p[1] + '。', { sub: '先補 ' + (5 - p[1]) + '，再把 5 推回去。' })); }
           for (i = 0; i < 3; i++) { p = gen(2, '−', [25, 99], [11, 44], ['direct', 'five'], 'five', [67, 24]); out.push(free(2, p[0], '−', p[1], '兩位數也一樣，從十位開始。')); }
           return out;
         } }
@@ -229,7 +251,7 @@
           return out;
         } },
         { id: '7-5', title: '兩個好朋友一起幫忙', make: function () {
-          var out = [{ t: 'say', rods: 2, from: 6, eq: '6 + 7', res: 13, text: '6 加 7：要撥掉 7 的好朋友 3，可是 6 的下面只有 1 顆。這時候 5 和 10 兩個好朋友一起幫忙！' }];
+          var out = [{ t: 'say', rods: 2, from: 6, eq: '6 + 7', res: 13, text: '6 加 7：要撥掉 7 的好朋友 3，可是 6 的下面只有 1 顆。這時候 5 和 10 兩個好朋友一起幫忙：補 2、去 5、進 1！' }];
           [[6, 7], [5, 6], [7, 6], [46, 7]].forEach(function (p) { out = out.concat(walk(2, p[0], '+', p[1])); });
           for (var i = 0; i < 5; i++) { var p = gen(2, '+', [5, 80], [6, 19], ALL, 'ten5', [26, 8]); out.push(free(2, p[0], '+', p[1], '換你！卡住就按提示。')); }
           return out;
@@ -397,4 +419,86 @@
       ]
     }
   );
+
+  function lv(stId) { for (var i = 0; i < L.length; i++) if (L[i].id === stId) return L[i].levels; return null; }
+  lv('s6').push({ id: '6-5', title: '心算：請 5 幫忙', make: function () {
+    var out = [{ t: 'say', rods: 1, from: 0, text: '腦袋裡的算盤也可以請 5 幫忙。看一眼，珠子隱形之後，在腦袋裡撥。' }];
+    for (var i = 0; i < 3; i++) { var p = gen(1, '+', [1, 4], [1, 4], ['direct', 'five'], 'five', [3, 4]); out.push(mental(1, p[0], '+', p[1])); }
+    for (i = 0; i < 3; i++) { p = gen(2, '+', [11, 60], [11, 34], ['direct', 'five'], 'five', [24, 13]); out.push(mental(2, p[0], '+', p[1], 2600)); }
+    return out;
+  } });
+  lv('s8').push({ id: '8-5', title: '心算：早餐店不用算盤', make: function () {
+    var out = [{ t: 'say', rods: 3, from: 0, text: '到早餐店不會帶算盤。這一關算盤是隱形的：看著價錢，在腦袋裡一樣一樣加。', sub: '卡住可以按「偷看一下算盤」。' }];
+    for (var i = 0; i < 3; i++) out.push(thinkSum(U.FOOD, [price(25, 65, 5), price(20, 45, 5)], 3));
+    for (i = 0; i < 2; i++) out.push(thinkSum(U.FOOD, [price(30, 60, 10), price(20, 50, 10), price(15, 35, 5)], 3));
+    return out;
+  } });
+  lv('s9').push({ id: '9-4', title: '心算：退位', make: function () {
+    var out = [{ t: 'say', rods: 2, from: 0, text: '腦袋裡的算盤也會借位：十位撥掉 1，個位加上好朋友。' }];
+    for (var i = 0; i < 6; i++) { var p = gen(2, '−', [11, 60], [2, 9], ['direct', 'ten'], 'ten', [32, 7]); out.push(mental(2, p[0], '−', p[1], 2200)); }
+    return out;
+  } });
+  lv('s10').push({ id: '10-6', title: '心算：找錢不用算盤', make: function () {
+    var out = [{ t: 'say', rods: 2, from: 0, text: '找錢這一招最適合心算，因為不用借位。看著價錢，直接在腦袋裡湊 9、湊 10。' }];
+    out.push(thinkChange(100, R(12, 98)), thinkChange(100, price(25, 95, 5)), thinkChange(1000, price(150, 950, 10)), thinkChange(1000, R(112, 988)), thinkChange(500, price(120, 480, 5)));
+    return out;
+  } });
+
+  /* 心算道場：把算盤搬進腦袋。放在畢業大挑戰前面 */
+  L.splice(L.length - 1, 0, {
+    id: 's14', title: '心算道場', icon: '🧠', medal: '心算高手', levels: [
+      { id: 'm-1', title: '把算盤搬進腦袋', make: function () {
+        var out = [
+          { t: 'say', rods: 2, from: 23, text: '考試和餐廳都不能帶算盤。高手的秘密是：把算盤「搬進腦袋」。分三步練。' },
+          { t: 'say', text: '第一步「看」：盯著算盤，把珠子的樣子拍照存進腦袋。現在是 23，看 3 秒。' },
+          { t: 'flash', rods: 2, val: 23, ms: 3000, text: '第二步「想」：閉上眼睛還看得到嗎？剛剛是多少？' },
+          { t: 'say', from: 23, text: '第三步「空中撥」：手指伸出來，對著空氣照樣撥。腦袋裡的珠子會跟著動！', sub: '下一題請真的把手指伸出來撥撥看。' }
+        ];
+        [[23, '+', 5], [41, '+', 3], [36, '+', 12], [58, '−', 5], [64, '−', 12], [25, '+', 50]].forEach(function (p) { out.push(mental(2, p[0], p[1], p[2], 2600)); });
+        return out;
+      } },
+      { id: 'm-2', title: '只看數字，不看珠子', make: function () {
+        var out = [{ t: 'say', rods: 2, from: 0, text: '再升級：這次連珠子都不給看，只給數字。自己在腦袋裡把珠子撥出來，手指可以在空中幫忙。', sub: '真的想不出來，可以按「偷看一下算盤」。' }];
+        for (var i = 0; i < 2; i++) { var p = U.pairAdd(2, 11, 60, 11); out.push(think(2, p[0], '+', p[1])); }
+        for (i = 0; i < 2; i++) { p = gen(2, '+', [12, 60], [3, 9], ['direct', 'ten'], 'ten', [28, 5]); out.push(think(2, p[0], '+', p[1])); }
+        for (i = 0; i < 2; i++) { p = gen(2, '−', [30, 99], [11, 45], ['direct', 'five'], null, [68, 25]); out.push(think(2, p[0], '−', p[1])); }
+        return out;
+      } },
+      { id: 'm-3', title: '閃算：數字一個一個來', make: function () {
+        var out = [{ t: 'say', rods: 2, from: 0, text: '閃算：數字會一個一個閃過去。每看到一個，就在腦袋裡的算盤加上去，不要等到最後才算。' }];
+        function seq(n, lo, hi, step) { var a = []; for (var i = 0; i < n; i++) a.push(Math.max(step, Math.round(R(lo, hi) / step) * step)); return a; }
+        out.push(anzan(seq(3, 1, 4, 1), 1800), anzan(seq(3, 2, 9, 1), 1800), anzan(seq(4, 2, 9, 1), 1600));
+        out.push(anzan(seq(3, 10, 40, 10), 1800), anzan(seq(3, 15, 45, 5), 2000), anzan(seq(4, 10, 60, 5), 2000));
+        return out;
+      } },
+      { id: 'm-4', title: '餐廳算帳不用算盤', make: function () {
+        var out = [{ t: 'say', rods: 4, from: 0, text: '實戰！在餐廳，爸媽問你「一共多少」。沒有算盤，只有你的腦袋。' }];
+        out.push(thinkSum(U.DISH, [price(120, 280, 10), price(100, 220, 10)], 4), thinkSum(U.DISH, [price(150, 350, 50), price(100, 300, 50), price(50, 150, 50)], 4));
+        out.push(thinkSum(U.DISH, [price(180, 320, 10), price(120, 260, 10), price(60, 120, 10)], 4));
+        out.push(thinkChange(1000, price(450, 950, 10)), thinkChange(500, price(160, 480, 10)));
+        return out;
+      } },
+      { id: 'm-5', title: '考卷心算', make: function () {
+        var out = [{ t: 'say', rods: 3, from: 0, text: '寫考卷也用得上：題目看一眼，腦袋裡的算盤撥一撥，答案就出來了。乘法一樣拆開乘、加起來。' }];
+        var p = gen(3, '+', [120, 480], [110, 380], ['direct', 'five', 'ten'], null, [235, 142]); out.push(think(3, p[0], '+', p[1], '考卷第 1 題：' + p[0] + ' + ' + p[1] + '。在腦袋裡從百位開始加。'));
+        p = gen(3, '−', [300, 900], [110, 280], ['direct', 'five', 'ten'], null, [586, 243]); out.push(think(3, p[0], '−', p[1], '考卷第 2 題：' + p[0] + ' − ' + p[1] + '。'));
+        for (var i = 0; i < 3; i++) {
+          var A = R(12, 49), B = R(2, 6); if (A % 10 === 0) A += 3;
+          out.push({ t: 'flash', blind: true, noPeek: true, rods: 3, val: 0, ans: A * B, ms: 0, eq: A + ' × ' + B, res: A * B,
+            text: '考卷第 ' + (i + 3) + ' 題：' + A + ' × ' + B + '。', sub: '拆開：' + Math.floor(A / 10) * 10 + ' × ' + B + ' 和 ' + A % 10 + ' × ' + B + '，在腦袋裡加起來。' });
+        }
+        return out;
+      } }
+    ]
+  });
+  /* 畢業大挑戰最後兩題不給算盤 */
+  (function () {
+    var g = lv('s13')[0], old = g.make;
+    g.make = function () {
+      var out = old();
+      out.push({ t: 'say', text: '最後兩題：收起算盤，用腦袋裡的那一個！' });
+      out.push(thinkSum(U.DISH, [price(150, 320, 10), price(110, 240, 10)], 4), thinkChange(1000, price(350, 950, 10)));
+      return out;
+    };
+  })();
 })();

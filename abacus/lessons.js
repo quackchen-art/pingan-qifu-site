@@ -94,7 +94,7 @@
             { t: 'go', to: 7, guide: true, live: true, text: '再 1 顆，7。' },
             { t: 'go', to: 8, guide: true, live: true, text: '8！' },
             { t: 'go', to: 9, guide: true, live: true, text: '9！一根棒子最多就是 9。' },
-            { t: 'say', from: 0, text: '記住囉：上面一顆是 5，下面一顆是 1。' },
+            { t: 'say', from: 0, text: '記住囉：上面一顆是 5，下面一顆是 1。', sub: '用真的算盤時：拇指把下面的珠子往上推；食指負責把珠子往下撥，還有撥上面那一顆。' },
             { t: 'go', to: 5, live: true, big: 5, text: '自己來：撥出 5。' },
             { t: 'go', to: 7, live: true, big: 7, text: '撥出 7。', sub: '7 是 5 和 2。' },
             { t: 'go', to: 9, live: true, big: 9, text: '撥出 9。' },

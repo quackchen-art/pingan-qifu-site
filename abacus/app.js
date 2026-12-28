@@ -207,13 +207,14 @@
     if (st.from !== undefined) ab.set(st.from, rebuilt);
     $('pm').innerHTML = mascot('normal');
     $('bub').innerHTML = st.text + (st.sub ? '<small>' + st.sub + '</small>' : '');
+    $('bub').classList.toggle('long', (st.text + (st.sub || '')).length > 56);
     $('eq').innerHTML = eqHTML(st, !!st.solved);
     fitEq();
     $('act').innerHTML = '';
     showNum(st);
-    $('v-play').classList.toggle('quiz', st.t === 'read' || st.t === 'flash' || st.t === 'pick');
+    $('v-play').classList.toggle('quiz', st.t === 'read' || st.t === 'flash' || st.t === 'pick' || st.t === 'anzan');
     speak(st.text + (st.sub ? '。' + st.sub : ''));
-    ({ say: stepSay, go: stepGo, read: stepRead, flash: stepFlash, pick: stepPick })[st.t](st);
+    ({ say: stepSay, go: stepGo, read: stepRead, flash: stepFlash, pick: stepPick, anzan: stepAnzan })[st.t](st);
   }
 
   function success(st) {
@@ -308,23 +309,53 @@
     showOptions(st.opts, st.ans, function () { if (st.done && st.eq) $('eq').innerHTML = eqHTML(st, true); success(st); });
   }
   function stepFlash(st) {
-    ab.set(st.val);
-    $('bub').innerHTML = '看仔細喔…';
+    var right = st.ans !== undefined ? st.ans : st.val, full = st.text + (st.sub ? '<small>' + st.sub + '</small>' : '');
     function hide() {
       ab.hideBeads(true);
-      $('bub').innerHTML = st.text;
-      speak(st.text);
+      $('bub').innerHTML = full;
+      if (!st.blind) speak(st.text);
       $('act').innerHTML = '';
-      var right = st.ans !== undefined ? st.ans : st.val;
       showOptions(options(right, ab.rods), right, function () {
-        if (st.ans !== undefined) { ab.set(st.ans); if (st.eq) $('eq').innerHTML = eqHTML(st, true); }
+        if (st.ans !== undefined) { ab.set(st.ans, true); if (st.eq) { $('eq').innerHTML = eqHTML(st, true); fitEq(); } }
         ab.hideBeads(false); success(st);
       });
-      var a = document.createElement('button'); a.className = 'ghostb'; a.textContent = '👀 再看一次';
-      a.onclick = function () { if (cur.answered) return; cur.miss++; $('act').innerHTML = ''; ab.hideBeads(false); $('bub').innerHTML = '看仔細喔…'; later(hide, st.ms + 400); };
+      if (st.noPeek) return;
+      var a = document.createElement('button'); a.className = 'ghostb'; a.id = 'peek'; a.textContent = st.blind ? '👀 偷看一下算盤' : '👀 再看一次';
+      a.onclick = function () { if (cur.answered) return; cur.miss++; $('act').innerHTML = ''; ab.hideBeads(false); $('bub').innerHTML = '看仔細喔…'; later(hide, (st.ms || 2600) + 400); };
       $('act').appendChild(a);
     }
+    ab.set(st.val, !!st.blind);
+    if (st.blind) { hide(); return; }
+    $('bub').innerHTML = '看仔細喔…';
     later(hide, st.ms);
+  }
+  /* 閃算：數字一個一個閃過去 */
+  var HOLD = '<span class="box anz" style="visibility:hidden">0</span>';
+  function stepAnzan(st) {
+    ab.set(0, true); ab.hideBeads(true);
+    function ask() {
+      $('eq').innerHTML = '<span class="box"><span class="q">？</span></span>'; fitEq();
+      $('bub').innerHTML = st.text; speak(st.text);
+      $('act').innerHTML = '';
+      showOptions(options(st.ans, Math.max(ab.rods, String(st.ans).length)), st.ans, function () {
+        $('eq').innerHTML = '<span class="box">' + st.nums.join(' + ') + ' = <span class="a">' + st.ans + '</span></span>'; fitEq();
+        ab.set(st.ans, true); ab.hideBeads(false); success(st);
+      });
+      var a = document.createElement('button'); a.className = 'ghostb'; a.id = 'peek'; a.textContent = '🔁 再閃一次';
+      a.onclick = function () { if (cur.answered) return; cur.miss++; run(); };
+      $('act').appendChild(a);
+    }
+    function run() {
+      $('act').innerHTML = ''; shush();
+      $('bub').innerHTML = '看好囉，一個一個加上去！';
+      $('eq').innerHTML = HOLD;
+      st.nums.forEach(function (n, i) {
+        later(function () { snd.tick(); $('eq').innerHTML = '<span class="box anz">' + (i ? '+ ' : '') + n + '</span>'; fitEq(); }, 700 + i * (st.ms + 250));
+        later(function () { $('eq').innerHTML = HOLD; }, 700 + i * (st.ms + 250) + st.ms);
+      });
+      later(ask, 700 + st.nums.length * (st.ms + 250));
+    }
+    run();
   }
 
   /* ---------- 過關 ---------- */

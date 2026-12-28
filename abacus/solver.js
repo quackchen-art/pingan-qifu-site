@@ -37,10 +37,10 @@
     var a = this.d[r];
     if (dSub(a, x)) { this.d[r] -= x; this.push(lead + '。', 'ten'); }
     else {
-      this.d[r] -= 5;
-      this.push(lead + '：下面不夠撥，先把上面的 5 推回去。', 'ten5');
       this.d[r] += 5 - x;
-      this.push('5 比 ' + x + ' 多了 ' + (5 - x) + '，下面補回 ' + (5 - x) + ' 顆。', 'ten5');
+      this.push(lead + '：下面不夠撥。撥掉 ' + x + ' 就是「補 ' + (5 - x) + '、去 5」，先在下面補上 ' + (5 - x) + ' 顆。', 'ten5');
+      this.d[r] -= 5;
+      this.push('再把上面的 5 推回去。', 'ten5');
     }
   };
   Sim.prototype.addNoCarry = function (r, x, lead) {
@@ -62,10 +62,10 @@
       this.push(lead ? lead + '。' : nm + '減 ' + x + '：直接撥回去。', 'direct');
     } else if (a >= x) {
       var f = 5 - x;
-      this.d[r] -= 5;
-      this.push((lead ? lead + '。不過' : nm + '減 ' + x + '：') + '下面的珠子不夠撥回去。請 5 幫忙，上面那顆先推回去。', 'five');
       this.d[r] += f;
-      this.push('減 5 減太多了，多減了 ' + f + '，下面補回 ' + f + ' 顆。（' + x + ' 和 ' + f + ' 是 5 的好朋友）', 'five');
+      this.push((lead ? lead + '。不過' : nm + '減 ' + x + '：') + '下面的珠子不夠撥回去。請 5 幫忙：減 ' + x + ' 就是「補 ' + f + '、去 5」，先在下面補上 ' + f + ' 顆。', 'five');
+      this.d[r] -= 5;
+      this.push('再把上面的 5 推回去。（' + x + ' 和 ' + f + ' 是 5 的好朋友）', 'five');
     } else {
       var c = 10 - x;
       this.sub(r - 1, 1, (lead || nm + '減 ' + x) + '：這一位不夠減。先跟左邊的' + this.name(r - 1) + '借 1，撥掉 1 顆（借來的 1 到這一位就是 10）');

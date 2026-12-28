@@ -97,6 +97,7 @@ section.on{display:flex}
 .bub{position:relative;flex:1;background:#fff;border-radius:18px;padding:11px 14px;font-size:20px;line-height:1.45;font-weight:600;box-shadow:0 2px 0 #F0E0C4}
 .bub:before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:#fff;border-left:0}
 #use{display:block;margin-top:5px;font-size:16px;font-weight:700;color:#23884F;animation:pop .4s}
+.bub.long{font-size:17px;line-height:1.4}
 .bub small{display:block;margin-top:4px;font-size:16px;font-weight:500;color:#8A6A45}
 #eq{min-height:62px;display:flex;align-items:center;justify-content:center;margin:8px 0 2px;font-size:38px;font-weight:800;letter-spacing:1px;color:#3B2A14}
 #eq .box{white-space:nowrap;background:#fff;border:3px dashed #F2C445;border-radius:16px;padding:2px 18px}
@@ -104,6 +105,7 @@ section.on{display:flex}
 #eq .a{color:#34B36B;display:inline-block;animation:pop .45s}
 #eq:empty{display:none}
 #v-play.quiz #num{display:none}
+#eq .anz{font-size:1.5em;padding:2px 26px;animation:pop .25s}
 #eq .lab{font-size:20px;font-weight:700;color:#8A6A45;margin-right:10px}
 #abwrap{position:relative;margin:6px auto 0;width:100%;flex:1 1 auto;min-height:170px;max-height:430px}
 #ab{position:absolute;inset:0;display:flex;justify-content:center;align-items:center}
@@ -185,6 +187,8 @@ section.on{display:flex}
   .bub{font-size:24px}.bub small{font-size:18px}.talk .m{width:84px}#eq{font-size:46px;height:74px}
   .opts{grid-template-columns:repeat(4,1fr)}
 }
+@media (max-height:700px){.bub.long{font-size:14.5px;line-height:1.32}.bub.long small{font-size:13px}}
+@media (max-height:600px){#abwrap{min-height:118px}}
 </style>
 </head>
 <body>
