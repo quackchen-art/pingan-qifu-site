@@ -52,7 +52,7 @@
     win: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.12, 0.25, 'triangle', 0.22); }); }
   };
   var B = window.AndroidBridge || null;
-  function clean(text) { return String(text).replace(/<[^>]+>/g, '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/−/g, '減').replace(/\+/g, '加').replace(/×/g, '乘').replace(/÷/g, '除以').replace(/=/g, '等於').replace(/？/g, '多少'); }
+  function clean(text) { return String(text).replace(/<[^>]+>/g, '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/−/g, '減').replace(/\+/g, '加').replace(/×/g, '乘').replace(/÷/g, '除以').replace(/=\s*？/g, '等於多少').replace(/=/g, '等於').replace(/[？?]/g, '。'); }
   function shush() { try { if (B && B.stopSpeak) B.stopSpeak(); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
   function speak(text) {
     try {
