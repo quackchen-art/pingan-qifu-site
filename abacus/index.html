@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>珠珠學算盤</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:#FFF6E6;color:#4A2E12;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+#app{max-width:760px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+section{display:none;flex:1;flex-direction:column;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+section.on{display:flex}
+
+/* 首頁 */
+.hero{display:flex;align-items:center;gap:12px;padding:6px 2px 10px}
+.hero .m{width:78px;flex:none}
+.hero h1{margin:0;font-size:28px;letter-spacing:1px}
+.hero p{margin:2px 0 0;font-size:15px;color:#8A6A45}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px 14px;border-radius:22px;background:#FF8A1F;color:#fff;
+  font-size:24px;font-weight:800;box-shadow:0 6px 0 #D96A08;margin:4px 0 14px}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 #D96A08}
+.cta small{display:block;font-size:14px;font-weight:600;opacity:.95}
+.medals{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.medals .md{display:flex;align-items:center;gap:6px;background:#FFE9A8;border:2px solid #F2C445;border-radius:999px;padding:5px 12px 5px 8px;font-size:14px;font-weight:700}
+.st{background:#fff;border-radius:22px;padding:14px 14px 12px;margin-bottom:12px;box-shadow:0 2px 0 #F0E0C4}
+.st h2{margin:0 0 10px;font-size:19px;display:flex;align-items:center;gap:8px}
+.st h2 i{font-style:normal;font-size:24px}
+.st h2 b{margin-left:auto;font-size:13px;color:#B08A55;font-weight:600}
+.lvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.lv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px;border-radius:16px;background:#FFF1D6;border:2px solid #F6DDB0;min-height:66px}
+.lv .n{font-size:16px;font-weight:700;line-height:1.25}
+.lv .s{font-size:15px;letter-spacing:1px;color:#D9C6A3}
+.lv .s b{color:#FFB400;font-weight:400}
+.lv.next{background:#FF8A1F;border-color:#D96A08;color:#fff;animation:beat 1.4s infinite}
+.lv.next .s{color:#FFD9B0}
+.lv.lock{background:#F3EEE6;border-color:#E6DED0;color:#B9AC98;cursor:default}
+.soon{opacity:.75}
+.soon .row{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+.soon .row i{font-style:normal;font-size:22px;width:30px;text-align:center}
+.soon .row span{color:#9A7E58;font-size:13px;display:block}
+.foot{margin-top:6px;text-align:center;font-size:12px;color:#B9A27E}
+.foot button{background:none;color:#B9A27E;text-decoration:underline;font-size:12px;padding:8px}
+
+/* 上課 */
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar button{width:46px;height:46px;border-radius:50%;background:#fff;font-size:20px;flex:none;box-shadow:0 2px 0 #F0E0C4}
+.prog{flex:1;height:16px;border-radius:99px;background:#F2E3C6;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:#34B36B;border-radius:99px;transition:width .35s}
+.talk{display:flex;gap:10px;align-items:flex-start;min-height:78px}
+.talk .m{width:64px;flex:none;margin-top:2px}
+.bub{position:relative;flex:1;background:#fff;border-radius:18px;padding:11px 14px;font-size:20px;line-height:1.45;font-weight:600;box-shadow:0 2px 0 #F0E0C4}
+.bub:before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+#use{display:block;margin-top:5px;font-size:16px;font-weight:700;color:#23884F;animation:pop .4s}
+.bub small{display:block;margin-top:4px;font-size:16px;font-weight:500;color:#8A6A45}
+#eq{height:62px;display:flex;align-items:center;justify-content:center;margin:8px 0 2px;font-size:38px;font-weight:800;letter-spacing:1px;color:#3B2A14}
+#eq .box{background:#fff;border:3px dashed #F2C445;border-radius:16px;padding:2px 18px}
+#eq .q{color:#FF8A1F}
+#eq .a{color:#34B36B;display:inline-block;animation:pop .45s}
+#eq:empty{display:none}
+#v-play.quiz #num{display:none}
+#eq .lab{font-size:20px;font-weight:700;color:#8A6A45;margin-right:10px}
+#abwrap{position:relative;margin:6px auto 0;width:100%;flex:1 1 auto;min-height:170px;max-height:430px}
+#ab{position:absolute;inset:0;display:flex;justify-content:center;align-items:center}
+#ab svg{display:block;height:100%;width:100%}
+#finger{position:absolute;left:0;top:0;font-size:38px;line-height:1;pointer-events:none;display:none;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+#finger.up{animation:fup .8s infinite}
+#finger.down{animation:fdn .8s infinite}
+#toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);background:#34B36B;color:#fff;font-size:26px;font-weight:800;padding:10px 22px;border-radius:99px;opacity:0;pointer-events:none;white-space:nowrap;z-index:4;transition:opacity .15s,transform .2s cubic-bezier(.3,1.6,.5,1)}
+#toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#num{height:44px;text-align:center;font-size:34px;font-weight:800;color:#3B2A14;margin-top:2px}
+#num.off{visibility:hidden}
+#act{padding-top:8px;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.big{width:100%;padding:16px;border-radius:20px;background:#34B36B;color:#fff;font-size:24px;font-weight:800;box-shadow:0 6px 0 #23884F}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #23884F}
+.ghostb{align-self:center;background:#fff;border-radius:99px;padding:10px 20px;font-size:17px;font-weight:700;color:#8A6A45;box-shadow:0 2px 0 #F0E0C4}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{padding:14px 6px;border-radius:18px;background:#fff;font-size:30px;font-weight:800;box-shadow:0 5px 0 #EAD9BC;color:#3B2A14}
+.opts button:active{transform:translateY(3px);box-shadow:0 2px 0 #EAD9BC}
+.opts button.no{background:#F3EEE6;color:#C9BBA5;box-shadow:none;animation:shake .35s}
+.opts button.yes{background:#34B36B;color:#fff;box-shadow:0 5px 0 #23884F}
+
+/* 算盤 */
+.abacus .bead{cursor:pointer;transition:transform .18s cubic-bezier(.3,1.5,.5,1),opacity .25s}
+.abacus.noanim .bead{transition:none}
+.abacus .body{fill:#EBDCC2;stroke:#EBDCC2}
+.abacus .bead.on .body{fill:#F58A1F;stroke:#F58A1F}
+.abacus .bead.up .body{fill:#F1D2CC;stroke:#F1D2CC}
+.abacus .bead.up.on .body{fill:#E5463B;stroke:#E5463B}
+.abacus .shine{fill:#fff;opacity:.4}
+.abacus .bead.hint .body{animation:hint .7s infinite alternate}
+.abacus .bead.hint{filter:drop-shadow(0 0 7px #FFC400)}
+.abacus .bead.shake .bi{animation:shake .35s}
+.abacus.ghost .bead{opacity:0}
+.abacus .beam.glow{animation:beam .6s infinite alternate}
+.abacus.pop{animation:pop .4s}
+.abacus .rodlab{font-size:17px;font-weight:700;fill:#8A6A45}
+@keyframes hint{from{stroke:#FFD400}to{stroke:#FFF3A0}}
+@keyframes beam{from{fill:#6B3E16}to{fill:#FFB400}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes fup{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes fdn{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+
+/* 過關 */
+#v-done{align-items:center;justify-content:center;text-align:center;gap:6px;position:relative;overflow:hidden}
+#v-done .m{width:120px}
+#v-done h2{font-size:32px;margin:6px 0 0}
+#v-done p{font-size:18px;color:#8A6A45;margin:0}
+.stars{font-size:58px;letter-spacing:6px;margin:6px 0 10px;color:#E6D8BE}
+.stars b{color:#FFB400;font-weight:400;display:inline-block;animation:star .5s backwards cubic-bezier(.3,1.7,.5,1)}
+.stars b:nth-child(2){animation-delay:.25s}.stars b:nth-child(3){animation-delay:.5s}
+@keyframes star{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1)}}
+#v-done .btns{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.conf{position:absolute;top:-40px;font-size:26px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+/* 視窗 */
+.modal{position:fixed;inset:0;background:rgba(60,35,10,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.on{display:flex}
+.card{background:#fff;border-radius:26px;padding:22px 20px 18px;max-width:380px;width:100%;text-align:center}
+.card .ico{font-size:86px;line-height:1.1;animation:star .6s cubic-bezier(.3,1.7,.5,1)}
+.card h3{font-size:24px;margin:6px 0 4px}
+.card p{font-size:17px;color:#8A6A45;margin:0 0 14px;line-height:1.5}
+.card .row{display:flex;gap:10px}
+.card .row button{flex:1;padding:13px;border-radius:16px;font-size:18px;font-weight:700;background:#F3EEE6}
+.card .row button.pri{background:#FF8A1F;color:#fff}
+
+@media (max-height:700px){
+  section{padding-top:8px}
+  .bar{margin-bottom:6px}.bar button{width:40px;height:40px;font-size:17px}
+  .bub{font-size:17px;padding:8px 12px;line-height:1.35}.bub small{font-size:14px;margin-top:2px}.talk{min-height:58px}.talk .m{width:48px}
+  #eq{height:46px;font-size:30px;margin:4px 0 0}#num{height:34px;font-size:28px}
+  #act{min-height:64px;padding-top:4px}.opts{gap:8px}.opts button{padding:7px 6px;font-size:24px;border-radius:14px}.big{padding:12px;font-size:21px}
+  .ghostb{padding:7px 16px;font-size:15px}
+}
+@media (max-width:340px){.bub{font-size:17px}#eq{font-size:30px}.hero h1{font-size:24px}.cta{font-size:21px}}
+@media (min-width:700px){
+  .bub{font-size:24px}.bub small{font-size:18px}.talk .m{width:84px}#eq{font-size:46px;height:74px}
+  .opts{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="v-home" class="on">
+    <div class="hero"><div class="m" id="hm"></div><div><h1>珠珠學算盤</h1><p>每天十分鐘，出門算帳我最行</p></div></div>
+    <button class="cta" id="cta"></button>
+    <div class="medals" id="medals"></div>
+    <div id="map"></div>
+    <div class="st soon" id="soon"></div>
+    <div class="foot"><button id="reset">家長：重設進度</button><div>試玩版 0.1</div></div>
+  </section>
+
+  <section id="v-play">
+    <div class="bar"><button id="quit" aria-label="回首頁">✕</button><div class="prog"><i id="pg"></i></div><button id="snd" aria-label="聲音">🔊</button></div>
+    <div class="talk"><div class="m" id="pm"></div><div class="bub" id="bub"></div></div>
+    <div id="eq"></div>
+    <div id="abwrap"><div id="ab"></div><div id="finger">👆</div><div id="toast"></div></div>
+    <div id="num" class="off">0</div>
+    <div id="act"></div>
+  </section>
+
+  <section id="v-done">
+    <div class="m" id="dm"></div>
+    <h2 id="dt">過關！</h2>
+    <p id="dp"></p>
+    <div class="stars" id="ds"></div>
+    <div class="btns"><button class="big" id="dnext">下一關 ▶</button><button class="ghostb" id="dagain">再玩一次</button><button class="ghostb" id="dhome">回地圖</button></div>
+  </section>
+</div>
+
+<div class="modal" id="mod"><div class="card" id="modc"></div></div>
+
+<script src="abacus.js"></script>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
