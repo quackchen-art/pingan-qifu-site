@@ -1,7 +1,7 @@
-/* 回神 0.3.0 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
+/* 回神 0.4.0 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
 (function(){
 'use strict';
-var VER='0.3.0';
+var VER='0.4.0';
 var Q=new URLSearchParams(location.search),TEST=Q.get('test')==='1',K=TEST?0.03:1;
 function $(s,r){return (r||document).querySelector(s)}
 function h(tag,a){var e=document.createElement(tag),k,i;if(a)for(k in a){if(k==='text')e.textContent=a[k];else if(k==='class')e.className=a[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k])}
@@ -32,7 +32,7 @@ function ci(a,size){var m=META[a]||{s:'hand',i:'all'},e=h('span',{class:'ci','da
 function cssv(el,n){return getComputedStyle(el).getPropertyValue(n).trim()}
 
 /* ---------- 紀錄（只存在這支手機） ---------- */
-var KEY='huishen.v1',S={seen:[],days:{},total:0,breath:[],sound:true,qi:0,novib:false,ei:0,cnt:{},min:5};
+var KEY='huishen.v1',S={seen:[],days:{},total:0,breath:[],sound:true,qi:0,novib:false,ei:0,cnt:{},min:5,fav:{}};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k0 in o)S[k0]=o[k0]}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
@@ -73,12 +73,18 @@ function next(){cleanup();if(!run)return;
   var st=run.steps[run.i++],pd=$('#pd'),stage=$('#stage'),vk=vkey(st);S.cnt[vk]=(S.cnt[vk]||0)+1;save();pd.innerHTML='';
   if(run.timed){var bar=h('i',{class:'bar'}),fill=h('b');fill.style.width=Math.min(100,Math.round(elapsed()/run.target*100))+'%';bar.appendChild(fill);pd.appendChild(bar)}
   else if(run.steps.length>1)run.steps.forEach(function(_,j){pd.appendChild(h('i',{class:j<run.i?'on':''}))});
-  stage.innerHTML='';hs.cur=st.a;hs.state={};hs.n=(hs.n||0)+1;var me=META[st.a],bd=$('#badge');$('#play').setAttribute('data-s',me.s);bd.innerHTML='';bd.appendChild(icon(me.i,18));bd.appendChild(document.createTextNode(me.n));var my=tok;cleanFn=ACT[st.a](stage,st.p||{},function(){if(my!==tok)return;setTimeout(function(){if(my===tok)next()},350*K)})||null}
+  stage.innerHTML='';hs.cur=st.a;hs.state={};hs.n=(hs.n||0)+1;var me=META[st.a],bd=$('#badge');$('#play').setAttribute('data-s',me.s);bd.innerHTML='';bd.appendChild(icon(me.i,18));bd.appendChild(document.createTextNode(me.n));favSync();var my=tok;cleanFn=ACT[st.a](stage,st.p||{},function(){if(my!==tok)return;setTimeout(function(){if(my===tok)next()},350*K)})||null}
 function vkey(st){var p=st.p||{};return st.a+':'+(p.what||p.part||p.theme||p.shape||(p.night!=null?(p.night?'夜':'日'):'')||(p.targets?p.targets.join('+'):'')||p.kind||p.label||p.obj||'')}
 function leastOf(list){var m=Infinity,c=[];list.forEach(function(st){var n=S.cnt[vkey(st)]||0;if(n<m){m=n;c=[st]}else if(n===m)c.push(st)});return JSON.parse(JSON.stringify(pick(c)))}
 function typeLeast(groups){var m=Infinity,c=[];groups.forEach(function(g){var n=0;g.forEach(function(st){n+=S.cnt[vkey(st)]||0});if(n<m){m=n;c=[g]}else if(n===m)c.push(g)});return leastOf(pick(c))}
 function finish(){var m=run.meta;if(run.timed){m.mins=Math.max(1,Math.round(elapsed()/60000));m.acts=run.steps.map(function(x){return x.a})}run=null;S.total++;var d=today();S.days[d]=(S.days[d]||0)+1;var ks=Object.keys(S.days).sort();while(ks.length>60)delete S.days[ks.shift()];
   if(m.station!=null){S.stc=S.stc||{};S.stc[m.station]=(S.stc[m.station]||0)+1;if(S.seen.indexOf(m.station)<0)S.seen.push(m.station)}save();endView(m)}
+function fkey(a){return a==='hold'?'pulse':a}
+var HEART='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.3s-7.3-4.5-7.3-9.8A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7.3 2.5c0 5.3-7.3 9.8-7.3 9.8z" fill="FILL" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+function heart(on){return HEART.replace('FILL',on?'currentColor':'none')}
+function favSync(){var b=$('#fav'),k=fkey(hs.cur),on=!!(S.fav&&S.fav[k]);b.innerHTML=heart(on);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'已在我的最愛，按一下移除':'加到我的最愛')}
+function favToggle(k){S.fav=S.fav||{};if(S.fav[k])delete S.fav[k];else S.fav[k]=now();save();return !!S.fav[k]}
+function favList(){return SINGLE.filter(function(s){return S.fav&&S.fav[s[2]]})}
 function quit(){cleanup();if(run&&run.timed&&run.i>=2){run.steps.pop();run.i--;finish();return}run=null;home()}
 
 /* ---------- 活動一：擦霧（手） ---------- */
@@ -354,17 +360,18 @@ function quick(){var e=leastOf(EARS);e.p.need=2;e.p.real=2;start([typeLeast(HAND
    抽法：十類活動輪流，這一輪做得最少的先出；不連續兩次同一類；每類裡面先給做得最少的內容。呼吸不放進來。 */
 var KINDS=[['hand',function(){return typeLeast(HANDS)}],['ear',function(){var e=leastOf(EARS);e.p.need=2;return e}],['eye',function(){return leastOf(EYES)}],['touch',function(){return leastOf(TOUCHES)}],['count',function(){return leastOf(COUNTS)}],['body',function(){return leastOf(BODIES)}],['rest',function(){return leastOf(RESTS)}],['mind',function(){return leastOf(WATCHES)}],['hold',function(){return {a:'pulse'}}],['sip',function(){return {a:'sip'}}]];
 function pickNext(){var used=run.used,last=run.last,m=Infinity,c=[];
+  if(run.fav){var fl=favList();if(!fl.length)fl=SINGLE.slice(0,1);fl.forEach(function(f){var n=used[f[2]]||0;if(f[2]===last&&fl.length>1)return;if(n<m){m=n;c=[f]}else if(n===m)c.push(f)});var f=pick(c);run.last=f[2];used[f[2]]=(used[f[2]]||0)+1;return f[1]()[0]}
   if(!run.steps.length){run.last='hand';used.hand=1;return typeLeast(HANDS)}
   KINDS.forEach(function(k){var n=used[k[0]]||0;if(k[0]===last)return;if(k[0]==='sip'&&n>=1)return;if((k[0]==='hold'||k[0]==='mind')&&n>=2)return;if(n<m){m=n;c=[k]}else if(n===m)c.push(k)});
   var k=pick(c);run.last=k[0];used[k[0]]=(used[k[0]]||0)+1;return k[1]()}
-function timed(min){audio();S.min=min;save();run={steps:[],i:0,meta:{kind:'timed'},timed:true,target:min*60000,t0:now(),used:{},last:null};show('play');next()}
-var SINGLE=[['擦霧',function(){return [leastOf(HANDS[0])]}],['漣漪',function(){return [leastOf(HANDS[1])]}],['描線',function(){return [leastOf(HANDS[2])]}],['聽聲音',function(){return [leastOf(EARS)]}],['找東西',function(){return [leastOf(EYES)]}],
-  ['數一數',function(){return [leastOf(COUNTS)]}],['摸一摸',function(){return [leastOf(TOUCHES)]}],['握著手機',function(){return [{a:'pulse'}]}],['感覺身體',function(){return [leastOf(BODIES)]}],['喝一口',function(){return [{a:'sip'}]}],['看遠方',function(){return [leastOf(RESTS)]}],['看念頭',function(){return [leastOf(WATCHES)]}],['跟著呼吸',function(){return [{a:'breath'}]}]];
+function timed(min,fav){audio();S.min=min;save();run={steps:[],i:0,meta:{kind:'timed',fav:!!fav},timed:true,fav:!!fav,target:min*60000,t0:now(),used:{},last:null};show('play');next()}
+var SINGLE=[['擦霧',function(){return [leastOf(HANDS[0])]},'wipe'],['漣漪',function(){return [leastOf(HANDS[1])]},'ripple'],['描線',function(){return [leastOf(HANDS[2])]},'trace'],['聽聲音',function(){return [leastOf(EARS)]},'listen'],['找東西',function(){return [leastOf(EYES)]},'find'],
+  ['數一數',function(){return [leastOf(COUNTS)]},'count'],['摸一摸',function(){return [leastOf(TOUCHES)]},'touch'],['握著手機',function(){return [{a:'pulse'}]},'pulse'],['感覺身體',function(){return [leastOf(BODIES)]},'body'],['喝一口',function(){return [{a:'sip'}]},'sip'],['看遠方',function(){return [leastOf(RESTS)]},'rest'],['看念頭',function(){return [leastOf(WATCHES)]},'watch'],['跟著呼吸',function(){return [{a:'breath'}]},'breath']];
 
 /* ---------- 首頁與結束畫面 ---------- */
 function hero(){var c=$('#heroc'),r=c.getBoundingClientRect();if(!r.width)return;var d=Math.min(2,window.devicePixelRatio||1),hr=new Date().getHours(),th=hr<5?'夜':hr<11?'山':hr<17?'田':hr<19?'海':'夜';c.width=r.width*d;c.height=r.height*d;var x=c.getContext('2d');x.scale(d,d);drawScene(x,r.width,r.height,th);
   $('#greet').textContent=(hr<5?'夜深了。':hr<11?'早安。':hr<17?'午安。':hr<19?'傍晚了。':'晚安。')+'幾分鐘，回到這裡';hs.hero=th}
-function home(){vbSync();durSync();var pdo=$('#pdots');pdo.innerHTML='';ST.forEach(function(s,i){pdo.appendChild(h('i',{class:S.seen.indexOf(i)>=0?'on':'','data-s':s.all?'hand':META[s.s[0].a].s}))});var t=S.days[today()]||0;$('#stat').textContent=S.total?('今天回來 '+t+' 次・總共 '+S.total+' 次'):'覺得心飄走的時候，按一下';
+function home(){vbSync();durSync();favHome();var pdo=$('#pdots');pdo.innerHTML='';ST.forEach(function(s,i){pdo.appendChild(h('i',{class:S.seen.indexOf(i)>=0?'on':'','data-s':s.all?'hand':META[s.s[0].a].s}))});var t=S.days[today()]||0;$('#stat').textContent=S.total?('今天回來 '+t+' 次・總共 '+S.total+' 次'):'覺得心飄走的時候，按一下';
   var nx=nextStation();$('#pathp').textContent=S.seen.length?('走過 '+S.seen.length+' 站'):'一站一個小活動';$('#pathgo').textContent=nx<0?'隨便走一站':(S.seen.length?'走下一站':'走第一站');show('home');hero()}
 var SENSE={watch:'自己的注意力',count:'眼睛',body:'身體的感覺',sip:'嘴巴的感覺',rest:'眼睛',ripple:'手指的感覺',trace:'手指的感覺',wipe:'手指的感覺',listen:'耳朵',find:'眼睛',touch:'手的觸感',pulse:'手的感覺',breath:'自己的呼吸'};
 var CHEER=['其實你已經做到了：\n透過感官的感受，\n把注意力拉回當下。','就是這樣。\n去感覺，注意力就回到這裡了。','心飄走沒關係。\n你剛剛已經把它帶回來了。','剛剛那一段時間，你是在這裡的。\n這就是專注當下。','你做得到，而且剛剛做到了。\n這個方法你隨時都帶在身上。'];
@@ -379,6 +386,7 @@ function endView(m){var c=$('#endc'),ch=cheer(m);c.innerHTML='';
   else c.appendChild(h('p',{class:'big',text:'做到了。'}));
   if(ch.a)c.appendChild(h('p',{class:'endp strong',text:ch.a}));c.appendChild(h('p',{class:'endp',text:ch.b}));
   c.appendChild(h('p',{class:'endp small',text:m.kind==='station'&&S.seen.length>=ST.length?'小路都走過了。\n想回神的時候，它一直都在。':(m.kind==='timed'?'這次大約 '+m.mins+' 分鐘。\n':'')+'看看四周，手機可以放下了。'}));
+  if(m.kind==='single'&&acts.length===1){var fk=fkey(acts[0]),fb=h('button',{class:'favb',type:'button'});var fs=function(){var on=!!(S.fav&&S.fav[fk]);fb.innerHTML=heart(on)+'<span>'+(on?'已在我的最愛':'這個有幫助，加到我的最愛')+'</span>';fb.classList.toggle('on',on)};fb.addEventListener('click',function(){favToggle(fk);fs()});fs();c.appendChild(fb)}
   var col=h('div',{class:'col'});
   if(m.kind==='station'){if(nx>=0)col.appendChild(h('button',{class:'btn q',type:'button',text:'再走一站',onclick:function(){goStation(nx)}}))}
   else col.appendChild(h('button',{class:'btn q',type:'button',text:'再一次',onclick:function(){m.kind==='quick'?quick():m.kind==='timed'?timed(S.min||5):start(m.again(),m)}}));
@@ -388,11 +396,15 @@ function endView(m){var c=$('#endc'),ch=cheer(m);c.innerHTML='';
 hs.S=S;hs.ST=ST;hs.run=function(){return run};hs.vkey=vkey;hs.pool={HANDS:HANDS,EARS:EARS,EYES:EYES,TOUCHES:TOUCHES};hs.META=META;hs.icon=icon;hs.ACT=ACT;hs.SND=SND;hs.bedGraph=bedGraph;
 $('#go').addEventListener('click',function(){timed(S.min||5)});$('#quick').addEventListener('click',quick);
 [5,10,15,20].forEach(function(n){var b=h('button',{class:'dur',type:'button','data-min':n,text:n+' 分',onclick:function(){S.min=n;save();durSync()}});$('#durs').appendChild(b)});
-function durSync(){var m=S.min||5;[].forEach.call($('#durs').children,function(b){var on=+b.getAttribute('data-min')===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});$('#gomin').textContent=m+' 分鐘'}
+function durSync(){var m=S.min||5;[].forEach.call($('#durs').children,function(b){var on=+b.getAttribute('data-min')===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});$('#gomin').textContent=m+' 分鐘';var fg=$('#favgo');if(fg)fg.textContent='只做我的最愛・'+m+' 分鐘'}
 $('#pathgo').addEventListener('click',function(){var nx=nextStation();goStation(nx<0?leastStation():nx)});
 $('#pathall').addEventListener('click',pathView);$('#pathback').addEventListener('click',home);
 $('#quit').addEventListener('click',quit);$('#skip').addEventListener('click',function(){if(run)next()});
-SINGLE.forEach(function(s){var a=s[1]()[0].a,b=h('button',{class:'chip',type:'button','data-s':META[a].s,onclick:function(){start(s[1](),{kind:'single',again:s[1]})}},ci(a,20),s[0]);$('#chips').appendChild(b)});
+function chipFor(s){var a=s[2];return h('button',{class:'chip',type:'button','data-s':META[a].s,'data-a':a,onclick:function(){start(s[1](),{kind:'single',again:s[1]})}},ci(a,20),s[0])}
+SINGLE.forEach(function(s){$('#chips').appendChild(chipFor(s))});
+function favHome(){var fl=favList(),box=$('#favchips');box.innerHTML='';$('#favcard').hidden=!fl.length;$('#favtip').hidden=!!fl.length;fl.forEach(function(s){box.appendChild(chipFor(s))});$('#favgo').hidden=fl.length<2;$('#favgo').textContent='只做我的最愛・'+(S.min||5)+' 分鐘';
+  [].forEach.call($('#chips').children,function(b){b.classList.toggle('isfav',!!(S.fav&&S.fav[b.getAttribute('data-a')]))})}
+$('#fav').addEventListener('click',function(){favToggle(fkey(hs.cur));favSync()});$('#favgo').addEventListener('click',function(){timed(S.min||5,true)});
 var snd=$('#snd');snd.checked=!!S.sound;snd.addEventListener('change',function(){S.sound=snd.checked;save()});
 var vb=$('#vb');function vbSync(){vb.checked=!S.novib}vb.addEventListener('change',function(){S.novib=!vb.checked;save()});
 $('#ver').textContent=' 試用版 '+VER;
