@@ -64,7 +64,7 @@
 
   /* ---------- 畫面切換 ---------- */
   function show(v) {
-    ['v-home', 'v-play', 'v-done'].forEach(function (id) { $(id).classList.toggle('on', id === v); });
+    ['v-home', 'v-play', 'v-done', 'v-calc'].forEach(function (id) { $(id).classList.toggle('on', id === v); });
     window.scrollTo(0, 0);
   }
   function modal(html) { $('modc').innerHTML = html; $('mod').classList.add('on'); }
@@ -112,9 +112,9 @@
     hideFinger();
   }
 
-  function play(i) {
+  function play(i, custom) {
     stopAll();
-    var lv = FLAT[i];
+    var lv = custom || FLAT[i];
     cur = { i: i, lv: lv, steps: lv.make(), k: -1, miss: 0, useN: 0, done: false };
     $('pm').innerHTML = mascot('normal');
     $('snd').textContent = S.mute ? '🔇' : '🔊';
@@ -187,7 +187,8 @@
     if (st.from !== undefined) ab.set(st.from, rebuilt);
     $('pm').innerHTML = mascot('normal');
     $('bub').innerHTML = st.text + (st.sub ? '<small>' + st.sub + '</small>' : '');
-    $('eq').innerHTML = eqHTML(st, false);
+    $('eq').innerHTML = eqHTML(st, !!st.solved);
+    $('eq').className = st.eq && st.eq.length > 22 ? 'xs' : st.eq && st.eq.length > 12 ? 'sm' : '';
     $('act').innerHTML = '';
     showNum(st);
     $('v-play').classList.toggle('quiz', st.t === 'read' || st.t === 'flash');
@@ -216,7 +217,7 @@
   function stepSay(st) {
     if (st.beam) ab.glowBeam(true);
     var b = document.createElement('button');
-    b.className = 'big'; b.id = 'nextb'; b.textContent = '下一步 ▶';
+    b.className = 'big'; b.id = 'nextb'; b.textContent = st.solved ? '好了 ✓' : '下一步 ▶';
     b.onclick = function () { snd.tick(); next(); };
     $('act').appendChild(b);
   }
@@ -300,6 +301,7 @@
   /* ---------- 過關 ---------- */
   function finish() {
     cur.done = true;
+    if (cur.lv.help) { snd.win(); return calc(cur.lv.plan); }
     var lv = cur.lv, stars = cur.miss === 0 ? 3 : cur.miss <= 3 ? 2 : 1;
     var first = !S.stars[lv.id];
     S.stars[lv.id] = Math.max(S.stars[lv.id] || 0, stars);
@@ -335,8 +337,73 @@
     }
   }
 
+  /* ---------- 幫我算 ---------- */
+  var cexp = '';
+  function fmt(e) { return e.replace(/([+−])/g, ' $1 '); }
+  function calcShow() {
+    $('cexp').textContent = fmt(cexp);
+    $('cdisp').className = cexp.length > 16 ? 'xs' : cexp.length > 9 ? 'sm' : '';
+    $('chips').style.display = cexp ? 'none' : '';
+    $('v-calc').classList.toggle('res', !!$('cres').querySelector('.ans'));
+  }
+  function calcKey(k) {
+    snd.tick();
+    $('cres').innerHTML = '';
+    if (k === 'del') cexp = cexp.slice(0, -1);
+    else if (k === 'clr') cexp = '';
+    else if (k === '+' || k === '−') {
+      if (!cexp) return;
+      if (/[+−]$/.test(cexp)) cexp = cexp.slice(0, -1);
+      if ((cexp.match(/[+−]/g) || []).length >= 5) return;
+      cexp += k;
+    } else {
+      var last = cexp.split(/[+−]/).pop();
+      if (last.length >= 4) return;
+      if (last === '0') cexp = cexp.slice(0, -1);
+      cexp += k;
+    }
+    calcShow();
+  }
+  function calcGo() {
+    var e = cexp.replace(/[+−]$/, ''), pl = window.SOLVER.plan(e);
+    if (!pl.ok) { snd.bad(); $('cres').innerHTML = '<div class="err">' + pl.why + '</div>'; return; }
+    cexp = e; calcShow(); snd.ok();
+    $('cres').innerHTML = '<div class="ans">答案是 <b>' + pl.answer + '</b></div><button class="big" id="cwalk">看算盤怎麼撥 ▶</button>';
+    $('cbub').textContent = '答案先給你！想知道怎麼算出來的，我帶你撥一次。';
+    speak('答案是 ' + pl.answer);
+    calcShow();
+    $('cwalk').onclick = function () { play(-1, { id: 'help', title: '幫我算', help: true, plan: pl, make: function () { return window.SOLVER.plan(e).steps; } }); };
+  }
+  function calc(done) {
+    stopAll();
+    $('cm').innerHTML = mascot(done ? 'happy' : 'normal');
+    if (done && done.ok) {
+      $('cbub').textContent = '你自己把它撥出來了！下次遇到一樣的，就會算了。';
+      $('cres').innerHTML = '<div class="ans">' + done.expr + ' = <b>' + done.answer + '</b></div>';
+    } else if (!done) { $('cbub').textContent = '把題目按出來，我撥給你看！加法、減法都可以。'; $('cres').innerHTML = ''; }
+    calcShow();
+    show('v-calc');
+  }
+  (function () {
+    var keys = ['7', '8', '9', 'del', '4', '5', '6', '+', '1', '2', '3', '−', 'clr', '0'];
+    var h = '';
+    keys.forEach(function (k) {
+      var lab = k === 'del' ? '⌫' : k === 'clr' ? '清除' : k, cls = k === '+' || k === '−' ? 'op' : (k === 'del' || k === 'clr') ? 'del' : '';
+      h += '<button data-k="' + k + '" class="' + cls + '"' + (k === '0' ? ' style="grid-column:span 3"' : '') + '>' + lab + '</button>';
+    });
+    h += '<button class="go" id="cgo">算給我看 ▶</button>';
+    $('pad').innerHTML = h;
+    Array.prototype.forEach.call($('pad').querySelectorAll('[data-k]'), function (b) { b.onclick = function () { calcKey(b.getAttribute('data-k')); }; });
+    $('cgo').onclick = calcGo;
+    var ex = [['🍜 點餐', '385+240+120'], ['💰 一千元找錢', '1000−745'], ['🛒 買兩樣', '68+57']];
+    $('chips').innerHTML = ex.map(function (x, i) { return '<button data-i="' + i + '">' + x[0] + '　' + fmt(x[1]) + '</button>'; }).join('');
+    Array.prototype.forEach.call($('chips').querySelectorAll('button'), function (b) { b.onclick = function () { snd.tick(); cexp = ex[+b.getAttribute('data-i')][1]; $('cres').innerHTML = ''; calcShow(); }; });
+    $('cquit').onclick = function () { snd.tick(); home(); };
+    $('tohelp').onclick = function () { ctx(); cexp = ''; calc(); };
+  })();
+
   /* ---------- 其他按鈕 ---------- */
-  $('quit').onclick = function () { snd.tick(); home(); };
+  $('quit').onclick = function () { snd.tick(); if (cur && cur.lv.help) calc(); else home(); };
   $('snd').onclick = function () {
     S.mute = !S.mute; save();
     $('snd').textContent = S.mute ? '🔇' : '🔊';
@@ -350,7 +417,7 @@
   window.addEventListener('resize', function () { if (ab && cur && cur.st && cur.st.t === 'go' && !ab.locked) { var p = ab.svg.querySelector('.hint'); if (p) guideTo(cur.st.to); } });
 
   window.__t = {
-    get S() { return S; }, get cur() { return cur; }, get ab() { return ab; }, FLAT: FLAT, play: play, home: home,
+    get S() { return S; }, get cur() { return cur; }, get ab() { return ab; }, FLAT: FLAT, play: play, home: home, calc: calc, calcKey: calcKey, calcGo: calcGo,
     nextBead: function () { return cur && cur.st && cur.st.t === 'go' ? ab.next(cur.st.to) : null; }
   };
   home();

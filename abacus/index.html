@@ -45,6 +45,31 @@ section.on{display:flex}
 .foot{margin-top:6px;text-align:center;font-size:12px;color:#B9A27E}
 .foot button{background:none;color:#B9A27E;text-decoration:underline;font-size:12px;padding:8px}
 
+/* 幫我算 */
+.help{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:20px;background:#fff;border:3px solid #34B36B;margin:0 0 14px;font-size:20px;font-weight:800;color:#1F7A47}
+.help i{font-style:normal;font-size:32px}.help b{margin-left:auto;font-size:18px}
+.help small{display:block;font-size:13px;font-weight:600;color:#6F8F7C;line-height:1.35;margin-top:2px}
+.ctitle{flex:1;font-size:22px;font-weight:800}
+#cdisp{background:#fff;border:3px dashed #F2C445;border-radius:18px;min-height:76px;margin:10px 0 8px;padding:8px 14px;display:flex;align-items:center;justify-content:flex-end;font-size:38px;font-weight:800;letter-spacing:1px;word-break:break-all;text-align:right}
+#cdisp.sm{font-size:28px}#cdisp.xs{font-size:22px}
+#cexp:empty:before{content:"385 + 240";color:#E3D6BF}
+#cres{min-height:0;text-align:center}
+#cres .ans{font-size:30px;font-weight:800;color:#23884F;margin:2px 0 8px}
+#cres .ans b{font-size:44px}
+#cres .err{font-size:17px;font-weight:700;color:#C2410C;margin:4px 0 8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chips button{background:#FFF1D6;border:2px solid #F6DDB0;border-radius:99px;padding:7px 12px;font-size:14px;font-weight:700;color:#8A6A45}
+.pad{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pad button{padding:14px 0;border-radius:16px;background:#fff;font-size:28px;font-weight:800;box-shadow:0 4px 0 #EAD9BC;color:#3B2A14}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #EAD9BC}
+.pad button.op{background:#FFE9A8;box-shadow:0 4px 0 #F2C445}
+.pad button.go{grid-column:span 4;background:#34B36B;color:#fff;box-shadow:0 5px 0 #23884F;font-size:24px}
+.pad button.del{background:#F3EEE6;font-size:22px}
+#eq.sm{font-size:26px}#eq.xs{font-size:20px}
+#v-calc.res #cgo{display:none}
+@media (max-height:700px){.pad button{padding:9px 0;font-size:24px}#cdisp{min-height:60px;font-size:32px}.help{padding:9px 12px}}
+@media (max-height:600px){#v-calc .talk{display:none}.pad{gap:6px}.pad button{padding:6px 0;font-size:22px}.chips button{padding:5px 10px;font-size:13px}#cdisp{min-height:52px;margin:4px 0 6px}#cres .ans{font-size:24px;margin:0 0 4px}#cres .ans b{font-size:34px}}
+
 /* 上課 */
 .bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .bar button{width:46px;height:46px;border-radius:50%;background:#fff;font-size:20px;flex:none;box-shadow:0 2px 0 #F0E0C4}
@@ -150,10 +175,11 @@ section.on{display:flex}
   <section id="v-home" class="on">
     <div class="hero"><div class="m" id="hm"></div><div><h1>珠珠學算盤</h1><p>每天十分鐘，出門算帳我最行</p></div></div>
     <button class="cta" id="cta"></button>
+    <button class="help" id="tohelp"><i>🧮</i><div>幫我算<small>出門算不出來？把題目按給珠珠，算盤一步一步撥給你看</small></div><b>▶</b></button>
     <div class="medals" id="medals"></div>
     <div id="map"></div>
     <div class="st soon" id="soon"></div>
-    <div class="foot"><button id="reset">家長：重設進度</button><div>試玩版 0.1</div></div>
+    <div class="foot"><button id="reset">家長：重設進度</button><div>試玩版 0.2</div></div>
   </section>
 
   <section id="v-play">
@@ -163,6 +189,15 @@ section.on{display:flex}
     <div id="abwrap"><div id="ab"></div><div id="finger">👆</div><div id="toast"></div></div>
     <div id="num" class="off">0</div>
     <div id="act"></div>
+  </section>
+
+  <section id="v-calc">
+    <div class="bar"><button id="cquit" aria-label="回首頁">✕</button><div class="ctitle">幫我算</div></div>
+    <div class="talk"><div class="m" id="cm"></div><div class="bub" id="cbub">把題目按出來，我撥給你看！加法、減法都可以。</div></div>
+    <div id="cdisp"><span id="cexp"></span></div>
+    <div id="cres"></div>
+    <div class="chips" id="chips"></div>
+    <div class="pad" id="pad"></div>
   </section>
 
   <section id="v-done">
@@ -178,6 +213,7 @@ section.on{display:flex}
 
 <script src="abacus.js"></script>
 <script src="lessons.js"></script>
+<script src="solver.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
