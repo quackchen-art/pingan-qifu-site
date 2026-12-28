@@ -1,4 +1,4 @@
-/* 珠珠學算盤：獎狀圖（1080×1350），畫法沿用自家「珠珠學算盤」。邊框、裝飾、吉祥物全部用程式畫，沒有用別人的圖。 */
+/* 珠珠學珠心算：獎狀圖（1080×1350），畫法沿用自家「珠珠學珠心算」。邊框、裝飾、吉祥物全部用程式畫，沒有用別人的圖。 */
 (function(){
 const W=1080,H=1350,TAU=Math.PI*2;
 const FONT='"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
@@ -71,7 +71,7 @@ function photoIn(c,img,cx,cy,r,ox,oy,z){const s=Math.max(2*r/img.width,2*r/img.h
 /* o={frame,title,name,photo,bless,date,sub,ox,oy} */
 function draw(cv,o){cv.width=W;cv.height=H;const c=cv.getContext('2d'),f=FR[o.frame%FR.length]||FR[0],py=660,pr=262;o.py=py;
   f.bg(c);f.deco(c,o);
-  c.font='800 40px '+FONT;txt(c,o.sub||'珠珠學算盤・榮譽獎狀',W/2,150,{fill:f.top});
+  c.font='800 40px '+FONT;txt(c,o.sub||'珠珠學珠心算・榮譽獎狀',W/2,150,{fill:f.top});
   const t=o.title||'今日之星';fit(c,t,820,128,900,60);txt(c,t,W/2,285,{fill:f.title.fill,stroke:f.title.stroke,lw:16,shadow:f.title.shadow,sy:10});
   circ(c,W/2,py+10,pr+26);c.fillStyle='rgba(0,0,0,.16)';c.fill();circ(c,W/2,py,pr+26);c.fillStyle=f.ring;c.fill();circ(c,W/2,py,pr+8);c.fillStyle='rgba(0,0,0,.12)';c.fill();
   if(o.photo){photoIn(c,o.photo,W/2,py,pr,o.ox,o.oy,o.zoom);}
@@ -79,16 +79,16 @@ function draw(cv,o){cv.width=W;cv.height=H;const c=cv.getContext('2d'),f=FR[o.fr
   rosette(c,W/2+pr-6,py+pr-70,84,f.med[0],f.med[1],'獎');
   const nm=o.name||'';if(nm){ribbon(c,958,640,112,f.rib[0],f.rib[1]);fit(c,nm,580,76,900,40);txt(c,nm,W/2,1016,{fill:f.rib[2]});}
   const b=o.bless||'';if(b){fit(c,b,860,58,800,34);txt(c,b,W/2,nm?1142:1060,{fill:f.bless});}
-  c.font='700 34px '+FONT;txt(c,(o.date||'')+'　珠珠學算盤',W/2,1252,{fill:f.foot});
+  c.font='700 34px '+FONT;txt(c,(o.date||'')+'　珠珠學珠心算',W/2,1252,{fill:f.foot});
 }
 /* 今日戰績榜：rows=[{name,pts,col}] */
 function board(cv,o){cv.width=W;cv.height=H;const c=cv.getContext('2d'),f=FR[1];f.bg(c);
-  c.font='800 40px '+FONT;txt(c,'珠珠學算盤',W/2,140,{fill:f.top});c.font='900 110px '+FONT;txt(c,'今日戰績榜',W/2,260,{fill:'#B3261E',stroke:'#FFF8E1',lw:14,shadow:'rgba(160,110,20,.25)',sy:8});
+  c.font='800 40px '+FONT;txt(c,'珠珠學珠心算',W/2,140,{fill:f.top});c.font='900 110px '+FONT;txt(c,'今日戰績榜',W/2,260,{fill:'#B3261E',stroke:'#FFF8E1',lw:14,shadow:'rgba(160,110,20,.25)',sy:8});
   const rows=o.rows.slice(0,8),top=370,rh=Math.min(104,(1150-top)/Math.max(rows.length,1));
   rows.forEach((r,i)=>{const y=top+i*rh;c.fillStyle=i===0?'#FFE7A3':i%2?'rgba(201,154,46,.10)':'rgba(201,154,46,.18)';rr(c,110,y,860,rh-14,22);c.fill();
     const cy=y+(rh-14)/2;if(i<3){circ(c,170,cy,32);c.fillStyle=['#F2B33D','#B8BEC7','#C98A5A'][i];c.fill();}c.font='900 40px '+FONT;txt(c,String(r.rank||i+1),170,cy+2,{fill:i<3?'#fff':'#9A7B3C'});
     fit(c,r.name,520,54,900,34);txt(c,r.name,230,cy+2,{fill:'#4A3410',align:'left'});c.font='900 58px '+FONT;txt(c,r.pts+' 分',930,cy+2,{fill:'#B3261E',align:'right'});});
   if(o.champ){c.font='800 46px '+FONT;txt(c,'恭喜 '+o.champ+' 拿下今日總冠軍！',W/2,1182,{fill:'#6B4A12'});}
-  c.font='700 34px '+FONT;txt(c,(o.date||'')+'　珠珠學算盤',W/2,1252,{fill:f.foot});orange(c,150,1205,62,'wink');orange(c,W-150,1205,62,'big');}
+  c.font='700 34px '+FONT;txt(c,(o.date||'')+'　珠珠學珠心算',W/2,1252,{fill:f.foot});orange(c,150,1205,62,'wink');orange(c,W-150,1205,62,'big');}
 window.Award={draw,board,frames:FR.map(f=>({id:f.id,name:f.name,sw:f.sw})),W,H};
 })();

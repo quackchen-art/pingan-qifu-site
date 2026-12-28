@@ -13,6 +13,7 @@
       var k = kinds(rods, a, op, b), bad = false, key;
       for (key in k) if (allow.indexOf(key) < 0) bad = true;
       if (bad || (need && !k[need])) continue;
+      if (!U.fresh(eqOf(a, op, b), g)) continue;
       return [a, b];
     }
     return fb;
@@ -22,6 +23,7 @@
   function walk(rods, a, op, b, o) {
     o = o || {};
     var st = SV.solve(rods, a, op, b), out = [], eq = o.eq || eqOf(a, op, b);
+    U.fresh(eqOf(a, op, b), 9999);
     st.forEach(function (s, i) {
       out.push({ t: 'go', rods: rods, from: i === 0 && o.from !== false ? a : undefined, to: s.to, guide: true, eq: o.eqraw ? undefined : eq, eqraw: o.eqraw,
         ans: i === st.length - 1 && o.ans !== false, res: o.res, story: o.story, text: (i === 0 && o.lead ? o.lead : '') + s.text });
@@ -361,7 +363,7 @@
           return out;
         } },
         { id: '11-2', title: '兩位數 × 兩位數', make: function () {
-          var out = [{ t: 'say', rods: 4, from: 0, text: '兩位數乘兩位數：兩邊都拆開，變成四小塊。一塊一塊乘完加起來就好！' }];
+          var out = [{ t: 'say', rods: 3, from: 0, text: '兩位數乘兩位數：兩邊都拆開，變成四小塊。一塊一塊乘完加起來就好！' }];
           out = out.concat(mulSteps(23, 14, true));
           for (var i = 0; i < 2; i++) { var p = mulPair2(); out = out.concat(mulSteps(p[0], p[1], false)); }
           return out;

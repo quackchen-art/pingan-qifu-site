@@ -8,6 +8,10 @@
     while (out.length < n && guard++ < 2000) { var v = R(lo, hi); if (out.indexOf(v) < 0 && (!ok || ok(v))) out.push(v); }
     return out;
   }
+  /* 同一關出過的題目不要再出（試 2000 次還是沒有新的才放行） */
+  var used = {};
+  function fresh(key, g) { if (used[key] && g < 2000) return false; used[key] = 1; return true; }
+  function resetUsed() { used = {}; }
   /* 一個位數能不能「直接撥」（不用找好朋友、不用進位退位） */
   function dAdd(a, b) { if (a + b > 9) return false; if (b === 0) return true; if (b < 5) return (a % 5) + b <= 4; return a < 5 && a + (b - 5) <= 4; }
   function dSub(a, b) { if (b > a) return false; if (b === 0) return true; if (b < 5) return (a % 5) >= b; return a >= 5 && a >= b; }
@@ -16,14 +20,14 @@
   function pairAdd(n, lo, hi, minB) {
     for (var g = 0; g < 5000; g++) {
       var a = R(lo, hi), b = R(minB || lo, hi);
-      if (a + b < Math.pow(10, n) && allDigits(a, b, n, dAdd) && b % 10 !== 0 && a % 10 !== 0) return [a, b];
+      if (a + b < Math.pow(10, n) && allDigits(a, b, n, dAdd) && b % 10 !== 0 && a % 10 !== 0 && fresh(a + ' + ' + b, g)) return [a, b];
     }
     return n === 1 ? [2, 5] : n === 2 ? [21, 53] : n === 3 ? [215, 531] : [1205, 2531];
   }
   function pairSub(n, lo, hi, minB) {
     for (var g = 0; g < 5000; g++) {
       var a = R(lo, hi), b = R(minB || lo, a);
-      if (a - b > 0 && allDigits(a, b, n, dSub) && b % 10 !== 0) return [a, b];
+      if (a - b > 0 && allDigits(a, b, n, dSub) && b % 10 !== 0 && fresh(a + ' − ' + b, g)) return [a, b];
     }
     return n === 1 ? [7, 5] : n === 2 ? [74, 53] : [786, 235];
   }
@@ -269,6 +273,6 @@
 
   window.LESSONS = L;
   window.SOON = [];
-  window.LUTIL = { dAdd: dAdd, dSub: dSub, pairAdd: pairAdd, pairSub: pairSub, shuffle: shuffle, R: R, pick: pick, distinct: distinct,
+  window.LUTIL = { fresh: fresh, resetUsed: resetUsed, dAdd: dAdd, dSub: dSub, pairAdd: pairAdd, pairSub: pairSub, shuffle: shuffle, R: R, pick: pick, distinct: distinct,
     FOOD: FOOD, SHOP: SHOP, DISH: DISH, WHO: WHO, two: two, storyAdd: storyAdd, storySub: storySub };
 })();

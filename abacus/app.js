@@ -1,4 +1,4 @@
-/* 珠珠學算盤：關卡引擎 */
+/* 珠珠學珠心算：關卡引擎 */
 (function () {
   'use strict';
   var KEY = 'abacus1';
@@ -24,7 +24,27 @@
   })();
   function payLocked(i) { return PAY.on && !S.full && L.indexOf(FLAT[i].st) >= PAY.free; }
   var FLAT = [];
-  L.forEach(function (st) { st.levels.forEach(function (lv) { lv.st = st; FLAT.push(lv); }); });
+  /* 每次出題：同一關不要有重複的題目。最多重抽 20 次，挑重複最少的一組 */
+  function dupCount(m) {
+    var seen = {}, d = 0, last = '';
+    m.forEach(function (s) {
+      var k = s.t === 'say' ? '' : s.eq || (s.t === 'read' || s.t === 'flash' ? 'v' + s.val : '');
+      if (!k) { last = ''; return; }
+      if (k === last && s.from === undefined) return;
+      if (seen[k] && k !== last) d++;
+      seen[k] = 1; last = k;
+    });
+    return d;
+  }
+  L.forEach(function (st) { st.levels.forEach(function (lv) {
+    var mk = lv.make;
+    lv.make = function () {
+      var best = null, bd = 1e9;
+      for (var i = 0; i < 20 && bd > 0; i++) { U.resetUsed(); var m = mk(), d = dupCount(m); if (d < bd) { bd = d; best = m; } }
+      return best;
+    };
+    lv.st = st; FLAT.push(lv);
+  }); });
   function idxOf(id) { for (var i = 0; i < FLAT.length; i++) if (FLAT[i].id === id) return i; return -1; }
   function unlocked(i) { return i === 0 || !!S.stars[FLAT[i - 1].id]; }
   function nextIdx() { for (var i = 0; i < FLAT.length; i++) if (!S.stars[FLAT[i].id]) return i; return -1; }
@@ -130,18 +150,20 @@
     clearTimeout(idleT);
     shush();
     hideFinger();
+    $('toast').className = '';   // 提早換題時，上一題的稱讚不要留在畫面上
   }
 
   function play(i, custom) {
     if (!custom && payLocked(i)) { paywall(); return; }
     stopAll();
     var lv = custom || FLAT[i];
-    cur = { i: i, lv: lv, steps: lv.make(), k: -1, miss: 0, useN: 0, done: false };
+    cur = { i: i, lv: lv, steps: lv.make(), k: -1, miss: 0, useN: 0, used: {}, done: false };
     $('pm').innerHTML = mascot('normal');
     $('snd').textContent = S.mute ? '🔇' : '🔊';
     ab = new window.Abacus($('ab'), { rods: cur.steps[0].rods || 1 });
     show('v-play');
     ctx();
+    reserve();
     next();
   }
 
@@ -162,31 +184,39 @@
     var p = ab.next(to);
     ab.hint(p);
     hideFinger();
-    if (p) later(function () { placeFinger(p); }, 230);
+    if (p) later(function () { if (!ab.locked) placeFinger(p); }, 230);   // 已經點完就不要再冒出手指
   }
-  function toast(t) {
-    var e = $('toast'); e.textContent = t; e.classList.add('on');
+  function toast(t, c) {
+    var e = $('toast'); e.textContent = t; e.className = 'on' + (c ? ' ' + c : '');
     later(function () { e.classList.remove('on'); }, 750);
   }
+  /* 答對後說「這可以用在哪裡」。要短（念完約 3 秒），孩子才不用等 */
   var USE = {
-    add1: ['這就是算「兩樣東西一共幾個」的方法！', '買 {a} 顆糖再買 {b} 顆，就是這樣算！'],
-    add2: ['早餐店 {a} 元加 {b} 元，就是這樣算！', '買兩樣文具要付多少錢，就是這一招！', '這就是結帳算總價的方法！'],
-    add3: ['餐廳點兩道菜 {a} 元和 {b} 元，就是這樣算！', '買衣服 {a} 元加褲子 {b} 元，你已經會算了！', '全家出去吃飯算總共多少，就是這一招！'],
-    add4: ['出門旅行兩筆大花費加起來，就是這樣算！', '連四位數都難不倒你，結帳算總價沒問題！'],
-    sub1: ['有 {a} 顆吃掉 {b} 顆還剩幾顆，就是這樣算！'],
-    sub2: ['帶 {a} 元花掉 {b} 元還剩多少，就是這樣算！', '這就是算「找回多少錢」的方法！', '零用錢花掉一些還剩多少，你會算了！'],
-    sub3: ['付 {a} 元買 {b} 元的東西會找多少，就是這一招！'],
-    sub4: ['拿千元鈔票付帳會找多少，你已經會算了！'],
-    mul: ['學校的乘法作業，用這招驗算又快又準！', '買 {b} 個 {a} 元的東西要多少錢，就是這樣算！'],
-    div: ['{a} 元 {b} 個人平分，每人出多少，就是這樣算！', '學校的除法作業，可以這樣驗算！']
+    add1: ['算一共有幾個，就是這樣！', '{a} 顆糖加 {b} 顆糖，就是這樣！'],
+    add2: ['早餐 {a} 元加 {b} 元，就是這樣算！', '買兩樣文具，就是這樣算！', '結帳算總價，就用這一招！'],
+    add3: ['兩道菜 {a} 元和 {b} 元，就是這樣算！', '買衣服和褲子，就是這樣算！', '餐廳結帳，就用這一招！'],
+    add4: ['旅行的兩筆花費，就是這樣加！', '四位數的帳，你也會算了！'],
+    sub1: ['{a} 顆吃掉 {b} 顆，就是這樣算！'],
+    sub2: ['{a} 元花掉 {b} 元，就是這樣算！', '算找回多少錢，就是這樣！', '零用錢剩多少，你會算了！'],
+    sub3: ['付 {a} 元找多少，就是這樣算！'],
+    sub4: ['付千元鈔票找多少，你會算了！'],
+    mul: ['驗算乘法作業，就用這一招！', '{b} 個 {a} 元，就是這樣算！'],
+    div: ['{a} 元 {b} 個人分，就是這樣算！', '驗算除法作業，就用這一招！']
   };
+  /* 這一步是不是整題的最後一步（最後一步才揭曉答案）。選擇題的 ans 只是小題答案，要有 done 才算 */
+  function isFinal(st) { return st.t === 'pick' ? !!st.done : !!st.ans; }
+  /* 一句話大約要念幾毫秒 */
+  function sayMs(t) { t = clean(t || ''); return (t.replace(/[\s。！，、：「」（）…]/g, '').length / 4.5 + (t.match(/[。！，：…]/g) || []).length * 0.3) * 1000; }
   function useLine(st) {
-    if (!st.eq || !st.ans || st.story) return '';
+    if (!st.eq || !isFinal(st) || st.story) return '';
     var m = st.eq.split(' ');
     if (m.length !== 3) return '';
     var key = m[1] === '×' ? 'mul' : m[1] === '÷' ? 'div' : (m[1] === '+' ? 'add' : 'sub') + Math.max(m[0].length, m[2].length), list = USE[key];
     if (!list) return '';
-    return list[U.R(0, list.length - 1)].replace('{a}', m[0]).replace('{b}', m[2]);
+    list = list.filter(function (x) { return !cur.used[x]; });   // 同一關不說兩次一樣的
+    if (!list.length) return '';
+    var u = list[U.R(0, list.length - 1)]; cur.used[u] = 1;
+    return u.replace('{a}', m[0]).replace('{b}', m[2]);
   }
   var PRAISE = ['答對了！', '好厲害！', '就是這樣！', '太棒了！', '完全正確！', '讚！'];
   function showNum(st) {
@@ -240,16 +270,50 @@
     snd.ok(); ab.pop();
     $('pm').innerHTML = mascot('happy');
     if (st.ans || st.t !== 'go') { toast(PRAISE[U.R(0, PRAISE.length - 1)]); }
-    if (st.eq && st.ans) { $('eq').innerHTML = eqHTML(st, true); fitEq(); }
-    var use = useLine(st), wait = st.ans || st.t !== 'go' ? 1050 : 650;
-    if (use && cur.useN < 3 && (cur.useN === 0 || Math.random() < 0.6)) {
-      cur.useN++; wait = 2600;
-      var sm = $('bub').querySelector('small'); if (sm) sm.remove();
-      var u = document.createElement('span'); u.id = 'use'; u.textContent = '💡 ' + use; $('bub').appendChild(u);
+    if (st.eq && isFinal(st)) { $('eq').innerHTML = eqHTML(st, true); fitEq(); }
+    var use = cur.useN < 3 && (cur.useN === 0 || Math.random() < 0.6) ? useLine(st) : '', wait = st.ans || st.t !== 'go' ? 1050 : 650;
+    if (use) {
+      /* 放在下方按鈕的位置：不會把算盤擠小；念完自動繼續，想快一點可以直接點 */
+      cur.useN++; wait = Math.max(2600, sayMs(use) + 700);
+      note('💡 ' + use + ' ▶', next).id = 'use';
       speak(use);
     }
     var n = $('num'); n.textContent = ab.value(); if (st.t === 'go') n.classList.remove('off');
     later(next, wait);
+  }
+
+  /* 下方的小卡片（取代提示／再看一次按鈕的位置） */
+  function note(html, fn) {
+    var old = $('act').querySelector('.ghostb,.note'); if (old) old.remove();
+    var n = document.createElement(fn ? 'button' : 'div'); n.className = 'note'; n.textContent = html;
+    if (fn) n.onclick = function () { snd.tick(); fn(); };
+    $('act').appendChild(n);
+    return n;
+  }
+  /* 進關卡時先量好這一關最長的說明、有沒有算式和選項，把位置留好，算盤在整關裡就不會忽大忽小 */
+  function reserve() {
+    var tk = document.querySelector('#v-play .talk'), b = $('bub'), vp = $('v-play'), act = $('act'), mx = 0, opt = false, eq = false;
+    tk.style.minHeight = ''; vp.classList.remove('keq'); vp.style.removeProperty('--acth'); vp.style.removeProperty('--actq');
+    cur.steps.forEach(function (st) {
+      b.innerHTML = st.text + (st.sub ? '<small>' + st.sub + '</small>' : '');
+      b.classList.toggle('long', (st.text + (st.sub || '')).length > 56);
+      if (st.t !== 'say') mx = Math.max(mx, tk.offsetHeight);   // 純講解的畫面不算，不然整關都被一段長說明擠小
+      if (st.eq || st.eqraw || st.big !== undefined || st.t === 'anzan') eq = true;
+      if (st.t === 'read' || st.t === 'flash' || st.t === 'pick' || st.t === 'anzan') opt = true;
+    });
+    if (eq) vp.classList.add('keq');
+    if (opt) {
+      act.innerHTML = '<div class="opts"><button>1</button><button>1</button><button>1</button><button>1</button></div><button class="ghostb">👀 1</button>';
+      var h = act.offsetHeight; act.innerHTML = '';
+      vp.style.setProperty('--actq', h + 'px'); vp.style.setProperty('--acth', Math.max(0, h - 46) + 'px');
+    }
+    tk.style.minHeight = mx + 'px';
+    var room = function () { return $('abwrap').offsetHeight; };
+    vp.classList.toggle('quiz', false); $('eq').innerHTML = '';
+    act.innerHTML = '<div style="height:1px"></div>';
+    if (room() < 250) { tk.style.minHeight = Math.min(mx, 96) + 'px'; }
+    if (room() < 220) { tk.style.minHeight = ''; vp.style.removeProperty('--acth'); }
+    act.innerHTML = '';
   }
 
   function stepSay(st) {
@@ -264,11 +328,12 @@
     var to = st.to;
     if (ab.value() === to) { later(function () { success(st); }, 500); return; }
     ab.locked = false;
-    var hinted = false;
+    var hinted = false, first = true;
     function armIdle() {
       clearTimeout(idleT);
       if (st.guide) return;
-      idleT = setTimeout(function () { if (!ab.locked) guideTo(to); }, 9000);
+      idleT = setTimeout(function () { if (!ab.locked) guideTo(to); }, first ? Math.max(9000, sayMs(st.text + (st.sub || '')) + 7000) : 9000);   // 題目長就等念完再多給 7 秒想
+      first = false;
     }
     ab.onTap = function (rod, kind, k, g) {
       var p = ab.next(to);
@@ -311,11 +376,16 @@
       b.onclick = function () {
         if (b.classList.contains('no') || cur.answered) return;
         if (x === right) { cur.answered = true; b.classList.add('yes'); onRight(); }
-        else { b.classList.add('no'); snd.bad(); cur.miss++; }
+        else {
+          b.classList.add('no'); snd.bad(); cur.miss++; cur.wrong++;
+          toast(cur.wrong === 1 ? '再想一想' : '差一點，再看仔細', 'soft');
+          var pk = $('peek'); if (pk) pk.classList.add('nudge');
+          else if (cur.wrong === 2 && cur.st.t === 'read') { note('上面一顆是 5，下面一顆是 1'); speak('上面一顆是 5，下面一顆是 1。'); }
+        }
       };
       box.appendChild(b);
     });
-    cur.answered = false;
+    cur.answered = false; cur.wrong = 0;
     $('act').appendChild(box);
   }
   function stepRead(st) {
@@ -488,7 +558,7 @@
   function awDraw() {
     var st = L.filter(function (x) { return x.id === AW.id; })[0];
     if (!st) return;
-    window.Award.draw($('acv'), { frame: AW.frame, title: st.medal, name: S.name || '', photo: AW.photo, bless: BLESS[idxOf(st.levels[0].id) % BLESS.length], date: today(), sub: '珠珠學算盤・榮譽獎狀' });
+    window.Award.draw($('acv'), { frame: AW.frame, title: st.medal, name: S.name || '', photo: AW.photo, bless: BLESS[idxOf(st.levels[0].id) % BLESS.length], date: today(), sub: '珠珠學珠心算・榮譽獎狀' });
     $('frames').innerHTML = window.Award.frames.map(function (f, i) { return '<button data-f="' + i + '" class="' + (i === AW.frame ? 'on' : '') + '" style="background:linear-gradient(135deg,' + f.sw[0] + ' 50%,' + f.sw[1] + ' 50%)" aria-label="' + f.name + '"></button>'; }).join('');
     Array.prototype.forEach.call($('frames').querySelectorAll('button'), function (b) { b.onclick = function () { snd.tick(); AW.frame = +b.getAttribute('data-f'); awDraw(); }; });
   }
@@ -529,7 +599,7 @@
   function awFile() {
     var url = awData(), bin = atob(url.split(',')[1]), arr = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-    return new File([arr], '珠珠學算盤獎狀.jpg', { type: 'image/jpeg' });
+    return new File([arr], '珠珠學珠心算獎狀.jpg', { type: 'image/jpeg' });
   }
   function awShare() {
     if (B && B.shareImage) { B.shareImage(awData().split(',')[1], '', true); return; }
@@ -543,7 +613,7 @@
     if (B && B.saveImage) { gtoast(B.saveImage(awData().split(',')[1]) ? '已經存到相簿了' : '沒有存成功，再試一次'); return; }
     try {
       var u = URL.createObjectURL(awFile()), a = document.createElement('a');
-      a.href = u; a.download = '珠珠學算盤獎狀.jpg'; document.body.appendChild(a); a.click(); a.remove();
+      a.href = u; a.download = '珠珠學珠心算獎狀.jpg'; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
       gtoast('已經下載獎狀');
     } catch (e) { gtoast('沒有存成功，再試一次'); }
@@ -622,7 +692,7 @@
   };
   window.addEventListener('resize', function () { if ($('v-award').classList.contains('on')) awFit(); if ($('v-play').classList.contains('on')) fitEq(); if (ab && cur && cur.st && cur.st.t === 'go' && !ab.locked) { var p = ab.svg.querySelector('.hint'); if (p) guideTo(cur.st.to); } });
 
-  window.__t = { USE: USE, clean: clean, PRAISE: PRAISE,
+  window.__t = { isFinal: isFinal, sayMs: sayMs, USE: USE, clean: clean, PRAISE: PRAISE,
     get S() { return S; }, get cur() { return cur; }, get ab() { return ab; }, FLAT: FLAT, PAY: PAY, paywall: paywall, paySheet: paySheet, play: play, home: home, calc: calc, award: award, AW: AW, setPhoto: setPhoto, calcKey: calcKey, calcGo: calcGo,
     nextBead: function () { return cur && cur.st && cur.st.t === 'go' ? ab.next(cur.st.to) : null; }
   };
