@@ -69,6 +69,13 @@ section.on{display:flex}
 @media (max-height:700px){.pad button{padding:9px 0;font-size:24px}#cdisp{min-height:60px;font-size:32px}.help{padding:9px 12px}}
 @media (max-height:600px){#v-calc .talk{display:none}.pad{gap:6px}.pad button{padding:6px 0;font-size:22px}.chips button{padding:5px 10px;font-size:13px}#cdisp{min-height:52px;margin:4px 0 6px}#cres .ans{font-size:24px;margin:0 0 4px}#cres .ans b{font-size:34px}}
 
+/* 買斷 */
+.st.paid{background:#FBF4E6}.st.paid h2 b{color:#C2410C}
+.lv.pay{cursor:pointer;background:#FFF6E0;border-color:#F2DDA6;color:#A8895C}
+.card .pl{text-align:left;font-size:15px;line-height:1.7;background:#FFF6E6;border-radius:14px;padding:10px 14px;margin:8px 0;color:#4A2E12}
+.card .price{font-size:40px;font-weight:900;color:#C2410C;margin:6px 0 12px}
+.card .price small{display:block;font-size:14px;font-weight:700;color:#8A6A45;margin-top:2px}
+
 /* 獎狀 */
 #awrap{flex:1 1 auto;min-height:180px;position:relative;margin:4px 0 10px}
 #acv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:160px;height:200px;border-radius:14px;box-shadow:0 6px 18px rgba(90,52,19,.25)}
@@ -166,7 +173,7 @@ section.on{display:flex}
 /* 視窗 */
 .modal{position:fixed;inset:0;background:rgba(60,35,10,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
 .modal.on{display:flex}
-.card{background:#fff;border-radius:26px;padding:22px 20px 18px;max-width:380px;width:100%;text-align:center}
+.card{background:#fff;border-radius:26px;padding:22px 20px 18px;max-width:380px;width:100%;text-align:center;max-height:calc(100vh - 24px);overflow-y:auto}
 .card .ico{font-size:86px;line-height:1.1;animation:star .6s cubic-bezier(.3,1.7,.5,1)}
 .card h3{font-size:24px;margin:6px 0 4px}
 .card p{font-size:17px;color:#8A6A45;margin:0 0 14px;line-height:1.5}
@@ -188,7 +195,7 @@ section.on{display:flex}
   .opts{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-height:700px){.bub.long{font-size:14.5px;line-height:1.32}.bub.long small{font-size:13px}}
-@media (max-height:600px){#abwrap{min-height:118px}}
+@media (max-height:600px){#abwrap{min-height:118px}.card{padding:14px 16px 12px}.card .pl{font-size:12.5px;line-height:1.45;padding:8px 12px;margin:4px 0}.card .price{font-size:30px;margin:2px 0 8px}.card p{font-size:14px;margin-bottom:8px}.card h3{font-size:20px;margin:0 0 4px}.card .row button{padding:10px;font-size:16px}}
 </style>
 </head>
 <body>

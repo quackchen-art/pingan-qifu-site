@@ -11,6 +11,9 @@
   if (!S.medals) S.medals = [];
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
+  /* 買斷解鎖：預設關閉。開啟前要使用者同意價格和畫面。網址加 ?pay=preview 只是預覽畫面，不能購買。 */
+  var PAY = { on: /[?&]pay=preview/.test(location.search), preview: true, price: 'NT$170', free: 5 };
+  function payLocked(i) { return PAY.on && !S.full && L.indexOf(FLAT[i].st) >= PAY.free; }
   var FLAT = [];
   L.forEach(function (st) { st.levels.forEach(function (lv) { lv.st = st; FLAT.push(lv); }); });
   function idxOf(id) { for (var i = 0; i < FLAT.length; i++) if (FLAT[i].id === id) return i; return -1; }
@@ -81,6 +84,7 @@
     $('hm').innerHTML = mascot('normal');
     var ni = nextIdx(), c = $('cta');
     if (ni < 0) c.innerHTML = '<div>🎉 全部過關！<small>再挑戰一次，拿滿三顆星</small></div>';
+    else if (payLocked(ni)) c.innerHTML = '<div>🔓 解鎖完整課程<small>前 5 站完成了！接下來：' + FLAT[ni].st.title + '</small></div>';
     else c.innerHTML = '<div>▶ ' + (ni === 0 ? '開始' : '繼續') + '<small>' + FLAT[ni].st.title + '：' + FLAT[ni].title + '</small></div>';
     c.onclick = function () { play(ni < 0 ? 0 : ni); };
     $('medals').innerHTML = S.medals.map(function (id) {
@@ -92,16 +96,17 @@
     L.forEach(function (st) {
       var got = 0;
       st.levels.forEach(function (lv) { got += S.stars[lv.id] || 0; });
-      h += '<div class="st"><h2><i>' + st.icon + '</i>' + st.title + '<b>★ ' + got + ' / ' + st.levels.length * 3 + '</b></h2><div class="lvs">';
+      var pl = PAY.on && !S.full && L.indexOf(st) >= PAY.free;
+      h += '<div class="st' + (pl ? ' paid' : '') + '"><h2><i>' + st.icon + '</i>' + st.title + '<b>' + (pl ? '🔒 完整課程' : '★ ' + got + ' / ' + st.levels.length * 3) + '</b></h2><div class="lvs">';
       st.levels.forEach(function (lv) {
-        var i = idxOf(lv.id), un = unlocked(i), cls = !un ? 'lock' : (i === ni ? 'next' : '');
+        var i = idxOf(lv.id), un = unlocked(i) && !pl, cls = pl ? 'lock pay' : !un ? 'lock' : (i === ni ? 'next' : '');
         h += '<button class="lv ' + cls + '" data-i="' + i + '"><span class="n">' + (un ? '' : '🔒 ') + lv.title + '</span><span class="s">' + starStr(S.stars[lv.id] || 0) + '</span></button>';
       });
       h += '</div></div>';
     });
     $('map').innerHTML = h;
     Array.prototype.forEach.call($('map').querySelectorAll('.lv'), function (b) {
-      b.onclick = function () { var i = +b.getAttribute('data-i'); if (unlocked(i)) play(i); else { snd.bad(); b.classList.remove('shakeit'); } };
+      b.onclick = function () { var i = +b.getAttribute('data-i'); if (payLocked(i)) { snd.tick(); paywall(); } else if (unlocked(i)) play(i); else snd.bad(); };
     });
     $('soon').style.display = window.SOON.length ? '' : 'none';
     $('soon').innerHTML = '<h2><i>🚧</i>接下來會學到</h2>' + window.SOON.map(function (r) { return '<div class="row"><i>' + r[0] + '</i><div>' + r[1] + '<span>' + r[2] + '</span></div></div>'; }).join('');
@@ -119,6 +124,7 @@
   }
 
   function play(i, custom) {
+    if (!custom && payLocked(i)) { paywall(); return; }
     stopAll();
     var lv = custom || FLAT[i];
     cur = { i: i, lv: lv, steps: lv.make(), k: -1, miss: 0, useN: 0, done: false };
@@ -498,8 +504,8 @@
   window.__photo = function (kind, url) { if (url) setPhoto(url); };
   function awData() { return $('acv').toDataURL('image/jpeg', 0.9); }
   /* 家長閘門：把東西傳出去之前，請大人按住 */
-  function gate(then) {
-    modal('<h3>請爸爸媽媽幫忙</h3><p>要把獎狀傳出去，請大人按住下面的按鈕。</p><button class="hold" id="hold"><i></i><span>大人按住 2 秒再放開</span></button><div class="row"><button id="mno">取消</button></div>');
+  function gate(then, head) {
+    modal((head || '<h3>請爸爸媽媽幫忙</h3><p>要把獎狀傳出去，請大人按住下面的按鈕。</p>') + '<button class="hold" id="hold"><i></i><span>大人按住 2 秒再放開</span></button><div class="row"><button id="mno">取消</button></div>');
     var h = $('hold'), t0 = 0, tm = null;
     /* 放開手指的那一下才往下走：系統的分享視窗要由「使用者的動作」直接觸發才打得開 */
     function down(ev) { ev.preventDefault(); t0 = Date.now(); h.classList.add('go'); h.querySelector('span').textContent = '繼續按住…'; clearTimeout(tm); tm = setTimeout(function () { h.querySelector('span').textContent = '可以放開了 ✓'; }, 1500); }
@@ -546,6 +552,30 @@
     $('myes').onclick = function () { S.name = $('nm').value.replace(/[<>&"]/g, '').trim().slice(0, 8); save(); closeModal(); awDraw(); };
   };
 
+  /* ---------- 買斷解鎖 ---------- */
+  function paywall() {
+    stopAll();
+    modal('<div class="ico">🔓</div><h3>這裡是完整課程</h3><p>後面還有進位、找錢、乘除和心算道場！<br>請爸爸媽媽幫你打開。</p><div class="row"><button id="mno">先不要</button><button class="pri" id="mpar">請爸媽來</button></div>');
+    speak('這裡是完整課程，請爸爸媽媽幫你打開。');
+    $('mno').onclick = closeModal;
+    $('mpar').onclick = function () { closeModal(); gate(paySheet, '<h3>請爸爸媽媽幫忙</h3><p>接下來是給家長看的購買說明，請大人按住下面的按鈕。</p>'); };
+  }
+  function paySheet() {
+    var paidSt = L.slice(PAY.free), n = 0;
+    paidSt.forEach(function (st) { n += st.levels.length; });
+    modal('<h3>解鎖完整課程</h3>' +
+      '<p class="pl">' + paidSt.map(function (st) { return st.icon + ' ' + st.title; }).join('<br>') + '</p>' +
+      '<p>共 ' + paidSt.length + ' 站 ' + n + ' 小關，學完能心算餐廳帳單和找錢。</p>' +
+      '<div class="price">' + PAY.price + '<small>一次買斷・不是訂閱・沒有廣告</small></div>' +
+      '<div class="row"><button class="pri" id="pbuy">購買</button></div>' +
+      '<div class="row" style="margin-top:8px"><button id="prest">我買過了，恢復購買</button><button id="mno">關閉</button></div>');
+    $('mno').onclick = closeModal;
+    $('pbuy').onclick = function () { snd.tick(); if (B && B.buy && !PAY.preview) B.buy('full'); else gtoast('這是預覽畫面，還不能購買'); };
+    $('prest').onclick = function () { snd.tick(); if (B && B.restore && !PAY.preview) B.restore(); else gtoast('這是預覽畫面，還不能購買'); };
+  }
+  /* 原生購買完成或恢復成功時呼叫 */
+  window.__paid = function (ok) { if (!ok) return; S.full = true; save(); closeModal(); gtoast('完整課程打開了！'); home(); };
+
   /* 手機的返回鍵 */
   window.__back = function () {
     if ($('mod').classList.contains('on')) { closeModal(); return true; }
@@ -566,12 +596,12 @@
   $('reset').onclick = function () {
     modal('<h3>重設進度？</h3><p>星星和勳章都會清掉，從第一關重新開始。</p><div class="row"><button id="mno">不要</button><button class="pri" id="myes">重設</button></div>');
     $('mno').onclick = closeModal;
-    $('myes').onclick = function () { S = { stars: {}, medals: [], mute: S.mute, name: S.name }; save(); closeModal(); home(); };
+    $('myes').onclick = function () { S = { stars: {}, medals: [], mute: S.mute, name: S.name, full: S.full }; save(); closeModal(); home(); };
   };
   window.addEventListener('resize', function () { if ($('v-award').classList.contains('on')) awFit(); if ($('v-play').classList.contains('on')) fitEq(); if (ab && cur && cur.st && cur.st.t === 'go' && !ab.locked) { var p = ab.svg.querySelector('.hint'); if (p) guideTo(cur.st.to); } });
 
   window.__t = {
-    get S() { return S; }, get cur() { return cur; }, get ab() { return ab; }, FLAT: FLAT, play: play, home: home, calc: calc, award: award, AW: AW, setPhoto: setPhoto, calcKey: calcKey, calcGo: calcGo,
+    get S() { return S; }, get cur() { return cur; }, get ab() { return ab; }, FLAT: FLAT, PAY: PAY, paywall: paywall, paySheet: paySheet, play: play, home: home, calc: calc, award: award, AW: AW, setPhoto: setPhoto, calcKey: calcKey, calcGo: calcGo,
     nextBead: function () { return cur && cur.st && cur.st.t === 'go' ? ab.next(cur.st.to) : null; }
   };
   home();
