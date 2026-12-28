@@ -26,7 +26,7 @@
     U.fresh(eqOf(a, op, b), 9999);
     st.forEach(function (s, i) {
       out.push({ t: 'go', rods: rods, from: i === 0 && o.from !== false ? a : undefined, to: s.to, guide: true, eq: o.eqraw ? undefined : eq, eqraw: o.eqraw,
-        ans: i === st.length - 1 && o.ans !== false, res: o.res, story: o.story, text: (i === 0 && o.lead ? o.lead : '') + s.text });
+        ans: i === st.length - 1 && o.ans !== false, res: o.res, story: o.story, kou: s.kou, text: (i === 0 && o.lead ? o.lead : '') + s.text });
     });
     return out;
   }
@@ -92,8 +92,8 @@
   function mulSteps(A, B, guide, story) {
     var rods = String(A * B).length < 3 ? 3 : String(A * B).length, eq = A + ' × ' + B, res = A * B, out = [], cur = 0;
     var aT = Math.floor(A / 10), aO = A % 10, bT = Math.floor(B / 10), bO = B % 10, parts = [];
-    if (bT) { parts.push([aT * 10, bT * 10]); if (aO) parts.push([aO, bT * 10]); }
-    if (bO) { parts.push([aT * 10, bO]); if (aO) parts.push([aO, bO]); }
+    /* 順序照珠算課本的「空盤前乘法」：被乘數從左邊那一位開始，依序乘乘數的十位、個位；再換被乘數的下一位 */
+    [aT * 10, aO].forEach(function (x) { [bT * 10, bO].forEach(function (y) { if (x && y) parts.push([x, y]); }); });
     var intro = bT
       ? (A === B ? '兩個 ' + A + ' 都拆成 ' + aT * 10 + ' 和 ' + aO : '把 ' + A + ' 拆成 ' + aT * 10 + ' 和 ' + aO + '，把 ' + B + ' 拆成 ' + bT * 10 + ' 和 ' + bO) + '。一塊一塊乘，全部加起來！'
       : '把 ' + A + ' 拆成 ' + aT * 10 + ' 和 ' + aO + '。分開乘，再加起來！';

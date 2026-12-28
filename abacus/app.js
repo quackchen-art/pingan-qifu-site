@@ -219,6 +219,11 @@
     return u.replace('{a}', m[0]).replace('{b}', m[2]);
   }
   var PRAISE = ['答對了！', '好厲害！', '就是這樣！', '太棒了！', '完全正確！', '讚！'];
+  /* 傳統口訣：做到哪一段，那一段就變色 */
+  function kouHTML(st) {
+    if (!st.kou) return '';
+    return '<span class="kou"><i>口訣</i>' + st.kou.h + st.kou.p.map(function (x, i) { return i === st.kou.i ? '<b>' + x + '</b>' : x; }).join('') + '</span>';
+  }
   function showNum(st) {
     var n = $('num'), live = st.live || (st.t === 'go' && st.guide);
     n.classList.toggle('off', !live);
@@ -251,7 +256,7 @@
     ab.hideBeads(false); ab.glowBeam(false); ab.clearHint(); ab.locked = true; ab.onTap = null;
     if (st.from !== undefined) ab.set(st.from, rebuilt);
     $('pm').innerHTML = mascot('normal');
-    $('bub').innerHTML = st.text + (st.sub ? '<small>' + st.sub + '</small>' : '');
+    $('bub').innerHTML = st.text + (st.sub ? '<small>' + st.sub + '</small>' : '') + kouHTML(st);
     $('bub').classList.toggle('long', (st.text + (st.sub || '')).length > 56);
     $('eq').innerHTML = eqHTML(st, !!st.solved);
     fitEq();
@@ -260,7 +265,7 @@
     $('v-play').classList.toggle('quiz', st.t === 'read' || st.t === 'flash' || st.t === 'pick' || st.t === 'anzan');
     /* 珠子隱形（先看、藏起來才問）和閃算（閃完才問）：題目等珠子藏好／數字閃完再念，這裡先不念，免得同一句念兩次 */
     if ((st.t === 'flash' && !st.blind) || st.t === 'anzan') shush();
-    else speak(st.text + (st.sub ? (/[。！？?…]\s*$/.test(st.text) ? '' : '。') + st.sub : ''));
+    else speak(st.text + (st.sub ? (/[。！？?…]\s*$/.test(st.text) ? '' : '。') + st.sub : '') + (st.kou && st.kou.i === 0 ? '口訣：' + st.kou.h + st.kou.p.join('') + '。' : ''));   // 口訣只在第一步念，後面的步驟只用顏色標出做到哪一段
     ({ say: stepSay, go: stepGo, read: stepRead, flash: stepFlash, pick: stepPick, anzan: stepAnzan })[st.t](st);
   }
 
@@ -295,7 +300,7 @@
     var tk = document.querySelector('#v-play .talk'), b = $('bub'), vp = $('v-play'), act = $('act'), mx = 0, opt = false, eq = false;
     tk.style.minHeight = ''; vp.classList.remove('keq'); vp.style.removeProperty('--acth'); vp.style.removeProperty('--actq');
     cur.steps.forEach(function (st) {
-      b.innerHTML = st.text + (st.sub ? '<small>' + st.sub + '</small>' : '');
+      b.innerHTML = st.text + (st.sub ? '<small>' + st.sub + '</small>' : '') + kouHTML(st);
       b.classList.toggle('long', (st.text + (st.sub || '')).length > 56);
       if (st.t !== 'say') mx = Math.max(mx, tk.offsetHeight);   // 純講解的畫面不算，不然整關都被一段長說明擠小
       if (st.eq || st.eqraw || st.big !== undefined || st.t === 'anzan') eq = true;

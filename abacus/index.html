@@ -104,6 +104,8 @@ section.on{display:flex}
 .bub{position:relative;flex:1;background:#fff;border-radius:18px;padding:11px 14px;font-size:20px;line-height:1.45;font-weight:600;box-shadow:0 2px 0 #F0E0C4}
 .bub:before{content:"";position:absolute;left:-8px;top:22px;border:8px solid transparent;border-right-color:#fff;border-left:0}
 #toast.soft{background:#F3A33B}
+.kou{display:block;margin-top:5px;font-size:19px;font-weight:800;letter-spacing:2px;color:#8A6A45}.kou i{font-style:normal;font-size:13px;letter-spacing:0;background:#FFE9B8;color:#7A5320;border-radius:8px;padding:2px 7px;margin-right:8px;vertical-align:2px}.kou b{color:#D9480F;border-bottom:3px solid #FFB400}
+@media (max-height:700px){.kou{font-size:16px;margin-top:2px}}
 .note{align-self:center;max-width:100%;background:#E3F5EA;border-radius:18px;padding:10px 16px;font-size:17px;line-height:1.3;font-weight:700;color:#1F7A47;animation:pop .4s;text-align:center}
 .ghostb.nudge{animation:beat .7s infinite;background:#FFF3C9}
 .bub.long{font-size:17px;line-height:1.4}
@@ -114,6 +116,7 @@ section.on{display:flex}
 #eq .a{color:#34B36B;display:inline-block;animation:pop .45s}
 #eq:empty{display:none}
 #v-play.keq #eq:empty{display:flex}
+#v-play{overflow-x:hidden;overflow-x:clip}
 #v-play.keq #eq{min-height:66px}
 @media (max-height:700px){#v-play.keq #eq{min-height:52px;height:52px}}
 #v-play.quiz #num{display:none}
@@ -216,7 +219,7 @@ section.on{display:flex}
     <div class="medals" id="medals"></div>
     <div id="map"></div>
     <div class="st soon" id="soon"></div>
-    <div class="foot"><button id="reset">家長：重設進度</button><div>版本 0.9.0</div></div>
+    <div class="foot"><button id="reset">家長：重設進度</button><div>版本 0.9.1</div></div>
   </section>
 
   <section id="v-play">
