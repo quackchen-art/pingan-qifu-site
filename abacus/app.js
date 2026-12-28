@@ -13,6 +13,15 @@
 
   /* 買斷解鎖：預設關閉。開啟前要使用者同意價格和畫面。網址加 ?pay=preview 只是預覽畫面，不能購買。 */
   var PAY = { on: /[?&]pay=preview/.test(location.search), preview: true, price: 'NT$170', free: 5 };
+  var PB = window.PayBridge || null;   // 共用結帳元件（shared/pay）；建置時沒放或沒開就是 null／on=false
+  function payState() { try { return PB ? JSON.parse(PB.state()) : null; } catch (e) { return null; } }
+  (function () {
+    var st = payState();
+    if (!st || !st.on) return;
+    PAY.on = true; PAY.preview = false;
+    if (st.price) PAY.price = st.price;
+    if (!!S.full !== !!st.owned) { S.full = !!st.owned; save(); }
+  })();
   function payLocked(i) { return PAY.on && !S.full && L.indexOf(FLAT[i].st) >= PAY.free; }
   var FLAT = [];
   L.forEach(function (st) { st.levels.forEach(function (lv) { lv.st = st; FLAT.push(lv); }); });
@@ -570,11 +579,22 @@
       '<div class="row"><button class="pri" id="pbuy">購買</button></div>' +
       '<div class="row" style="margin-top:8px"><button id="prest">我買過了，恢復購買</button><button id="mno">關閉</button></div>');
     $('mno').onclick = closeModal;
-    $('pbuy').onclick = function () { snd.tick(); if (B && B.buy && !PAY.preview) B.buy('full'); else gtoast('這是預覽畫面，還不能購買'); };
-    $('prest').onclick = function () { snd.tick(); if (B && B.restore && !PAY.preview) B.restore(); else gtoast('這是預覽畫面，還不能購買'); };
+    $('pbuy').onclick = function () { snd.tick(); if (PB && !PAY.preview) PB.buy(); else gtoast('這是預覽畫面，還不能購買'); };
+    $('prest').onclick = function () { snd.tick(); if (PB && !PAY.preview) PB.restore(); else gtoast('這是預覽畫面，還不能購買'); };
   }
-  /* 原生購買完成或恢復成功時呼叫 */
+  /* 購買完成或恢復成功 */
   window.__paid = function (ok) { if (!ok) return; S.full = true; save(); closeModal(); gtoast('完整課程打開了！'); home(); };
+  /* 結帳元件回報：ok 買到／pending 付款處理中／cancel 取消／offline 連不上／none 沒有購買紀錄／error 失敗／空字串＝只是更新狀態 */
+  window.__money = function (ev) {
+    var st = payState();
+    if (st && st.price) PAY.price = st.price;
+    if (ev === 'ok') return window.__paid(true);
+    if (ev === 'pending') gtoast('付款處理中，完成後會自動打開');
+    else if (ev === 'offline') gtoast('連不上 Google Play，請確認網路後再試');
+    else if (ev === 'none') gtoast('這個帳號沒有購買紀錄');
+    else if (ev === 'error') gtoast('沒有完成，請再試一次');
+    if (st && st.on && !!S.full !== !!st.owned) { S.full = !!st.owned; save(); if ($('v-home').classList.contains('on')) home(); }
+  };
 
   /* 手機的返回鍵 */
   window.__back = function () {
