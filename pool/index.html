@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>撞球軍師</title>
+<style>
+:root{--bg:#10261F;--card:#18362C;--card2:#1F4437;--line:#2E5A4A;--tx:#F3EFE2;--sub:#B9C9BF;--gold:#E8B64C;--ok:#5CC98A;--mid:#E8B64C;--bad:#E46A5A;--felt:#1B6B4C}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:17px/1.5 "Noto Sans TC","PingFang TC",sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:48px;padding:10px 16px;background:var(--card2);cursor:pointer}
+button:active{filter:brightness(1.15)}
+button.pri{background:var(--gold);color:#1B1408;font-weight:700}
+button.ghost{background:transparent;border:1.5px solid var(--line)}
+button.small{min-height:40px;padding:6px 12px;font-size:15px;border-radius:12px}
+.view{display:none;min-height:100%;padding:14px 14px 28px;flex-direction:column;gap:12px}
+.view.on{display:flex}
+h1{font-size:30px;margin:6px 0 0;letter-spacing:1px}
+h2{font-size:21px;margin:0;flex:1}
+.sub{color:var(--sub);font-size:15px}
+.top{display:flex;align-items:center;gap:10px}
+.top .back{min-width:48px;padding:6px 12px;background:transparent;border:1.5px solid var(--line)}
+.card{background:var(--card);border-radius:16px;padding:14px}
+.big{display:flex;align-items:center;gap:14px;text-align:left;padding:18px;font-size:20px;font-weight:700;border-radius:18px}
+.big .em{font-size:34px}
+.big small{display:block;font-size:14px;font-weight:400;color:inherit;opacity:.8}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>button{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;background:var(--card2);font-size:15px}
+.chip.on{background:var(--gold);color:#1B1408;font-weight:700}
+.stage{position:relative;width:100%;background:#000;border-radius:12px;overflow:hidden;touch-action:none}
+.stage canvas{display:block;width:100%}
+.loupe{position:absolute;width:120px;height:120px;border-radius:50%;border:3px solid var(--gold);overflow:hidden;pointer-events:none;display:none;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.loupe canvas{width:120px;height:120px}
+.hint{font-size:15px;color:var(--sub)}
+.shot{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);padding:12px}
+.shot .rk{font-size:15px;color:var(--sub);width:18px}
+.ball{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none;border:2px solid rgba(255,255,255,.25)}
+.shot .mid{flex:1;min-width:0}
+.shot .t{font-weight:700}
+.shot .d{font-size:14px;color:var(--sub)}
+.pct{font-size:24px;font-weight:800;min-width:64px;text-align:right}
+.p-hi{color:var(--ok)}.p-mid{color:var(--mid)}.p-lo{color:var(--bad)}
+.warn{background:#4A2420;border-radius:12px;padding:10px 12px;font-size:15px}
+.tip{background:var(--card2);border-radius:12px;padding:10px 12px;font-size:15px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.kv b{color:var(--sub);font-weight:400}
+#sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:20px 20px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .2s,visibility .2s;visibility:hidden;z-index:20;box-shadow:0 -8px 24px rgba(0,0,0,.4);max-height:80vh;overflow:auto}
+#sheet.on{transform:none;visibility:visible}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:19}
+#shade.on{display:block}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.nums button{min-height:48px;padding:0}
+#busy{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:30;font-size:19px}
+#busy.on{display:flex}
+#toast{position:fixed;left:50%;bottom:24px;width:max-content;transform:translateX(-50%);background:#000c;padding:10px 16px;border-radius:12px;font-size:15px;display:none;z-index:40;max-width:90%}
+ul{margin:4px 0;padding-left:22px}
+li{margin:3px 0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:4px}
+</style>
+</head>
+<body>
+
+<!-- 首頁 -->
+<section class="view on" id="v-home">
+  <h1>🎱 撞球軍師</h1>
+  <div class="sub">拍一張球桌照片，告訴你哪顆最好進、怎麼打</div>
+  <button class="big pri" onclick="getPhoto('take')"><span class="em">📷</span><span>拍球桌<small>站在球檯短邊，手機舉高拍整張</small></span></button>
+  <button class="big" onclick="getPhoto('pick')"><span class="em">🖼</span><span>從相簿選照片</span></button>
+  <button class="big ghost" onclick="loadSample()"><span class="em">🧪</span><span>先試範例<small>用內建的球桌照片看看怎麼用</small></span></button>
+  <div class="row">
+    <button class="ghost" onclick="show('v-tips')">📖 拍照小技巧</button>
+    <button class="ghost" onclick="openSettings()">⚙️ 設定</button>
+  </div>
+  <div class="card" id="home-stat"></div>
+  <div class="sub small" style="font-size:13px">進球率是依幾何和物理算出的估計值；球檯、球布、出桿都會影響實際結果。照片只在手機上分析，不上傳、不保存。</div>
+</section>
+
+<!-- 拍照技巧 -->
+<section class="view" id="v-tips">
+  <div class="top"><button class="back" onclick="back()">←</button><h2>拍照小技巧</h2></div>
+  <div class="card"><ul>
+    <li><b>站在球檯短邊</b>（底袋那一頭）或長邊中間，手機<b>舉高</b>往下拍，越高越準。</li>
+    <li><b>整張球檯都要入鏡</b>，四個角落都看得到。</li>
+    <li>直拍、橫拍都可以；不要開閃光燈。</li>
+    <li>人和球桿先離開球桌上方，別擋到球。</li>
+    <li>找錯或漏掉的球，下一步點一下就能改。</li>
+  </ul></div>
+  <div class="card"><b>為什麼要四個角？</b><div class="sub">球檯是固定 2:1 的長方形。知道四個角在照片的哪裡，就能把斜拍的畫面換算成正上方俯視，連手機拍的角度一起算出來，球的位置誤差大約在 1 公分以內。</div></div>
+</section>
+
+<!-- 步驟 1：四個角 -->
+<section class="view" id="v-corners">
+  <div class="top"><button class="back" onclick="back()">←</button><h2>① 對準球檯四個角</h2></div>
+  <div class="hint">把四個黃點拖到<b>綠布最外圈的四個角</b>（綠布碰到木頭邊的地方）。虛線是算出來的打球區。</div>
+  <div class="stage" id="stage-c"><canvas id="cv-c"></canvas><div class="loupe" id="loupe"><canvas id="cv-l" width="240" height="240"></canvas></div></div>
+  <div class="row">
+    <span class="sub" style="font-size:14px">球檯</span>
+    <div class="chips" id="tb-chips"></div>
+  </div>
+  <div class="row">
+    <button class="ghost small" onclick="swapSides()">↻ 長短邊對調</button>
+    <button class="ghost small" onclick="resetCorners()">恢復自動</button>
+  </div>
+  <div class="hint" id="corner-note"></div>
+  <button class="pri" onclick="toBalls()">下一步：找球 →</button>
+</section>
+
+<!-- 步驟 2：確認球 -->
+<section class="view" id="v-balls">
+  <div class="top"><button class="back" onclick="back()">←</button><h2>② 確認球</h2></div>
+  <div class="hint" id="balls-note"></div>
+  <div class="stage" id="stage-b"><canvas id="cv-b"></canvas></div>
+  <div class="hint">點球可以改號碼或設成母球；點空的綠布可以加一顆球；按住球可以拖曳。</div>
+  <div class="card">
+    <div class="sub" style="margin-bottom:6px">玩法（決定哪些球可以打）</div>
+    <div class="chips" id="mode-chips"></div>
+  </div>
+  <button class="pri" onclick="toResult()">幫我算 →</button>
+</section>
+
+<!-- 步驟 3：結果 -->
+<section class="view" id="v-result">
+  <div class="top"><button class="back" onclick="back()">←</button><h2>③ 最好打的球</h2></div>
+  <div class="chips"><button class="chip on" id="rv-top" onclick="setRview('top')">俯視圖</button><button class="chip" id="rv-photo" onclick="setRview('photo')">畫在照片上</button></div>
+  <div class="stage" id="stage-r"><canvas id="cv-r"></canvas></div>
+  <div class="legend"><span><i style="background:#5CC98A"></i>好打</span><span><i style="background:#E8B64C"></i>普通</span><span><i style="background:#E46A5A"></i>難</span></div>
+  <div id="res-list" style="display:flex;flex-direction:column;gap:8px"></div>
+  <div class="sub" style="font-size:13px" id="res-skill"></div>
+</section>
+
+<!-- 一桿的細節 -->
+<section class="view" id="v-detail">
+  <div class="top"><button class="back" onclick="back()">←</button><h2 id="det-title">怎麼打</h2></div>
+  <div class="chips"><button class="chip on" id="dv-top" onclick="setDview('top')">俯視圖</button><button class="chip" id="dv-photo" onclick="setDview('photo')">畫在照片上</button></div>
+  <div class="stage" id="stage-d"><canvas id="cv-d"></canvas></div>
+  <button class="pri" id="anim-btn" onclick="playAnim()">▶ 播放動畫：看球怎麼走</button>
+  <div id="det-plan"></div>
+  <div class="card">
+    <div class="sub" style="margin-bottom:6px">母球打法</div>
+    <div class="chips" id="spin-chips"></div>
+    <div class="sub" style="margin:10px 0 6px">力道</div>
+    <div class="chips" id="speed-chips"></div>
+    <div class="sub" style="margin:10px 0 6px">左右旋（加塞）</div>
+    <div class="chips" id="side-chips"></div>
+  </div>
+  <div class="card">
+    <b>瞄準特寫</b>
+    <div class="stage" id="stage-aim" style="background:#173A2E;margin-top:8px"><canvas id="cv-aim"></canvas></div>
+    <div class="sub" id="aim-note" style="font-size:14px;margin-top:6px"></div>
+  </div>
+  <div id="det-body" style="display:flex;flex-direction:column;gap:8px"></div>
+  <div class="card">
+    <div class="sub" style="margin-bottom:8px">打完告訴我結果，我會越來越懂你的準度</div>
+    <div class="row"><button class="pri" onclick="record(true)">✓ 進了</button><button onclick="record(false)">✗ 沒進</button></div>
+  </div>
+</section>
+
+<!-- 設定 -->
+<section class="view" id="v-settings">
+  <div class="top"><button class="back" onclick="back()">←</button><h2>設定</h2></div>
+  <div class="card"><div class="sub" style="margin-bottom:6px">球檯大小</div><div class="chips" id="set-tb"></div></div>
+  <div class="card"><div class="sub" style="margin-bottom:6px">我的程度（影響進球率）</div><div class="chips" id="set-skill"></div><div class="sub" id="set-skill-note" style="margin-top:8px;font-size:14px"></div></div>
+  <div class="card"><div class="sub">擊球紀錄</div><div id="set-rec" style="margin:6px 0"></div><button class="ghost small" onclick="clearRec()">清除紀錄</button></div>
+  <div class="card"><div class="sub" style="margin-bottom:6px">語言</div><div class="chips" id="set-lang"></div></div>
+  <div class="card"><b>關於進球率</b><div class="sub" style="font-size:14px">用袋口有效寬度、目標球到袋口的距離、切角和母球距離，算出「出桿方向可以偏多少還會進」，再依你的準度換成機率。母球走位用定桿 90°、自然滾動約 30° 的物理規則和摩擦模擬估計。實際結果會受球檯、球布、球況和出桿影響。</div></div>
+  <div class="card"><b>隱私</b><div class="sub" style="font-size:14px">不用註冊、沒有廣告、不連網路。照片只在手機上分析，換下一張就蓋掉，不放進相簿、不上傳。擊球紀錄只存在這支手機。</div></div>
+</section>
+
+<div id="shade" onclick="closeSheet()"></div>
+<div id="sheet"></div>
+<div id="busy"><div id="busy-t">正在找球…</div></div>
+<div id="toast"></div>
+
+<script src="lang.js"></script>
+<script src="i18n.js"></script>
+<script src="shot.js"></script>
+<script src="cv.js"></script>
+<script>
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+var R = Shot.R;
+var ST = { img: null, imgData: null, quad: null, autoQ: null, swap: undefined, pose: null, balls: [], mode: 'any', group: 'solid', res: null, shot: null, spin: 0, speed: 'mid', rview: 'top', dview: 'top', side: 0 };
+var SET = load('pool.set', { table: '9', skill: 'mid', auto: true });
+var REC = load('pool.rec', []);
+var SPEEDS = { soft: 0.9, mid: 1.5, hard: 2.6 };
+var hist = ['v-home'];
+
+function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function toast(t) { var e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { e.style.display = 'none'; }, 2600); }
+function busy(on, t) { $('busy').classList.toggle('on', !!on); if (t) $('busy-t').textContent = t; }
+function show(id, replace) {
+  document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('on', v.id === id); });
+  if (replace) hist[hist.length - 1] = id; else if (hist[hist.length - 1] !== id) hist.push(id);
+  window.scrollTo(0, 0);
+  if (id === 'v-home') renderHome();
+}
+function back() {
+  if (typeof stopAnim === 'function') stopAnim();
+  if ($('sheet').classList.contains('on')) { closeSheet(); return true; }
+  if (hist.length <= 1) return false;
+  hist.pop();
+  var id = hist[hist.length - 1];
+  document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('on', v.id === id); });
+  if (id === 'v-home') renderHome();
+  if (id === 'v-result') drawResult();
+  if (id === 'v-balls') drawBalls();
+  if (id === 'v-corners') drawCorners();
+  return true;
+}
+window.__back = back;
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+/* ── 準度 ── */
+function sigma() {
+  if (SET.auto) { var f = Shot.fitSigma(REC.slice(-150)); if (f) return f; }
+  return Shot.SKILL[SET.skill] || Shot.SKILL.mid;
+}
+function skillName(s) { return s <= 0.12 ? '高手' : s <= 0.22 ? '中等' : '新手'; }
+function renderHome() {
+  var n = REC.length, made = REC.filter(function (r) { return r.made; }).length;
+  $('home-stat').innerHTML = n ? '<b>你的紀錄</b><div class="sub">記錄了 ' + n + ' 桿，進了 ' + made + ' 桿（' + Math.round(made / n * 100) + '%）。目前用「' + skillName(sigma()) + '」的準度算進球率。</div>'
+    : '<b>第一次用？</b><div class="sub">先按「先試範例」看看。打完一桿按「進了／沒進」，進球率會越來越貼近你的程度。</div>';
+}
+
+/* ── 取得照片 ── */
+function getPhoto(kind) {
+  if (!window.AndroidBridge) { toast('這裡不能拍照'); return; }
+  busy(true, '開啟相機…');
+  if (kind === 'take') AndroidBridge.takePhoto(); else AndroidBridge.pickPhoto();
+}
+window.__photo = function (st) {
+  if (st !== 'ok') { busy(false); if (st === 'nocam') toast('這支手機打不開相機'); else if (st === 'error') toast('照片讀不到，再試一次'); return; }
+  loadImage('ph/current.jpg?t=' + Date.now());
+};
+function loadSample() { loadImage('sample.jpg'); }
+function loadImage(src) {
+  busy(true, '讀取照片…');
+  var im = new Image();
+  im.onload = function () {
+    var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    var g = c.getContext('2d'); g.drawImage(im, 0, 0);
+    ST.img = c; ST.imgData = g.getImageData(0, 0, c.width, c.height);
+    busy(true, '找球檯…');
+    setTimeout(function () {
+      var aq = null; try { aq = CV.autoQuad(ST.imgData); } catch (e) {}
+      if (aq) { ST.autoQ = aq; ST.quad = aq.quad.map(function (p) { return p.slice(); }); ST.swap = aq.longFirst === null ? undefined : !aq.longFirst; }
+      else { ST.autoQ = null; var w = c.width, h = c.height; ST.quad = [[w * .15, h * .25], [w * .85, h * .25], [w * .95, h * .85], [w * .05, h * .85]]; ST.swap = undefined; }
+      ST.balls = []; ST.pose = null; ST.sizeManual = false;
+      busy(false);
+      show('v-corners');
+      renderTbChips();
+      drawCorners();
+      $('corner-note').textContent = aq ? '已自動找到球檯，對不準再拖一下。' : '沒有自動找到球檯，請把四個點拖到球檯四個角。';
+    }, 30);
+  };
+  im.onerror = function () { busy(false); toast('照片讀不到，再試一次'); };
+  im.src = src;
+}
+
+/* ── 畫照片的共用：照片縮放到畫布 ── */
+function fitStage(cv, maxH) {
+  // 橫拍的照片在直立的手機上轉 90° 顯示，畫面比較大
+  var stage = cv.parentNode, cw = stage.clientWidth, iw = ST.img.width, ih = ST.img.height, rot = iw > ih * 1.15;
+  var dw = rot ? ih : iw, dh = rot ? iw : ih;
+  var s = Math.max(0.001, Math.min(cw / dw, (maxH || window.innerHeight * (rot ? 0.72 : 0.62)) / dh));
+  var w = Math.round(dw * s), h = Math.round(dh * s), dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(cw * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px';
+  var g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = '#000'; g.fillRect(0, 0, cw, h);
+  var ox = (cw - w) / 2;
+  if (rot) { g.save(); g.translate(ox + ih * s, 0); g.rotate(Math.PI / 2); g.drawImage(ST.img, 0, 0, iw * s, ih * s); g.restore(); }
+  else g.drawImage(ST.img, ox, 0, w, h);
+  cv._m = { s: s, ox: ox, oy: 0, dpr: dpr, w: cw, h: h, rot: rot, ih: ih };
+  return g;
+}
+function toCanvas(cv, p) { var m = cv._m; return m.rot ? [m.ox + (m.ih - p[1]) * m.s, p[0] * m.s] : [m.ox + p[0] * m.s, m.oy + p[1] * m.s]; }
+function toImage(cv, x, y) { var m = cv._m; return m.rot ? [y / m.s, m.ih - (x - m.ox) / m.s] : [(x - m.ox) / m.s, (y - m.oy) / m.s]; }
+function evPos(cv, e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+
+/* ── 步驟 1：四個角 ── */
+function renderTbChips() {
+  $('tb-chips').innerHTML = ['9', '8', '7'].map(function (k) { return '<button class="chip' + (SET.table === k ? ' on' : '') + '" onclick="setTable(\'' + k + '\')">' + k + ' 呎</button>'; }).join('');
+}
+function setTable(k) { SET.table = k; ST.sizeManual = true; save('pool.set', SET); renderTbChips(); ST.balls = []; drawCorners(); toast(Shot.TABLES[k].name + '：看黃色小圈，和照片裡的球差不多大就對了'); }
+function solvePose() {
+  ST.pose = CV.solveTable(ST.quad, ST.img.width, ST.img.height, Shot.TABLES[SET.table], { outer: true, swap: ST.swap });
+  return ST.pose;
+}
+function drawCorners() {
+  var cv = $('cv-c'), g = fitStage(cv);
+  var P = solvePose(), tb = Shot.TABLES[SET.table];
+  if (P) {
+    var inner = [[0, 0], [tb.W, 0], [tb.W, tb.L], [0, tb.L]].map(function (p) { return toCanvas(cv, CV.project(P, p[0], p[1], 0)); });
+    g.setLineDash([6, 5]); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1.5;
+    g.beginPath(); inner.forEach(function (p, i) { i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.closePath(); g.stroke();
+    g.setLineDash([]);
+    // 球的大小對照：球檯中間畫一顆球的大小
+    // 放在靠近拍照的人那一側（球看起來最大）
+    var ry = P.cam && P.cam[1] < tb.L / 2 ? tb.L * 0.12 : tb.L * 0.88, rx = P.cam && P.cam[0] < tb.W / 2 && Math.abs(P.cam[0] - tb.W / 2) > Math.abs(P.cam[1] - tb.L / 2) ? tb.W * 0.15 : tb.W / 2;
+    if (P.cam && Math.abs(P.cam[0] - tb.W / 2) > Math.abs(P.cam[1] - tb.L / 2)) { ry = tb.L / 2 - 0.25; rx = P.cam[0] < tb.W / 2 ? tb.W * 0.15 : tb.W * 0.85; }
+    var mc = toCanvas(cv, CV.project(P, rx, ry, Shot.R)), mr = Math.max(3, CV.ballRadiusPx(P, rx, ry) * cv._m.s);
+    g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.arc(mc[0], mc[1], mr, 0, 7); g.fill();
+    g.strokeStyle = '#E8B64C'; g.lineWidth = 2; g.beginPath(); g.arc(mc[0], mc[1], mr, 0, 7); g.stroke();
+    g.font = 'bold 12px sans-serif'; g.fillStyle = '#E8B64C'; g.fillText('← 一顆球這麼大', mc[0] + mr + 4, mc[1] + 4);
+    // 中袋位置（確認長短邊對不對）
+    [[0, tb.L / 2], [tb.W, tb.L / 2]].forEach(function (p) { var q = toCanvas(cv, CV.project(P, p[0], p[1], 0)); g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(q[0], q[1], 5, 0, 7); g.fill(); });
+  }
+  var q = ST.quad.map(function (p) { return toCanvas(cv, p); });
+  g.strokeStyle = '#E8B64C'; g.lineWidth = 2;
+  g.beginPath(); q.forEach(function (p, i) { i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.closePath(); g.stroke();
+  q.forEach(function (p) { g.fillStyle = 'rgba(232,182,76,.35)'; g.beginPath(); g.arc(p[0], p[1], 20, 0, 7); g.fill(); g.fillStyle = '#E8B64C'; g.beginPath(); g.arc(p[0], p[1], 7, 0, 7); g.fill(); });
+  if (P) $('corner-note').textContent = '白點是中袋：要在長邊中間，不對就按「長短邊對調」。黃色小圈是一顆球的大小，和照片裡的球差不多大，球檯尺寸就選對了。';
+}
+function swapSides() { ST.swap = !(ST.pose && ST.pose.swap); ST.balls = []; drawCorners(); toast('已對調：白點（中袋）換到另一組邊。白點要在長邊中間才對'); }
+function resetCorners() { if (ST.autoQ) { ST.quad = ST.autoQ.quad.map(function (p) { return p.slice(); }); ST.swap = ST.autoQ.longFirst === null ? undefined : !ST.autoQ.longFirst; } ST.balls = []; drawCorners(); }
+(function () {
+  var cv = $('cv-c'), drag = -1;
+  cv.addEventListener('pointerdown', function (e) {
+    if (!ST.img) return;
+    var p = evPos(cv, e), best = -1, bd = 44;
+    ST.quad.forEach(function (q, i) { var c = toCanvas(cv, q), d = Math.hypot(c[0] - p[0], c[1] - p[1]); if (d < bd) { bd = d; best = i; } });
+    if (best < 0) return;
+    drag = best; cv.setPointerCapture(e.pointerId); move(e);
+  });
+  function move(e) {
+    if (drag < 0) return;
+    var p = evPos(cv, e), m = cv._m;
+    var ip = toImage(cv, Math.max(m.ox, Math.min(m.w - m.ox, p[0])), Math.max(0, Math.min(m.h, p[1])));
+    ip = [Math.max(0, Math.min(ST.img.width, ip[0])), Math.max(0, Math.min(ST.img.height, ip[1]))];
+    ST.quad[drag] = ip; ST.balls = [];
+    drawCorners();
+    // 放大鏡
+    var L = $('loupe'), lc = $('cv-l'), lg = lc.getContext('2d'), z = 4, sz = 240 / (z * 2);
+    L.style.display = 'block';
+    L.style.left = Math.max(0, Math.min(m.w - 120, p[0] - 60)) + 'px';
+    L.style.top = (p[1] > 150 ? p[1] - 150 : p[1] + 40) + 'px';
+    lg.fillStyle = '#000'; lg.fillRect(0, 0, 240, 240);
+    lg.save(); if (m.rot) { lg.translate(240, 0); lg.rotate(Math.PI / 2); }
+    lg.drawImage(ST.img, ip[0] - sz, ip[1] - sz, sz * 2, sz * 2, 0, 0, 240, 240);
+    lg.restore();
+    lg.strokeStyle = '#E8B64C'; lg.lineWidth = 2; lg.beginPath(); lg.moveTo(120, 96); lg.lineTo(120, 144); lg.moveTo(96, 120); lg.lineTo(144, 120); lg.stroke();
+  }
+  cv.addEventListener('pointermove', move);
+  function up() { drag = -1; $('loupe').style.display = 'none'; }
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+})();
+
+/* ── 步驟 2：找球、確認球 ── */
+function toBalls() {
+  var P = solvePose();
+  if (!P) { toast('四個角好像不對，再調一下'); return; }
+  if (ST.balls.length) { show('v-balls'); drawBalls(); return; }
+  busy(true, '正在找球…');
+  setTimeout(function () {
+    var det = null; try { det = CV.detectBalls(ST.imgData, P); } catch (e) { console.error(e); }
+    // 依球的實際大小建議球檯尺寸（使用者自己選過就不動）
+    if (det && det.sizeRatio && !ST.sizeManual) {
+      // 只在差很多時才改（影子會讓球看起來大一點）：球比 9 呎預估大約 2 成以上 → 7 呎；7 呎時球反而偏小 → 9 呎
+      var bestK = SET.table, rr = det.sizeRatio * Shot.TABLES[SET.table].L / 2.54;
+      if (rr >= 1.19 && SET.table !== '7' && det.balls.length >= 2) bestK = '7';
+      else if (SET.table === '7' && det.sizeRatio <= 0.92) bestK = '9';
+      if (bestK !== SET.table) {
+        SET.table = bestK; save('pool.set', SET);
+        P = solvePose();
+        try { det = CV.detectBalls(ST.imgData, P); } catch (e) { console.error(e); }
+        ST.sizeNote = '看球的大小，這張像是 ' + Shot.TABLES[bestK].name + '，已自動改用這個尺寸（不對可以回上一步改）。';
+      } else ST.sizeNote = '';
+    } else ST.sizeNote = '';
+    ST.balls = det ? det.balls.map(function (b) { return { p: { x: b.X, y: b.Y }, cue: b.cue, num: b.num, stripe: b.stripe, unsure: b.unsure }; }) : [];
+    busy(false);
+    show('v-balls');
+    renderModeChips();
+    drawBalls();
+  }, 40);
+}
+function ballCss(b) {
+  if (b.cue) return { bg: '#F7F4EA', fg: '#222', txt: '母' };
+  if (!b.num) return { bg: '#8A8A8A', fg: '#fff', txt: '?' };
+  var c = CV.COLORS[(b.num - 1) % 8] || { css: '#151515' };
+  if (b.num === 8) return { bg: '#151515', fg: '#fff', txt: '8' };
+  return { bg: c.css, fg: b.num === 1 || b.num === 9 ? '#222' : '#fff', txt: String(b.num), stripe: b.num > 8 };
+}
+function ballChip(b) {
+  var c = ballCss(b);
+  var bg = c.stripe ? 'linear-gradient(#F7F4EA 0 22%,' + c.bg + ' 22% 78%,#F7F4EA 78%)' : c.bg;
+  return '<span class="ball" style="background:' + bg + ';color:' + c.fg + '">' + c.txt + '</span>';
+}
+function drawBalls() {
+  var cv = $('cv-b'), g = fitStage(cv), P = ST.pose;
+  ST.balls.forEach(function (b, i) {
+    var ip = CV.project(P, b.p.x, b.p.y, R), c = toCanvas(cv, ip), r = Math.max(9, CV.ballRadiusPx(P, b.p.x, b.p.y) * cv._m.s * 1.15);
+    var bc = ballCss(b);
+    g.lineWidth = 2.5; g.strokeStyle = b.cue ? '#fff' : b.unsure ? '#FF9F43' : '#E8B64C';
+    g.beginPath(); g.arc(c[0], c[1], r, 0, 7); g.stroke();
+    g.font = 'bold 13px sans-serif'; var t = bc.txt, tw = g.measureText(t).width + 8;
+    g.fillStyle = bc.bg; g.fillRect(c[0] + r - 2, c[1] - r - 14, tw, 16);
+    g.fillStyle = bc.fg; g.fillText(t, c[0] + r + 2, c[1] - r - 2);
+  });
+  var cue = ST.balls.filter(function (b) { return b.cue; }).length, uns = ST.balls.filter(function (b) { return b.unsure; }).length;
+  if (ST.balls.length > 16) { $('balls-note').innerHTML = '<b style="color:#FF9F43">找到 ' + ST.balls.length + ' 個像球的東西，比一般多很多。</b>這張照片可能不是球桌，或四個角沒對準；按 ← 回去調整，或把多的點掉。'; return; }
+  $('balls-note').innerHTML = (ST.sizeNote ? '<span style="color:#E8B64C">' + ST.sizeNote + '</span><br>' : '') + '找到 <b>' + ST.balls.length + '</b> 顆球' + (cue ? '' : '，<b style="color:#FF9F43">還不知道哪顆是母球，點它設定</b>') + (uns ? '；橘色圈的號碼不確定（' + uns + ' 顆）' : '') + '。';
+}
+(function () {
+  var cv = $('cv-b'), down = null, dragIdx = -1, moved = false;
+  function hitBall(p) {
+    var best = -1, bd = 1e9;
+    ST.balls.forEach(function (b, i) { var c = toCanvas(cv, CV.project(ST.pose, b.p.x, b.p.y, R)); var d = Math.hypot(c[0] - p[0], c[1] - p[1]); if (d < bd) { bd = d; best = i; } });
+    return bd < 26 ? best : -1;
+  }
+  cv.addEventListener('pointerdown', function (e) { var p = evPos(cv, e); down = p; moved = false; dragIdx = hitBall(p); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function (e) {
+    if (!down || dragIdx < 0) return;
+    var p = evPos(cv, e);
+    if (!moved && Math.hypot(p[0] - down[0], p[1] - down[1]) < 10) return;
+    moved = true;
+    var ip = toImage(cv, p[0], p[1]), tp = CV.unproject(ST.pose, ip[0], ip[1], R), tb = Shot.TABLES[SET.table];
+    if (!tp) return;
+    ST.balls[dragIdx].p = { x: Math.max(R, Math.min(tb.W - R, tp[0])), y: Math.max(R, Math.min(tb.L - R, tp[1])) };
+    drawBalls();
+  });
+  cv.addEventListener('pointerup', function (e) {
+    if (!down) return;
+    var p = evPos(cv, e);
+    if (!moved) {
+      if (dragIdx >= 0) ballSheet(dragIdx);
+      else {
+        var ip = toImage(cv, p[0], p[1]), tp = CV.unproject(ST.pose, ip[0], ip[1], R), tb = Shot.TABLES[SET.table];
+        if (tp && tp[0] > -0.02 && tp[0] < tb.W + 0.02 && tp[1] > -0.02 && tp[1] < tb.L + 0.02) addSheet({ x: Math.max(R, Math.min(tb.W - R, tp[0])), y: Math.max(R, Math.min(tb.L - R, tp[1])) });
+      }
+    }
+    down = null; dragIdx = -1;
+  });
+})();
+function openSheet(html) { $('sheet').innerHTML = html; $('sheet').classList.add('on'); $('shade').classList.add('on'); }
+function closeSheet() { $('sheet').classList.remove('on'); $('shade').classList.remove('on'); }
+function numGrid(onpick) {
+  var h = '<div class="nums">';
+  for (var n = 1; n <= 15; n++) { var b = { num: n }; h += '<button onclick="' + onpick + '(' + n + ')">' + ballChip(b) + '</button>'; }
+  return h + '</div>';
+}
+function ballSheet(i) {
+  ST.edit = i; var b = ST.balls[i];
+  openSheet('<div class="row" style="margin-bottom:10px">' + ballChip(b) + '<b style="flex:1">這顆球是…</b></div>' +
+    '<div class="row" style="margin-bottom:10px"><button class="pri" onclick="setCue()">⚪ 母球</button><button onclick="delBall()">✕ 不是球，刪掉</button></div>' +
+    '<div class="sub" style="margin-bottom:6px">或選號碼</div>' + numGrid('setNum'));
+}
+function setCue() { ST.balls.forEach(function (b, i) { if (b.cue && i !== ST.edit) { b.cue = false; b.unsure = true; } }); var b = ST.balls[ST.edit]; b.cue = true; b.num = 0; b.unsure = false; closeSheet(); drawBalls(); }
+function setNum(n) { var b = ST.balls[ST.edit]; b.cue = false; b.num = n; b.unsure = false; closeSheet(); drawBalls(); }
+function delBall() { ST.balls.splice(ST.edit, 1); closeSheet(); drawBalls(); }
+function addSheet(p) {
+  ST.addAt = p;
+  openSheet('<b>這裡加一顆球</b><div class="row" style="margin:10px 0"><button class="pri" onclick="addBall(0)">⚪ 母球</button><button onclick="closeSheet()">取消</button></div>' + numGrid('addBall'));
+}
+function addBall(n) {
+  if (!n) ST.balls.forEach(function (b) { if (b.cue) { b.cue = false; b.unsure = true; } });
+  ST.balls.push({ p: ST.addAt, cue: !n, num: n, stripe: n > 8, unsure: false });
+  closeSheet(); drawBalls();
+}
+function renderModeChips() {
+  var m = [['any', '任一顆都能打'], ['nine', '9 號球（打最小號）'], ['eight', '8 號球']];
+  var h = m.map(function (x) { return '<button class="chip' + (ST.mode === x[0] ? ' on' : '') + '" onclick="setMode(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('');
+  if (ST.mode === 'eight') h += '<div style="width:100%;height:4px"></div>' + [['solid', '我打全色（1–7）'], ['stripe', '我打花色（9–15）']].map(function (x) { return '<button class="chip' + (ST.group === x[0] ? ' on' : '') + '" onclick="setGroup(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('');
+  $('mode-chips').innerHTML = h;
+}
+function setMode(m) { ST.mode = m; renderModeChips(); }
+function setGroup(g) { ST.group = g; renderModeChips(); }
+function legalFn(list) {
+  var obs = (list || ST.balls).filter(function (b) { return !b.cue; });
+  if (ST.mode === 'nine') {
+    var nums = obs.filter(function (b) { return b.num > 0; }).map(function (b) { return b.num; });
+    if (!nums.length) return null;
+    var low = Math.min.apply(null, nums);
+    return function (b) { return b.num === low; };
+  }
+  if (ST.mode === 'eight') {
+    var mine = function (b) { return ST.group === 'solid' ? b.num >= 1 && b.num <= 7 : b.num >= 9 && b.num <= 15; };
+    var left = obs.filter(mine).length;
+    return function (b) { return left ? mine(b) : b.num === 8; };
+  }
+  return null;
+}
+
+/* ── 步驟 3：算 ── */
+function toResult() {
+  var cue = ST.balls.filter(function (b) { return b.cue; });
+  if (!cue.length) { toast('先點一顆球設成母球'); return; }
+  if (ST.balls.length < 2) { toast('至少要有一顆目標球'); return; }
+  if (ST.mode === 'nine' && ST.balls.some(function (b) { return !b.cue && !b.num; })) toast('有些球號碼不確定，9 號球玩法可能算錯');
+  var lf = legalFn();
+  if (ST.mode !== 'any' && !lf) { toast('號碼不確定，先用「任一顆」算'); }
+  ST.res = Shot.rankShots(ST.balls, SET.table, { sigmaDeg: sigma(), legal: lf || undefined });
+  show('v-result');
+  renderResultList();
+  drawResult();
+}
+function pctCls(p) { return p >= 0.6 ? 'p-hi' : p >= 0.3 ? 'p-mid' : 'p-lo'; }
+function pctCol(p) { return p >= 0.6 ? '#5CC98A' : p >= 0.3 ? '#E8B64C' : '#E46A5A'; }
+function nextLine(s) {
+  var pl = planOf(s);
+  if (pl.last) return '';
+  var b = pl.best;
+  if (!b || b.p <= 0.005) return '<br><span style="color:#E46A5A">打完沒有好打的下一顆</span>';
+  return '<br>打完下一顆：' + ballName(b.next.ob) + ' 約 <b style="color:' + pctCol(b.p) + '">' + Math.round(b.p * 100) + '%</b>（' + SPIN_NAME[b.spin] + '・' + SPEED_NAME[b.speedKey] + '）';
+}
+function renderResultList() {
+  var L = ST.res.list.filter(function (s) { return s.prob > 0.005; }).slice(0, 8);
+  if (!L.length) {
+    $('res-list').innerHTML = '<div class="card"><b>找不到可以直接打進的球</b><div class="sub">可能都被擋住或角度太大。可以考慮防守、吃庫解球，或回上一步檢查球的位置。</div></div>';
+  } else {
+    $('res-list').innerHTML = L.map(function (s, i) {
+      return '<button class="shot" onclick="openShot(' + ST.res.list.indexOf(s) + ')"><span class="rk">' + (i + 1) + '</span>' + ballChip(s.ob) +
+        '<span class="mid"><span class="t">→ ' + s.pk.name + '</span><br><span class="d">切角 ' + Math.round(s.cutDeg) + '°・母球到目標 ' + Math.round(s.distCB * 100) + ' 公分' + (s.notes.length ? '・' + s.notes[0] : '') + nextLine(s) + '</span></span>' +
+        '<span class="pct ' + pctCls(s.prob) + '">' + Math.round(s.prob * 100) + '%</span></button>';
+    }).join('');
+  }
+  var sg = sigma();
+  $('res-skill').textContent = '用「' + skillName(sg) + '」的準度計算（出桿方向誤差約 ±' + sg.toFixed(2) + '°）。可在設定裡改。';
+}
+
+/* 俯視圖：照相的人在下方 */
+function topXform(cv, tb, maxH) {
+  var stage = cv.parentNode, cw = stage.clientWidth, pad = 18, rail = 14;
+  var s = Math.max(0.001, Math.min((cw - 2 * pad - 2 * rail) / tb.W, ((maxH || window.innerHeight * 0.6) - 2 * pad - 2 * rail) / tb.L));
+  var w = tb.W * s, h = tb.L * s, H = h + 2 * pad + 2 * rail, dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(cw * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px';
+  var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  var ox = (cw - w) / 2, oy = pad + rail;
+  var flip = ST.pose && ST.pose.cam && ST.pose.cam[1] < tb.L / 2;   // 讓拍照的人在下方
+  var T = function (p) { var x = flip ? tb.W - p.x : p.x, y = flip ? tb.L - p.y : p.y; return [ox + x * s, oy + y * s]; };
+  // 球檯
+  g.fillStyle = '#5A3A22'; g.fillRect(ox - rail - 6, oy - rail - 6, w + 2 * rail + 12, h + 2 * rail + 12);
+  g.fillStyle = '#145C40'; g.fillRect(ox - rail, oy - rail, w + 2 * rail, h + 2 * rail);
+  g.fillStyle = '#1B7A54'; g.fillRect(ox, oy, w, h);
+  Shot.pockets(tb).forEach(function (pk) { var c = T(pk.p); g.fillStyle = '#050505'; g.beginPath(); g.arc(c[0], c[1], (pk.corner ? 0.058 : 0.062) * s, 0, 7); g.fill(); });
+  // 菱形點
+  g.fillStyle = 'rgba(255,255,255,.6)';
+  for (var i = 1; i < 4; i++) { [[i * tb.W / 4, -0.04], [i * tb.W / 4, tb.L + 0.04]].forEach(function (p) { var c = T({ x: p[0], y: p[1] }); g.beginPath(); g.arc(c[0], c[1], 2, 0, 7); g.fill(); }); }
+  for (i = 1; i < 8; i++) { if (i === 4) continue; [[-0.04, i * tb.L / 8], [tb.W + 0.04, i * tb.L / 8]].forEach(function (p) { var c = T({ x: p[0], y: p[1] }); g.beginPath(); g.arc(c[0], c[1], 2, 0, 7); g.fill(); }); }
+  return { g: g, T: T, s: s };
+}
+function drawBallTop(X, b, alpha) {
+  var c = X.T(b.p), r = R * X.s, bc = ballCss(b), g = X.g;
+  g.globalAlpha = alpha == null ? 1 : alpha;
+  g.fillStyle = bc.stripe ? '#F7F4EA' : bc.bg; g.beginPath(); g.arc(c[0], c[1], r, 0, 7); g.fill();
+  if (bc.stripe) { g.save(); g.beginPath(); g.arc(c[0], c[1], r, 0, 7); g.clip(); g.fillStyle = bc.bg; g.fillRect(c[0] - r, c[1] - r * 0.55, 2 * r, r * 1.1); g.restore(); }
+  g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 1; g.beginPath(); g.arc(c[0], c[1], r, 0, 7); g.stroke();
+  if (r > 6 && !b.cue) { g.fillStyle = bc.fg; g.font = 'bold ' + Math.round(r * 1.1) + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(bc.txt, c[0], c[1] + 0.5); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; }
+  g.globalAlpha = 1;
+}
+function arrow(g, a, b, col, w, dash) {
+  g.strokeStyle = col; g.lineWidth = w; g.setLineDash(dash || []);
+  g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.setLineDash([]);
+  var ang = Math.atan2(b[1] - a[1], b[0] - a[0]), hl = 7 + w;
+  g.fillStyle = col; g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(b[0] - hl * Math.cos(ang - 0.45), b[1] - hl * Math.sin(ang - 0.45)); g.lineTo(b[0] - hl * Math.cos(ang + 0.45), b[1] - hl * Math.sin(ang + 0.45)); g.closePath(); g.fill();
+}
+function setRview(v) { ST.rview = v; $('rv-top').classList.toggle('on', v === 'top'); $('rv-photo').classList.toggle('on', v === 'photo'); drawResult(); }
+function drawResult() {
+  if (!ST.res) return;
+  var top = ST.res.list.filter(function (s) { return s.prob > 0.005; }).slice(0, 3).reverse();
+  if (ST.rview === 'photo') {
+    var cv = $('cv-r'), g = fitStage(cv), P = ST.pose;
+    var C = function (p, z) { return toCanvas(cv, CV.project(P, p.x, p.y, z == null ? R : z)); };
+    top.forEach(function (s, i) {
+      var col = pctCol(s.prob), w = i === top.length - 1 ? 4 : 2.5;
+      arrow(g, C(s.ob.p), C(s.pk.p, 0), col, w);
+      arrow(g, C(cueBall().p), C(s.ghost), 'rgba(255,255,255,.9)', w - 1, [6, 5]);
+    });
+    return;
+  }
+  var X = topXform($('cv-r'), ST.res.table);
+  top.forEach(function (s, i) {
+    var col = pctCol(s.prob), w = i === top.length - 1 ? 4 : 2.5;
+    arrow(X.g, X.T(s.ob.p), X.T(s.pk.p), col, w);
+    arrow(X.g, X.T(cueBall().p), X.T(s.ghost), 'rgba(255,255,255,.85)', w - 1, [6, 5]);
+  });
+  ST.balls.forEach(function (b) { drawBallTop(X, b); });
+}
+function cueBall() { return ST.balls.filter(function (b) { return b.cue; })[0]; }
+
+/* ── 走位：打完這顆，下一顆好不好打 ── */
+var SPIN_NAME = { '1': '推桿', '0': '定桿', '-1': '拉桿' }, SPEED_NAME = { soft: '輕', mid: '中', hard: '重' };
+function planOpts() { return { speeds: SPEEDS, sigmaDeg: sigma(), legalAfter: function (rest) { return legalFn(rest); } }; }
+function planOf(s) { if (!s._plan) s._plan = Shot.plan(s, cueBall(), ST.balls, SET.table, planOpts()); return s._plan; }
+function ballName(b) { return b.num ? b.num + ' 號' : '另一顆球'; }
+function usePlan() { var b = planOf(ST.shot).best; if (!b) return; stopAnim(); ST.spin = b.spin; ST.speed = b.speedKey; ST.side = 0; renderDetail(); window.scrollTo(0, 0); toast('已換成' + SPIN_NAME[b.spin] + '＋' + SPEED_NAME[b.speedKey] + '力'); }
+function planCard(s, path) {
+  var pl = planOf(s);
+  if (pl.last) return '<div class="card"><b>打完這顆</b><div class="sub" style="margin-top:4px">這是檯面上最後一顆可以打的球，專心打進就好。</div></div>';
+  var h = '<div class="card"><b>打完這顆，下一顆好不好打？</b>', cur = null;
+  if (path.scratch) h += '<div class="sub" style="margin-top:4px">這樣打母球可能洗袋，先換個打法。</div>';
+  else if (path.hit) h += '<div class="sub" style="margin-top:4px">母球會碰到' + ballName(path.hit) + '，之後停在哪裡不好估。</div>';
+  else {
+    cur = Shot.nextFrom(path.stop, s, cueBall(), ST.balls, SET.table, planOpts());
+    ST.next = cur.next;
+    if (cur.next) h += '<div class="row" style="align-items:baseline;margin-top:6px"><span style="flex:1">母球停在黃點後，下一顆最好打：<b>' + ballName(cur.next.ob) + ' → ' + cur.next.pk.name + '</b></span><span class="pct ' + pctCls(cur.p) + '">' + Math.round(cur.p * 100) + '%</span></div>';
+    else h += '<div class="sub" style="margin-top:4px">母球停在黃點後，<b style="color:var(--tx)">沒有好打的球</b>（被擋住或角度太大）。</div>';
+  }
+  var b = pl.best, curP = cur ? cur.p : -1, same = b && ST.spin === b.spin && ST.speed === b.speedKey && !ST.side;
+  if (b && b.p > 0.005 && !same && b.p > curP + 0.05)
+    h += '<button class="pri" style="margin-top:10px" onclick="usePlan()">💡 走位建議：' + SPIN_NAME[b.spin] + '＋' + SPEED_NAME[b.speedKey] + '力，下一顆約 ' + Math.round(b.p * 100) + '%</button>';
+  else if (b && b.p > 0.005 && cur && cur.next) h += '<div class="sub" style="margin-top:6px">✓ 這個打法的走位已經是最好的了。</div>';
+  else if (!b || b.p <= 0.005) h += '<div class="sub" style="margin-top:6px">試過推桿、定桿、拉桿和三種力道，打完都沒有好打的下一顆。可以考慮打別顆，或打完做防守。</div>';
+  return h + '<div class="sub" style="font-size:13px;margin-top:8px">母球停的位置是估計，實際會差一些。藍色虛線是下一顆的路線。</div></div>';
+}
+function drawNext(g, T, stop) {
+  var n = ST.next; if (!n || !stop) return;
+  var col = 'rgba(120,190,255,.95)';
+  arrow(g, T(stop), T(n.ghost), col, 2, [4, 5]);
+  arrow(g, T(n.ob.p), T(n.pk.p, 0), col, 2, [4, 5]);
+}
+
+/* ── 一桿的細節 ── */
+function openShot(i) {
+  ST.shot = ST.res.list[i]; ST.spin = 0; ST.side = 0;
+  ST.speed = ST.sugSpeed = suggestSpeed(ST.shot);
+  show('v-detail');
+  renderDetail();
+}
+/* 建議力道：目標球夠力走到袋口（留 3 成餘裕）、母球不洗袋的最輕力道 */
+function suggestSpeed(s) {
+  var ks = ['soft', 'mid', 'hard'], cb = cueBall(), firstOk = null;
+  for (var i = 0; i < ks.length; i++) {
+    var v = SPEEDS[ks[i]];
+    if (!Shot.obReaches(s, v / Math.sqrt(1.3))) continue;
+    if (!firstOk) firstOk = ks[i];
+    if (!Shot.cuePath(s, cb, ST.balls, SET.table, 0, v, 0).scratch) return ks[i];
+  }
+  return firstOk || 'hard';
+}
+function setDview(v) { if (v === 'photo') stopAnim(); ST.dview = v; $('dv-top').classList.toggle('on', v === 'top'); $('dv-photo').classList.toggle('on', v === 'photo'); drawDetail(); }
+function renderDetail() {
+  var s = ST.shot;
+  $('det-title').innerHTML = '打 ' + (s.ob.num ? s.ob.num + ' 號' : '這顆') + ' → ' + s.pk.name;
+  $('spin-chips').innerHTML = [[1, '推桿（高桿）'], [0, '定桿（中桿）'], [-1, '拉桿（低桿）']].map(function (x) { return '<button class="chip' + (ST.spin === x[0] ? ' on' : '') + '" onclick="setSpin(' + x[0] + ')">' + x[1] + '</button>'; }).join('');
+  $('speed-chips').innerHTML = [['soft', '輕'], ['mid', '中'], ['hard', '重']].map(function (x) { return '<button class="chip' + (ST.speed === x[0] ? ' on' : '') + '" onclick="setSpeed(\'' + x[0] + '\')">' + x[1] + (ST.sugSpeed === x[0] ? '（建議）' : '') + '</button>'; }).join('');
+  $('side-chips').innerHTML = [[-1, '左塞'], [0, '不加'], [1, '右塞']].map(function (x) { return '<button class="chip' + (ST.side === x[0] ? ' on' : '') + '" onclick="setSide(' + x[0] + ')">' + x[1] + '</button>'; }).join('');
+  var path = Shot.cuePath(s, cueBall(), ST.balls, SET.table, ST.spin, SPEEDS[ST.speed], ST.side);
+  ST.path = path; ST.next = null;
+  var thick = Math.max(0, 1 - Math.sin(s.cutDeg * Math.PI / 180));
+  var frac = thick > 0.9 ? '幾乎正撞（全球）' : thick > 0.65 ? '約 3/4 顆球厚' : thick > 0.4 ? '約半顆球厚' : thick > 0.18 ? '約 1/4 顆球厚' : '很薄（擦邊）';
+  var h = '<div class="card"><div class="row" style="align-items:baseline"><b style="flex:1">進球率</b><span class="pct ' + pctCls(s.prob) + '">' + Math.round(s.prob * 100) + '%</span></div>' +
+    '<div class="kv"><b>瞄準</b><span>母球中心對準<b style="color:var(--tx)">虛線圈（假想球）</b>，' + frac + '</span>' +
+    '<b>切角</b><span>' + Math.round(s.cutDeg) + '°</span>' +
+    '<b>距離</b><span>母球→目標 ' + Math.round(s.distCB * 100) + ' 公分；目標→袋口 ' + Math.round(s.distOB * 100) + ' 公分</span>' +
+    '<b>容錯</b><span>出桿方向可以偏 ±' + s.tolCBdeg.toFixed(2) + '°（目標球可偏 ±' + s.tolOBdeg.toFixed(1) + '°）</span></div></div>';
+  var warns = [];
+  if (path.scratch) warns.push('⚠️ 這樣打母球可能會<b>洗袋</b>（掉進' + path.scratch.name + '）。換個打法或力道。');
+  if (path.hit) warns.push('母球之後會碰到 ' + (path.hit.num ? path.hit.num + ' 號球' : '另一顆球') + '。');
+  if (!Shot.obReaches(s, SPEEDS[ST.speed])) warns.push('這個力道目標球可能走不到袋口，加點力。');
+  s.notes.forEach(function (n) { if (n.indexOf('切角') < 0) warns.push(n + '。'); });
+  warns.forEach(function (w) { h += '<div class="warn">' + w + '</div>'; });
+  if (s.cutDeg > 20 && s.thickerCm >= 0.3) h += '<div class="tip">💡 切角大時目標球會被母球「帶」一點，往切的反方向偏。可以<b>瞄厚一點點</b>（在袋口大約差 ' + s.thickerCm + ' 公分）。</div>';
+  var dirTxt = { 1: '推桿：母球撞到後先沿切線走，再往前彎（大約偏 ' + Math.round(Shot.finalDirDeg(s.cutDeg, 1)) + '°）。', 0: '定桿：母球撞到後沿著切線（和目標球路線成 90°）走。', '-1': '拉桿：母球撞到後先沿切線走，再往回彎。' };
+  h += '<div class="tip">🎯 ' + dirTxt[ST.spin] + (path.rails ? ' 會吃 ' + path.rails + ' 次庫。' : '') + ' 黃色點是母球大約停的位置。</div>';
+  if (ST.side) {
+    var sg = sigma() * (1 + 0.15 * Math.max(0, s.distCB - 0.5)), sideP = Shot.erf(s.tolCBdeg / (sg * 1.35 * 1.4142)) * (s.prob / Math.max(0.01, Shot.erf(s.tolCBdeg / (sg * 1.4142))));
+    h += '<div class="tip">↔️ ' + (ST.side > 0 ? '右塞：打母球中心右邊' : '左塞：打母球中心左邊') + '（約半顆球的一半，別太邊）。母球吃庫後會' + (ST.side > 0 ? '往右' : '往左') + '彈得比較開（站在母球後面看）' + (path.rails ? '，圖上的路線已經算進去' : '') + '。' +
+      '<br>代價：加塞母球出去會往' + (ST.side > 0 ? '左' : '右') + '偏一點，距離越遠偏越多，進球率大約降到 <b>' + Math.round(sideP * 100) + '%</b>。沒把握先不要加。</div>';
+  } else h += '<div class="tip">↔️ 想讓母球吃庫後換個角度，可以試試下面的「左塞／右塞」，看母球路線怎麼變。</div>';
+  $('det-plan').innerHTML = planCard(s, path);
+  $('det-body').innerHTML = h;
+  drawDetail();
+  drawAim();
+}
+/* 瞄準特寫：左邊是母球（桿頭打哪），右邊是從母球後面看目標球（撞哪一點） */
+function drawAim() {
+  var s = ST.shot, cv = $('cv-aim'), stage = cv.parentNode, cw = stage.clientWidth, H = 200, dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(cw * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px';
+  var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = '#0E2E23'; g.fillRect(0, 0, cw, H);
+  var half = cw / 2;
+  g.strokeStyle = 'rgba(255,255,255,.25)'; g.beginPath(); g.moveTo(half, 10); g.lineTo(half, H - 10); g.stroke();
+  g.fillStyle = '#F3EFE2'; g.font = 'bold 14px sans-serif'; g.textAlign = 'center';
+  g.fillText('① 母球：桿頭打這裡', half / 2, 22); g.fillText('② 從母球後面看', half * 1.5, 22);
+  // 左：母球正面
+  var cx = half / 2, cy = 110, r = Math.min(58, half * 0.36);
+  var grd = g.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r); grd.addColorStop(0, '#FFFFFF'); grd.addColorStop(1, '#D9D5C8');
+  g.fillStyle = grd; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 1; g.beginPath(); g.moveTo(cx - r, cy); g.lineTo(cx + r, cy); g.moveTo(cx, cy - r); g.lineTo(cx, cy + r); g.stroke();
+  var ty = cy - ST.spin * r * 0.5, tx = cx + (ST.side || 0) * r * 0.45;
+  g.fillStyle = '#D3302A'; g.beginPath(); g.arc(tx, ty, Math.max(7, r * 0.17), 0, 7); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
+  g.fillStyle = '#F3EFE2'; g.font = '13px sans-serif';
+  var vt = ST.spin > 0 ? '上' : ST.spin < 0 ? '下' : '', ht = ST.side > 0 ? '右' : ST.side < 0 ? '左' : '';
+  g.fillText((vt || ht ? '中心' + ht + vt + '方' : '正中心') + '（' + (ST.spin > 0 ? '推桿' : ST.spin < 0 ? '拉桿' : '定桿') + (ht ? '＋' + ht + '塞' : '') + '）', cx, H - 12);
+  // 右：從母球後面看，目標球在中間，假想球（母球要到的位置）在旁邊
+  var e = s.aimDir, rt = { x: -e.y, y: e.x }, lat = -2 * Shot.R * (s.obDir.x * rt.x + s.obDir.y * rt.y);
+  // 目標球和假想球一起放進右半邊
+  var latR = Math.abs(lat) / Shot.R, R2 = Math.min(40, (half * 0.86) / (2 + latR)), kx = R2 / Shot.R, oy = 108;
+  var ox = half * 1.5 - lat * kx / 2, gx = ox + lat * kx;
+  var oc = ballCss(s.ob);
+  g.fillStyle = oc.stripe ? '#F7F4EA' : oc.bg; g.beginPath(); g.arc(ox, oy, R2, 0, 7); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.5; g.beginPath(); g.arc(ox, oy, R2, 0, 7); g.stroke();
+  if (oc.stripe) { g.save(); g.beginPath(); g.arc(ox, oy, R2, 0, 7); g.clip(); g.fillStyle = oc.bg; g.fillRect(ox - R2, oy - R2 * 0.55, 2 * R2, R2 * 1.1); g.restore(); }
+  g.setLineDash([5, 4]); g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(gx, oy, R2, 0, 7); g.stroke(); g.setLineDash([]);
+  // 瞄準線（母球中心要對準假想球中心）
+  g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(gx, oy - R2 - 14); g.lineTo(gx, oy + R2 + 14); g.stroke();
+  // 撞擊點
+  var px = (ox + gx) / 2;
+  g.fillStyle = '#E8B64C'; g.beginPath(); g.arc(px, oy, 6, 0, 7); g.fill(); g.strokeStyle = '#000'; g.lineWidth = 1; g.stroke();
+  // 目標球往哪邊走
+  if (s.cutDeg >= 3) {
+    var dir = lat > 0 ? -1 : 1;
+    var ax0 = Math.max(half + 14, Math.min(cw - 14, ox)), ax1 = Math.max(half + 14, Math.min(cw - 14, ax0 + dir * Math.max(30, R2 * 1.4)));
+    if (Math.abs(ax1 - ax0) < 24) { ax0 = dir > 0 ? half + 14 : cw - 14; ax1 = ax0 + dir * 40; }
+    arrow(g, [ax0, oy + R2 + 20], [ax1, oy + R2 + 20], '#E8B64C', 2.5);
+  }
+  g.fillStyle = '#F3EFE2'; g.font = '13px sans-serif';
+  g.fillText(s.cutDeg < 3 ? '正撞：瞄目標球正中間' : '瞄白虛線圈・撞黃點', half * 1.5, H - 12);
+  g.textAlign = 'left';
+  var thick = Math.max(0, 1 - Math.sin(s.cutDeg * Math.PI / 180));
+  $('aim-note').innerHTML = '左邊：桿頭打母球的位置。右邊：站在母球後面看出去，母球中心要對準<b>白虛線圈的中心</b>（母球撞到時的位置），撞到目標球的<b>黃點</b>；兩顆球重疊約 <b>' + Math.round(thick * 100) + '%</b>（' + (thick > 0.9 ? '幾乎正撞' : thick > 0.4 ? '比較厚' : '很薄') + '），目標球會往箭頭方向、朝袋口走。';
+}
+/* 動畫：母球走到假想球 → 目標球進袋、母球照選的打法走 */
+function playAnim() {
+  if (ST.anim) cancelAnimationFrame(ST.anim);
+  if (ST.dview !== 'top') setDview('top');
+  var s = ST.shot, path = ST.path, cb = cueBall(), tb = Shot.TABLES[SET.table];
+  var d1 = Math.hypot(s.ghost.x - cb.p.x, s.ghost.y - cb.p.y), T1 = 300 + d1 * 700;
+  var dOb = Math.hypot(s.pk.p.x - s.ob.p.x, s.pk.p.y - s.ob.p.y), T2 = 400 + dOb * 700;
+  // 母球撞後的路線長度
+  var seg = [0], L = 0; for (var i = 1; i < path.pts.length; i++) { L += Math.hypot(path.pts[i].x - path.pts[i - 1].x, path.pts[i].y - path.pts[i - 1].y); seg.push(L); }
+  var T3 = 400 + L * 600, t0 = null;
+  function ease(t) { return 1 - Math.pow(1 - t, 2); }
+  function along(t) { var target = ease(t) * L; for (var i = 1; i < seg.length; i++) if (seg[i] >= target) { var f = (target - seg[i - 1]) / ((seg[i] - seg[i - 1]) || 1); return { x: path.pts[i - 1].x + (path.pts[i].x - path.pts[i - 1].x) * f, y: path.pts[i - 1].y + (path.pts[i].y - path.pts[i - 1].y) * f }; } return path.pts[path.pts.length - 1]; }
+  function frame(ts) {
+    if (t0 === null) t0 = ts;
+    var t = ts - t0, X = topXform($('cv-d'), tb);
+    ST.balls.forEach(function (b) { if (b !== cb && b !== s.ob) drawBallTop(X, b, 0.45); });
+    var gc = X.T(s.ghost); X.g.strokeStyle = 'rgba(255,255,255,.6)'; X.g.setLineDash([3, 3]); X.g.lineWidth = 1.5; X.g.beginPath(); X.g.arc(gc[0], gc[1], Shot.R * X.s, 0, 7); X.g.stroke(); X.g.setLineDash([]);
+    var cbp, obp = s.ob.p, sunk = false;
+    if (t < T1) { var f = t / T1; cbp = { x: cb.p.x + (s.ghost.x - cb.p.x) * f, y: cb.p.y + (s.ghost.y - cb.p.y) * f }; }
+    else {
+      var t2 = t - T1;
+      var fo = Math.min(1, t2 / T2), fe = ease(fo);
+      obp = { x: s.ob.p.x + (s.pk.p.x - s.ob.p.x) * fe, y: s.ob.p.y + (s.pk.p.y - s.ob.p.y) * fe }; sunk = fo >= 1;
+      cbp = along(Math.min(1, t2 / T3));
+      // 母球走過的線
+      X.g.strokeStyle = 'rgba(232,182,76,.7)'; X.g.lineWidth = 2; X.g.beginPath(); X.g.moveTo(X.T(s.ghost)[0], X.T(s.ghost)[1]);
+      var lim = ease(Math.min(1, t2 / T3)) * L; for (var i = 1; i < path.pts.length && seg[i] <= lim; i++) { var c = X.T(path.pts[i]); X.g.lineTo(c[0], c[1]); }
+      var cc = X.T(cbp); X.g.lineTo(cc[0], cc[1]); X.g.stroke();
+    }
+    if (!sunk) drawBallTop(X, { p: obp, num: s.ob.num, cue: false });
+    drawBallTop(X, { p: cbp, cue: true });
+    if (t < T1 + Math.max(T2, T3) + 300) ST.anim = requestAnimationFrame(frame);
+    else { ST.anim = null; $('anim-btn').textContent = '↻ 再看一次動畫'; }
+  }
+  $('anim-btn').textContent = '播放中…';
+  ST.anim = requestAnimationFrame(frame);
+}
+function stopAnim() { if (ST.anim) { cancelAnimationFrame(ST.anim); ST.anim = null; } var b = $('anim-btn'); if (b) b.textContent = '▶ 播放動畫：看球怎麼走'; }
+function setSpin(v) { stopAnim(); ST.spin = v; renderDetail(); }
+function setSpeed(v) { stopAnim(); ST.speed = v; renderDetail(); }
+function setSide(v) { stopAnim(); ST.side = v; renderDetail(); }
+function drawDetail() {
+  var s = ST.shot, path = ST.path, cb = cueBall();
+  if (ST.dview === 'photo') {
+    var cv = $('cv-d'), g = fitStage(cv), P = ST.pose;
+    var C = function (p, z) { return toCanvas(cv, CV.project(P, p.x, p.y, z == null ? R : z)); };
+    arrow(g, C(s.ob.p), C(s.pk.p, 0), pctCol(s.prob), 4);
+    arrow(g, C(cb.p), C(s.ghost), '#fff', 2.5, [6, 5]);
+    var gc = C(s.ghost), gr = Math.max(3, Math.abs(CV.ballRadiusPx(P, s.ghost.x, s.ghost.y) * cv._m.s));
+    g.strokeStyle = '#fff'; g.setLineDash([3, 3]); g.lineWidth = 2; g.beginPath(); g.arc(gc[0], gc[1], gr, 0, 7); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = '#E8B64C'; g.lineWidth = 2.5; g.beginPath(); path.pts.forEach(function (p, i) { var c = C(p); i ? g.lineTo(c[0], c[1]) : g.moveTo(c[0], c[1]); }); g.stroke();
+    if (!path.scratch && !path.hit) drawNext(g, C, path.stop);
+    var st = C(path.stop); g.fillStyle = '#E8B64C'; g.beginPath(); g.arc(st[0], st[1], 6, 0, 7); g.fill();
+    return;
+  }
+  var X = topXform($('cv-d'), Shot.TABLES[SET.table]);
+  ST.balls.forEach(function (b) { if (b !== cb && b !== s.ob) drawBallTop(X, b, 0.45); });
+  arrow(X.g, X.T(s.ob.p), X.T(s.pk.p), pctCol(s.prob), 4);
+  arrow(X.g, X.T(cb.p), X.T(s.ghost), '#fff', 2.5, [6, 5]);
+  var gc = X.T(s.ghost); X.g.strokeStyle = '#fff'; X.g.setLineDash([3, 3]); X.g.lineWidth = 1.5; X.g.beginPath(); X.g.arc(gc[0], gc[1], R * X.s, 0, 7); X.g.stroke(); X.g.setLineDash([]);
+  X.g.strokeStyle = '#E8B64C'; X.g.lineWidth = 2.5; X.g.beginPath(); path.pts.forEach(function (p, i) { var c = X.T(p); i ? X.g.lineTo(c[0], c[1]) : X.g.moveTo(c[0], c[1]); }); X.g.stroke();
+  if (!path.scratch && !path.hit) drawNext(X.g, X.T, path.stop);
+  var st = X.T(path.stop); X.g.fillStyle = path.scratch ? '#E46A5A' : '#E8B64C'; X.g.beginPath(); X.g.arc(st[0], st[1], Math.max(4, R * X.s * 0.8), 0, 7); X.g.fill();
+  drawBallTop(X, s.ob); drawBallTop(X, cb);
+}
+function record(made) {
+  var s = ST.shot;
+  REC.push({ t: Date.now(), made: made, tol: Math.round(s.tolCBdeg * 1000) / 1000, d: Math.round(s.distCB * 100) / 100, k: s.notes.indexOf('母球貼庫，架桿較難') >= 0 ? 0.8 : 1, cut: Math.round(s.cutDeg), p: Math.round(s.prob * 100) / 100 });
+  if (REC.length > 500) REC = REC.slice(-500);
+  save('pool.rec', REC);
+  var f = Shot.fitSigma(REC.slice(-150));
+  toast(made ? '記下了：進了 👍' + (f ? '' : '（再記 ' + (5 - REC.length) + ' 桿開始校正）') : '記下了：沒進' + (f ? '' : '（再記 ' + (5 - REC.length) + ' 桿開始校正）'));
+  show('v-home', false); hist = ['v-home'];
+}
+
+/* ── 設定 ── */
+L10.picker($('set-lang'), 'chip');
+function openSettings() { show('v-settings'); renderSettings(); }
+function renderSettings() {
+  $('set-tb').innerHTML = ['9', '8', '7'].map(function (k) { return '<button class="chip' + (SET.table === k ? ' on' : '') + '" onclick="SET.table=\'' + k + '\';save(\'pool.set\',SET);renderSettings()">' + Shot.TABLES[k].name + '</button>'; }).join('');
+  var opts = [['beginner', '新手'], ['mid', '中等'], ['pro', '高手']];
+  $('set-skill').innerHTML = opts.map(function (x) { return '<button class="chip' + (!SET.auto && SET.skill === x[0] ? ' on' : '') + '" onclick="SET.auto=false;SET.skill=\'' + x[0] + '\';save(\'pool.set\',SET);renderSettings()">' + x[1] + '</button>'; }).join('') +
+    '<button class="chip' + (SET.auto ? ' on' : '') + '" onclick="SET.auto=true;save(\'pool.set\',SET);renderSettings()">依我的紀錄自動</button>';
+  var f = Shot.fitSigma(REC.slice(-150));
+  $('set-skill-note').textContent = SET.auto ? (f ? '依最近 ' + Math.min(150, REC.length) + ' 桿紀錄：出桿誤差約 ±' + f.toFixed(2) + '°（' + skillName(f) + '）。' : '紀錄滿 5 桿後開始自動校正；在那之前用「' + skillName(Shot.SKILL[SET.skill]) + '」。') : '固定用「' + skillName(Shot.SKILL[SET.skill]) + '」的準度。';
+  var n = REC.length, made = REC.filter(function (r) { return r.made; }).length, exp = REC.reduce(function (a, r) { return a + (r.p || 0); }, 0);
+  $('set-rec').innerHTML = n ? n + ' 桿，進 ' + made + ' 桿（' + Math.round(made / n * 100) + '%）；當時估計平均 ' + Math.round(exp / n * 100) + '%' : '還沒有紀錄';
+}
+function clearRec() { if (!confirmLike()) return; REC = []; save('pool.rec', REC); renderSettings(); toast('紀錄已清除'); }
+function confirmLike() { if (clearRec.ask && Date.now() - clearRec.ask < 4000) { clearRec.ask = 0; return true; } clearRec.ask = Date.now(); toast('再按一次確定清除'); return false; }
+
+window.addEventListener('resize', function () {
+  var id = hist[hist.length - 1];
+  if (!ST.img) return;
+  if (id === 'v-corners') drawCorners(); else if (id === 'v-balls') drawBalls(); else if (id === 'v-result') drawResult(); else if (id === 'v-detail') drawDetail();
+});
+renderHome();
+</script>
+</body>
+</html>

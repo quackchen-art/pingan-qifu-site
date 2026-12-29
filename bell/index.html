@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>專心敲鐘</title>
+<style>
+:root{color-scheme:dark;--bg:#3b1410;--bg2:#5a1d16;--ink:#fff3dc;--mute:#e9c9a0;--gold:#f2c14e;--red:#e0483a;--ok:#7fd18a;--card:#4a1a14}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(circle at 50% 20%,#6b2219 0,var(--bg) 60%);color:var(--ink);font:20px/1.5 "Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif;overflow:hidden;user-select:none}
+body.big{font-size:23px}
+.view{position:fixed;inset:0;display:none;flex-direction:column;overflow-y:auto}
+.view.on{display:flex}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.btn{display:block;width:100%;min-height:64px;border-radius:18px;background:var(--gold);color:#3a1405;font-weight:900;font-size:1.1em;margin-top:14px}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid #ffffff22}
+.btn.sm{min-height:52px;font-size:.95em}
+.pad{padding:18px 18px 28px}
+h1{margin:6px 0 2px;font-size:1.7em;font-weight:900;color:var(--gold)}
+h2{margin:0 0 10px;font-size:1.25em;color:var(--gold)}
+p{margin:8px 0}
+.mute{color:var(--mute)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ic{background:#ffffff14;border-radius:14px;min-height:50px;padding:0 16px;font-size:.85em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.chip{min-height:56px;padding:0 20px;border-radius:28px;background:var(--card);border:2px solid #ffffff22;font-weight:700}
+.chip.on{background:var(--gold);color:#3a1405;border-color:var(--gold)}
+input[type=text]{font:inherit;width:100%;min-height:56px;border-radius:14px;border:2px solid #ffffff33;background:#00000033;color:var(--ink);padding:0 14px}
+.today{background:var(--card);border-radius:20px;padding:16px;margin-top:14px}
+.bells{display:flex;gap:14px;margin:8px 0 2px}
+.bells span{font-size:1.9em;filter:grayscale(1) opacity(.35)}
+.bells span.on{filter:none}
+.mode{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:96px;border-radius:20px;background:var(--card);border:2px solid #ffffff22;padding:14px 16px;margin-top:14px}
+.mode b{display:block;font-size:1.15em}
+.mode small{display:block;color:var(--mute);font-size:.8em;line-height:1.4}
+.mode .em{font-size:2.2em;flex:none;width:1.25em;text-align:center}
+[hidden]{display:none!important}
+/* 遊戲畫面 */
+#v-game{overflow:hidden}
+#hud{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 0;font-weight:700}
+#hud .t{font-size:1.1em;color:var(--gold)}
+#rule{text-align:center;color:var(--mute);font-size:.9em;min-height:30px;padding:0 12px}
+#cv{flex:1;width:100%;touch-action:none;display:block}
+#say{position:absolute;left:0;right:0;bottom:64px;text-align:center;font-size:1.6em;font-weight:900;pointer-events:none;text-shadow:0 3px 10px #000a;opacity:0;transition:opacity .15s}
+#say.on{opacity:1}
+#tap{text-align:center;color:var(--mute);padding:0 0 18px;font-size:.85em}
+/* 結果 */
+.big-n{font-size:3em;font-weight:900;color:var(--gold);line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.stats div{background:var(--card);border-radius:16px;padding:12px 6px;text-align:center}
+.stats b{display:block;font-size:1.35em;color:var(--gold)}
+.stats small{color:var(--mute);font-size:.75em}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;border-bottom:1px solid #ffffff14}
+.row input[type=checkbox]{width:30px;height:30px;accent-color:var(--gold)}
+#card{width:100%;border-radius:16px;margin-top:10px}
+.note{font-size:.78em;color:var(--mute);margin-top:18px}
+.title{margin-top:6px;font-size:.9em}
+.title b{color:var(--gold)}
+.mode.daily{border-color:var(--gold);background:linear-gradient(135deg,#6b2a12,#4a1a14)}
+.mode .code{display:inline-block;white-space:nowrap;margin-top:4px;padding:2px 10px;border-radius:10px;background:#00000040;color:var(--gold);font-weight:900;font-size:.85em}
+#twist{position:absolute;left:5%;right:5%;top:34%;background:#2a0d0aee;border:3px solid var(--gold);border-radius:24px;padding:22px 14px;text-align:center;font-size:1.5em;font-weight:900;color:var(--gold);line-height:1.4;display:none;pointer-events:none}
+#twist small{display:block;font-size:.62em;color:var(--ink);font-weight:700;margin-top:6px}
+#twist.on{display:block}
+#hud .dbl{color:#ffe27a;text-shadow:0 0 10px #f2c14e}
+.codebox{display:flex;justify-content:center;gap:10px;margin:16px 0}
+.codebox span{width:64px;height:80px;border-radius:16px;background:#00000040;border:3px solid #ffffff33;display:flex;align-items:center;justify-content:center;font-size:2em;font-weight:900;color:var(--gold)}
+.codebox span.cur{border-color:var(--gold)}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.keys button{min-height:72px;border-radius:18px;background:var(--card);border:2px solid #ffffff22;font-size:1.5em;font-weight:900}
+.keys button.fn{font-size:.9em}
+.unlock{background:#f2c14e22;border:2px solid var(--gold);border-radius:16px;padding:12px 14px;margin:12px 0;font-weight:700}
+.opt{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+.opt button{min-height:56px;padding:0 18px;border-radius:28px;background:var(--card);border:2px solid #ffffff22;font-weight:700}
+.opt button.on{background:var(--gold);color:#3a1405;border-color:var(--gold)}
+.opt button.lock{opacity:.55}
+.lbl{font-weight:700;margin-top:18px}
+.mask{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:24px;z-index:9}
+.mask.on{display:flex}
+.dlg{background:var(--bg2);border-radius:22px;padding:22px;width:100%;max-width:420px;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- 第一次：誰在練習 -->
+<section class="view" id="v-start"><div class="pad">
+  <h1>專心敲鐘</h1>
+  <p class="mute">每天三回，每回一分鐘，動動腦、練眼力。</p>
+  <h2 style="margin-top:22px">誰要練習呢？</h2>
+  <div class="chips" id="st-who"></div>
+  <input type="text" id="st-other" placeholder="或自己寫稱呼，例如：秀英阿姨" maxlength="10">
+  <button class="btn" id="st-go">開始</button>
+  <p class="note">子女可以先幫長輩選好稱呼，之後長輩每天打開就能玩。</p>
+</div></section>
+
+<!-- 首頁 -->
+<section class="view" id="v-home"><div class="pad">
+  <div class="top"><h1>專心敲鐘</h1><span><button class="ic" id="b-help">玩法</button> <button class="ic" id="b-set">設定</button></span></div>
+  <div class="today">
+    <div id="hello" style="font-weight:700"></div>
+    <div class="bells" id="bells"><span>🔔</span><span>🔔</span><span>🔔</span></div>
+    <div class="mute" id="streak" style="font-size:.9em"></div>
+    <div class="title" id="h-title"></div>
+  </div>
+  <button class="mode" id="m-bell"><span class="em">🔔</span><span><b>敲鐘</b><small>金色燈籠走到鐘的位置，按一下就噹！</small></span></button>
+  <button class="mode" id="m-red"><span class="em">🏮</span><span><b>紅燈停</b><small>金色到鐘要按，紅色到鐘「不要按」</small></span></button>
+  <button class="mode daily" id="m-day"><span class="em">🎯</span><span><b>今日題目</b><small>今天全家都是同一題，玩完傳到 LINE 比一比</small><span class="code" id="m-day-code"></span> <span class="code" id="m-day-best" hidden></span></span></button>
+  <button class="btn alt" id="b-code">🔢 輸入家人傳來的挑戰碼</button>
+  <button class="btn alt" id="b-week">這週小卡・傳給家人</button>
+  <p class="note">只是動動腦的小遊戲，不是醫療或治療用途。</p>
+</div></section>
+
+<!-- 遊戲 -->
+<section class="view" id="v-game">
+  <div id="hud"><button class="ic" id="g-quit">結束</button><span class="t" id="g-time">60 秒</span><span id="g-score">0 分</span></div>
+  <div id="rule"></div>
+  <canvas id="cv"></canvas>
+  <div id="say"></div>
+  <div id="twist"></div>
+  <div id="tap">按螢幕任何地方都可以</div>
+</section>
+
+<!-- 結果 -->
+<section class="view" id="v-done"><div class="pad">
+  <h2 id="d-title">這一回完成了！</h2>
+  <div class="big-n" id="d-big"></div>
+  <div class="stats">
+    <div><b id="d-acc">-</b><small>準確</small></div>
+    <div><b id="d-lv">-</b><small>程度</small></div>
+    <div><b id="d-n">-</b><small>今天第幾回</small></div>
+  </div>
+  <p id="d-msg"></p>
+  <div class="unlock" id="d-unlock" hidden></div>
+  <button class="btn" id="d-share" hidden>傳到 LINE 比一比</button>
+  <button class="btn" id="d-again">再玩一回</button>
+  <button class="btn alt" id="d-home">回首頁</button>
+</div></section>
+
+<!-- 輸入挑戰碼 -->
+<section class="view" id="v-code"><div class="pad">
+  <div class="top"><h2>輸入挑戰碼</h2><button class="ic" id="c-back">回首頁</button></div>
+  <p class="mute">家人在 LINE 傳來的 4 個數字。輸入一樣的數字，就會玩到一模一樣的題目。</p>
+  <div class="codebox" id="c-box"><span></span><span></span><span></span><span></span></div>
+  <div class="keys" id="c-keys"></div>
+  <button class="btn" id="c-go" disabled>開始挑戰</button>
+</div></section>
+
+<!-- 這週小卡 -->
+<section class="view" id="v-week"><div class="pad">
+  <div class="top"><h2>這週小卡</h2><button class="ic" id="w-back">回首頁</button></div>
+  <img id="card" alt="這週專注練習小卡">
+  <button class="btn" id="w-share">傳到 LINE 家族群組</button>
+</div></section>
+
+<!-- 設定 -->
+<section class="view" id="v-set"><div class="pad">
+  <div class="top"><h2>設定</h2><button class="ic" id="s-back">好了</button></div>
+  <p style="font-weight:700;margin-top:14px">誰在練習</p>
+  <div class="chips" id="s-who"></div>
+  <input type="text" id="s-other" placeholder="自己寫稱呼" maxlength="10">
+  <div class="row"><label for="s-snd">鐘聲</label><input type="checkbox" id="s-snd"></div>
+  <p class="lbl">鐘聲種類（練習越多天，解鎖越多種）</p>
+  <div class="opt" id="s-tone"></div>
+  <p class="lbl">每一回多久</p>
+  <div class="opt" id="s-len"><button data-l="60">一分鐘</button><button data-l="30">輕鬆 30 秒</button></div>
+  <p class="note" style="margin-top:4px">今日題目和挑戰碼固定一分鐘，大家才比得起來。</p>
+  <div class="row"><label for="s-vib">震動</label><input type="checkbox" id="s-vib"></div>
+  <div class="row"><label for="s-big">字再大一點</label><input type="checkbox" id="s-big"></div>
+  <button class="btn alt sm" id="s-reset">速度從頭開始（變回最慢）</button>
+  <p class="lbl">語言</p>
+  <div class="opt" id="s-lang"></div>
+  <p class="note">不用登入、不連網路、沒有廣告。練習紀錄只存在這支手機。<br>版本 1.2.0</p>
+</div></section>
+
+<!-- 玩法 -->
+<section class="view" id="v-help"><div class="pad">
+  <h2>怎麼玩</h2>
+  <p>🏮 一個燈籠會沿著圓圈慢慢走。</p>
+  <p>🔔 燈籠走到上面<b>鐘的位置（金色那一段）</b>時，按一下螢幕，鐘就會「噹」！</p>
+  <p>👆 <b>整個螢幕都可以按</b>，不用瞄準。</p>
+  <p>🚦 「紅燈停」：金色燈籠到鐘要按；<b>紅色燈籠到鐘不要按</b>，忍住也算對。</p>
+  <p>🐢 按得準，燈籠會慢慢變快；按不準，會自動變慢。不用急，看準了再按。</p>
+  <p>🔄 一直敲得很準，會「換花樣」：燈籠倒著走、或鐘換到別的位置。畫面會先停下來用大字告訴您，不用怕。</p>
+  <p>✨ 每一回最後 10 秒是「加倍時間」，燈籠會發金光，做對一次算 2 分。</p>
+  <p>📅 「今日題目」：今天全家都是同一題，玩完可以傳到 LINE 比一比。家人傳來的「挑戰碼」，在首頁輸入就能玩同一題。</p>
+  <p>🏅 練習的天數越多，稱號越高，還會解鎖新的鐘聲。</p>
+  <p>⏱ 每天三回、一回一分鐘就好；手比較不靈活，可以在設定改成 30 秒。</p>
+  <button class="btn" id="h-ok">知道了</button>
+</div></section>
+
+<div class="mask" id="exit"><div class="dlg">
+  <h2>要離開「專心敲鐘」嗎？</h2>
+  <button class="btn" id="x-stay">留下來</button>
+  <button class="btn alt" id="x-go">離開</button>
+</div></div>
+
+<script src="lang.js"></script>
+<script src="i18n.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const NB=window.AndroidBridge||null;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const cfg=Object.assign({who:'',snd:true,vib:true,big:false,seen:false,tone:'temple',len:60},store.get('bell.cfg',{}));
+let hist=store.get('bell.hist',{});   // {日期:{r:回數,g:對,t:總,lv:最高程度,d:今日題目最高分}}
+let lvs=Object.assign({bell:1,red:1},store.get('bell.lv',{}));
+if(typeof cfg.days!=='number')cfg.days=Object.keys(hist).filter(k=>hist[k]&&hist[k].r).length;   // 累積練習天數（不會因為只留 120 天而變少）
+const saveCfg=()=>store.set('bell.cfg',cfg);
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+const WHO=L10.pick(['阿公','阿嬤','外公','外婆','爸爸','媽媽','我自己'],['Grandpa','Grandma','Dad','Mom','Me'],['おじいちゃん','おばあちゃん','お父さん','お母さん','わたし'],['할아버지','할머니','아버지','어머니','나']);
+const ME=WHO[WHO.length-1];
+const callName=()=>cfg.who||L10.pick('您','Me','わたし','나');
+const hi=t=>L10.lang==='zh'?callName()+'，'+t:(n=>n?n+(L10.lang==='ja'?'、':', ')+L10.t(t):(x=>x[0].toUpperCase()+x.slice(1))(L10.t(t)))(callName()===ME?'':callName());
+
+/* ── 稱號與鐘聲：練習天數越多，稱號越高、解鎖越多鐘聲 ── */
+const TITLES=[{n:'見習',d:0,e:'🌱'},{n:'入門',d:3,e:'🌿'},{n:'熟手',d:7,e:'🏅'},{n:'達人',d:21,e:'🏆'}];
+const TONES=[{k:'temple',n:'寺鐘',d:0},{k:'wind',n:'風鈴',d:3},{k:'gong',n:'銅鑼',d:7},{k:'chime',n:'編鐘',d:21}];
+const titleOf=n=>{let t=TITLES[0];TITLES.forEach(x=>{if(n>=x.d)t=x;});return t;};
+const nextTitle=n=>TITLES.find(x=>x.d>n)||null;
+const toneOK=k=>{const t=TONES.find(x=>x.k===k);return t&&cfg.days>=t.d;};
+if(!toneOK(cfg.tone))cfg.tone='temple';
+
+/* ── 今日題目、挑戰碼：同一個數字＝同一題 ── */
+function dayCode(k){let h=2166136261;for(const ch of 'bell|'+k){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return 1000+((h>>>0)%9000);}
+function rng(seed){let a=(seed*2654435761)>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));}
+function cur(){const v=document.querySelector('.view.on');return v?v.id:'';}
+function applyBig(){document.body.classList.toggle('big',!!cfg.big);}
+
+/* ── 稱呼選擇 ── */
+function chips(box,input,onPick){
+  box.innerHTML=WHO.map(w=>`<button class="chip" data-w="${w}">${w}</button>`).join('');
+  const paint=()=>[...box.children].forEach(c=>c.classList.toggle('on',c.dataset.w===cfg.who));
+  box.onclick=e=>{const w=e.target.dataset&&e.target.dataset.w;if(!w)return;cfg.who=w;input.value='';paint();onPick&&onPick();};
+  input.oninput=()=>{const v=input.value.trim();if(v){cfg.who=v;paint();onPick&&onPick();}};
+  if(!WHO.includes(cfg.who))input.value=cfg.who||'';
+  paint();
+}
+
+/* ── 首頁 ── */
+function streak(){let n=0;const d=new Date();if(!(hist[dkey(d)]&&hist[dkey(d)].r))d.setDate(d.getDate()-1);
+  while(hist[dkey(d)]&&hist[dkey(d)].r){n++;d.setDate(d.getDate()-1);}return n;}
+function renderHome(){
+  const h=hist[today()]||{r:0};
+  $('hello').textContent=h.r>=3?hi('今天的三回都完成了，真棒！'):hi(`今天練 3 回就好（已完成 ${h.r} 回）`);
+  [...$('bells').children].forEach((s,i)=>s.classList.toggle('on',i<h.r));
+  const s=streak();$('streak').textContent=s>0?`已經連續練習 ${s} 天`:'今天開始練習吧';
+  const t=titleOf(cfg.days),nx=nextTitle(cfg.days);
+  $('h-title').innerHTML=`${t.e} 稱號：<b>${t.n}</b>`+(nx?`<span class="mute">（再練 ${nx.d-cfg.days} 天升「${nx.n}」）</span>`:'');
+  const code=dayCode(today());
+  $('m-day-code').textContent=`挑戰碼 ${code}`;$('m-day-best').hidden=h.d==null;$('m-day-best').textContent=`今天最好 ${h.d} 分`;
+}
+
+/* ── 聲音、震動 ── */
+let ac=null;
+function audio(){if(ac){ac.state==='suspended'&&ac.resume();return;}try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+function partials(base,list,vol,t0){const t=ac.currentTime+(t0||0),out=ac.createGain();out.gain.value=vol;out.connect(ac.destination);
+  list.forEach(([m,a,d,drop])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(base*m,t);
+    if(drop)o.frequency.exponentialRampToValueAtTime(base*m*drop,t+d);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05);});}
+function bell(kind){if(!ac||!cfg.snd)return;const k=kind||cfg.tone;
+  if(k==='wind'){[0,.07,.15].forEach((dt,i)=>partials([1760,2093,2637][i],[[1,.5,.9],[2.7,.15,.4]],.35,dt));}
+  else if(k==='gong'){partials(196,[[1,1,2.6,.94],[1.48,.5,2],[2.1,.35,1.4],[2.9,.2,1]],.6);}
+  else if(k==='chime'){partials(659,[[1,1,1.6],[1.2,.6,1.3],[2.4,.3,.8],[3.9,.12,.5]],.45);}
+  else partials(523,[[1,1,2.2],[2.76,.45,1.4],[5.4,.25,.8],[8.93,.12,.5],[.5,.3,2.6]],.55);}
+function thud(){if(!ac||!cfg.snd)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(90,t+.15);
+  g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22);}
+function chime(){if(!ac||!cfg.snd)return;const t=ac.currentTime;[784,988].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;
+  g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.18,t+i*.09+.01);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.5);o.connect(g).connect(ac.destination);o.start(t+i*.09);o.stop(t+i*.09+.55);});}
+function buzz(ms,a){if(!cfg.vib)return;try{if(NB&&NB.buzz)NB.buzz(ms,a);else if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+
+/* ── 遊戲 ── */
+const cv=$('cv'),cx2=cv.getContext('2d');
+const TOP=-Math.PI/2;
+const SPOTS=[{a:-Math.PI/2,n:'上面'},{a:0,n:'右邊'},{a:Math.PI/2,n:'下面'},{a:Math.PI,n:'左邊'}];
+let G=null,raf=0,last=0,paused=false;
+const speedOf=L=>Math.PI*2/Math.max(1.5,3.8-(L-1)*.16);      // 每秒幾弧度：第 1 級約 3.8 秒一圈
+const zoneOf=L=>Math.max(9,26-(L-1)*1.2)*Math.PI/180;          // 金色區半寬
+const angDiff=(a,b)=>{let d=(a-b)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return d;};
+const DBL=10;                                                   // 最後幾秒是加倍時間
+
+/* mode：bell 敲鐘、red 紅燈停、chal 今日題目／挑戰碼（紅燈停玩法、固定速度、用挑戰碼決定題目） */
+function start(mode,code){
+  audio();
+  const chal=mode==='chal';
+  const L=chal?2:Math.max(1,(lvs[mode]||1)-1);
+  const len=chal?60:(cfg.len===30?30:60);
+  G={mode,chal,code:code||0,rand:chal?rng(code):Math.random,L,maxL:L,a:TOP+Math.PI*0.9,dir:1,len,t:len,el:0,good:0,total:0,hits:0,score:0,win:[],inZone:false,tapped:false,red:false,
+     flash:0,flashC:'',swing:0,ripples:[],streakOK:0,zoneA:TOP,spot:0,twists:0,hold:0,dbl:false,ev:{t20:false,t40:false}};
+  $('rule').textContent=chal?`挑戰碼 ${code}：金色到鐘要按，紅色不要按`:mode==='red'?'金色到鐘要按，紅色到鐘不要按':'燈籠走到金色的鐘，按一下';
+  $('g-score').textContent='0 分';$('g-score').className='';$('g-time').textContent=len+' 秒';
+  $('twist').classList.remove('on');
+  show('v-game');size();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+function say(t,c){const s=$('say');s.textContent=t;s.style.color=c||'#fff3dc';s.classList.add('on');clearTimeout(say._t);say._t=setTimeout(()=>s.classList.remove('on'),650);}
+/* 大字停下來說明（換花樣、加倍時間）：先停住，看清楚再繼續 */
+function announce(big,small,sec){if(!G)return;G.hold=sec||1.8;const w=$('twist');w.innerHTML=big+(small?`<small>${small}</small>`:'');w.classList.add('on');chime();buzz(30,120);}
+function twist(kind){
+  if(!G)return;G.twists++;G.streakOK=0;
+  if(kind==='move'){
+    const opts=SPOTS.map((s,i)=>i).filter(i=>i!==G.spot);const i=opts[Math.floor(G.rand()*opts.length)];
+    G.spot=i;G.zoneA=SPOTS[i].a;
+    const Z=zoneOf(G.L);if(Math.abs(angDiff(G.a,G.zoneA))<Z*3)G.a=G.zoneA-G.dir*(Z*3+.6);   // 燈籠不要一開始就在鐘裡
+    G.inZone=false;
+    announce('換花樣了！',`金色的鐘換到<b>${SPOTS[i].n}</b>了`,2);
+  }else{G.dir*=-1;announce('換花樣了！','燈籠改成<b>倒著走</b>',1.8);}
+}
+function result(ok){
+  G.total++;if(ok){G.good++;G.streakOK++;G.score+=G.dbl?2:1;}else G.streakOK=0;
+  $('g-score').textContent=G.score+' 分';
+  if(G.chal)return;                       // 今日題目速度固定，大家才比得起來
+  G.win.push(ok?1:0);if(G.win.length>4)G.win.shift();
+  if(G.win.length>=4){const s=G.win.reduce((a,b)=>a+b,0);
+    if(s>=4&&G.L<20){G.L++;G.maxL=Math.max(G.maxL,G.L);G.win=[];G.lvMsg=1;}
+    else if(s<=2&&G.L>1){G.L--;G.win=[];G.lvMsg=-1;}}
+  if(ok&&G.streakOK>=8&&G.t>DBL+2)G.pendTwist=(G.twists%2===0||G.L<4)?'rev':'move';
+}
+function tap(){
+  if(!G||G.t<=0||G.hold>0)return;audio();
+  const d=Math.abs(angDiff(G.a,G.zoneA)),Z=zoneOf(G.L);
+  if(d<=Z&&!G.tapped){
+    G.tapped=true;
+    if(G.mode!=='bell'&&G.red){result(false);thud();buzz(60,80);say('紅燈要停喔','#e0483a');G.flash=1;G.flashC='#e0483a';}
+    else{G.hits++;result(true);bell();buzz(25,190);G.swing=1;G.ripples.push(0);say(G.dbl?'加倍！+2':(d<Z*.35?'正中！':'噹！'),'#f2c14e');}
+  }else if(!G.tapped||d>Z){
+    const before=angDiff(G.zoneA,G.a)*G.dir>0;
+    result(false);thud();buzz(40,60);say(before?'太早了，再等一下':'慢了一點','#e9c9a0');
+    if(d<=Z)G.tapped=true;
+  }
+}
+function loop(now){
+  raf=requestAnimationFrame(loop);
+  const dt=Math.min(.05,(now-last)/1000);last=now;if(paused||!G)return;
+  if(G.hold>0){G.hold-=dt;if(G.hold<=0){G.hold=0;$('twist').classList.remove('on');}draw();return;}
+  G.t-=dt;G.el+=dt;
+  if(G.t<=0){G.t=0;finish();return;}
+  $('g-time').textContent=Math.ceil(G.t)+' 秒';
+  // 今日題目：固定時間換速度、換花樣，每個人都一樣
+  if(G.chal){G.L=Math.min(7,2+Math.floor(G.el/10));G.maxL=Math.max(G.maxL,G.L);
+    if(!G.ev.t20&&G.el>=20){G.ev.t20=true;twist('rev');return;}
+    if(!G.ev.t40&&G.el>=40){G.ev.t40=true;twist('move');return;}}
+  if(!G.dbl&&G.t<=DBL){G.dbl=true;$('g-score').className='dbl';announce('✨ 加倍時間！',`最後 ${DBL} 秒，做對一次算 2 分`,1.6);return;}
+  G.a+=G.dir*speedOf(G.L)*dt;
+  const Z=zoneOf(G.L),inZ=Math.abs(angDiff(G.a,G.zoneA))<=Z;
+  if(inZ&&!G.inZone){G.tapped=false;}
+  if(!inZ&&G.inZone){ // 剛離開金色區：這一趟結算
+    if(!G.tapped){
+      if(G.mode!=='bell'&&G.red){result(true);chime();say(G.dbl?'忍住了！+2':'忍住了，很好！','#7fd18a');}
+      else{result(false);say('錯過了，下一圈','#e9c9a0');}
+    }
+    if(G.mode!=='bell')G.red=G.rand()<.32;   // 下一圈的顏色
+    if(G.lvMsg){const m=G.lvMsg;G.lvMsg=0;setTimeout(()=>{if(G&&!G.hold)say(m>0?'燈籠變快一點了':'燈籠放慢一點了','#e9c9a0');},700);}
+    if(G.pendTwist){const k=G.pendTwist;G.pendTwist=null;G.inZone=false;twist(k);return;}
+  }
+  G.inZone=inZ;
+  G.swing*=Math.pow(.02,dt);G.flash*=Math.pow(.05,dt);
+  G.ripples=G.ripples.map(r=>r+dt).filter(r=>r<.9);
+  draw();
+}
+function size(){const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);cv.width=r.width*dpr;cv.height=r.height*dpr;cx2.setTransform(dpr,0,0,dpr,0,0);}
+function drawBell(x,y,s,rot,lit){
+  const c=cx2;c.save();c.translate(x,y);c.rotate(rot);
+  c.fillStyle=lit?'#f7d26b':'#c9993a';c.strokeStyle='#7a4a12';c.lineWidth=s*.04;
+  c.beginPath();c.moveTo(-s*.08,-s*.62);c.lineTo(s*.08,-s*.62);c.lineTo(s*.08,-s*.5);c.lineTo(-s*.08,-s*.5);c.closePath();c.fill();
+  c.beginPath();c.moveTo(-s*.3,-s*.5);c.quadraticCurveTo(-s*.36,s*.15,-s*.5,s*.32);c.lineTo(s*.5,s*.32);c.quadraticCurveTo(s*.36,s*.15,s*.3,-s*.5);c.closePath();c.fill();c.stroke();
+  c.fillStyle='#7a4a12';for(let i=0;i<3;i++){c.fillRect(-s*.26+i*s*.04,-s*.05+i*s*.11,s*.52-i*s*.08,s*.025);}
+  c.beginPath();c.arc(0,s*.42,s*.09,0,7);c.fill();
+  c.restore();
+}
+function draw(){
+  const c=cx2,W=cv.clientWidth,H=cv.clientHeight;c.clearRect(0,0,W,H);
+  const cx=W/2,cy=H/2,R=Math.min(W,H)*.40,Z=zoneOf(G.L);
+  c.lineWidth=R*.13;c.strokeStyle='#00000040';c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+  c.lineWidth=R*.05;c.strokeStyle='#ffffff1f';c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+  // 金色區（鐘的位置）
+  c.lineWidth=R*.16;c.lineCap='round';c.strokeStyle=G.flash>.05?G.flashC:'#f2c14e';c.globalAlpha=.9;
+  c.beginPath();c.arc(cx,cy,R,G.zoneA-Z,G.zoneA+Z);c.stroke();c.globalAlpha=1;c.lineCap='butt';
+  // 金色區旁邊的小鐘，鐘換位置時一眼看得到
+  c.font=`${Math.round(R*.2)}px sans-serif`;c.textAlign='center';c.textBaseline='middle';
+  const mx=Math.min(W-R*.13,Math.max(R*.13,cx+Math.cos(G.zoneA)*R*1.22)),my=Math.min(H-R*.13,Math.max(R*.13,cy+Math.sin(G.zoneA)*R*1.22));c.fillText('🔔',mx,my);c.textBaseline='alphabetic';
+  drawBell(cx,cy+R*.05,R*.95,Math.sin(performance.now()/60)*.18*G.swing,G.swing>.2);
+  G.ripples.forEach(r=>{c.strokeStyle=`rgba(242,193,78,${.6*(1-r/.9)})`;c.lineWidth=3;c.beginPath();c.arc(cx,cy,R*.55+r*R*.8,0,7);c.stroke();});
+  c.fillStyle='#ffffff66';c.font=`${Math.round(R*.16)}px sans-serif`;c.textAlign='center';c.fillText(G.dir>0?'↻':'↺',cx,cy+R*.8);
+  // 燈籠（加倍時間發金光）
+  const x=cx+Math.cos(G.a)*R,y=cy+Math.sin(G.a)*R,red=G.mode!=='bell'&&G.red,col=red?'#e0483a':(G.dbl?'#ffe27a':'#ffd35c');
+  const gl=G.dbl&&!red?.34:.22;
+  const gr=c.createRadialGradient(x,y,0,x,y,R*gl);gr.addColorStop(0,red?'rgba(224,72,58,.55)':(G.dbl?'rgba(255,226,122,.9)':'rgba(255,211,92,.6)'));gr.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=gr;c.beginPath();c.arc(x,y,R*gl,0,7);c.fill();
+  c.fillStyle=col;c.beginPath();c.ellipse(x,y,R*.11,R*.13,0,0,7);c.fill();
+  c.fillStyle='#7a2a10';c.fillRect(x-R*.06,y-R*.155,R*.12,R*.032);c.fillRect(x-R*.06,y+R*.124,R*.12,R*.032);
+}
+let lastChal=null;
+function finish(){
+  cancelAnimationFrame(raf);const g=G;G=null;$('twist').classList.remove('on');
+  const acc=g.total?Math.round(g.good/g.total*100):0;
+  if(!g.chal){lvs[g.mode]=Math.max(1,g.L);store.set('bell.lv',lvs);}
+  const k=today(),h=hist[k]||{r:0,g:0,t:0,lv:0};
+  const before=titleOf(cfg.days),toneBefore=TONES.filter(t=>cfg.days>=t.d).length;
+  if(!h.r)cfg.days++;
+  h.r++;h.g+=g.good;h.t+=g.total;h.lv=Math.max(h.lv,g.maxL);
+  if(g.chal&&g.code===dayCode(k))h.d=Math.max(h.d||0,g.score);
+  hist[k]=h;saveCfg();
+  const keys=Object.keys(hist).sort();while(keys.length>120)delete hist[keys.shift()];
+  store.set('bell.hist',hist);
+  $('d-big').textContent=`得 ${g.score} 分`;
+  $('d-acc').textContent=acc+'%';$('d-lv').textContent='第 '+g.maxL+' 級';$('d-n').textContent='第 '+h.r+' 回';
+  $('d-title').textContent=g.chal?(g.code===dayCode(k)?'今日題目完成！':`挑戰碼 ${g.code} 完成！`):(h.r===3?'今天的三回都完成了！':'這一回完成了！');
+  $('d-msg').textContent=acc>=80?'很專心喔！'+(g.chal?'':'下一回燈籠會再快一點點。'):acc>=55?'不錯喔，看準了再按就好。':'沒關係，慢慢來，燈籠會等您。';
+  // 升稱號、解鎖鐘聲
+  const after=titleOf(cfg.days),toneAfter=TONES.filter(t=>cfg.days>=t.d);
+  const un=$('d-unlock');
+  if(after.n!==before.n){const nt=toneAfter.length>toneBefore?toneAfter[toneAfter.length-1]:null;
+    un.innerHTML=`🎉 恭喜升上「${after.e} ${after.n}」！`+(nt?`<br>解鎖新鐘聲「${nt.n}」，可以到設定換換看。`:'');un.hidden=false;}
+  else un.hidden=true;
+  lastChal=g.chal?{code:g.code,score:g.score,acc,day:g.code===dayCode(k)}:null;
+  $('d-share').hidden=!g.chal;
+  $('d-again').textContent=g.chal?'同一題再玩一次':'再玩一回';
+  if(h.r===3||after.n!==before.n){bell();setTimeout(()=>bell(),450);}
+  show('v-done');
+}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();tap();});
+$('v-game').addEventListener('pointerdown',e=>{if(e.target===$('v-game')||e.target.id==='tap'||e.target.id==='rule')tap();});
+function quitGame(){cancelAnimationFrame(raf);G=null;$('twist').classList.remove('on');renderHome();show('v-home');}
+$('g-quit').onclick=e=>{e.stopPropagation();quitGame();};
+$('g-quit').addEventListener('pointerdown',e=>e.stopPropagation());
+
+/* ── 分享 ── */
+function shareImg(url,text){const b64=url.split(',')[1];
+  if(NB&&NB.share)NB.share(b64,text);else{const a=document.createElement('a');a.href=url;a.download='bell.png';a.click();}}
+function cardBase(){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#6b2219');g.addColorStop(1,'#2e0f0c');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='#f2c14e';x.lineWidth=10;x.strokeRect(36,36,W-72,H-72);x.textAlign='center';return {c,x,W,H};}
+function chalCard(r){
+  const {c,x,W,H}=cardBase(),t=titleOf(cfg.days);
+  x.fillStyle='#f2c14e';x.font='900 80px "Noto Sans TC",sans-serif';x.fillText(r.day?'今日題目':'挑戰碼題目',W/2,180);
+  x.fillStyle='#fff3dc';x.font='700 56px "Noto Sans TC",sans-serif';x.fillText(`${t.e} ${callName()}（${t.n}）`,W/2,290);
+  x.fillStyle='#f2c14e';x.font='900 200px "Noto Sans TC",sans-serif';x.fillText(r.score+' 分',W/2,530);
+  x.fillStyle='#e9c9a0';x.font='500 46px "Noto Sans TC",sans-serif';x.fillText('準確度 '+r.acc+'%',W/2,610);
+  x.fillStyle='#ffffff14';x.fillRect(140,690,W-280,300);
+  x.fillStyle='#e9c9a0';x.font='500 46px "Noto Sans TC",sans-serif';x.fillText('挑戰碼',W/2,770);
+  x.fillStyle='#f2c14e';x.font='900 170px "Noto Sans TC",sans-serif';x.fillText(String(r.code).split('').join(' '),W/2,945);
+  x.fillStyle='#fff3dc';x.font='700 48px "Noto Sans TC",sans-serif';
+  x.fillText('打開「專心敲鐘」',W/2,1080);x.fillText(`按「輸入挑戰碼」輸入 ${r.code}`,W/2,1145);x.fillText('跟我比比看！',W/2,1210);
+  return c.toDataURL('image/png');
+}
+$('d-share').onclick=()=>{if(!lastChal)return;const r=lastChal;
+  shareImg(chalCard(r),`${callName()}在「專心敲鐘」${r.day?'今日題目':'挑戰'}拿到 ${r.score} 分！打開專心敲鐘，按「輸入挑戰碼」輸入 ${r.code}，玩一樣的題目跟我比比看！`);};
+
+/* ── 輸入挑戰碼 ── */
+let codeStr='';
+function paintCode(){[...$('c-box').children].forEach((s,i)=>{s.textContent=codeStr[i]||'';s.classList.toggle('cur',i===codeStr.length);});
+  $('c-go').disabled=codeStr.length!==4||+codeStr<1000;
+  $('c-go').textContent=codeStr.length===4&&+codeStr<1000?'挑戰碼是 1000～9999':'開始挑戰';}
+$('c-keys').innerHTML=['1','2','3','4','5','6','7','8','9','清除','0','⌫'].map(k=>`<button data-k="${k}" class="${k.length>1?'fn':''}">${k}</button>`).join('');
+$('c-keys').onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+  if(k==='清除')codeStr='';else if(k==='⌫')codeStr=codeStr.slice(0,-1);else if(codeStr.length<4)codeStr+=k;paintCode();};
+$('b-code').onclick=()=>{codeStr='';paintCode();show('v-code');};
+$('c-back').onclick=()=>{renderHome();show('v-home');};
+$('c-go').onclick=()=>{if(codeStr.length===4&&+codeStr>=1000)start('chal',+codeStr);};
+
+/* ── 這週小卡 ── */
+function weekCard(){
+  const {c,x,W,H}=cardBase(),t=titleOf(cfg.days);
+  x.fillStyle='#f2c14e';x.font='900 84px "Noto Sans TC",sans-serif';x.fillText(callName()+'的專心練習',W/2,190);
+  x.fillStyle='#e9c9a0';x.font='500 44px "Noto Sans TC",sans-serif';
+  const days=[],d=new Date();d.setDate(d.getDate()-6);
+  let n=0,gg=0,tt=0,best=0;
+  for(let i=0;i<7;i++){const k=dkey(d),h=hist[k];days.push({w:L10.pick('日一二三四五六',['Su','Mo','Tu','We','Th','Fr','Sa'],'日月火水木金土','일월화수목금토')[d.getDay()],h});if(h&&h.r){n++;gg+=h.g;tt+=h.t;best=Math.max(best,h.lv);}d.setDate(d.getDate()+1);}
+  x.fillText(`${t.e} 稱號：${t.n}・最近七天`,W/2,280);
+  days.forEach((o,i)=>{const cx=150+i*130,cy=420;
+    x.fillStyle=o.h&&o.h.r?'#f2c14e':'#ffffff22';x.beginPath();x.arc(cx,cy,48,0,7);x.fill();
+    x.fillStyle=o.h&&o.h.r?'#3a1405':'#ffffff66';x.font='900 40px "Noto Sans TC",sans-serif';x.fillText(o.h&&o.h.r?String(o.h.r):'',cx,cy+14);
+    x.fillStyle='#e9c9a0';x.font='500 36px "Noto Sans TC",sans-serif';x.fillText(o.w,cx,cy+100);});
+  const acc=tt?Math.round(gg/tt*100):0,box=(y,big,small)=>{x.fillStyle='#ffffff14';x.fillRect(120,y,W-240,170);x.fillStyle='#f2c14e';x.font='900 80px "Noto Sans TC",sans-serif';x.fillText(big,W/2,y+95);x.fillStyle='#e9c9a0';x.font='500 38px "Noto Sans TC",sans-serif';x.fillText(small,W/2,y+148);};
+  box(600,n+' 天','這週練習的天數');box(800,acc+'%','準確度');box(1000,'第 '+(best||1)+' 級','最快達到的程度');
+  x.fillStyle='#e9c9a0';x.font='500 36px "Noto Sans TC",sans-serif';x.fillText('🔔 專心敲鐘・每天一分鐘，動動腦',W/2,H-90);
+  return {url:c.toDataURL('image/png'),text:`${callName()}這週練習了 ${n} 天，準確度 ${acc}%！`};
+}
+let lastCard=null;
+$('b-week').onclick=()=>{lastCard=weekCard();$('card').src=lastCard.url;show('v-week');};
+$('w-back').onclick=()=>{renderHome();show('v-home');};
+$('w-share').onclick=()=>{if(lastCard)shareImg(lastCard.url,lastCard.text);};
+
+/* ── 設定、玩法 ── */
+function paintSet(){
+  $('s-tone').innerHTML=TONES.map(t=>{const ok=cfg.days>=t.d;return `<button data-t="${t.k}" class="${cfg.tone===t.k?'on':''} ${ok?'':'lock'}">${ok?t.n:'🔒 '+t.n+'（練 '+t.d+' 天）'}</button>`;}).join('');
+  [...$('s-len').children].forEach(b=>b.classList.toggle('on',+b.dataset.l===(cfg.len===30?30:60)));
+}
+$('s-tone').onclick=e=>{const k=e.target.dataset&&e.target.dataset.t;if(!k)return;audio();
+  if(!toneOK(k)){const t=TONES.find(x=>x.k===k);e.target.textContent=`再練 ${t.d-cfg.days} 天就能用`;return;}
+  cfg.tone=k;saveCfg();paintSet();bell(k);};
+$('s-len').onclick=e=>{const l=e.target.dataset&&e.target.dataset.l;if(!l)return;cfg.len=+l;saveCfg();paintSet();};
+$('b-set').onclick=()=>{chips($('s-who'),$('s-other'),saveCfg);$('s-snd').checked=cfg.snd;$('s-vib').checked=cfg.vib;$('s-big').checked=cfg.big;paintSet();show('v-set');};
+$('s-snd').onchange=e=>{cfg.snd=e.target.checked;saveCfg();};
+$('s-vib').onchange=e=>{cfg.vib=e.target.checked;saveCfg();};
+$('s-big').onchange=e=>{cfg.big=e.target.checked;saveCfg();applyBig();};
+L10.picker($('s-lang'));
+$('s-reset').onclick=()=>{lvs={bell:1,red:1};store.set('bell.lv',lvs);$('s-reset').textContent='已經變回最慢了';};
+$('s-back').onclick=()=>{saveCfg();renderHome();show('v-home');};
+$('b-help').onclick=()=>show('v-help');
+$('h-ok').onclick=()=>{cfg.seen=true;saveCfg();renderHome();show('v-home');};
+let lastMode='bell',lastCode=0;
+function go(m,code){lastMode=m;lastCode=code||0;start(m,code);}
+$('m-bell').onclick=()=>go('bell');
+$('m-red').onclick=()=>go('red');
+$('m-day').onclick=()=>go('chal',dayCode(today()));
+$('d-again').onclick=()=>go(lastMode,lastCode);
+$('d-home').onclick=()=>{renderHome();show('v-home');};
+$('c-go').onclick=()=>{if(codeStr.length===4&&+codeStr>=1000)go('chal',+codeStr);};
+$('st-go').onclick=()=>{if(!cfg.who){cfg.who=ME;}saveCfg();audio();if(!cfg.seen)show('v-help');else{renderHome();show('v-home');}};
+
+/* ── 返回鍵：回上一頁；首頁先問要不要離開 ── */
+function askExit(){$('exit').classList.add('on');return true;}
+$('x-stay').onclick=()=>$('exit').classList.remove('on');
+$('x-go').onclick=()=>{$('exit').classList.remove('on');if(NB&&NB.exitApp)NB.exitApp();};
+window.__back=()=>{
+  if($('exit').classList.contains('on')){$('exit').classList.remove('on');return true;}
+  const v=cur();
+  if(v==='v-home'||v==='v-start')return askExit();
+  if(v==='v-game'){quitGame();return true;}
+  if(v==='v-set'){saveCfg();}
+  if(v==='v-help'&&!cfg.seen){cfg.seen=true;saveCfg();}
+  renderHome();show('v-home');return true;
+};
+
+window.addEventListener('resize',()=>{if(G)size();});
+window.__pause=()=>{paused=true;try{ac&&ac.suspend();}catch(e){}};
+window.__resume=()=>{paused=false;last=performance.now();};
+window.__t={get G(){return G},tap,hist:()=>hist,lvs:()=>lvs,cfg,dayCode,rng,finish:()=>{if(G){G.t=0;finish();}},renderHome};
+
+applyBig();
+if(!cfg.who){chips($('st-who'),$('st-other'));show('v-start');}else{renderHome();show('v-home');}
+if(window.__SEED)window.__bell={get G(){return G},twist,cfg,saveCfg};
+})();
+</script>
+</body>
+</html>

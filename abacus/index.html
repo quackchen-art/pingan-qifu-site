@@ -29,7 +29,7 @@ section.on{display:flex}
 .st{background:#fff;border-radius:22px;padding:14px 14px 12px;margin-bottom:12px;box-shadow:0 2px 0 #F0E0C4}
 .st h2{margin:0 0 10px;font-size:19px;display:flex;align-items:center;gap:8px}
 .st h2 i{font-style:normal;font-size:24px}
-.st h2 b{margin-left:auto;font-size:13px;color:#B08A55;font-weight:600}
+.st h2 b{margin-left:auto;white-space:nowrap;font-size:13px;color:#B08A55;font-weight:600}
 .lvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
 .lv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px;border-radius:16px;background:#FFF1D6;border:2px solid #F6DDB0;min-height:66px}
 .lv .n{font-size:16px;font-weight:700;line-height:1.25}
@@ -45,6 +45,7 @@ section.on{display:flex}
 .foot{margin-top:6px;text-align:center;font-size:12px;color:#B9A27E}
 .foot button{background:none;color:#B9A27E;text-decoration:underline;font-size:12px;padding:8px}
 
+#lgs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:6px 0 4px}#lgs .lg{text-decoration:none;padding:9px 12px;border-radius:99px;background:#FBF0DB;color:#8A6A45;font-size:14px}#lgs .lg.on{background:#FFE9A8;font-weight:800;color:#4A2E12}
 /* 幫我算 */
 .help{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:20px;background:#fff;border:3px solid #34B36B;margin:0 0 14px;font-size:20px;font-weight:800;color:#1F7A47}
 .help i{font-style:normal;font-size:32px}.help b{margin-left:auto;font-size:18px}
@@ -219,7 +220,7 @@ section.on{display:flex}
     <div class="medals" id="medals"></div>
     <div id="map"></div>
     <div class="st soon" id="soon"></div>
-    <div class="foot"><button id="reset">家長：重設進度</button><div>版本 0.9.1</div></div>
+    <div class="foot"><button id="reset">家長：重設進度</button><div>版本 0.10.0</div><div id="lgs" role="group" aria-label="語言"></div></div>
   </section>
 
   <section id="v-play">
@@ -261,6 +262,8 @@ section.on{display:flex}
 <div id="gt"></div>
 <div class="modal" id="mod"><div class="card" id="modc"></div></div>
 
+<script src="lang.js"></script>
+<script src="i18n.js"></script>
 <script src="abacus.js"></script>
 <script src="lessons.js"></script>
 <script src="solver.js"></script>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>說給孫子聽</title>
+<style>
+:root{--bg:#5B3A1E;--paper:#FFF7E8;--paper2:#F6E7C9;--ink:#3A2614;--ink2:#7A5A3C;--or:#C8662B;--or2:#E07A3A;--gr:#06C755;--line:#E3CDA4;
+  --serif:"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",serif;--sans:system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--paper);font:20px/1.7 var(--sans);-webkit-tap-highlight-color:transparent}
+body[data-fs="1"] .wrap{zoom:1.12}body[data-fs="2"] .wrap{zoom:1.25}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #F2C14E;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:540px;margin:0 auto;padding:0 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 2px 12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:48px;height:48px;border-radius:12px;background:var(--or);display:grid;place-items:center;font:900 26px var(--serif);color:#FFF3DC;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.brand b{font:900 25px/1 var(--serif);letter-spacing:.06em;color:#FFE9C2}
+.gear{min-height:46px;padding:6px 16px;border:2px solid rgba(255,233,194,.6);background:transparent;color:#FFE9C2;border-radius:10px;font:700 18px var(--sans);cursor:pointer}
+.view{display:flex;flex-direction:column;gap:18px}
+h2{margin:0;font:900 27px/1.3 var(--serif);color:#FFE9C2}
+.card{background:var(--paper);color:var(--ink);border-radius:16px;padding:18px 18px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.card h3{margin:0 0 8px;font:900 21px/1.4 var(--serif);color:var(--bg)}
+.note{margin:0;font-size:16px;line-height:1.6;color:var(--ink2)}
+.hint{margin:0;font-size:16px;color:#F3D9AE}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:62px;padding:12px 16px;border:0;border-radius:14px;background:var(--or);color:#fff;font:900 22px/1.25 var(--sans);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.alt{background:var(--paper);color:var(--bg);box-shadow:0 0 0 2px var(--or) inset}
+.btn.line{background:var(--gr)}
+.btn.soft{background:var(--paper2);color:var(--bg);box-shadow:none}
+.mini{min-height:44px;padding:6px 14px;border:2px solid var(--or);background:#FFFBF2;color:var(--bg);border-radius:10px;font:700 17px var(--sans);cursor:pointer}
+.mini.danger{border-color:#A3311B;color:#A3311B}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.back{align-self:flex-start;background:none;border:0;color:#FFE9C2;font:700 19px var(--sans);padding:8px 2px;cursor:pointer}
+/* 今天的話題 */
+.topic .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;background:#FBE3CC;color:#8A3D12;font:700 16px var(--sans)}
+.topic .d{font-size:15px;color:var(--ink2)}
+.topic .q{margin:4px 0 10px;font:900 27px/1.5 var(--serif);color:var(--ink)}
+.topic .s{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.topic .s .mini{flex:none;white-space:nowrap}
+/* 照片 */
+.ph{position:relative;border-radius:12px;overflow:hidden;background:#EBDDC2}
+.ph img{display:block;width:100%;max-height:340px;object-fit:cover}
+.ph .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font:900 22px var(--sans);cursor:pointer}
+/* 錄音 */
+.rec{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0}
+.mic{width:170px;height:170px;border-radius:50%;border:0;background:var(--or);color:#fff;font:900 22px/1.3 var(--sans);cursor:pointer;box-shadow:0 0 0 10px rgba(200,102,43,.2),0 4px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.mic .i{font-size:46px;line-height:1}
+.mic.on{background:#C62828;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,40,40,.55)}70%{box-shadow:0 0 0 26px rgba(198,40,40,0)}100%{box-shadow:0 0 0 0 rgba(198,40,40,0)}}
+.tm{font:900 30px var(--sans);color:var(--ink);letter-spacing:.06em}
+.done{display:flex;flex-direction:column;gap:10px}
+.okline{margin:0;text-align:center;font:900 21px var(--serif);color:#2E7D32}
+.toast{background:#2E7D32;color:#fff;border-radius:12px;padding:12px 14px;font:700 18px/1.5 var(--sans);margin:0}
+/* 回憶冊 */
+.list{display:flex;flex-direction:column;gap:10px}
+.it{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px;border:0;border-radius:14px;background:var(--paper);color:var(--ink);cursor:pointer}
+.it .th{flex:none;width:76px;height:76px;border-radius:10px;background:#F3DDBE center/cover no-repeat;display:grid;place-items:center;font-size:34px}
+.it .tx{flex:1;min-width:0}
+.it b{display:block;font:900 18px/1.45 var(--serif);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it small{font-size:14.5px;color:var(--ink2)}
+.empty{text-align:center;color:#F3D9AE;margin:30px 0}
+.big-ph img{display:block;width:100%;border-radius:12px}
+.sq{margin:0;font:900 24px/1.5 var(--serif)}
+/* 選項 */
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{flex:1 1 30%}
+.seg input{position:absolute;opacity:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:52px;padding:4px 8px;border:2px solid var(--or);border-radius:12px;background:#FFFBF2;color:var(--bg);font:700 19px var(--sans);cursor:pointer;text-align:center}
+.seg input:checked+span{background:var(--or);color:#fff}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label,.f .lb{font:700 18px var(--sans);color:var(--bg)}
+.f input[type=text]{min-height:54px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:#FFFDF8;color:var(--ink);font-size:20px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px;z-index:9}
+.modal .card{max-width:460px;width:100%;display:flex;flex-direction:column;gap:12px}
+.cnt{font:700 16px var(--sans);color:#F3D9AE;text-align:center;margin:0}
+:root:not(:lang(zh)) .brand b{font-size:21px;letter-spacing:0;line-height:1.15}:root:not(:lang(zh)) .logo{flex:none}:root:not(:lang(zh)) .brand{min-width:0}:root:not(:lang(zh)) .brand b{min-width:0;overflow-wrap:anywhere}:root:not(:lang(zh)) .gear{flex:none;padding-left:12px;padding-right:12px}:root:not(:lang(zh)) #v-home .s{flex-wrap:wrap}:root:not(:lang(zh)) #v-home .s .note{flex:1 1 100%}:root:not(:lang(zh)) .meta{flex-wrap:wrap}:root:not(:lang(zh)) .meta .chip{white-space:nowrap}
+.lgs{display:flex;flex-wrap:wrap;gap:8px}.lgs .mini.on{background:#C8662B;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo" aria-hidden="true">說</div><b>說給孫子聽</b></div>
+  <button class="gear" id="open-set" type="button">設定</button>
+</header>
+
+<!-- 第一次使用 -->
+<main id="v-start" class="view" hidden>
+  <h2>歡迎使用說給孫子聽</h2>
+  <p class="hint">每天一個小話題，按一下就能把您的故事錄下來，傳到家族 LINE 群組。故事都會存在這支手機的「回憶冊」裡。</p>
+  <div class="card"><h3>誰要說故事？</h3><div class="seg" id="st-who"></div>
+    <div class="f" style="margin-top:12px"><label for="st-whoc">或自己寫稱呼</label><input type="text" id="st-whoc" maxlength="8" placeholder="例如：美華阿姨" autocomplete="off"></div></div>
+  <div class="card"><h3>說給誰聽？</h3><div class="seg" id="st-to"></div></div>
+  <div class="card"><h3>每天什麼時候提醒？</h3><div class="seg" id="st-rmd"></div></div>
+  <button class="btn" id="st-go" type="button">開始</button>
+  <p class="hint">子女可以先幫長輩設定好，之後長輩每天打開就能說。</p>
+</main>
+
+<!-- 首頁 -->
+<main id="v-home" class="view" hidden>
+  <div class="card topic">
+    <div class="meta"><span class="chip" id="t-cat"></span><span class="d" id="t-date"></span></div>
+    <p class="q" id="t-q"></p>
+    <div class="s"><p class="note" id="t-hint">想到什麼說什麼，說錯也沒關係。</p><button class="mini" id="t-next" type="button">換一題</button></div>
+  </div>
+
+  <div class="card">
+    <h3>📷 加一張照片（可以不加）</h3>
+    <div class="ph" id="ph-box" hidden><img id="ph-img" alt="故事照片"><button class="x" id="ph-del" type="button" aria-label="不要這張照片">✕</button></div>
+    <div class="row" id="ph-btns"><button class="btn soft" id="ph-cam" type="button">拍一張</button><button class="btn soft" id="ph-pick" type="button">從相簿選</button></div>
+  </div>
+
+  <div class="card">
+    <div class="rec" id="rec-box">
+      <button class="mic" id="mic" type="button"><span class="i">🎙</span><span id="mic-t">按一下<br>開始說</span></button>
+      <div class="tm" id="rec-tm" hidden>0:00</div>
+      <p class="note" id="rec-note">說完再按一下就好，最長可以說 5 分鐘。</p>
+    </div>
+    <div class="done" id="done-box" hidden>
+      <p class="okline">✓ 錄好了（<span id="done-len"></span>）</p>
+      <div class="row"><button class="btn alt" id="play-cur" type="button">▶ 聽聽看</button><button class="btn alt" id="redo" type="button">重新說</button></div>
+      <button class="btn line" id="send" type="button">傳給家人</button>
+      <button class="mini" id="keep" type="button">先存起來，不傳</button>
+    </div>
+  </div>
+  <p class="toast" id="toast" role="status" hidden></p>
+  <button class="btn alt" id="go-book" type="button">📖 我的回憶冊</button>
+  <p class="cnt" id="cnt"></p>
+</main>
+
+<!-- 回憶冊 -->
+<main id="v-book" class="view" hidden>
+  <button class="back" type="button" data-back>‹ 返回</button>
+  <h2 id="book-h">我的回憶冊</h2>
+  <p class="hint">故事和照片只存在這支手機。換新手機時，用手機內建的「資料轉移」就能一起搬過去。</p>
+  <div class="list" id="book"></div>
+</main>
+
+<!-- 一個故事 -->
+<main id="v-story" class="view" hidden>
+  <button class="back" type="button" data-back>‹ 返回</button>
+  <div class="card">
+    <p class="note" id="sv-date"></p>
+    <p class="sq" id="sv-q"></p>
+    <div class="big-ph" id="sv-ph" hidden><img id="sv-img" alt="故事照片"></div>
+    <button class="btn" id="sv-play" type="button" style="margin-top:12px">▶ 聽這個故事</button>
+  </div>
+  <button class="btn line" id="sv-send" type="button">再傳一次給家人</button>
+  <button class="mini danger" id="sv-del" type="button">刪除這個故事</button>
+</main>
+
+<!-- 設定 -->
+<main id="v-set" class="view" hidden>
+  <button class="back" type="button" data-back>‹ 返回</button>
+  <h2>設定</h2>
+  <div class="card"><h3>誰在說故事</h3><div class="seg" id="s-who"></div>
+    <div class="f" style="margin-top:12px"><label for="s-whoc">或自己寫稱呼</label><input type="text" id="s-whoc" maxlength="8" autocomplete="off"></div></div>
+  <div class="card"><h3>說給誰聽</h3><div class="seg" id="s-to"></div></div>
+  <div class="card" id="s-rmd-card"><h3>每天提醒</h3><div class="seg" id="s-rmd"></div><p class="note" style="margin-top:8px">週日會提醒「老照片日」：找一張老照片說說它的故事。</p></div>
+  <div class="card"><h3>字體大小</h3><div class="seg" id="s-fs"></div></div>
+  <div class="card"><h3>語言</h3><div class="seg lgs" id="s-lang"></div></div>
+  <div class="card"><h3>隱私</h3><p class="note">錄音和照片只存在這支手機，不會上傳；只有您按「傳給家人」時，才交給您選的 LINE 聊天室。本 APP 不連網路、不收集任何資料。</p>
+    <button class="mini danger" id="s-clear" type="button" style="margin-top:12px">刪除所有故事</button><p class="note" id="s-msg" hidden></p></div>
+  <p class="hint" style="text-align:center">說給孫子聽・把故事留給下一代</p>
+</main>
+</div>
+
+<div class="modal" id="m-audio" hidden><div class="card">
+  <h3>還有錄音要傳</h3>
+  <p class="note">故事卡已經傳出去了。再按一下，把錄音也傳到同一個聊天室。</p>
+  <button class="btn line" id="m-audio-go" type="button">傳錄音</button>
+  <button class="mini" id="m-audio-no" type="button">不用了</button>
+</div></div>
+
+<script src="lang.js"></script>
+<script src="i18n.js"></script>
+<script src="topics.js"></script>
+<script src="topics-i18n.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const NB=window.AndroidBridge||null;
+const mem={};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:d):JSON.parse(v);}catch(e){return k in mem?mem[k]:d;}},
+  set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const TL=L10.lang!=='zh',DF=(d,o)=>d.toLocaleDateString(L10.locale,o);
+const WHO=L10.pick(['阿嬤','阿公','外婆','外公','奶奶','爺爺'],['Grandma','Grandpa','Nana','Mom','Dad'],['おばあちゃん','おじいちゃん','お母さん','お父さん'],['할머니','할아버지','외할머니','외할아버지','엄마','아빠']),TO=L10.pick(['孫子','孫女','孫子孫女','孩子們','家人'],['Grandkids','Kids','Family'],['孫','子どもたち','家族'],['손주','아이들','가족']);
+const RMD=[[540,'早上 9 點'],[900,'下午 3 點'],[1140,'晚上 7 點'],[-1,'不要提醒']],FS=[[0,'標準'],[1,'大'],[2,'特大']];
+const WD='日一二三四五六';
+const cfg=()=>Object.assign({who:WHO[0],to:TO[0],rmd:540,fs:0},store.get('st.cfg',{}));
+const setCfg=c=>store.set('st.cfg',c);
+const stories=()=>store.get('st.list',[]);
+const setStories=l=>store.set('st.list',l);
+let st={view:'v-home',stack:[]};
+
+/* ── 畫面 ── */
+const VIEWS=['v-start','v-home','v-book','v-story','v-set'];
+function show(id,push){if(push!==false&&st.view!==id)st.stack.push(st.view);VIEWS.forEach(v=>$(v).hidden=v!==id);st.view=id;$('open-set').hidden=id==='v-set'||id==='v-start';window.scrollTo(0,0);}
+function back(){stopPlay();const p=st.stack.pop();if(!p)return false;if(p==='v-home')renderHome();if(p==='v-book')renderBook();show(p,false);return true;}
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',back));
+window.__back=()=>{if(!$('m-audio').hidden){$('m-audio').hidden=true;return true;}return back();};
+function applyFs(){document.body.dataset.fs=String(cfg().fs||0);}
+function segs(box,items,cur,on){const el=$(box);el.textContent='';items.forEach(([v,t])=>{const l=document.createElement('label');const i=document.createElement('input');i.type='radio';i.name=box;i.value=String(v);i.checked=String(v)===String(cur);
+  const s=document.createElement('span');s.textContent=t;i.addEventListener('change',()=>on(v));l.append(i,s);el.append(l);});}
+
+/* ── 今天的話題 ── */
+const ALL=Object.keys(TOPICS).filter(k=>k!=='photo').flatMap(k=>TOPICS[k].slice(2).map((q,i)=>({k,q,i})));
+const PHOTO=TOPICS.photo.slice(2).map((q,i)=>({k:'photo',q,i}));
+const dayNo=d=>Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
+const dkey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function topicFor(d,skip){const sunday=d.getDay()===0,pool=sunday?PHOTO:ALL,used=new Set(stories().map(s=>s.q));
+  let n=(dayNo(d)*37+skip*11)%pool.length;for(let i=0;i<pool.length;i++){const t=pool[(n+i)%pool.length];if(!used.has(t.q))return t;}return pool[n];}
+function curTopic(){const d=new Date(),k=dkey(d),sk=store.get('st.skip',{});return topicFor(d,sk[k]||0);}
+const personalize=q=>{if(TL)return q;const c=cfg();return q.replace(/孫子/g,c.to==='孫子孫女'?'孫子孫女':c.to==='孩子們'?'孩子們':c.to==='家人'?'家人':c.to);};
+
+/* ── 目前正在做的故事 ── */
+let cur=null;
+function newCur(){cur={id:'s'+Date.now().toString(36),ms:0,photo:'',saved:false};}
+function dropCur(){if(cur&&!cur.saved&&NB&&NB.deleteStory)NB.deleteStory(cur.id);newCur();}
+function renderHome(){const t=curTopic(),c=cfg(),d=new Date();
+  $('t-cat').textContent=TOPICS[t.k][1]+' '+TOPICS[t.k][0];$('t-date').textContent=TL?DF(d,{month:'long',day:'numeric',weekday:'short'}):(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WD[d.getDay()];
+  $('t-q').textContent=personalize(t.q);$('t-hint').textContent=t.k==='photo'?'拍一張老照片，或從相簿選一張，再按下面的按鈕說。':'想到什麼說什麼，說錯也沒關係。';
+  if(!cur)newCur();renderPhoto();renderRec();
+  const n=stories().length;$('cnt').textContent=n?c.who+'已經說了 '+n+' 個故事':'';$('go-book').textContent='📖 我的回憶冊'+(n?'（'+n+' 個故事）':'');}
+$('t-next').addEventListener('click',()=>{if(recOn)return;const k=dkey(new Date()),sk=store.get('st.skip',{});sk[k]=(sk[k]||0)+1;store.set('st.skip',{[k]:sk[k]});dropCur();$('toast').hidden=true;renderHome();});
+
+/* 照片 */
+function renderPhoto(){const has=!!cur.photo;$('ph-box').hidden=!has;$('ph-btns').hidden=has;if(has)$('ph-img').src=cur.photo;}
+$('ph-cam').addEventListener('click',()=>{if(NB&&NB.takePhoto)NB.takePhoto();else pickWeb();});
+$('ph-pick').addEventListener('click',()=>{if(NB&&NB.pickPhoto)NB.pickPhoto();else pickWeb();});
+$('ph-del').addEventListener('click',()=>{cur.photo='';renderPhoto();});
+window.__photo=url=>{if(url&&cur){cur.photo=url;renderPhoto();}};
+function pickWeb(){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);window.__photo(c.toDataURL('image/jpeg',.84));};img.src=r.result;};r.readAsDataURL(f);};i.click();}
+
+/* 錄音 */
+let recOn=false,recT=null,recT0=0,webRec=null,webBlobs={};
+const fmt=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+const fmtLen=ms=>{const s=Math.round(ms/1000);return s<60?s+' 秒':Math.floor(s/60)+' 分 '+(s%60)+' 秒';};
+function renderRec(){const done=!!cur.ms&&!recOn;$('rec-box').hidden=done;$('done-box').hidden=!done;
+  $('mic').classList.toggle('on',recOn);$('mic-t').innerHTML=recOn?'說完了<br>按這裡':'按一下<br>開始說';$('rec-tm').hidden=!recOn;
+  $('rec-note').textContent=recOn?'慢慢說，說完再按一下。':'說完再按一下就好，最長可以說 5 分鐘。';if(done)$('done-len').textContent=fmtLen(cur.ms);}
+$('mic').addEventListener('click',()=>{stopPlay();if(recOn){if(NB)NB.recStop();else if(webRec)webRec.stop();return;}
+  $('toast').hidden=true;if(NB){NB.recStart(cur.id);return;}
+  if(!navigator.mediaDevices){tipT('這個瀏覽器不能錄音。');return;}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{const ch=[];webRec=new MediaRecorder(s);webRec.ondataavailable=e=>ch.push(e.data);
+    webRec.onstop=()=>{s.getTracks().forEach(t=>t.stop());webBlobs[cur.id]=new Blob(ch);window.__rec('stop',Date.now()-recT0);};webRec.start();window.__rec('start',0);}).catch(()=>window.__rec('denied',0));});
+window.__rec=(state,ms)=>{clearInterval(recT);
+  if(state==='start'){recOn=true;recT0=Date.now();$('rec-tm').textContent='0:00';recT=setInterval(()=>{$('rec-tm').textContent=fmt(Date.now()-recT0);},500);renderRec();return;}
+  recOn=false;
+  if(state==='stop'){cur.ms=ms;renderRec();return;}
+  renderRec();
+  if(state==='denied'){tipT('需要允許「麥克風」才能錄下故事。再按一次錄音，選「允許」。如果沒有跳出詢問，按下面的按鈕，點「權限」→「麥克風」→「允許」。');
+    if(NB&&NB.openAppInfo){const b=document.createElement('button');b.type='button';b.textContent='⚙ 打開手機設定';b.style.cssText='display:block;width:100%;min-height:52px;margin-top:10px;border:0;border-radius:14px;background:#fff;color:#8A3D12;font-family:inherit;font-weight:700;font-size:19px';b.onclick=()=>NB.openAppInfo();$('toast').append(b);}}
+  else if(state==='short')tipT('好像太短了，再按一下開始說。');
+  else if(state==='error')tipT('錄音沒有成功，請再試一次。');};
+function tipT(t,ok){const e=$('toast');e.textContent=t;e.style.background=ok?'#2E7D32':'#8A3D12';e.hidden=false;}
+$('redo').addEventListener('click',()=>{stopPlay();cur.ms=0;renderRec();});
+$('play-cur').addEventListener('click',()=>togglePlay(cur.id,$('play-cur'),'▶ 聽聽看'));
+
+/* 播放 */
+let playId='',playBtn=null,playLbl='',webAudio=null;
+function togglePlay(id,btn,lbl){if(playId===id){stopPlay();return;}stopPlay();playId=id;playBtn=btn;playLbl=lbl;btn.textContent='■ 停止';
+  if(NB){NB.play(id);return;}const b=webBlobs[id];if(!b){stopPlay();return;}webAudio=new Audio(URL.createObjectURL(b));webAudio.onended=stopPlay;webAudio.play();}
+function stopPlay(){if(NB&&playId)try{NB.stopPlay();}catch(e){}if(webAudio){webAudio.pause();webAudio=null;}if(playBtn)playBtn.textContent=playLbl;playId='';playBtn=null;}
+window.__play=(state,id)=>{if(state!=='start'&&id===playId){if(playBtn)playBtn.textContent=playLbl;playId='';playBtn=null;}if(state==='missing')tipT('找不到這段錄音。');};
+
+/* 存進回憶冊 */
+function saveCur(){if(cur.saved)return;const t=curTopic(),s={id:cur.id,t:Date.now(),q:personalize(t.q),k:t.k,ms:cur.ms,photo:!!cur.photo};
+  if(cur.photo&&NB&&NB.savePhoto)NB.savePhoto(cur.id,cur.photo.split(',')[1]);if(cur.photo&&!NB)mem['ph.'+cur.id]=cur.photo;
+  const l=stories();l.unshift(s);setStories(l);cur.saved=true;return s;}
+$('keep').addEventListener('click',()=>{stopPlay();saveCur();const n=stories().length;newCur();renderHome();tipT('已經存到回憶冊了。這是'+cfg().who+'的第 '+n+' 個故事！',true);});
+$('send').addEventListener('click',async()=>{stopPlay();const s=saveCur()||stories()[0],ph=cur.photo;const n=stories().length;
+  await shareStory(s,ph,n);newCur();renderHome();tipT('已經存到回憶冊了。這是'+cfg().who+'的第 '+n+' 個故事！',true);});
+
+/* ── 故事卡 ── */
+function wrapLines(c,text,maxW){const out=[];let line='';for(const ch of (L10.lang==='en'||L10.lang==='ko'?text.split(/(?<= )/):[...text])){if(c.measureText(line+ch).width>maxW&&line){if(/^[，。、！？」]$/.test(ch)){line+=ch;out.push(line);line='';continue;}out.push(line);line=ch;}else line+=ch;}if(line)out.push(line);return out;}
+function loadImg(src){return new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src;});}
+async function drawStory(s,photo,no){const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),C=cfg(),d=new Date(s.t);
+  const serif='"Noto Serif TC","Source Han Serif TC","Songti TC",serif',sans='system-ui,"Noto Sans TC",sans-serif';
+  c.fillStyle='#FFF7E8';c.fillRect(0,0,W,H);const img=await loadImg(photo);let y0;
+  if(img){const ph=720,sc=Math.max(W/img.width,ph/img.height),w=img.width*sc,h=img.height*sc;c.save();c.beginPath();c.rect(0,0,W,ph);c.clip();c.drawImage(img,(W-w)/2,(ph-h)/2,w,h);c.restore();y0=ph;}
+  else{const g=c.createLinearGradient(0,0,0,520);g.addColorStop(0,'#C8662B');g.addColorStop(1,'#8A4A1E');c.fillStyle=g;c.fillRect(0,0,W,520);
+    c.fillStyle='rgba(255,233,194,.25)';c.font='900 420px '+serif;c.textAlign='left';c.textBaseline='top';c.fillText('“',40,-40);
+    c.fillStyle='#FFF3DC';c.font='900 120px '+sans;c.textAlign='center';c.textBaseline='middle';c.fillText('🎙',W/2,260);y0=520;}
+  c.textAlign='center';c.textBaseline='middle';
+  c.fillStyle='#C8662B';c.font='900 52px '+serif;c.fillText(C.who+'說故事',W/2,y0+80);
+  c.fillStyle='#3A2614';c.font='900 52px '+serif;const ls=wrapLines(c,s.q,900).slice(0,4);const ly=img?y0+170:y0+190;ls.forEach((t,i)=>c.fillText(t,W/2,ly+i*72));
+  c.fillStyle='#7A5A3C';c.font='700 36px '+sans;c.fillText((TL?L10.pick('','Story '+no,no+'つめの話','이야기 '+no)+' · '+DF(d,{month:'long',day:'numeric'}):'第 '+no+' 個故事・'+(d.getMonth()+1)+'月'+d.getDate()+'日')+(s.ms?(TL?' · '+L10.t(fmtLen(s.ms)):'・'+fmtLen(s.ms)):''),W/2,H-150);
+  c.fillStyle='#06C755';c.font='900 38px '+sans;c.fillText(s.ms?'▶ 點開下面的錄音，聽'+C.who+'說':'',W/2,H-90);
+  c.fillStyle='#C8662B';c.fillRect(0,H-36,W,36);
+  return cv;}
+const blobB64=cv=>cv.toDataURL('image/png').split(',')[1];
+let pendingAudio='';
+async function shareStory(s,photo,no){const C=cfg(),cv=await drawStory(s,photo,no);
+  const text=L10.f(s.ms?'{0}說了一個故事：「{1}」🎙 錄音在下面，點開聽聽看。':'{0}說了一個故事：「{1}」',C.who,s.q);
+  if(NB&&NB.share){let r='';try{r=NB.share(s.id,blobB64(cv),text);}catch(e){}if(r==='image')pendingAudio=s.id;return;}
+  const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=L10.pick('故事卡','story','hanashi','story')+'.png';a.click();}
+window.__resume=()=>{if(pendingAudio){$('m-audio').hidden=false;}};
+$('m-audio-go').addEventListener('click',()=>{const id=pendingAudio;pendingAudio='';$('m-audio').hidden=true;if(NB&&NB.shareAudio)NB.shareAudio(id,L10.f('{0}的故事錄音',cfg().who));});
+$('m-audio-no').addEventListener('click',()=>{pendingAudio='';$('m-audio').hidden=true;});
+
+/* ── 回憶冊 ── */
+const photoSrc=s=>NB?'st/'+s.id+'.jpg':mem['ph.'+s.id]||'';
+function renderBook(){const box=$('book'),l=stories();box.textContent='';$('book-h').textContent='我的回憶冊'+(l.length?'（'+l.length+'）':'');
+  if(!l.length){const p=document.createElement('p');p.className='empty';p.textContent='還沒有故事。回到首頁，按一下就能開始說。';box.append(p);return;}
+  l.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='it';const th=document.createElement('span');th.className='th';
+    if(s.photo)th.style.backgroundImage='url("'+photoSrc(s)+'")';else th.textContent=(TOPICS[s.k]||['','🎙'])[1];
+    const tx=document.createElement('span');tx.className='tx';const q=document.createElement('b');q.textContent=s.q;const d=new Date(s.t),sm=document.createElement('small');
+    sm.textContent=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+(s.ms?(TL?' · 🎙 '+L10.t(fmtLen(s.ms)):'・🎙 '+fmtLen(s.ms)):'');tx.append(q,sm);b.append(th,tx);b.addEventListener('click',()=>openStory(s,l.length-i));box.append(b);});}
+$('go-book').addEventListener('click',()=>{stopPlay();renderBook();show('v-book');});
+let sv=null;
+function openStory(s,no){sv={s,no};const d=new Date(s.t);$('sv-date').textContent=TL?DF(d,{year:'numeric',month:'long',day:'numeric'})+' · '+L10.pick('','Story '+no,no+'つめの話','이야기 '+no)+(s.ms?' · '+L10.t(fmtLen(s.ms)):''):d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日・第 '+no+' 個故事'+(s.ms?'・'+fmtLen(s.ms):'');
+  $('sv-q').textContent=s.q;$('sv-ph').hidden=!s.photo;if(s.photo)$('sv-img').src=photoSrc(s);$('sv-play').hidden=!s.ms;$('sv-play').textContent='▶ 聽這個故事';
+  const del=$('sv-del');del.dataset.arm='';del.textContent='刪除這個故事';show('v-story');}
+$('sv-play').addEventListener('click',()=>{if(sv)togglePlay(sv.s.id,$('sv-play'),'▶ 聽這個故事');});
+$('sv-send').addEventListener('click',()=>{if(!sv)return;stopPlay();shareStory(sv.s,sv.s.photo?photoSrc(sv.s):'',sv.no);});
+$('sv-del').addEventListener('click',()=>{const b=$('sv-del');if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='再按一次，確定刪除';return;}
+  stopPlay();setStories(stories().filter(x=>x.id!==sv.s.id));if(NB&&NB.deleteStory)NB.deleteStory(sv.s.id);sv=null;back();});
+
+/* ── 設定 ── */
+function whoSeg(box,inp,c,on){segs(box,WHO.map(w=>[w,w]),WHO.includes(c.who)?c.who:'',v=>{$(inp).value='';on(v);});$(inp).value=WHO.includes(c.who)?'':c.who;}
+function syncRmd(){const c=cfg();if(NB&&NB.setReminder)try{NB.setReminder(+c.rmd,c.who);}catch(e){}}
+function openSettings(){const c=cfg();whoSeg('s-who','s-whoc',c,v=>{const x=cfg();x.who=v;setCfg(x);syncRmd();});
+  segs('s-to',TO.map(t=>[t,t]),c.to,v=>{const x=cfg();x.to=v;setCfg(x);});
+  segs('s-rmd',RMD,c.rmd,v=>{const x=cfg();x.rmd=v;setCfg(x);syncRmd();});$('s-rmd-card').hidden=!(NB&&NB.setReminder);
+  segs('s-fs',FS,c.fs,v=>{const x=cfg();x.fs=v;setCfg(x);applyFs();});$('s-msg').hidden=true;const b=$('s-clear');b.dataset.arm='';b.textContent='刪除所有故事';show('v-set');}
+$('s-whoc').addEventListener('change',e=>{const v=e.target.value.trim();if(!v)return;const x=cfg();x.who=v;setCfg(x);syncRmd();document.querySelectorAll('#s-who input').forEach(i=>i.checked=false);});
+$('open-set').addEventListener('click',()=>{stopPlay();openSettings();});
+L10.picker($('s-lang'),'mini');
+$('s-clear').addEventListener('click',()=>{const b=$('s-clear');if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='再按一次，確定刪除全部';return;}
+  stories().forEach(s=>{if(NB&&NB.deleteStory)NB.deleteStory(s.id);});setStories([]);b.dataset.arm='';b.textContent='刪除所有故事';$('s-msg').textContent='已經刪除所有故事。';$('s-msg').hidden=false;});
+
+/* ── 第一次使用 ── */
+function openStart(){const c=cfg();whoSeg('st-who','st-whoc',c,v=>{const x=cfg();x.who=v;setCfg(x);});
+  segs('st-to',TO.map(t=>[t,t]),c.to,v=>{const x=cfg();x.to=v;setCfg(x);});
+  segs('st-rmd',RMD,c.rmd,v=>{const x=cfg();x.rmd=v;setCfg(x);});show('v-start',false);}
+$('st-whoc').addEventListener('change',e=>{const v=e.target.value.trim();if(!v)return;const x=cfg();x.who=v;setCfg(x);document.querySelectorAll('#st-who input').forEach(i=>i.checked=false);});
+if(window.__SEED)window.__st={store,cfg,setCfg,setStories,renderHome,renderBook,show,get cur(){return cur},drawStory,shareStory,renderRec,ALL,PHOTO};
+$('st-go').addEventListener('click',()=>{const x=cfg();x.started=true;setCfg(x);syncRmd();st.stack=[];renderHome();show('v-home',false);});
+
+/* ════════ 通知沒打開 ════════
+   選了提醒、手機卻不允許通知，時間到了不會跳出來；首頁和設定都要說清楚，並帶到手機的通知設定。 */
+function ntfUI(){
+  let bad=false;try{bad=!!(NB&&NB.notifyOk&&(cfg().started&&+cfg().rmd>=0)&&!NB.notifyOk());}catch(e){}
+  const t=x=>x;
+  [['ntf-h','go-book',(h,d)=>h.after(d)],['ntf-s','s-rmd-card',(h,d)=>h.append(d)]].forEach(([id,host,put])=>{let d=$(id);
+    if(!d){if(!bad)return;const h=$(host);if(!h)return;d=document.createElement('div');d.id=id;d.setAttribute('role','alert');
+      d.style.cssText='background:#FFF3D1;color:#4A3000;border:2px solid #D99A1C;border-radius:16px;padding:14px 16px;margin:10px 0;font-size:18px;line-height:1.5;text-align:left';
+      const b=document.createElement('b'),p=document.createElement('p'),g=document.createElement('button');b.style.cssText='display:block;font-size:20px';p.style.cssText='margin:4px 0 10px;color:inherit;font-size:inherit';
+      g.type='button';g.style.cssText='display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#8A5200;color:#fff;font:700 19px inherit;font-family:inherit;font-weight:700;font-size:19px;cursor:pointer';
+      g.onclick=()=>{if(NB&&NB.openNotify)NB.openNotify();};d.append(b,p,g);put(h,d);}
+    d.hidden=!bad;d.style.display=bad?'':'none';if(!bad)return;
+    d.children[0].textContent=t('🔔 提醒不會跳出來');d.children[1].textContent=t('這支手機沒有允許通知，時間到了不會提醒。按下面的按鈕，把「通知」打開。');d.children[2].textContent=t('打開通知');});
+}
+window.__notify=ntfUI;
+['click','change'].forEach(e=>document.addEventListener(e,()=>setTimeout(ntfUI,80)));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)ntfUI();});
+setTimeout(ntfUI,400);
+
+/* ── 開始 ── */
+applyFs();
+if(!cfg().started)openStart();else{renderHome();show('v-home',false);}
+if(NB&&NB.hasLine&&!NB.hasLine()){$('send').textContent='傳給家人';$('sv-send').textContent='再傳一次給家人';}
+</script>
+</body>
+</html>

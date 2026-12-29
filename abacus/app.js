@@ -84,16 +84,24 @@
     win: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.12, 0.25, 'triangle', 0.22); }); }
   };
   var B = window.AndroidBridge || null;
-  function clean(text) { return String(text).replace(/<[^>]+>/g, '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/−/g, '減').replace(/\+/g, '加').replace(/×/g, '乘').replace(/÷/g, '除以').replace(/=\s*？/g, '等於多少').replace(/=/g, '等於').replace(/[？?]/g, '。'); }
+  function clean(text) {
+    if (L10.lang !== 'zh') return cleanX(text);
+    return String(text).replace(/<[^>]+>/g, '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/−/g, '減').replace(/\+/g, '加').replace(/×/g, '乘').replace(/÷/g, '除以').replace(/=\s*？/g, '等於多少').replace(/=/g, '等於').replace(/[？?]/g, '。'); }
+  /* 外語：算式的符號改成念得出來的字 */
+  var SAY = L10.pick({}, { '−': ' minus ', '+': ' plus ', '×': ' times ', '÷': ' divided by ', '=': ' equals ' }, { '−': ' ひく ', '+': ' たす ', '×': ' かける ', '÷': ' わる ', '=': ' は ' }, { '−': ' 빼기 ', '+': ' 더하기 ', '×': ' 곱하기 ', '÷': ' 나누기 ', '=': ' 은 ' });
+  function cleanX(text) {
+    return String(text).replace(/<[^>]+>/g, '').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/=\s*[？?]/g, L10.pick('', ' equals what?', ' は、いくつ？', ' 은 얼마일까요?')).replace(/[−+×÷=]/g, function (c) { return SAY[c]; }).replace(/\s+/g, ' ').trim();
+  }
+  var TS = L10.ts;
   function shush() { try { if (B && B.stopSpeak) B.stopSpeak(); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
   function speak(text) {
     try {
-      if (B && B.speak) { if (S.mute || !text) B.stopSpeak(); else B.speak(clean(text)); return; }
+      if (B && B.speak) { if (S.mute || !text) B.stopSpeak(); else B.speak(clean(TS(text))); return; }
       if (!window.speechSynthesis) return;
       speechSynthesis.cancel();
       if (S.mute || !text) return;
-      var u = new SpeechSynthesisUtterance(clean(text));
-      u.lang = 'zh-TW'; u.rate = 0.95; u.pitch = 1.15;
+      var u = new SpeechSynthesisUtterance(clean(TS(text)));
+      u.lang = L10.locale; u.rate = 0.95; u.pitch = 1.15;
       speechSynthesis.speak(u);
     } catch (e) {}
   }
@@ -206,7 +214,7 @@
   /* 這一步是不是整題的最後一步（最後一步才揭曉答案）。選擇題的 ans 只是小題答案，要有 done 才算 */
   function isFinal(st) { return st.t === 'pick' ? !!st.done : !!st.ans; }
   /* 一句話大約要念幾毫秒 */
-  function sayMs(t) { t = clean(t || ''); return (t.replace(/[\s。！，、：「」（）…]/g, '').length / 4.5 + (t.match(/[。！，：…]/g) || []).length * 0.3) * 1000; }
+  function sayMs(t) { t = clean(TS(t || '')); if (L10.lang === 'en') return (t.length / 14 + (t.match(/[.!?:]/g) || []).length * 0.3) * 1000; return (t.replace(/[\s。！，、：「」（）…]/g, '').length / 4.5 + (t.match(/[。！，：…]/g) || []).length * 0.3) * 1000; }
   function useLine(st) {
     if (!st.eq || !isFinal(st) || st.story) return '';
     var m = st.eq.split(' ');
@@ -221,7 +229,7 @@
   var PRAISE = ['答對了！', '好厲害！', '就是這樣！', '太棒了！', '完全正確！', '讚！'];
   /* 傳統口訣：做到哪一段，那一段就變色 */
   function kouHTML(st) {
-    if (!st.kou) return '';
+    if (!st.kou || L10.lang !== 'zh') return '';   // 口訣是中文的，別的語言不顯示也不念
     return '<span class="kou"><i>口訣</i>' + st.kou.h + st.kou.p.map(function (x, i) { return i === st.kou.i ? '<b>' + x + '</b>' : x; }).join('') + '</span>';
   }
   function showNum(st) {
@@ -256,8 +264,8 @@
     ab.hideBeads(false); ab.glowBeam(false); ab.clearHint(); ab.locked = true; ab.onTap = null;
     if (st.from !== undefined) ab.set(st.from, rebuilt);
     $('pm').innerHTML = mascot('normal');
-    $('bub').innerHTML = st.text + (st.sub ? '<small>' + st.sub + '</small>' : '') + kouHTML(st);
-    $('bub').classList.toggle('long', (st.text + (st.sub || '')).length > 56);
+    $('bub').innerHTML = TS(st.text) + (st.sub ? '<small>' + TS(st.sub) + '</small>' : '') + kouHTML(st);
+    $('bub').classList.toggle('long', (TS(st.text) + TS(st.sub || '')).length > (L10.lang === 'en' ? 105 : 56));
     $('eq').innerHTML = eqHTML(st, !!st.solved);
     fitEq();
     $('act').innerHTML = '';
@@ -265,6 +273,7 @@
     $('v-play').classList.toggle('quiz', st.t === 'read' || st.t === 'flash' || st.t === 'pick' || st.t === 'anzan');
     /* 珠子隱形（先看、藏起來才問）和閃算（閃完才問）：題目等珠子藏好／數字閃完再念，這裡先不念，免得同一句念兩次 */
     if ((st.t === 'flash' && !st.blind) || st.t === 'anzan') shush();
+    else if (L10.lang !== 'zh') speak(TS(st.text) + (st.sub ? ' ' + TS(st.sub) : ''));
     else speak(st.text + (st.sub ? (/[。！？?…]\s*$/.test(st.text) ? '' : '。') + st.sub : '') + (st.kou && st.kou.i === 0 ? '口訣：' + st.kou.h + st.kou.p.join('') + '。' : ''));   // 口訣只在第一步念，後面的步驟只用顏色標出做到哪一段
     ({ say: stepSay, go: stepGo, read: stepRead, flash: stepFlash, pick: stepPick, anzan: stepAnzan })[st.t](st);
   }
@@ -300,8 +309,8 @@
     var tk = document.querySelector('#v-play .talk'), b = $('bub'), vp = $('v-play'), act = $('act'), mx = 0, opt = false, eq = false;
     tk.style.minHeight = ''; vp.classList.remove('keq'); vp.style.removeProperty('--acth'); vp.style.removeProperty('--actq');
     cur.steps.forEach(function (st) {
-      b.innerHTML = st.text + (st.sub ? '<small>' + st.sub + '</small>' : '') + kouHTML(st);
-      b.classList.toggle('long', (st.text + (st.sub || '')).length > 56);
+      b.innerHTML = TS(st.text) + (st.sub ? '<small>' + TS(st.sub) + '</small>' : '') + kouHTML(st);
+      b.classList.toggle('long', (TS(st.text) + TS(st.sub || '')).length > (L10.lang === 'en' ? 105 : 56));
       if (st.t !== 'say') mx = Math.max(mx, tk.offsetHeight);   // 純講解的畫面不算，不然整關都被一段長說明擠小
       if (st.eq || st.eqraw || st.big !== undefined || st.t === 'anzan') eq = true;
       if (st.t === 'read' || st.t === 'flash' || st.t === 'pick' || st.t === 'anzan') opt = true;
@@ -401,7 +410,7 @@
     showOptions(st.opts, st.ans, function () { if (st.done && st.eq) $('eq').innerHTML = eqHTML(st, true); success(st); });
   }
   function stepFlash(st) {
-    var right = st.ans !== undefined ? st.ans : st.val, full = st.text + (st.sub ? '<small>' + st.sub + '</small>' : '');
+    var right = st.ans !== undefined ? st.ans : st.val, full = TS(st.text) + (st.sub ? '<small>' + TS(st.sub) + '</small>' : '');
     function hide() {
       ab.hideBeads(true);
       $('bub').innerHTML = full;
@@ -427,7 +436,7 @@
     ab.set(0, true); ab.hideBeads(true);
     function ask() {
       $('eq').innerHTML = '<span class="box"><span class="q">？</span></span>'; fitEq();
-      $('bub').innerHTML = st.text; speak(st.text);
+      $('bub').innerHTML = TS(st.text); speak(st.text);
       $('act').innerHTML = '';
       showOptions(options(st.ans, Math.max(ab.rods, String(st.ans).length)), st.ans, function () {
         $('eq').innerHTML = '<span class="box">' + st.nums.join(' + ') + ' = <span class="a">' + st.ans + '</span></span>'; fitEq();
@@ -522,7 +531,7 @@
     if (!pl.ok) { snd.bad(); $('cres').innerHTML = '<div class="err">' + pl.why + '</div>'; return; }
     cexp = e; calcShow(); snd.ok();
     $('cres').innerHTML = '<div class="ans">答案是 <b>' + pl.answer + '</b></div><button class="big" id="cwalk">看算盤怎麼撥 ▶</button>';
-    $('cbub').textContent = '答案先給你！想知道怎麼算出來的，我帶你撥一次。';
+    $('cbub').textContent = TS('答案先給你！想知道怎麼算出來的，我帶你撥一次。');
     speak('答案是 ' + pl.answer);
     calcShow();
     $('cwalk').onclick = function () { play(-1, { id: 'help', title: '幫我算', help: true, plan: pl, make: function () { return window.SOLVER.plan(e).steps; } }); };
@@ -531,9 +540,9 @@
     stopAll();
     $('cm').innerHTML = mascot(done ? 'happy' : 'normal');
     if (done && done.ok) {
-      $('cbub').textContent = '你自己把它撥出來了！下次遇到一樣的，就會算了。';
+      $('cbub').textContent = TS('你自己把它撥出來了！下次遇到一樣的，就會算了。');
       $('cres').innerHTML = '<div class="ans">' + done.expr + ' = <b>' + done.answer + '</b></div>';
-    } else if (!done) { $('cbub').textContent = '把題目按出來，我撥給你看！加法、減法都可以。'; $('cres').innerHTML = ''; }
+    } else if (!done) { $('cbub').textContent = TS('把題目按出來，我撥給你看！加法、減法都可以。'); $('cres').innerHTML = ''; }
     calcShow();
     show('v-calc');
   }
@@ -604,7 +613,7 @@
   function awFile() {
     var url = awData(), bin = atob(url.split(',')[1]), arr = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-    return new File([arr], '珠珠學珠心算獎狀.jpg', { type: 'image/jpeg' });
+    return new File([arr], L10.pick('珠珠學珠心算獎狀', 'Abacus-certificate', 'そろばん賞状', '주산-상장') + '.jpg', { type: 'image/jpeg' });
   }
   function awShare() {
     if (B && B.shareImage) { B.shareImage(awData().split(',')[1], '', true); return; }
@@ -618,7 +627,7 @@
     if (B && B.saveImage) { gtoast(B.saveImage(awData().split(',')[1]) ? '已經存到相簿了' : '沒有存成功，再試一次'); return; }
     try {
       var u = URL.createObjectURL(awFile()), a = document.createElement('a');
-      a.href = u; a.download = '珠珠學珠心算獎狀.jpg'; document.body.appendChild(a); a.click(); a.remove();
+      a.href = u; a.download = L10.pick('珠珠學珠心算獎狀', 'Abacus-certificate', 'そろばん賞状', '주산-상장') + '.jpg'; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
       gtoast('已經下載獎狀');
     } catch (e) { gtoast('沒有存成功，再試一次'); }
@@ -684,6 +693,7 @@
   window.__stop = function () { shush(); };
 
   /* ---------- 其他按鈕 ---------- */
+  L10.picker($('lgs'), 'lg');
   $('quit').onclick = function () { snd.tick(); if (cur && cur.lv.help) calc(); else home(); };
   $('snd').onclick = function () {
     S.mute = !S.mute; save();

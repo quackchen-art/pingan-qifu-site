@@ -5,7 +5,7 @@
   var LOWY = BEAMY + BEAM;             // 下珠區上緣
   var BOTY = LOWY + 4 * H + TR;        // 下框上緣
   var NS = 'http://www.w3.org/2000/svg';
-  var NAMES = ['個位', '十位', '百位', '千位', '萬位'];
+  var NAMES = L10.lang === 'zh' ? ['個位', '十位', '百位', '千位', '萬位'] : ['1', '10', '100', '1000', '10000'];
 
   function el(n, a, p) {
     var e = document.createElementNS(NS, n);
