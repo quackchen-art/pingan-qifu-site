@@ -108,6 +108,18 @@ function missed(sents,mine){
   sents.forEach(function(s,i){find(s).forEach(function(m){if(told(m,mine,has))return;var c=clause(s,m.a);if(seen[c]){if(seen[c].ks.indexOf(m.k)<0)seen[c].ks.push(m.k);return}var x={k:m.k,ks:[m.k],w:m.w,c:c,i:i};seen[c]=x;o.push(x)})});
   return o;
 }
+/* 整篇說一遍的對照：一句「如果」不能算提過全部的條件，還要看那一小句的內容有沒有說到 */
+function pairs(t){var o={},n=0;(digits(t).toLowerCase().match(/[\u3400-\u9fff]+|[a-z0-9]+/g)||[]).forEach(function(w){if(/^[a-z0-9]/.test(w)){if(w.length>1&&!o[w]){o[w]=1;n++}return}for(var i=0;i<w.length-1;i++){var k=w.slice(i,i+2);if(!o[k]){o[k]=1;n++}}});return {o:o,n:n}}
+function touches(c,mp){var p=pairs(c),k=0;for(var x in p.o)if(mp.o[x])k++;return p.n>0&&(k>=3||k/p.n>=.25)}
+/* secs＝各小段的句子；stars＝{'段-句':1}；said＝各小段當時寫過的。回傳依原文順序，big＝先列出來的（最多 top 個） */
+function missedAll(secs,mine,stars,said,top){
+  mine=String(mine||'');var mp=pairs(mine),o=[];
+  secs.forEach(function(q,si){missed(q,'').forEach(function(x){
+    var left=[];find(q[x.i]).forEach(function(m){if(clause(q[x.i],m.a)!==x.c||left.indexOf(m.k)>=0)return;if(mine){if(m.k==='num'?told(m,mine,{}):touches(x.c,mp))return}left.push(m.k)});
+    if(!left.length)return;
+    o.push({c:x.c,ks:left,s:si,i:x.i,w:(stars&&stars[si+'-'+x.i]?4:0)+(left.some(function(k){return k!=='num'})?2:0)+(left.length>1?1:0)+(said&&said[si]&&touches(x.c,pairs(said[si]))?0:1)})})});
+  o.map(function(x,n){return {x:x,n:n}}).sort(function(a,b){return b.x.w-a.x.w||a.n-b.n}).slice(0,top||8).forEach(function(y){y.x.big=1});
+  return o}
 function title(raw){var l=clean(raw).split('\n').filter(Boolean)[0]||'';l=l.replace(/^#+\s*/,'').replace(BUL,'');if(units(l)<=24)return l.replace(/[：:。]$/,'');var c=l.split(/[，,。：:！？!?]/)[0];if(units(c)<=24&&units(c)>=3)return c;var o='';for(var i=0;i<l.length&&units(o)<20;i++)o+=l[i];return o+'…'}
-window.TX={clean:clean,split:split,sentences:sentences,chop:chop,find:find,missed:missed,clause:clause,title:title,units:units,nums:nums};
+window.TX={clean:clean,split:split,sentences:sentences,chop:chop,find:find,missed:missed,missedAll:missedAll,touches:function(a,b){return touches(a,pairs(b))},clause:clause,title:title,units:units,nums:nums};
 })();
