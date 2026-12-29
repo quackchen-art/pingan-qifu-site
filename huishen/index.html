@@ -123,6 +123,23 @@ h1{font-size:30px;font-weight:600;margin:4px 0 0;letter-spacing:2px;line-height:
 .qbox{width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 16px;text-align:left}
 .qt{font-size:22px;line-height:1.6;color:var(--ink);margin:0;font-family:'Noto Serif TC','Songti TC','PMingLiU',serif;font-weight:600}
 .qt.s{font-size:18px}
+html:not(:lang(zh)) body{font-family:system-ui,sans-serif}
+.qt:lang(en){font-family:Georgia,'Noto Serif',serif;font-weight:500;font-size:20px;line-height:1.5}
+.qt:lang(ja){font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-size:20px}
+.qt:lang(ko){font-family:'Noto Serif KR','Nanum Myeongjo',serif;font-size:20px;word-break:keep-all}
+.qt.own:lang(en),.qt.own:lang(ja),.qt.own:lang(ko){font-family:inherit}
+.qt.s:lang(en),.qt.s:lang(ja),.qt.s:lang(ko){font-size:17px}
+:lang(ko){word-break:keep-all}
+:lang(ja){word-break:auto-phrase}
+.chip:lang(ja),.stn:lang(ja){word-break:normal;overflow-wrap:anywhere}
+.say:not(:lang(zh)),.hint:not(:lang(zh)),.endp:not(:lang(zh)),.good:not(:lang(zh)),.stat:not(:lang(zh)){text-wrap:balance}
+#pathgo{white-space:nowrap;flex:none}
+.sw input{flex:none}
+h1:lang(en),h1:lang(ko){letter-spacing:0}
+.chip:lang(en),.chip:lang(ja),.chip:lang(ko){font-size:15.5px;line-height:1.35;gap:8px;padding:8px}
+@media (max-width:350px){.chips:lang(en),.chips:lang(ja),.chips:lang(ko){grid-template-columns:1fr}}
+.durs.langs{grid-template-columns:repeat(2,minmax(0,1fr))}
+
 .qt.own{font-family:inherit;font-weight:500}
 .qs{font-size:15px;color:var(--sub);margin:8px 0 0;text-align:right}
 .qg{font-size:17px;color:var(--sub);margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line);line-height:1.6}
@@ -231,6 +248,10 @@ h1{font-size:30px;font-weight:600;margin:4px 0 0;letter-spacing:2px;line-height:
     <label class="sw"><input type="checkbox" id="qsw"> 每個活動做完，顯示一句話</label>
     <label class="sw"><input type="checkbox" id="vb"> 手機震動（握著手機的活動會用到）</label>
   </div>
+  <div class="card" id="langcard">
+    <h2><span lang="zh-Hant">語言</span>・Language</h2>
+    <div class="durs langs" id="langs" role="group" aria-label="Language"></div>
+  </div>
   <p class="foot">這是幫自己回到當下的小活動，不是醫療，也不能取代看診。很難受的時候，請找身邊的人、醫師，或撥 1925 安心專線。<br>紀錄只存在這支手機裡。<span id="ver"></span></p>
 </section>
 
@@ -254,6 +275,7 @@ h1{font-size:30px;font-weight:600;margin:4px 0 0;letter-spacing:2px;line-height:
   <div class="grid" id="grid"></div>
   <p class="foot">沒有分數，也不會失敗。每一站大約一分鐘，走過的可以再走。</p>
 </section>
-<script src="app.js?v=0.9.1"></script>
+<script src="lang.js?v=0.10.0"></script>
+<script src="app.js?v=0.10.0"></script>
 </body>
 </html>
