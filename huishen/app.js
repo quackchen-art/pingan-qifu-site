@@ -1,7 +1,7 @@
 /* 回神 0.9.0 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
 (function(){
 'use strict';
-var VER='0.9.0';
+var VER='0.9.1';
 var Q=new URLSearchParams(location.search),TEST=Q.get('test')==='1',K=TEST?0.03:1,NOQ=Q.get('noq')==='1';
 function $(s,r){return (r||document).querySelector(s)}
 function h(tag,a){var e=document.createElement(tag),k,i;if(a)for(k in a){if(k==='text')e.textContent=a[k];else if(k==='class')e.className=a[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k])}
@@ -592,6 +592,9 @@ function remSave(c){NB.remindSave(JSON.stringify(c));remSync()}
 /* 要用到通知時才問；手機沒開放通知，就先記住要做的事，允許之後接著做完 */
 function remNeed(fn){if(remGet().ok){fn();return}remWant=fn;NB.remindAsk(false)}
 window.__notify=function(){var ok=remGet().ok,f=remWant;remWant=null;if(ok&&f)f();S.remNo=!ok;save();remSync()};
+var MUTE={vibrate:'你的手機現在是震動模式，鐘聲不會響，會改成震一下。',silent:'你的手機現在是靜音，鐘聲不會響。',zero:'你的手機「通知音量」是 0，鐘聲不會響。',dnd:'你的手機開著勿擾模式，鐘聲可能不會響。',channel:'手機把回神的鐘聲關掉了，所以不會響。'};
+/* 按音量鍵不會離開 App，所以停在首頁時每 2 秒看一次原因還在不在 */
+var muLast='';if(REM)setInterval(function(){if(hs.view!=='home'||document.hidden)return;var g=remGet(),m=(g.cfg&&g.cfg.way==='bell'&&MUTE[g.mute])?g.mute:'';if(m!==muLast)remSync()},2000);
 function remSync(){var card=$('#remcard');if(!REM){card.hidden=true;return}card.hidden=false;
   var st=remGet(),c=st.cfg||{},ts=c.times||[],e=c.every&&c.every.until>Date.now()?c.every:null,list=$('#remlist');c.way=c.way||'vib';
   if(st.ok&&S.remNo){S.remNo=false;save()}
@@ -609,7 +612,8 @@ function remSync(){var card=$('#remcard');if(!REM){card.hidden=true;return}card.
   $('#remgo').onclick=function(){remNeed(function(){c.every={gap:gap,until:Date.now()+hrs*3600000};remSave(c)})};
   $('#remstop').onclick=function(){delete c.every;remSave(c)};
   seg($('#remway'),[['quiet','安靜'],['vib','震動'],['bell','一聲鐘']],c.way,function(v){c.way=v;remSave(c)});
-  $('#remtry').onclick=function(){remNeed(function(){NB.remindTry()})};
+  $('#remtry').onclick=function(){remNeed(function(){NB.remindTry();remSync()})};
+  var mu=c.way==='bell'&&MUTE[st.mute]?st.mute:'';muLast=mu;$('#remmute').hidden=!mu;$('#remmutet').textContent=mu?MUTE[mu]:'';$('#remvol').onclick=function(){if(NB.remindSound)NB.remindSound(mu)};
   $('#remskip').hidden=!st.skip;}
 $('#remset').addEventListener('click',function(){NB.remindAsk(true)});
 var vb=$('#vb');function vbSync(){vb.checked=!S.novib}vb.addEventListener('change',function(){S.novib=!vb.checked;save()});
