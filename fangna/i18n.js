@@ -21,7 +21,7 @@ if(lang==='zh'){L.t=L.q=L.tx=L.ts=L.html=function(s){return s};L.f=function(s){v
 var li=LI[lang],JOSA={'을':'를','이':'가','은':'는','과':'와','으로':'로'};
 function josa(w,j){var c=w.charCodeAt(w.length-1)-0xAC00,f;if(c<0||c>11171){f=/[013678]$/.test(w)?1:0;if(j==='으로'&&/[178]$/.test(w))f=0}else{f=c%28;if(j==='으로'&&f===8)f=0}return w+(f?j:JOSA[j])}
 function fill(o,a){return o.replace(/\{(\d)(?::([^}]+))?\}/g,function(_,i,j){var w=String(a[+i]);return j?josa(w,j):w}).replace(lang==='en'?/(^|[^\d.,])1 (day|point|pt|round|game|player|level|stop|time|shot|item|photo|phrase|person|minute|hour|week|month|ball|rail|coin|name|task|visit|record|place|thing|card|box|year|second)s\b/g:/$^/,'$11 $2')}
-Object.keys(X.d).forEach(function(k){if(!/\{\d/.test(k))return;var ids=[],lit=0,re=k.split(/(\{\d\})/).map(function(p,pi,pa){var m=/^\{(\d)\}$/.exec(p);if(m){if(ids.indexOf(m[1])>=0)return '\\'+(ids.indexOf(m[1])+1);ids.push(m[1]);return /^ [次分天件項個桿](?![\u4e00-\u9fff]{3})/.test(pa[pi+1]||'')?'(-?[\\d.,]+)':'([\\s\\S]+?)'}lit+=p.length;return p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('');TP.push({re:new RegExp('^'+re+'$'),ids:ids,lit:lit,k:k})});
+Object.keys(X.d).forEach(function(k){if(!/\{\d/.test(k))return;var ids=[],lit=0,re=k.split(/(\{\d\})/).map(function(p,pi,pa){var m=/^\{(\d)\}$/.exec(p);if(m){if(ids.indexOf(m[1])>=0)return '\\'+(ids.indexOf(m[1])+1);ids.push(m[1]);return /^ [次分天件項個桿](?![\u4e00-\u9fff]{3})/.test(pa[pi+1]||'')?'(-?[\\d.,/]+)':'([\\s\\S]+?)'}lit+=p.length;return p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('');TP.push({re:new RegExp('^'+re+'$'),ids:ids,lit:lit,k:k})});
 TP.sort(function(a,b){return b.lit-a.lit});
 function look(s,loose,ht){
   if(OUT.has(s))return s;var v=X.d[s],first=null;if(v)return v[li];
@@ -38,6 +38,7 @@ function T(s,quiet){
   if(r==null&&/[、・／｜]/.test(b)){var ps=b.split(/([、・／｜])/),all=true,q=ps.map(function(x,i){if(i%2)return lang==='ja'?x:(x==='、'?', ':x==='・'?' · ':' / ');if(!CJK.test(x))return x;var t=look(x.trim());if(t==null){all=false;return x}return t});if(all)r=q.join('')}
   if(r==null){var g=/^([^\w\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3「『（(]*\s*)([\s\S]*?)(\s*[^\w\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3。！？」』）)…]*)$/.exec(b);if(g&&g[2]!==b&&g[2]){var z=look(g[2]);if(z==null&&/。$/.test(g[2])){z=look(g[2].slice(0,-1));if(z!=null)z+=lang==='ja'?'。':'.'}if(z!=null)r=g[1]+z+g[3]}} /* 前後的表情符號、箭頭 */
   if(r==null&&/。$/.test(b)){var y=look(b.slice(0,-1));if(y!=null)r=y+(lang==='ja'?'。':'.')}
+  if(r==null&&lang!=='ja'&&/[A-Za-z\uac00-\ud7a3]/.test(b)){var xs=b.split(/(, |: | · |，|：|、| (?=[A-Za-z0-9(\uac00-\ud7a3])|(?<=[A-Za-z0-9)\uac00-\ud7a3]) )/),ok3=true,o3=xs.map(function(x,i){if(i%2)return x==='，'||x==='、'?', ':x==='：'?': ':x;if(!CJK.test(x))return x;var t=look(x);if(t==null)ok3=false;return t});if(ok3)r=o3.join('')} /* 已經換了一半的句子：剩下的一段一段換 */
   if(r==null)r=look(b,true);
   if(r==null){if(!quiet&&!OUT.has(b)&&MISS.indexOf(b)<0)MISS.push(b);return s}
   r=h+P(r)+e;OUT.add(r);OUT.add(r.trim());if(cache.size>4000)cache.clear();cache.set(s,r);return r}

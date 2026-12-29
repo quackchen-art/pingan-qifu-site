@@ -115,6 +115,7 @@ textarea.inp{min-height:130px;font-size:.8em}
 .big-done.s{width:84px;height:84px;font-size:48px;margin:8px auto 4px}
 .center{text-align:center}
 :root:not(:lang(zh)) .brand{line-height:1.15}:root:not(:lang(zh)) .brand i{flex:none}:root:not(:lang(zh)) .wk>*{min-width:0;font-size:.8em;padding-left:0;padding-right:0}:root:not(:lang(zh)) .tg>*,:root:not(:lang(zh)) .seg>*{min-width:0;overflow-wrap:break-word}:root:not(:lang(zh)) .tg button{padding:10px 8px;gap:6px;font-size:.92em;line-height:1.25}:root:not(:lang(zh)) .seg button{line-height:1.2}:root:not(:lang(zh)) .seg[style*="(7"] button{font-size:.78em;padding:6px 0}
+@media(max-width:340px){:root:lang(en) body{zoom:.88}}
 </style>
 </head>
 <body>
@@ -1050,7 +1051,7 @@ function rItem(){
   $('it-done').className='btn'+(done?' alt':'');
   $('it-done').disabled=fut&&!done;
   $('it-help').hidden=done||fut||D.m.length<2;
-  $('it-help').innerHTML=c.s?'<span class="nw">📣 '+esc(nm)+'</span><span class="nw">被催了才做到</span>':'<span class="nw">🙋 '+esc(nm)+'沒做，</span><span class="nw">別人做掉了</span>';
+  if(!ZH)$('it-help').textContent=c.s?'📣 '+nm+'被催了才做到':'🙋 '+nm+'沒做，別人做掉了';else $('it-help').innerHTML=c.s?'<span class="nw">📣 '+esc(nm)+'</span><span class="nw">被催了才做到</span>':'<span class="nw">🙋 '+esc(nm)+'沒做，</span><span class="nw">別人做掉了</span>';
   $('it-swap').hidden=done||!!c.s;
   $('it-thx').hidden=!done||!dr;
   if(dr)$('it-thx').textContent=dr.id===L.me?'💬 告訴家人我做好了':'🙏 傳謝謝卡給'+dr.n;
