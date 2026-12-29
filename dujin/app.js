@@ -14,7 +14,8 @@ function toast(t){var x=$('toast');x.textContent=t;x.hidden=false;clearTimeout(t
 function dlg(h){$('dlg-b').innerHTML=h;$('dlg').hidden=false}
 function undlg(){$('dlg').hidden=true;$('dlg-b').textContent=''}
 function ask(q,p,yes,fn){dlg('<h2>'+esc(q)+'</h2>'+(p?'<p class="sub gap">'+esc(p)+'</p>':'')+'<div class="row gap2"><button class="btn alt" type="button" id="d-n">不要</button><button class="btn" type="button" id="d-y">'+esc(yes)+'</button></div>');$('d-n').onclick=undlg;$('d-y').onclick=function(){undlg();fn()}}
-function theme(){var d=S.th==='d'||S.th==='a'&&matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--s',{s:'22px',m:'26px',l:'31px',x:'37px'}[S.fs]);var c=document.querySelector('meta[name=theme-color]');c.content=d?'#12151D':'#F6F6F3';try{NB&&NB.setDark&&NB.setDark(d)}catch(e){}}
+function sysDark(){try{if(NB&&NB.isDark)return !!NB.isDark()}catch(e){}return matchMedia('(prefers-color-scheme:dark)').matches}
+function theme(){var d=S.th==='d'||S.th==='a'&&sysDark();document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--s',{s:'22px',m:'26px',l:'31px',x:'37px'}[S.fs]);var c=document.querySelector('meta[name=theme-color]');c.content=d?'#12151D':'#F6F6F3';try{NB&&NB.setDark&&NB.setDark(d)}catch(e){}}
 try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme)}catch(e){}
 
 /* ── 練習用的文章（自己寫的） ── */
@@ -45,7 +46,12 @@ $('f').onchange=function(){var f=this.files[0];this.value='';if(!f)return;if(f.s
 function decode(b){try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){try{return new TextDecoder('big5').decode(b)}catch(e2){return ''}}}
 /* 別的 App 分享過來、或打開檔案 */
 function take(t,name){t=String(t||'').trim();if(!t){toast('裡面沒有文字');return}if(/^https?:\/\/\S+$/.test(t)){home();dlg('<h2>這是網址，不是文章</h2><p class="sub gap">這個 App 不會連上網路抓文章。請在網頁上長按、全選文字、複製，再回來按「貼上」。</p><button class="btn gap2" type="button" id="d-y">知道了</button>');$('d-y').onclick=undlg;return}prep(t,name)}
-window.__share=take;
+/* 手機版交進來的：先把讀到一半的存好，再打開新的。st＝ok／empty／big／bad */
+window.__share=function(t,name,st){if(cur)save();
+  if(st==='big'){toast('檔案太大了，請先挑一部分');return}
+  if(st==='bad'){toast('打不開這個檔案，目前只能讀純文字檔（.txt）');return}
+  undlg();take(t,String(name||'').replace(/\.[^.]+$/,''))};
+window.__theme=theme;
 $('go').onclick=function(){take($('in').value)};
 function cut(t){return TX.split(t,{max:S.len==='s'?34:58,per:+S.per})}
 
