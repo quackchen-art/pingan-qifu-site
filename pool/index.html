@@ -450,9 +450,9 @@ function ballSheet(i) {
     '<div class="row" style="margin-bottom:10px"><button class="pri" onclick="setCue()">⚪ 母球</button><button onclick="delBall()">✕ 不是球，刪掉</button></div>' +
     '<div class="sub" style="margin-bottom:6px">或選號碼</div>' + numGrid('setNum'));
 }
-function setCue() { ST.balls.forEach(function (b, i) { if (b.cue && i !== ST.edit) { b.cue = false; b.unsure = true; } }); var b = ST.balls[ST.edit]; b.cue = true; b.num = 0; b.unsure = false; closeSheet(); drawBalls(); }
-function setNum(n) { var b = ST.balls[ST.edit]; b.cue = false; b.num = n; b.unsure = false; closeSheet(); drawBalls(); }
-function delBall() { ST.balls.splice(ST.edit, 1); closeSheet(); drawBalls(); }
+function setCue() { if (!ST.balls[ST.edit]) { closeSheet(); return; } ST.balls.forEach(function (b, i) { if (b.cue && i !== ST.edit) { b.cue = false; b.unsure = true; } }); var b = ST.balls[ST.edit]; b.cue = true; b.num = 0; b.unsure = false; closeSheet(); drawBalls(); }
+function setNum(n) { if (!ST.balls[ST.edit]) { closeSheet(); return; } var b = ST.balls[ST.edit]; b.cue = false; b.num = n; b.unsure = false; closeSheet(); drawBalls(); }
+function delBall() { if (!ST.balls[ST.edit]) { closeSheet(); return; } ST.balls.splice(ST.edit, 1); closeSheet(); drawBalls(); }
 function addSheet(p) {
   ST.addAt = p;
   openSheet('<b>這裡加一顆球</b><div class="row" style="margin:10px 0"><button class="pri" onclick="addBall(0)">⚪ 母球</button><button onclick="closeSheet()">取消</button></div>' + numGrid('addBall'));
