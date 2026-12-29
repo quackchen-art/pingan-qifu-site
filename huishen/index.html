@@ -52,6 +52,20 @@ h1{font-size:30px;font-weight:600;margin:4px 0 0;letter-spacing:2px;line-height:
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:12px}
 .card h2{font-size:18px;font-weight:600;margin:0 0 2px}
 .card p{margin:0;color:var(--sub);font-size:16px}
+.card h3{font-size:16px;font-weight:600;margin:16px 0 6px}
+.card .mt{margin-top:10px}
+.card .small{font-size:14px}
+.card .durs{margin-top:6px}
+.durs.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card .dur{font-size:16px;padding:4px 2px}
+.remrow{display:flex;align-items:center;gap:10px;min-height:54px}
+.remon{display:flex;align-items:center;justify-content:center;width:44px;height:44px}
+.remon input{width:24px;height:24px;accent-color:var(--c-hand)}
+.remrow input[type=time]{color-scheme:light dark;flex:1;min-width:0;min-height:48px;font:inherit;font-size:22px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:4px 14px}
+.card .remno{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px;color:var(--ink)}
+.remno .link{padding-left:0;display:block}
+.card .remskip{margin-top:8px;color:var(--ink)}
+.card .remrunt{white-space:pre-line;color:var(--ink);font-size:17px;line-height:1.6}
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between}
 .pdots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin:12px 0 2px}
 .pdots i{aspect-ratio:1;border-radius:50%;border:2px solid var(--ac);opacity:.4}
@@ -186,6 +200,24 @@ h1{font-size:30px;font-weight:600;margin:4px 0 0;letter-spacing:2px;line-height:
     <div class="pdots" id="pdots" aria-hidden="true"></div>
     <button class="link" id="pathall" type="button" style="padding-left:0">看全部 20 站</button>
   </div>
+  <div class="card" id="remcard" hidden>
+    <h2>提醒我回神</h2><p>忙的時候最容易忘記。到時間輕輕提醒一次，不催你，也不記你有沒有做。</p>
+    <p class="remno" id="remno" hidden>手機還沒允許回神的通知，所以提醒不會出現。<button class="link" id="remset" type="button">去打開通知</button></p>
+    <p class="remskip" id="remskip" hidden>今天先不用，明天再提醒。</p>
+    <h3>固定時間</h3>
+    <div id="remlist"></div>
+    <button class="btn q wide" id="remadd" type="button">＋ 加一個時間</button>
+    <label class="sw" id="remwkl" hidden><input type="checkbox" id="remwk"> 只在週一到週五</label>
+    <h3>工作或讀書的時候</h3>
+    <div id="remoff"><p>每隔多久提醒一次</p><div class="durs" id="remgap" role="group" aria-label="每隔多久"></div>
+      <p class="mt">多久之後自動停</p><div class="durs" id="remhrs" role="group" aria-label="多久之後自動停"></div>
+      <button class="btn wide" id="remgo" type="button">現在開始</button></div>
+    <div id="remrun" hidden><p id="remrunt" class="remrunt"></p><button class="btn q wide" id="remstop" type="button">停止提醒</button></div>
+    <h3>怎麼提醒</h3>
+    <div class="durs tri" id="remway" role="group" aria-label="提醒方式"></div>
+    <button class="link" id="remtry" type="button" style="padding-left:0">馬上試一次</button>
+    <p class="small">手機為了省電，提醒可能晚幾分鐘。</p>
+  </div>
   <div class="card" id="qcard" hidden>
     <h2>收藏的句子</h2>
     <div id="qlist"></div>
@@ -221,6 +253,6 @@ h1{font-size:30px;font-weight:600;margin:4px 0 0;letter-spacing:2px;line-height:
   <div class="grid" id="grid"></div>
   <p class="foot">沒有分數，也不會失敗。每一站大約一分鐘，走過的可以再走。</p>
 </section>
-<script src="app.js?v=0.8.0"></script>
+<script src="app.js?v=0.9.0"></script>
 </body>
 </html>

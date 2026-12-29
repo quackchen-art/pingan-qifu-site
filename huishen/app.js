@@ -1,7 +1,7 @@
-/* 回神 0.8.0 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
+/* 回神 0.9.0 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
 (function(){
 'use strict';
-var VER='0.8.0';
+var VER='0.9.0';
 var Q=new URLSearchParams(location.search),TEST=Q.get('test')==='1',K=TEST?0.03:1,NOQ=Q.get('noq')==='1';
 function $(s,r){return (r||document).querySelector(s)}
 function h(tag,a){var e=document.createElement(tag),k,i;if(a)for(k in a){if(k==='text')e.textContent=a[k];else if(k==='class')e.className=a[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k])}
@@ -531,7 +531,7 @@ var SINGLE=[['擦霧',function(){return [leastOf(HANDS[0])]},'wipe'],['漣漪',f
 /* ---------- 首頁與結束畫面 ---------- */
 function hero(){var c=$('#heroc'),r=c.getBoundingClientRect();if(!r.width)return;var d=Math.min(2,window.devicePixelRatio||1),hr=new Date().getHours(),th=hr<5?'夜':hr<11?'山':hr<17?'田':hr<19?'海':'夜';c.width=r.width*d;c.height=r.height*d;var x=c.getContext('2d');x.scale(d,d);drawScene(x,r.width,r.height,th);
   $('#greet').textContent=(hr<5?'夜深了。':hr<11?'早安。':hr<17?'午安。':hr<19?'傍晚了。':'晚安。')+'幾分鐘，回到這裡';hs.hero=th}
-function home(){vbSync();durSync();favHome();quotesHome();var pdo=$('#pdots');pdo.innerHTML='';ST.forEach(function(s,i){pdo.appendChild(h('i',{class:S.seen.indexOf(i)>=0?'on':'','data-s':s.all?'hand':META[s.s[0].a].s}))});var t=S.days[today()]||0;$('#stat').textContent=S.total?('今天回來 '+t+' 次・總共 '+S.total+' 次'):'覺得心飄走的時候，按一下';
+function home(){remSync();vbSync();durSync();favHome();quotesHome();var pdo=$('#pdots');pdo.innerHTML='';ST.forEach(function(s,i){pdo.appendChild(h('i',{class:S.seen.indexOf(i)>=0?'on':'','data-s':s.all?'hand':META[s.s[0].a].s}))});var t=S.days[today()]||0;$('#stat').textContent=S.total?('今天回來 '+t+' 次・總共 '+S.total+' 次'):'覺得心飄走的時候，按一下';
   var nx=nextStation();$('#pathp').textContent=S.seen.length?('走過 '+S.seen.length+' 站'):'一站一個小活動';$('#pathgo').textContent=nx<0?'隨便走一站':(S.seen.length?'走下一站':'走第一站');show('home');hero()}
 var SENSE={cat:'腦袋',describe:'眼睛',clench:'身體的感覺',water:'手的觸感',nature:'眼睛',smell:'鼻子',kind:'對自己說的話',watch:'自己的注意力',count:'眼睛',body:'身體的感覺',sip:'嘴巴的感覺',rest:'眼睛',ripple:'手指的感覺',trace:'手指的感覺',wipe:'手指的感覺',listen:'耳朵',find:'眼睛',touch:'手的觸感',pulse:'手的感覺',breath:'自己的呼吸'};
 var CHEER=['其實你已經做到了：\n透過感官的感受，\n把注意力拉回當下。','就是這樣。\n去感覺，注意力就回到這裡了。','心飄走沒關係。\n你剛剛已經把它帶回來了。','剛剛那一段時間，你是在這裡的。\n這就是專注當下。','你做得到，而且剛剛做到了。\n這個方法你隨時都帶在身上。'];
@@ -582,11 +582,42 @@ $('#fav').addEventListener('click',function(){favToggle(fkey(hs.cur));favSync()}
 var snd=$('#snd');snd.checked=!!S.sound;snd.addEventListener('change',function(){S.sound=snd.checked;save()});
 var qsw=$('#qsw');qsw.checked=S.quote!==false;qsw.addEventListener('change',function(){S.quote=qsw.checked;save()});
 function quotesHome(){var ids=Object.keys(S.qf||{}).sort(function(a,b){return S.qf[b]-S.qf[a]}),box=$('#qlist');box.innerHTML='';$('#qcard').hidden=!ids.length;ids.forEach(function(id){var q=quoteById(id);if(!q)return;var li=h('div',{class:'qrow'}),rm=h('button',{class:'qfav on',type:'button','aria-label':'取消收藏'});rm.innerHTML=heart(true);rm.addEventListener('click',function(){delete S.qf[id];save();quotesHome()});li.appendChild(h('div',null,h('p',{class:'qt s',text:q.t}),h('p',{class:'qs',text:q.s?'——'+q.s:'回神小語'})));li.appendChild(rm);box.appendChild(li)})}
+/* ---------- 提醒我回神（只有手機 App 有；使用者 12/29 15:14 提出）。設定存在原生那邊，這裡只負責畫面 ---------- */
+var REM=NB&&NB.remindSave?1:0,remWant=null;
+function remGet(){try{return JSON.parse(NB.remindState())}catch(e){return {}}}
+function hm(m){return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2)}
+function clock(ms){var d=new Date(ms);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function seg(box,items,val,fn){box.innerHTML='';items.forEach(function(x){box.appendChild(h('button',{class:'dur'+(x[0]===val?' on':''),type:'button',text:x[1],'aria-pressed':x[0]===val?'true':'false',onclick:function(){fn(x[0])}}))})}
+function remSave(c){NB.remindSave(JSON.stringify(c));remSync()}
+/* 要用到通知時才問；手機沒開放通知，就先記住要做的事，允許之後接著做完 */
+function remNeed(fn){if(remGet().ok){fn();return}remWant=fn;NB.remindAsk(false)}
+window.__notify=function(){var ok=remGet().ok,f=remWant;remWant=null;if(ok&&f)f();S.remNo=!ok;save();remSync()};
+function remSync(){var card=$('#remcard');if(!REM){card.hidden=true;return}card.hidden=false;
+  var st=remGet(),c=st.cfg||{},ts=c.times||[],e=c.every&&c.every.until>Date.now()?c.every:null,list=$('#remlist');c.way=c.way||'vib';
+  if(st.ok&&S.remNo){S.remNo=false;save()}
+  $('#remno').hidden=!(!st.ok&&(S.remNo||ts.length||e));
+  list.innerHTML='';ts.forEach(function(t,i){var on=t.on!==false,tm=h('input',{type:'time',value:hm(t.min),'aria-label':'提醒時間'}),sw=h('input',{type:'checkbox','aria-label':'開或關這個提醒'});sw.checked=on;
+    tm.addEventListener('change',function(){var p=/^(\d+):(\d+)/.exec(tm.value);if(!p){tm.value=hm(t.min);return}t.min=+p[1]*60+ +p[2];t.on=true;remSave(c)});
+    sw.addEventListener('change',function(){t.on=sw.checked;if(t.on)remNeed(function(){remSave(c)});else remSave(c);if(!remGet().ok)sw.checked=false});
+    list.appendChild(h('div',{class:'remrow'},h('label',{class:'remon'},sw),tm,h('button',{class:'x',type:'button','aria-label':'刪除 '+hm(t.min)+' 的提醒',text:'✕',onclick:function(){ts.splice(i,1);c.times=ts;remSave(c)}})))});
+  $('#remadd').hidden=ts.length>=6;$('#remadd').onclick=function(){remNeed(function(){var m=ts.length?(ts[ts.length-1].min+180)%1440:(new Date().getHours()<10?630:900);while(ts.some(function(t){return t.min===m}))m=(m+30)%1440;ts.push({min:m,on:true});c.times=ts;remSave(c)})};
+  $('#remwkl').hidden=!ts.length;$('#remwk').checked=!!c.wk;$('#remwk').onchange=function(){c.wk=this.checked;remSave(c)};
+  var gap=S.remGap||60,hrs=S.remHrs||3;$('#remoff').hidden=!!e;$('#remrun').hidden=!e;
+  if(e)$('#remrunt').textContent='每 '+e.gap+' 分鐘提醒一次，到 '+clock(e.until)+' 自動停。'+(st.next>Date.now()?'\n下一次大約 '+clock(st.next)+'。':'');
+  seg($('#remgap'),[[30,'30 分'],[60,'60 分'],[90,'90 分'],[120,'120 分']],gap,function(v){S.remGap=v;save();remSync()});
+  seg($('#remhrs'),[[2,'2 小時'],[3,'3 小時'],[4,'4 小時'],[8,'8 小時']],hrs,function(v){S.remHrs=v;save();remSync()});
+  $('#remgo').onclick=function(){remNeed(function(){c.every={gap:gap,until:Date.now()+hrs*3600000};remSave(c)})};
+  $('#remstop').onclick=function(){delete c.every;remSave(c)};
+  seg($('#remway'),[['quiet','安靜'],['vib','震動'],['bell','一聲鐘']],c.way,function(v){c.way=v;remSave(c)});
+  $('#remtry').onclick=function(){remNeed(function(){NB.remindTry()})};
+  $('#remskip').hidden=!st.skip;}
+$('#remset').addEventListener('click',function(){NB.remindAsk(true)});
 var vb=$('#vb');function vbSync(){vb.checked=!S.novib}vb.addEventListener('change',function(){S.novib=!vb.checked;save()});
 $('#ver').textContent=(NB?' 版本 ':' 試用版 ')+VER;
 document.addEventListener('visibilitychange',function(){if(document.hidden&&bed)stopBed(0.2)});
 /* App 的返回鍵：活動中先回首頁（計時回神做過兩個以上會先給鼓勵），在首頁才離開 App */
 window.__back=function(){if(hs.view==='play'){quit();return true}if(hs.view==='end'||hs.view==='path'){home();return true}return false};
+window.__resume=function(){if(!REM)return;if(remWant&&remGet().ok){var f=remWant;remWant=null;f()}if(hs.view==='home')remSync()};
 window.__pause=function(){vibStop();if(bed)stopBed(0.2)};
 if(NB)document.documentElement.classList.add('app');
 home();window.addEventListener('resize',function(){if(hs.view==='home')hero()});
