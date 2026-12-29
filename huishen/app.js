@@ -1,7 +1,7 @@
-/* 回神 0.4.1 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
+/* 回神 0.5.0 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
 (function(){
 'use strict';
-var VER='0.4.1';
+var VER='0.5.0';
 var Q=new URLSearchParams(location.search),TEST=Q.get('test')==='1',K=TEST?0.03:1;
 function $(s,r){return (r||document).querySelector(s)}
 function h(tag,a){var e=document.createElement(tag),k,i;if(a)for(k in a){if(k==='text')e.textContent=a[k];else if(k==='class')e.className=a[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k])}
@@ -36,7 +36,13 @@ var KEY='huishen.v1',S={seen:[],days:{},total:0,breath:[],sound:true,qi:0,novib:
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k0 in o)S[k0]=o[k0]}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-function vib(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+/* 震動：裝成 App 時走手機原生的震動（AndroidBridge），網頁版才用瀏覽器的。回傳 false＝確定震不了 */
+var NB=(window.AndroidBridge&&window.AndroidBridge.pattern)?window.AndroidBridge:null;
+function canVib(){return !!NB||!!navigator.vibrate}
+function vibDo(p,strong){try{if(NB)return NB.pattern([0].concat(p).join(','),!!strong)!==false;if(navigator.vibrate)return navigator.vibrate(p)}catch(e){}return false}
+function vibStop(){try{if(NB)NB.cancel();else if(navigator.vibrate)navigator.vibrate(0)}catch(e){}}
+function vibInfo(){try{if(NB&&NB.info)return JSON.parse(NB.info())}catch(e){}return null}
+function vib(p){vibDo(p,!!S.vstrong)}
 
 /* ---------- 聲音（全部現場合成，不用下載檔案） ---------- */
 var AC=null,master=null,bed=null;
@@ -64,7 +70,7 @@ var hs=window.__hs={cur:null,state:{},ver:VER,n:0,view:'home'};
 function show(id){hs.view=id;['home','play','end','path'].forEach(function(v){$('#'+v).classList.toggle('on',v===id)});window.scrollTo(0,0)}
 var run=null,tok=0,timers=[],cleanFn=null;
 function later(fn,ms){var id=setTimeout(fn,ms*K);timers.push(id);return id}
-function cleanup(){tok++;timers.forEach(clearTimeout);timers=[];stopBed();try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}if(cleanFn){try{cleanFn()}catch(e){}cleanFn=null}}
+function cleanup(){tok++;timers.forEach(clearTimeout);timers=[];stopBed();vibStop();if(cleanFn){try{cleanFn()}catch(e){}cleanFn=null}}
 function start(steps,meta){audio();run={steps:steps,i:0,meta:meta||{}};run.meta.acts=steps.map(function(x){return x.a});show('play');next()}
 function elapsed(){return run&&run.timed?(now()-run.t0)/(TEST?K:1):0}
 function next(){cleanup();if(!run)return;
@@ -275,20 +281,22 @@ ACT.hold=function(root,p,done){
     say.textContent='再握三秒。\n只是感覺它的重量。';var ring=h('div',{class:'ring3'});root.appendChild(ring);later(function(){ring.remove();say.textContent=GOOD.hold;later(done,READ)},3200)})});
 };
 ACT.pulse=function(root,p,done){
-  if(!navigator.vibrate||S.novib)return ACT.hold(root,p,done);
-  var say=h('p',{class:'say',text:'把手機握在手裡。\n它會震幾下，只要感覺它。'}),b=h('button',{class:'btn',type:'button',text:'準備好了'});root.appendChild(say);root.appendChild(b);
-  function toHold(){S.novib=true;save();cleanupTimers();root.innerHTML='';var q=h('p',{class:'say',text:'沒關係。\n有些手機或瀏覽器不會震動，我們改用手來感覺。'});root.appendChild(q);later(function(){root.innerHTML='';ACT.hold(root,p,done)},2600)}
-  function go(){var n=3+Math.floor(Math.random()*3),pat=[1,700],tot=701,ok=false;for(var i=0;i<n;i++){var g=650+Math.round(Math.random()*500);pat.push(280);tot+=280;if(i<n-1){pat.push(g);tot+=g}}
-    hs.state.n=n;hs.state.pat=pat;try{ok=navigator.vibrate(pat)}catch(e){}hs.state.ok=ok;
+  if(!canVib()||S.novib)return ACT.hold(root,p,done);
+  var say=h('p',{class:'say',text:'把手機握在手裡。\n它會震幾下，只要感覺它。'}),b=h('button',{class:'btn',type:'button',text:'準備好了'}),strong=!!S.vstrong,triedStrong=strong;root.appendChild(say);root.appendChild(b);
+  function why(){var f=vibInfo();if(!f)return '有些手機或瀏覽器不會震動，';if(!f.has)return '這支手機沒有震動的功能，';if(f.saver)return '手機開著省電模式，可能把震動關掉了，';return '這支手機現在震不起來，';}
+  function toHold(){S.novib=true;save();cleanupTimers();root.innerHTML='';var q=h('p',{class:'say',text:'沒關係。\n'+why()+'\n我們改用手來感覺。'});root.appendChild(q);later(function(){root.innerHTML='';ACT.hold(root,p,done)},3400)}
+  function none(){if(NB&&!triedStrong){triedStrong=true;strong=true;var old=root.querySelector('.opts');if(old)old.remove();say.textContent='換一種比較強的方式，\n再震一次。';later(go,1600);return}toHold()}
+  function go(){var n=3+Math.floor(Math.random()*3),pat=[1,700],tot=701,ok=false;for(var i=0;i<n;i++){var g=650+Math.round(Math.random()*500);pat.push(NB?420:280);tot+=NB?420:280;if(i<n-1){pat.push(g);tot+=g}}
+    hs.state.n=n;hs.state.pat=pat;hs.state.strong=strong;ok=vibDo(pat,strong);hs.state.ok=ok;
     if(ok===false){toHold();return}
     b.remove();var old=root.querySelector('.opts');if(old)old.remove();say.textContent='閉上眼睛也可以……';
     later(function(){say.textContent='震完了。\n有感覺到震動嗎？';var box=h('div',{class:'opts one'});root.appendChild(box);
-      box.appendChild(h('button',{type:'button',text:'有，感覺到了',onclick:function(){box.remove();say.textContent=GOOD.pulse;later(done,READ)}}));
+      box.appendChild(h('button',{type:'button',text:'有，感覺到了',onclick:function(){box.remove();if(strong&&!S.vstrong){S.vstrong=true;save()}say.textContent=GOOD.pulse;later(done,READ)}}));
       box.appendChild(h('button',{type:'button',text:'再震一次',onclick:function(){go()}}));
-      box.appendChild(h('button',{type:'button',text:'沒有感覺到',onclick:toHold}))},(TEST?150:tot+600)/K)}
+      box.appendChild(h('button',{type:'button',text:'沒有感覺到',onclick:none}))},(TEST?150:tot+600)/K)}
   b.addEventListener('click',go);
 };
-function cleanupTimers(){timers.forEach(clearTimeout);timers=[];try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+function cleanupTimers(){timers.forEach(clearTimeout);timers=[];vibStop()}
 
 /* ---------- 活動六：跟著呼吸（自選；右吸左呼） ---------- */
 ACT.breath=function(root,p,done){
@@ -409,7 +417,11 @@ function favHome(){var fl=favList(),box=$('#favchips');box.innerHTML='';$('#favc
 $('#fav').addEventListener('click',function(){favToggle(fkey(hs.cur));favSync()});$('#favgo').addEventListener('click',function(){timed(S.min||5,true)});
 var snd=$('#snd');snd.checked=!!S.sound;snd.addEventListener('change',function(){S.sound=snd.checked;save()});
 var vb=$('#vb');function vbSync(){vb.checked=!S.novib}vb.addEventListener('change',function(){S.novib=!vb.checked;save()});
-$('#ver').textContent=' 試用版 '+VER;
+$('#ver').textContent=(NB?' 版本 ':' 試用版 ')+VER;
 document.addEventListener('visibilitychange',function(){if(document.hidden&&bed)stopBed(0.2)});
+/* App 的返回鍵：活動中先回首頁（計時回神做過兩個以上會先給鼓勵），在首頁才離開 App */
+window.__back=function(){if(hs.view==='play'){quit();return true}if(hs.view==='end'||hs.view==='path'){home();return true}return false};
+window.__pause=function(){vibStop();if(bed)stopBed(0.2)};
+if(NB)document.documentElement.classList.add('app');
 home();window.addEventListener('resize',function(){if(hs.view==='home')hero()});
 })();
