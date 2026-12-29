@@ -105,6 +105,16 @@ h1{font-size:30px;font-weight:600;margin:4px 0 0;letter-spacing:2px;line-height:
 .opts button{min-height:58px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-size:19px;padding:6px 8px}
 .opts button:active{background:var(--ac2);border-color:var(--ac)}
 .opts.one{grid-template-columns:1fr}
+.qbox{width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px 16px;text-align:left}
+.qt{font-size:22px;line-height:1.6;color:var(--ink);margin:0;font-family:'Noto Serif TC','Songti TC','PMingLiU',serif;font-weight:600}
+.qt.s{font-size:18px}
+.qs{font-size:15px;color:var(--sub);margin:8px 0 0;text-align:right}
+.qg{font-size:17px;color:var(--sub);margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line);line-height:1.6}
+.qfav{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--sub)}
+.qfav.on{color:#C2506B}
+.qrow{display:flex;align-items:center;gap:6px;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.qrow:first-child{border-top:0}
+.qrow .qs{text-align:left;margin-top:4px}
 .opts.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .opts.tri button{font-size:17px;min-height:56px;padding:6px 4px}
 .endp.q{color:var(--ink);margin-top:6px}
@@ -144,6 +154,7 @@ h1{font-size:30px;font-weight:600;margin:4px 0 0;letter-spacing:2px;line-height:
 @media (max-height:600px){.ibig.one{width:80px;height:80px}.ibig{width:54px;height:54px}.big{font-size:24px}.endp{font-size:18px}.endp.small{font-size:16px}#endc{gap:9px}.say{font-size:20px;min-height:60px}.zone{width:164px;height:164px;margin:14px 0}.zone::before{inset:-8px}.zone::after{inset:-15px}.top{min-height:48px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 @media (max-height:600px){.hint{font-size:14px;min-height:20px}.zone{width:146px;height:146px}}
+@media (max-height:600px){.qt{font-size:19px}.qg{font-size:15px;margin-top:9px;padding-top:9px}.qbox{padding:14px 14px 12px}}
 </style>
 </head>
 <body>
@@ -169,11 +180,16 @@ h1{font-size:30px;font-weight:600;margin:4px 0 0;letter-spacing:2px;line-height:
     <div class="pdots" id="pdots" aria-hidden="true"></div>
     <button class="link" id="pathall" type="button" style="padding-left:0">看全部 20 站</button>
   </div>
+  <div class="card" id="qcard" hidden>
+    <h2>收藏的句子</h2>
+    <div id="qlist"></div>
+  </div>
   <div class="card">
     <h2>自己選</h2>
     <p id="favtip">做的時候按右上角的 ♡，有幫助的就會收進「我的最愛」</p>
     <div class="chips" id="chips"></div>
     <label class="sw"><input type="checkbox" id="snd"> 播放聲音（聽聲音、漣漪會用到）</label>
+    <label class="sw"><input type="checkbox" id="qsw"> 每個活動做完，顯示一句古人的話</label>
     <label class="sw"><input type="checkbox" id="vb"> 手機震動（握著手機的活動會用到）</label>
   </div>
   <p class="foot">這是幫自己回到當下的小活動，不是醫療，也不能取代看診。很難受的時候，請找身邊的人、醫師，或撥 1925 安心專線。<br>紀錄只存在這支手機裡。<span id="ver"></span></p>
@@ -199,6 +215,6 @@ h1{font-size:30px;font-weight:600;margin:4px 0 0;letter-spacing:2px;line-height:
   <div class="grid" id="grid"></div>
   <p class="foot">沒有分數，也不會失敗。每一站大約一分鐘，走過的可以再走。</p>
 </section>
-<script src="app.js?v=0.6.0"></script>
+<script src="app.js?v=0.7.0"></script>
 </body>
 </html>

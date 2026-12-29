@@ -1,8 +1,8 @@
-/* 回神 0.6.0 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
+/* 回神 0.7.0 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
 (function(){
 'use strict';
-var VER='0.6.0';
-var Q=new URLSearchParams(location.search),TEST=Q.get('test')==='1',K=TEST?0.03:1;
+var VER='0.7.0';
+var Q=new URLSearchParams(location.search),TEST=Q.get('test')==='1',K=TEST?0.03:1,NOQ=Q.get('noq')==='1';
 function $(s,r){return (r||document).querySelector(s)}
 function h(tag,a){var e=document.createElement(tag),k,i;if(a)for(k in a){if(k==='text')e.textContent=a[k];else if(k==='class')e.className=a[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k])}
   for(i=2;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;e.appendChild(typeof c==='string'?document.createTextNode(c):c)}return e}
@@ -92,7 +92,7 @@ function next(){cleanup();if(!run)return;
   var st=run.steps[run.i++],pd=$('#pd'),stage=$('#stage'),vk=vkey(st);if(run.i>(run.maxi||0)){run.maxi=run.i;S.cnt[vk]=(S.cnt[vk]||0)+1;save()}pd.innerHTML='';$('#back').style.visibility=run.i>1?'visible':'hidden';
   if(run.timed){var bar=h('i',{class:'bar'}),fill=h('b');fill.style.width=Math.min(100,Math.round(elapsed()/run.target*100))+'%';bar.appendChild(fill);pd.appendChild(bar)}
   else if(run.steps.length>1)run.steps.forEach(function(_,j){pd.appendChild(h('i',{class:j<run.i?'on':''}))});
-  stage.innerHTML='';hs.cur=st.a;hs.state={};hs.n=(hs.n||0)+1;var me=META[st.a],bd=$('#badge');$('#play').setAttribute('data-s',me.s);bd.innerHTML='';bd.appendChild(icon(me.i,18));bd.appendChild(document.createTextNode(me.n));favSync();var my=tok;cleanFn=ACT[st.a](stage,st.p||{},function(){if(my!==tok)return;setTimeout(function(){if(my===tok)next()},350*K)})||null}
+  stage.innerHTML='';hs.cur=st.a;hs.state={};hs.n=(hs.n||0)+1;var me=META[st.a],bd=$('#badge');$('#play').setAttribute('data-s',me.s);bd.innerHTML='';bd.appendChild(icon(me.i,18));bd.appendChild(document.createTextNode(me.n));favSync();var my=tok;cleanFn=ACT[st.a](stage,st.p||{},function(){if(my!==tok)return;setTimeout(function(){if(my!==tok)return;if(cleanFn){try{cleanFn()}catch(e){}cleanFn=null}stopBed();quoteView(stage,st.a,function(){if(my===tok)next()})},350*K)})||null}
 function vkey(st){var p=st.p||{};return st.a+':'+(p.what||p.part||p.theme||p.shape||(p.night!=null?(p.night?'夜':'日'):'')||(p.targets?p.targets.join('+'):'')||p.kind||p.label||p.obj||'')}
 function leastOf(list){var m=Infinity,c=[];list.forEach(function(st){var n=S.cnt[vkey(st)]||0;if(n<m){m=n;c=[st]}else if(n===m)c.push(st)});return JSON.parse(JSON.stringify(pick(c)))}
 function typeLeast(groups){var m=Infinity,c=[];groups.forEach(function(g){var n=0;g.forEach(function(st){n+=S.cnt[vkey(st)]||0});if(n<m){m=n;c=[g]}else if(n===m)c.push(g)});return leastOf(pick(c))}
@@ -342,6 +342,41 @@ var WATERS=['沖一下手','把手打濕，再甩一甩','用水拍一拍手腕'
 var NATURES=['山','海','夜','田','竹','湖','雪','夕','茶','沙'].map(function(t){return {a:'nature',p:{theme:t}}});
 var KINDSAY=Object.keys(KSETS).map(function(k){return {a:'kind',p:{what:k}}});
 
+/* ---------- 做完一個活動，附一句古人的話（使用者 12/29 10:24、10:28）----------
+   只用古典、沒有著作權問題的句子；每句配得上剛做完的活動；一句原文、出處、一行白話。可以在首頁關掉，可以收藏。
+   西方四句是自己翻的意譯。出處與查證紀錄在 huishen/QUOTES.md。 */
+var QUOTES={
+wipe:[['時時勤拂拭，勿使惹塵埃。','神秀（《六祖壇經》）','心上的霧，也是這樣一下一下擦掉的。'],['本來無一物，何處惹塵埃。','惠能（《六祖壇經》）','霧擦掉以後，風景本來就在那裡。'],['孰能濁以靜之徐清？','《道德經》第十五章','混濁的水，靜下來就會慢慢變清。']],
+ripple:[['人莫鑑於流水，而鑑於止水。','《莊子・德充符》','水靜下來，才照得出東西。心也一樣。'],['水靜猶明，而況精神。','《莊子・天道》','水靜了都會變清澈，何況是人的心神。'],['半畝方塘一鑑開，天光雲影共徘徊。','朱熹〈觀書有感〉','小小一池水，靜下來就映得出整片天空。']],
+trace:[['千里之行，始於足下。','《道德經》第六十四章','再長的線，也是從腳下這一步開始的。'],['合抱之木，生於毫末；九層之臺，起於累土。','《道德經》第六十四章','大樹從小芽長起，高臺從一筐土堆起。'],['欲速則不達。','《論語・子路》','剛剛走得慢，線才留得下來。']],
+listen:[['蟬噪林逾靜，鳥鳴山更幽。','王籍〈入若耶溪〉','聽得見蟬和鳥，是因為四周和心裡都靜了。'],['空山不見人，但聞人語響。','王維〈鹿柴〉','看不見的東西，耳朵還是找得到。'],['姑蘇城外寒山寺，夜半鐘聲到客船。','張繼〈楓橋夜泊〉','一千多年前的那一聲鐘，他是真的停下來聽了。'],['大音希聲。','《道德經》第四十一章','最大的聲音，反而要很安靜才聽得到。']],
+find:[['眾裡尋他千百度，驀然回首，那人卻在，燈火闌珊處。','辛棄疾〈青玉案・元夕〉','要找的東西，常常一直就在身邊。'],['何夜無月？何處無竹柏？但少閑人如吾兩人者耳。','蘇軾〈記承天寺夜遊〉','月亮和竹子天天都在，少的是停下來看的人。'],['你未看此花時，此花與汝心同歸於寂。你來看此花時，則此花顏色一時明白起來。','王陽明《傳習錄》','你去看它，它的顏色才亮起來。']],
+touch:[['沾衣欲濕杏花雨，吹面不寒楊柳風。','志南〈絕句〉','他寫的是皮膚的感覺：雨有點濕，風不冷。'],['掬水月在手，弄花香滿衣。','于良史〈春山夜月〉','伸手去碰，才真的碰到了這個世界。'],['紙上得來終覺淺，絕知此事要躬行。','陸游〈冬夜讀書示子聿〉','用想的不夠，親手摸過才算知道。']],
+pulse:[['重為輕根，靜為躁君。','《道德經》第二十六章','手上有一點重量，心就比較不會飄。'],['不動如山。','《孫子兵法・軍爭》','握著不動的這幾秒，你就是穩的。'],['在一粒沙裡看見世界……把無限握在手心。','布雷克〈天真的預兆〉（意譯）','專心握著一樣小東西，就夠了。']],
+count:[['夜來風雨聲，花落知多少。','孟浩然〈春曉〉','他醒來第一件事，是去想落了幾朵花。'],['天下大事必作於細。','《道德經》第六十三章','大事都是從一個一個的小地方做起的。'],['一去二三里，煙村四五家。亭臺六七座，八九十枝花。','邵雍〈山村詠懷〉','一路走，一路數，眼睛就留在路上了。']],
+body:[['行亦禪，坐亦禪，語默動靜體安然。','永嘉玄覺〈證道歌〉','走路、坐著都可以是練習，不用特別找地方。'],['心廣體胖。','《禮記・大學》','心放寬了，身體也跟著舒展開來。這裡的「胖」是安舒的意思。'],['久在樊籠裡，復得返自然。','陶淵明〈歸園田居〉','忙久了像關在籠子裡。回到身體的感覺，就是回到自然。']],
+sip:[['喫茶去。','趙州從諗（《五燈會元》）','不管誰來問什麼，趙州都說：先去喝茶。'],['心不在焉，視而不見，聽而不聞，食而不知其味。','《禮記・大學》','心不在的時候，吃了也不知道味道。剛剛那一口，你在。'],['晚來天欲雪，能飲一杯無？','白居易〈問劉十九〉','好好喝一杯，本身就是一件值得做的事。']],
+rest:[['行到水窮處，坐看雲起時。','王維〈終南別業〉','走到沒路的地方，就坐下來看雲。'],['欲窮千里目，更上一層樓。','王之渙〈登鸛雀樓〉','把眼睛放遠，心也跟著開了。'],['相看兩不厭，只有敬亭山。','李白〈獨坐敬亭山〉','靜靜看著遠方，遠方也靜靜陪著你。']],
+watch:[['不是風動，不是幡動，仁者心動。','惠能（《六祖壇經》）','動的常常不是外面，是心裡的念頭。'],['風來疏竹，風過而竹不留聲；雁度寒潭，雁去而潭不留影。','洪應明《菜根譚》','念頭像風，吹過就過了，竹子不用留住它。'],['過去心不可得，現在心不可得，未來心不可得。','《金剛經》','念頭抓不住，所以也不用去抓。'],['擾亂人的不是事情本身，而是人對事情的看法。','愛比克泰德《手冊》第五則（意譯）','看得見自己的看法，就鬆了一點。'],['我們在想像裡受的苦，比在現實裡受的多。','塞內卡《道德書簡》第十三封（意譯）','很多擔心，只發生在腦子裡。']],
+breath:[['致虛極，守靜篤。','《道德經》第十六章','讓心空一點、靜一點，守著就好。'],['專氣致柔，能嬰兒乎？','《道德經》第十章','氣順了、軟了，能不能像嬰兒那樣自然？'],['綿綿若存，用之不勤。','《道德經》第六章','細細的、若有若無的，不用費力。']],
+cat:[['學問之道無他，求其放心而已矣。','《孟子・告子上》','孟子說，學問沒有別的，就是把跑掉的心找回來。'],['用志不分，乃凝於神。','《莊子・達生》','心思不分散，精神就聚起來了。'],['用心一也。','《荀子・勸學》','蚯蚓沒有爪牙，卻能鑽土，因為牠只做一件事。']],
+describe:[['萬物靜觀皆自得。','程顥〈秋日偶成〉','靜下來看，每樣東西都有它自己的樣子。'],['細雨魚兒出，微風燕子斜。','杜甫〈水檻遣心〉','他一定是停下來看了很久，才看得到這麼小的事。'],['我的經驗，就是我願意去注意的那些東西。','威廉・詹姆斯《心理學原理》（意譯）','你注意什麼，那一刻的生活就是什麼。']],
+clench:[['一張一弛，文武之道也。','《禮記・雜記》','弓不能一直拉滿，也不能一直鬆著。一緊一鬆才長久。'],['柔弱勝剛強。','《道德經》第三十六章','放鬆不是輸，鬆開的手反而有力。'],['飄風不終朝，驟雨不終日。','《道德經》第二十三章','再大的風雨也不會下一整天。緊繃也一樣，會過去。']],
+water:[['上善若水。','《道德經》第八章','水不爭，流到哪裡就安在哪裡。'],['逝者如斯夫，不舍晝夜。','《論語・子罕》','水一直在流，剛剛那一刻也流過去了。'],['滄浪之水清兮，可以濯我纓；滄浪之水濁兮，可以濯我足。','《孟子・離婁上》','水清就洗帽帶，水濁就洗腳。來什麼，就用什麼。']],
+nature:[['採菊東籬下，悠然見南山。','陶淵明〈飲酒・其五〉','不是特地去看，是一抬頭，山就在那裡。'],['天地有大美而不言。','《莊子・知北遊》','天地很美，可是它從來不說。要自己停下來看。'],['春有百花秋有月，夏有涼風冬有雪。若無閒事掛心頭，便是人間好時節。','無門慧開《無門關》','心裡沒有掛著事，每個季節都是好時節。']],
+smell:[['人閒桂花落，夜靜春山空。','王維〈鳥鳴澗〉','人閒下來，才聞得到、聽得到桂花落下。'],['遙知不是雪，為有暗香來。','王安石〈梅花〉','眼睛分不出來的，鼻子知道。'],['如入芝蘭之室，久而不聞其香。','《孔子家語・六本》','待久了就聞不到。停一下，味道才又回來。']],
+kind:[['日日是好日。','雲門文偃（《碧巖錄》）','不是每天都順利，而是每一天都可以好好過。'],['平常心是道。','南泉普願（《無門關》）','不用特別厲害，平平常常的心就是路。'],['不以物喜，不以己悲。','范仲淹〈岳陽樓記〉','心情不用跟著外面的好壞一直起落。'],['此心安處是吾鄉。','蘇軾〈定風波〉','心安下來的地方，就是家。']]
+};
+function quoteFor(a){var k=fkey(a),L=QUOTES[k];if(!L)return null;S.qc=S.qc||{};var m=Infinity,c=[];L.forEach(function(q,i){var n=S.qc[k+i]||0;if(n<m){m=n;c=[i]}else if(n===m)c.push(i)});var i=pick(c);S.qc[k+i]=(S.qc[k+i]||0)+1;save();return {id:k+i,t:L[i][0],s:L[i][1],g:L[i][2]}}
+function quoteById(id){var m=/^([a-z]+)(\d+)$/.exec(id);if(!m||!QUOTES[m[1]]||!QUOTES[m[1]][+m[2]])return null;var q=QUOTES[m[1]][+m[2]];return {id:id,t:q[0],s:q[1],g:q[2]}}
+function quoteView(stage,a,cont){var q=(S.quote===false||NOQ)?null:quoteFor(a);if(!q){cont();return}
+  stage.innerHTML='';hs.state={quote:q};var goneOnce=false,box=h('div',{class:'qbox'}),hb=h('button',{class:'qfav',type:'button'});
+  function hsync(){var on=!!(S.qf&&S.qf[q.id]);hb.innerHTML=heart(on);hb.classList.toggle('on',on);hb.setAttribute('aria-label',on?'已收藏這句話，按一下取消':'收藏這句話');hb.setAttribute('aria-pressed',on?'true':'false')}
+  function go(){if(goneOnce)return;goneOnce=true;cont()}
+  hb.addEventListener('click',function(){S.qf=S.qf||{};if(S.qf[q.id])delete S.qf[q.id];else S.qf[q.id]=Date.now();save();hsync()});hsync();
+  box.appendChild(h('p',{class:'qt',text:q.t}));box.appendChild(h('p',{class:'qs',text:'——'+q.s}));box.appendChild(h('p',{class:'qg',text:q.g}));stage.appendChild(box);stage.appendChild(hb);
+  stage.appendChild(h('button',{class:'btn q',type:'button',text:'繼續',onclick:go}));later(go,Math.min(14000,6000+q.t.length*140))}
+
 /* ---------- 看念頭：10 秒只做一件事，再回頭看有沒有念頭自己冒出來。有、沒有、不確定都對，沒有失敗 ---------- */
 ACT.watch=function(root,p,done){
   var what=p.what||'只看著這個圓點',say=h('p',{class:'say',text:'接下來 10 秒，\n'+what+'。'}),hint=h('p',{class:'hint',text:'有念頭冒出來也沒關係，注意到就好'}),dot=h('div',{class:'wdot'}),b=h('button',{class:'btn',type:'button',text:'開始'});
@@ -471,7 +506,7 @@ var SINGLE=[['擦霧',function(){return [leastOf(HANDS[0])]},'wipe'],['漣漪',f
 /* ---------- 首頁與結束畫面 ---------- */
 function hero(){var c=$('#heroc'),r=c.getBoundingClientRect();if(!r.width)return;var d=Math.min(2,window.devicePixelRatio||1),hr=new Date().getHours(),th=hr<5?'夜':hr<11?'山':hr<17?'田':hr<19?'海':'夜';c.width=r.width*d;c.height=r.height*d;var x=c.getContext('2d');x.scale(d,d);drawScene(x,r.width,r.height,th);
   $('#greet').textContent=(hr<5?'夜深了。':hr<11?'早安。':hr<17?'午安。':hr<19?'傍晚了。':'晚安。')+'幾分鐘，回到這裡';hs.hero=th}
-function home(){vbSync();durSync();favHome();var pdo=$('#pdots');pdo.innerHTML='';ST.forEach(function(s,i){pdo.appendChild(h('i',{class:S.seen.indexOf(i)>=0?'on':'','data-s':s.all?'hand':META[s.s[0].a].s}))});var t=S.days[today()]||0;$('#stat').textContent=S.total?('今天回來 '+t+' 次・總共 '+S.total+' 次'):'覺得心飄走的時候，按一下';
+function home(){vbSync();durSync();favHome();quotesHome();var pdo=$('#pdots');pdo.innerHTML='';ST.forEach(function(s,i){pdo.appendChild(h('i',{class:S.seen.indexOf(i)>=0?'on':'','data-s':s.all?'hand':META[s.s[0].a].s}))});var t=S.days[today()]||0;$('#stat').textContent=S.total?('今天回來 '+t+' 次・總共 '+S.total+' 次'):'覺得心飄走的時候，按一下';
   var nx=nextStation();$('#pathp').textContent=S.seen.length?('走過 '+S.seen.length+' 站'):'一站一個小活動';$('#pathgo').textContent=nx<0?'隨便走一站':(S.seen.length?'走下一站':'走第一站');show('home');hero()}
 var SENSE={cat:'腦袋',describe:'眼睛',clench:'身體的感覺',water:'手的觸感',nature:'眼睛',smell:'鼻子',kind:'對自己說的話',watch:'自己的注意力',count:'眼睛',body:'身體的感覺',sip:'嘴巴的感覺',rest:'眼睛',ripple:'手指的感覺',trace:'手指的感覺',wipe:'手指的感覺',listen:'耳朵',find:'眼睛',touch:'手的觸感',pulse:'手的感覺',breath:'自己的呼吸'};
 var CHEER=['其實你已經做到了：\n透過感官的感受，\n把注意力拉回當下。','就是這樣。\n去感覺，注意力就回到這裡了。','心飄走沒關係。\n你剛剛已經把它帶回來了。','剛剛那一段時間，你是在這裡的。\n這就是專注當下。','你做得到，而且剛剛做到了。\n這個方法你隨時都帶在身上。'];
@@ -507,7 +542,7 @@ function closing(m,key){var c=$('#endc'),d=CLOSE[key]||CLOSE.other,i=(S.ci||0)%d
   if(NB&&NB.close)col.appendChild(h('button',{class:'btn',type:'button',text:'關掉回神',onclick:function(){try{NB.close()}catch(e){home()}}}));
   else col.appendChild(h('button',{class:'btn',type:'button',text:'好',onclick:home}));
   c.appendChild(col);if(NB&&NB.close)c.appendChild(h('button',{class:'link',type:'button',text:'回首頁',onclick:home}))}
-hs.S=S;hs.ST=ST;hs.CLOSE=CLOSE;hs.run=function(){return run};hs.vkey=vkey;hs.pool={HANDS:HANDS,EARS:EARS,EYES:EYES,TOUCHES:TOUCHES,COUNTS:COUNTS,BODIES:BODIES,RESTS:RESTS,WATCHES:WATCHES,CATS:CATS,DESCS:DESCS,CLENCHES:CLENCHES,WATERS:WATERS,NATURES:NATURES,KINDSAY:KINDSAY};hs.KINDS=KINDS;hs.BODY=BODY;hs.NAME=NAME;hs.META=META;hs.icon=icon;hs.ACT=ACT;hs.SND=SND;hs.bedGraph=bedGraph;
+hs.S=S;hs.ST=ST;hs.CLOSE=CLOSE;hs.QUOTES=QUOTES;hs.quoteView=quoteView;hs.run=function(){return run};hs.vkey=vkey;hs.pool={HANDS:HANDS,EARS:EARS,EYES:EYES,TOUCHES:TOUCHES,COUNTS:COUNTS,BODIES:BODIES,RESTS:RESTS,WATCHES:WATCHES,CATS:CATS,DESCS:DESCS,CLENCHES:CLENCHES,WATERS:WATERS,NATURES:NATURES,KINDSAY:KINDSAY};hs.KINDS=KINDS;hs.BODY=BODY;hs.NAME=NAME;hs.META=META;hs.icon=icon;hs.ACT=ACT;hs.SND=SND;hs.bedGraph=bedGraph;
 $('#go').addEventListener('click',function(){timed(S.min||5)});$('#quick').addEventListener('click',quick);
 [5,10,15,20].forEach(function(n){var b=h('button',{class:'dur',type:'button','data-min':n,text:n+' 分',onclick:function(){S.min=n;save();durSync()}});$('#durs').appendChild(b)});
 function durSync(){var m=S.min||5;[].forEach.call($('#durs').children,function(b){var on=+b.getAttribute('data-min')===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});$('#gomin').textContent=m+' 分鐘';var fg=$('#favgo');if(fg)fg.textContent='只做我的最愛・'+m+' 分鐘'}
@@ -520,6 +555,8 @@ function favHome(){var fl=favList(),box=$('#favchips');box.innerHTML='';$('#favc
   [].forEach.call($('#chips').children,function(b){b.classList.toggle('isfav',!!(S.fav&&S.fav[b.getAttribute('data-a')]))})}
 $('#fav').addEventListener('click',function(){favToggle(fkey(hs.cur));favSync()});$('#favgo').addEventListener('click',function(){timed(S.min||5,true)});
 var snd=$('#snd');snd.checked=!!S.sound;snd.addEventListener('change',function(){S.sound=snd.checked;save()});
+var qsw=$('#qsw');qsw.checked=S.quote!==false;qsw.addEventListener('change',function(){S.quote=qsw.checked;save()});
+function quotesHome(){var ids=Object.keys(S.qf||{}).sort(function(a,b){return S.qf[b]-S.qf[a]}),box=$('#qlist');box.innerHTML='';$('#qcard').hidden=!ids.length;ids.forEach(function(id){var q=quoteById(id);if(!q)return;var li=h('div',{class:'qrow'}),rm=h('button',{class:'qfav on',type:'button','aria-label':'取消收藏'});rm.innerHTML=heart(true);rm.addEventListener('click',function(){delete S.qf[id];save();quotesHome()});li.appendChild(h('div',null,h('p',{class:'qt s',text:q.t}),h('p',{class:'qs',text:'——'+q.s})));li.appendChild(rm);box.appendChild(li)})}
 var vb=$('#vb');function vbSync(){vb.checked=!S.novib}vb.addEventListener('change',function(){S.novib=!vb.checked;save()});
 $('#ver').textContent=(NB?' 版本 ':' 試用版 ')+VER;
 document.addEventListener('visibilitychange',function(){if(document.hidden&&bed)stopBed(0.2)});
