@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>家人安心</title>
+<style>
+:root{--bg:#F4F1E8;--g:#1E5B47;--g2:#2E7D62;--g3:#E3F0E9;--gold:#E2B44B;--ink:#23302B;--mo:#5E6B65;--line:#D9D3C2;--red:#B3412F;--card:#FFFFFF;--fs:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:var(--fs);line-height:1.5}
+main{max-width:620px;margin:0 auto;padding:16px 16px 40px;min-height:100vh}
+main[hidden]{display:none}
+h1{font-size:1.6em;margin:.2em 0 .3em}
+h2{font-size:1.35em;margin:.3em 0 .5em}
+h3{font-size:1.1em;margin:0 0 .4em}
+p{margin:.3em 0 .6em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--g);font-size:1.15em}
+.brand i{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--g);color:#FFE9A6;font-style:normal;font-size:1.05em;font-weight:900}
+:root:not(:lang(zh)) #wk-tbl{display:block;overflow-x:auto}:root:not(:lang(zh)) .wk{display:block;overflow-x:auto}
+.lnk{background:none;border:0;color:var(--g);font-size:.85em;font-weight:700;padding:10px 6px;font-family:inherit}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.note{color:var(--mo);font-size:.82em}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px 14px;font-size:1.1em;font-weight:800;font-family:inherit;background:var(--g);color:#fff;margin:10px 0;min-height:60px}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn.line{background:#06C755}
+.btn.big{font-size:1.3em;min-height:76px}
+.btn.soft{background:var(--g3);color:var(--g)}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.hello{font-size:1.25em;font-weight:800;margin:4px 0}
+.date{color:var(--mo);font-size:.9em}
+.steps{display:flex;align-items:center;gap:12px;background:var(--g);color:#fff;border-radius:18px;padding:14px 16px;margin:12px 0}
+.steps b{font-size:1.9em;line-height:1}
+.steps .s-ic{font-size:1.8em}
+.steps button{margin-left:auto;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:12px;padding:10px 12px;font:inherit;font-size:.8em;font-weight:700}
+.tl{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.ck{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px;row-gap:6px;background:#fff;border-radius:16px;padding:14px;border:2px solid transparent;text-align:left;font:inherit;color:inherit;width:100%}
+.ck .tm{font-weight:900;color:var(--g);min-width:58px;font-size:.95em;white-space:pre-line;text-align:center;line-height:1.15}
+.ck .tm::first-line{font-size:1.5em}
+.ck .tt b{font-size:1.15em}
+.ck.done .st{background:#1E5B47;color:#fff}.ck.due .st{background:#E2B44B;color:#3A2A00}.ck.later .st{background:#ECE7DA;color:#6B6455;font-weight:700}
+.ck.done{background:#EEF6F1}.ck.due{border-color:#E2B44B}
+.quick small{display:block;font-size:.62em;font-weight:600;opacity:.9;margin-top:2px}
+.temps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.temps button{font:inherit;font-weight:900;font-size:1.1em;min-height:62px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink)}.temps button.w{border-color:#F0C674;background:#FFF8E6}.temps button.f{border-color:#E39B8F;background:#FFF0ED}.temps button.on{background:var(--g);border-color:var(--g);color:#fff}
+.tlegend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:.8em;color:var(--mo)}
+.ck .tt{flex:1}.ck .tt b{display:block}.ck .tt span{color:var(--mo);font-size:.82em}
+.ck .st{grid-column:3;grid-row:1/span 2;justify-self:end;align-self:center;font-size:1em;font-weight:900;padding:10px 12px;border-radius:14px;white-space:pre-line;text-align:center;min-width:84px;line-height:1.25}
+.ck.done{background:var(--g3)}.ck.done .st{background:var(--g);color:#fff}
+.ck.due{border-color:var(--gold)}.ck.due .st{background:var(--gold);color:#3b2a00}
+.ck.later .st{background:#EEE9DC;color:var(--mo)}
+.streak{display:inline-block;margin-top:6px;background:#FFF1C9;color:#7A5400;font-weight:800;border-radius:999px;padding:4px 14px;font-size:.88em}
+.done-ic{width:120px;height:120px;border-radius:50%;background:var(--g);color:#fff;font-size:70px;display:grid;place-items:center;margin:30px auto 10px}
+.sosbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(244,241,232,0),var(--bg) 30%)}
+.sosbar button{display:block;max-width:588px;margin:0 auto;width:100%;border:0;border-radius:16px;background:#B3261E;color:#fff;font:inherit;font-size:1.05em;font-weight:900;min-height:56px}
+#v-home{padding-bottom:96px}
+#v-sos{background:#FCEBEA}
+.sos-call{background:#1B7F3B;color:#fff}
+.sos-red{background:#B3261E;color:#fff}
+.recbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.recbox .mini{font-size:.9em;padding:10px 14px}
+.rec-on{animation:blink 1s infinite}@keyframes blink{50%{opacity:.45}}
+.burden{position:sticky;bottom:0;margin:12px -4px 0;padding:12px 14px;border-radius:16px;font-weight:800;font-size:.9em;box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+.burden.g{background:#E3F0E9;color:#1E5B47}.burden.y{background:#FFF1C9;color:#7A5400}.burden.r{background:#FCE1DE;color:#9B1C12}
+.burden small{display:block;font-weight:600;margin-top:2px}
+#cq-ex .chip{font-size:.85em;padding:6px 12px}.cqo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cqo input{min-width:0;width:100%}
+.slothd{display:flex;align-items:center;gap:8px;margin:18px 0 6px;font-weight:900;color:var(--g)}
+.it{border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:8px 0;background:#fff}
+.it.off{opacity:.55}
+.it .hd{display:flex;align-items:center;gap:10px;font-weight:800}
+.it .hd input{width:26px;height:26px;accent-color:#1E5B47}
+.it .lv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.it .lv .chip{font-size:.8em;min-height:38px;padding:4px 12px;border-width:2px}
+.it .ex{font-size:.8em;color:var(--mo);margin-top:6px}
+.exg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exg button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 8px;font:inherit;font-weight:800;font-size:.95em;min-height:64px;color:var(--ink)}
+.alertbox{background:#FCE1DE;border-left:6px solid #B3261E;border-radius:12px;padding:12px 14px;margin:10px 0}
+.alertbox b{color:#9B1C12}
+.medrow{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 12px;margin:8px 0;width:100%;font:inherit;text-align:left;color:var(--ink)}
+.medrow.on{border-color:var(--g);background:var(--g3)}
+.medrow img,.medrow .ph{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#EEE9DC;display:grid;place-items:center;font-size:28px;flex:none}
+.medrow .ck2{margin-left:auto;font-size:1.6em}
+.medcard{border:2px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;background:#fff}
+.medcard input[type=text],.medcard input[type=date]{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:10px;margin:4px 0}
+.medcard .row2{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.medcard .chip{font-size:.8em;min-height:38px;padding:4px 10px;border-width:2px}
+.numin{width:100%;font:inherit;font-size:1.6em;font-weight:800;text-align:center;border:3px solid var(--line);border-radius:16px;padding:12px;margin:6px 0}
+.rule{background:#fff;border-radius:14px;padding:10px 12px;margin:8px 0}
+.rule .chips{justify-content:flex-start;margin-top:6px}
+.rule .chip{font-size:.78em;min-height:36px;padding:4px 10px;border-width:2px}
+.flag.red{background:#FCE1DE;border-left-color:#B3261E}
+.flag{background:#FFF4D6;border-left:6px solid var(--gold);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:.92em}
+/* 回報流程 */
+.prog{display:flex;gap:6px;justify-content:center;margin:6px 0 14px}.prog i{width:12px;height:12px;border-radius:50%;background:var(--line)}.prog i.on{background:var(--g)}
+.q{font-size:1.45em;font-weight:900;margin:6px 0 4px;text-align:center}
+.qs{color:var(--mo);text-align:center;margin:0 0 12px;font-size:.88em}
+.opts{display:grid;grid-template-columns:1fr;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:14px 16px;font:inherit;font-size:1.15em;font-weight:800;color:var(--ink);min-height:70px;text-align:left}
+.opt .e{font-size:1.7em;line-height:1}
+.opt.on{border-color:var(--g);background:var(--g3)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{border:3px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:inherit;font-size:1.05em;font-weight:700;color:var(--ink);min-height:52px}
+.chip.on{border-color:var(--g);background:var(--g);color:#fff}
+.sub{margin-top:16px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:1em;border:2px solid var(--line);border-radius:14px;padding:12px;background:#fff;color:var(--ink)}
+.navb{display:flex;gap:10px;margin-top:18px}.navb .btn{margin:0}
+.navb .back{flex:0 0 32%}
+.pic{width:100%;border-radius:16px;display:block;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.sw{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:14px;margin:10px 0;font-weight:700}
+.sw input{width:28px;height:28px;accent-color:var(--g)}
+.tip{background:#FFF4D6;border-radius:12px;padding:10px 12px;font-size:.88em}
+/* 設定 */
+.cfgck{border:2px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;background:#fff}
+.cfgck .hd{display:flex;gap:8px;align-items:center}
+.cfgck .hd input[type=text]{flex:1;font-weight:800}
+.cfgck select{font:inherit;font-size:1em;border:2px solid var(--line);border-radius:12px;padding:8px;background:#fff}
+.mini{border:2px solid var(--g);color:var(--g);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:.85em;font-weight:800}
+.mini.del{border-color:var(--red);color:var(--red)}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qchips .chip{font-size:.85em;min-height:42px;padding:6px 12px;border-width:2px}
+.offck{opacity:.5}
+.chip.hid{background:#f1efe8;color:#9a988f;text-decoration:line-through;border-style:dashed}
+.chip.mine{border-color:var(--g)}
+.foodx{margin-top:14px}
+.foodx p{margin:0 0 6px}
+.chip.sm{font-size:.66em;min-height:36px;padding:4px 9px;border-width:2px}
+/* 統計 */
+table.wk{width:100%;border-collapse:collapse;font-size:.82em;background:#fff;border-radius:14px;overflow:hidden}
+table.wk th,table.wk td{padding:8px 4px;text-align:center;border-bottom:1px solid #EEE9DC}
+table.wk th{background:var(--g3);color:var(--g)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.88em}
+.cmp div{background:#fff;border-radius:12px;padding:10px 6px;text-align:center}
+.cmp b{display:block;font-size:1.25em}
+.up{color:var(--g2)}.down{color:var(--red)}
+.center{text-align:center}
+.fs-l{--fs:25px}.fs-xl{--fs:28px}
+</style>
+</head>
+<body>
+
+<!-- 第一次使用 -->
+<main id="v-welcome" hidden>
+  <div class="top"><div class="brand"><i>安</i>家人安心</div></div>
+  <div class="card">
+    <h2>讓長輩每天點一點，就能跟家人報平安</h2>
+    <p>家人先幫長輩設定好：每天幾點要回報什麼（早餐吃了嗎、心情、睡得好不好…）。</p>
+    <p>到了時間手機會提醒，長輩只要點選，就能把今天的情況傳到 LINE 家族群組。</p>
+    <p class="note">所有紀錄只存在這支手機裡，不需要註冊，也不會上傳。</p>
+  </div>
+  <button class="btn big" id="w-family">我是家人，幫長輩設定</button>
+  <button class="btn alt" id="w-self">我自己要用（長輩本人）</button>
+  <p class="note center">看護、幫傭幫忙回報：請家人在設定時選「看護或幫傭回報」。</p>
+</main>
+
+<!-- 設定：名字 -->
+<main id="v-name" hidden>
+  <div class="top"><button class="lnk" id="n-back">‹ 返回</button><span></span></div>
+  <h2 id="n-h">長輩的名字</h2>
+  <p class="note" id="n-p">會寫在報平安卡上，例如「王美玉」或「阿嬤」。</p>
+  <input type="text" id="n-name" maxlength="12" placeholder="例如：王美玉">
+  <p class="tip" id="n-err" hidden>請填一個名字</p>
+  <div id="n-rolebox"><h3 style="margin-top:18px">誰用這支手機回報？</h3>
+  <div class="opts" id="n-role">
+    <button class="opt on" type="button" data-r="self"><span class="e">👵</span><span>長輩自己</span></button>
+    <button class="opt" type="button" data-r="carer"><span class="e">🧑‍⚕️</span><span>看護或幫傭幫忙回報</span></button>
+    <button class="opt" type="button" data-r="family"><span class="e">👨‍👩‍👧</span><span>同住的家人幫忙回報</span></button>
+  </div>
+  <div id="n-carerbox" hidden><p class="note" style="margin-top:10px">回報人的名字（會寫在卡上，例如「看護 Siti」）</p><input type="text" id="n-carer" maxlength="14" placeholder="例如：看護 Siti">
+    <p class="note" style="margin-top:10px">回報畫面用什麼語言？（傳給家人的卡片一律是中文）<br>小提醒：長輩的名字可以寫成「阿嬤 Ama」，看護比較看得懂。</p><div class="chips" id="n-lang" style="justify-content:flex-start"><button class="chip" data-lang="zh" type="button">中文</button><button class="chip" data-lang="id" type="button">Bahasa Indonesia</button><button class="chip" data-lang="vi" type="button">Tiếng Việt</button><button class="chip" data-lang="en" type="button">English</button></div></div></div>
+  <button class="btn" id="n-next">下一步</button>
+</main>
+
+<!-- 設定：回報時段 -->
+<main id="v-pack" hidden>
+  <div class="top"><button class="lnk" id="pk-back">‹ 返回</button><span></span></div>
+  <h2>想知道長輩的哪些事？</h2>
+  <p class="note">先挑一個起點，下一步可以再增減。</p>
+  <div class="flag" style="margin:8px 0 10px"><b>💡 建議（參考用）</b>
+    <div>・<b>長輩自己回報</b>：先從輕鬆版開始，目的是養成每天回報的習慣；習慣了再慢慢加項目、問詳細一點。</div>
+    <div>・<b>看護（外傭）或同住家人回報</b>：可以直接用完整版，問得詳細一些。</div></div>
+  <div class="opts" id="pk-list">
+    <button class="opt" type="button" data-p="light"><span class="e">🌱</span><span>輕鬆版 <small id="pk-r-light"></small><br><small class="note">早晚問吃飯、心情，每天約點 4 下。適合剛開始、先養成習慣</small></span></button>
+    <button class="opt on" type="button" data-p="health"><span class="e">❤️</span><span>健康版 <small id="pk-r-health"></small><br><small class="note">加上睡眠、洗澡、身體感覺，每天約點 8 下</small></span></button>
+    <button class="opt" type="button" data-p="full"><span class="e">📋</span><span>完整版 <small id="pk-r-full"></small><br><small class="note">再加喝水、排便、活動、想說的話，每天約點 20 下。適合看護回報</small></span></button>
+  </div>
+  <button class="btn" id="pk-next">下一步</button>
+</main>
+
+<main id="v-items" hidden>
+  <div class="top"><button class="lnk" id="it-back">‹ 返回</button><span></span></div>
+  <h2>要回報哪些事、問多細？</h2>
+  <p class="note">打勾的項目會在那個時間提醒長輩。每一項可以選問得簡單或詳細；長輩也可以隨時自己打開 App 先回報，時間到就不會再吵他。</p>
+  <div id="it-carer"></div>
+  <div id="it-list"></div>
+  <button class="btn soft" id="cq-add" type="button">＋ 自己加一個問題</button>
+  <p class="note" id="cq-full" hidden>最多加 5 個問題，問太多長輩會累。</p>
+  <div class="card" id="cq-box" hidden>
+    <h3 data-pro id="cq-t">加一個問題</h3>
+    <p class="note">用長輩聽得懂的話寫，讓他點一下就能回答。例如：</p>
+    <div class="chips" id="cq-ex" style="justify-content:flex-start"><button class="chip" type="button" data-q="今天有澆花嗎？" data-o="有|沒有">今天有澆花嗎？</button><button class="chip" type="button" data-q="門窗都關好了嗎？" data-o="都關好了|還沒">門窗都關好了嗎？</button><button class="chip" type="button" data-q="今天有跟誰聊天？" data-o="家人|朋友鄰居|沒有">今天有跟誰聊天？</button></div>
+    <p class="note" style="margin:12px 0 4px">問題</p><input type="text" id="cq-q" maxlength="18" placeholder="例如：今天有澆花嗎？">
+    <p class="note" style="margin:12px 0 4px">回答（最少 2 個，最多 4 個）</p>
+    <div class="cqo"><input type="text" id="cq-o0" maxlength="8" aria-label="回答 1"><input type="text" id="cq-o1" maxlength="8" aria-label="回答 2"><input type="text" id="cq-o2" maxlength="8" aria-label="回答 3" placeholder="可不填"><input type="text" id="cq-o3" maxlength="8" aria-label="回答 4" placeholder="可不填"></div>
+    <p class="note" style="margin:12px 0 4px">什麼時候問？</p><div class="chips" id="cq-slot" style="justify-content:flex-start"></div>
+    <p class="tip" id="cq-err" hidden></p>
+    <button class="btn" id="cq-ok" type="button">加進去</button><button class="btn alt" id="cq-no" type="button">不加了</button>
+  </div>
+  <div class="card"><h3>🚶 每天的活動時段</h3><p class="note">希望長輩這段時間出去走走。開始時手機會提醒，並記下這段時間走了幾步。不需要定位。</p><div id="it-walk"></div></div>
+  <div class="card"><h3>📮 每天的平安訊息</h3><div id="it-first"></div><p class="note" style="margin-top:10px">晚上的總報告：</p><div id="it-sum"></div></div>
+  <div class="burden" id="it-burden"></div>
+  <button class="btn" id="it-next">下一步</button>
+</main>
+
+<main id="v-meds" hidden>
+  <div class="top"><button class="lnk" id="md-back">‹ 返回</button><span></span></div>
+  <h2>💊 藥單</h2>
+  <p class="note">把長輩固定要吃的藥加進來。同一個時間要吃的藥會合成一則提醒，長輩點一下就記錄；家人可以看到每種藥有沒有按時吃。本 App 只提醒與記錄，用藥請依醫師、藥師指示。</p>
+  <div id="md-list"></div>
+  <button class="btn soft" id="md-add">＋ 新增一種藥</button>
+  <label class="sw" style="margin:6px 0"><input type="checkbox" id="md-now"> 📨 吃藥回報完馬上傳到家族群組</label>
+  <div class="card"><h3>📅 回診</h3><p class="note">前一天晚上和當天早上會提醒長輩，總報告也會寫出來。</p><div id="md-visits"></div><button class="mini" id="md-vadd" type="button">＋ 新增回診</button></div>
+  <button class="btn" id="md-next">下一步</button>
+  <button class="lnk" id="md-skip" style="display:block;margin:4px auto">沒有固定吃的藥，跳過</button>
+</main>
+
+<main id="v-rules" hidden>
+  <div class="top"><button class="lnk" id="ru-back">‹ 返回</button><span></span></div>
+  <h2>🔔 哪些狀況要通知家人</h2>
+  <p class="note">🔴 馬上通知：長輩的手機會跳出紅色提示，請他按一下傳到家族群組，晚上總報告也會放在最前面。<br>🟡 寫進總報告：晚上的總報告裡提醒。<br>⚪ 不用：不提醒。</p>
+  <div id="ru-list"></div>
+  <div class="card" id="ru-lim"></div>
+  <button class="btn" id="ru-done">完成</button>
+</main>
+
+<!-- 設定：權限說明 -->
+<main id="v-perm" hidden>
+  <div class="top"><button class="lnk" id="pm-back">‹ 返回</button><span></span></div>
+  <h2>最後幾件事</h2>
+  <div class="card">
+    <h3>🚶 記錄每天走了幾步</h3>
+    <p class="note">用手機內建的計步功能，報平安時自動附上今天走了幾步。需要允許「體能活動」權限。</p>
+    <button class="btn soft" id="pm-steps">允許記錄步數</button>
+    <p class="tip" id="pm-steps-r" hidden></p>
+  </div>
+  <div class="card">
+    <h3>🔔 到時間提醒回報</h3>
+    <p class="note">需要允許通知，到了設定的時間才會跳出提醒。</p>
+    <button class="btn soft" id="pm-notify">允許通知</button>
+  </div>
+  <div class="card">
+    <h3>🆘 緊急時打給誰</h3>
+    <p class="note">長輩按「緊急求助」後，最上面的大按鈕就是打給這個人。可以填兩位。</p>
+    <div id="pm-sos"></div>
+    <button class="btn soft" id="pm-sosperm">先允許緊急功能（撥號、錄音、位置）</button>
+    <p class="note">現在先按「允許」，真的緊急時就不會再跳出詢問，長輩按一下就能撥出。</p>
+  </div>
+  <div class="card">
+    <h3>💬 先傳一次到家族群組</h3>
+    <p class="note">現在先用這支手機傳一則招呼到 LINE 家族群組。之後長輩按「傳給家人」時，LINE 會把這個群組排在最前面，點一下就送出。</p>
+    <button class="btn line" id="pm-line">傳招呼到 LINE 家族群組</button>
+  </div>
+  <div class="card">
+    <h3>📍 位置</h3>
+    <p class="note">不會在背景追蹤位置。只有長輩報平安時自己勾選「附上我現在在哪裡」，或按「緊急求助」時，才會讀一次位置，寫在那一則訊息上。</p>
+  </div>
+  <button class="btn big" id="pm-done">設定好了</button>
+</main>
+
+<!-- 首頁 -->
+<main id="v-home" hidden>
+  <div class="top"><div class="brand"><i>安</i>家人安心</div><button class="lnk" id="h-set">設定</button></div>
+  <div class="chips" id="h-lang" style="justify-content:flex-start;margin-bottom:6px" hidden><button class="chip sm" data-lang="zh" type="button">中文</button><button class="chip sm" data-lang="id" type="button">Bahasa</button><button class="chip sm" data-lang="vi" type="button">Tiếng Việt</button><button class="chip sm" data-lang="en" type="button">English</button></div>
+  <div class="hello" id="h-hello"></div>
+  <div class="date" id="h-date"></div>
+  <div class="streak" id="h-streak" hidden></div>
+  <div class="steps" id="h-steps" hidden><span class="s-ic">🚶</span><div><div class="note" style="color:#DDEFE6">今天走了</div><b id="h-steps-n">—</b> 步</div><button id="h-steps-btn" type="button" hidden>開啟計步</button></div>
+  <button class="btn big quick" id="h-quick">👍 我現在很好</button>
+  <div id="h-alert"></div>
+  <h3 style="margin-top:14px" id="h-tl-h">今天要回報的事</h3>
+  <div class="tl" id="h-tl"></div>
+  <h3 style="margin-top:14px" id="h-ex-h">隨時可以回報</h3>
+  <div class="exg" id="h-ex"></div>
+  <div id="h-flags"></div>
+  <button class="btn alt" id="h-sum">📮 把今天的總報告傳給家人</button>
+  <button class="btn alt" id="h-week">看這週、這個月的情況</button>
+  <div class="sosbar"><button id="h-sos" type="button">🆘 緊急求助</button></div>
+</main>
+
+<!-- 緊急求助 -->
+<main id="v-sos" hidden>
+  <h1 class="center" style="color:#B3261E;margin-top:8px" id="s-h">需要幫忙嗎？</h1>
+  <p class="center note" id="s-p">先打電話最快。不知道怎麼說，就按第一個按鈕。</p>
+  <div id="s-calls"></div>
+  <button class="btn sos-red" id="s-119">🚑 打 119（救護車）</button>
+  <div class="card">
+    <h3 id="s-what">發生什麼事？</h3>
+    <div class="chips" id="s-reasons" style="justify-content:flex-start"></div>
+    <div class="recbox"><button class="mini" id="s-rec" type="button">🗣️ 按這裡，直接對家人說話</button><button class="mini" id="s-play" type="button" hidden>▶ 聽一次</button><button class="mini del" id="s-del" type="button" hidden>刪除</button></div>
+    <p class="note" id="s-rec-r" style="margin:6px 0 0"></p>
+    <p class="note" id="s-loc" style="margin:6px 0 0"></p>
+  </div>
+  <button class="btn big line" id="s-send">📣 傳求救訊息到家族群組</button>
+  <button class="btn alt" id="s-audio" hidden>🔊 錄音沒傳到？按這裡再傳一次</button>
+  <p class="tip" id="s-tip" hidden></p>
+  <button class="btn" id="s-home" hidden>回首頁</button>
+  <button class="btn alt" id="s-cancel">按錯了，沒事</button>
+</main>
+
+<!-- 回報問答 -->
+<main id="v-ask" hidden>
+  <div class="top"><button class="lnk" id="a-close">‹ 先不回報</button><span class="note" id="a-title"></span></div>
+  <div class="prog" id="a-prog"></div>
+  <div id="a-body"></div>
+  <div class="navb" id="a-nav"><button class="btn alt back" id="a-prev">上一步</button><button class="btn" id="a-next">好了，下一步</button></div>
+</main>
+
+<!-- 回報完成：記好了（每天傳一次總報告時用） -->
+<main id="v-done" hidden>
+  <div class="done-ic">✓</div>
+  <h2 class="center" id="d-h">記好了！</h2>
+  <p class="center" id="d-p"></p>
+  <button class="btn big line" id="d-sum">📮 現在把今天的總報告傳給家人</button>
+  <button class="btn" id="d-home">回首頁</button>
+  <button class="lnk" id="d-now" style="display:block;margin:6px auto">這一則現在就傳</button>
+</main>
+
+<!-- 回報完成：平安卡 -->
+<main id="v-card" hidden>
+  <div class="top"><button class="lnk" id="c-home">‹ 回首頁</button><span></span></div>
+  <h2 class="center" id="c-h">記好了！傳給家人吧</h2>
+  <img class="pic" id="c-img" alt="報平安卡">
+  <button class="btn soft" id="c-selfie" type="button">🤳 加一張自拍</button>
+  <label class="sw"><input type="checkbox" id="c-loc"> 附上我現在在哪裡</label>
+  <p class="tip" id="c-loc-r" hidden></p>
+  <button class="btn line big" id="c-line">傳到 LINE 家族群組</button>
+  <p class="note" id="c-audio-t" hidden style="text-align:center;margin-top:-4px">🎤 剛剛說的話會跟報告一起傳給家人</p>
+  <button class="btn alt" id="c-audio" hidden>🔊 錄音沒傳到？按這裡再傳一次</button>
+  <div class="row"><button class="btn alt" id="c-share">用其他方式傳</button><button class="btn alt" id="c-save">存到相簿</button></div>
+  <p class="tip" id="c-tip" hidden></p>
+  <button class="btn alt" id="c-home2" type="button">🏠 回首頁</button>
+</main>
+
+<!-- 這週情況 -->
+<main id="v-week" hidden>
+  <div class="top"><button class="lnk" id="wk-back">‹ 返回</button><span></span></div>
+  <h2 id="wk-h">這週的情況</h2>
+  <div class="chips" style="justify-content:flex-start;margin-bottom:8px"><button class="chip on" id="wk-t7" type="button">這週</button><button class="chip" id="wk-t30" type="button">這個月</button></div>
+  <div id="wk-flags"></div>
+  <h3 id="wk-cmp-h">跟上週比</h3>
+  <div class="cmp" id="wk-cmp"></div>
+  <div id="wk-meds" style="margin-top:14px"></div>
+  <h3 style="margin-top:16px" id="wk-tbl-h">最近 7 天</h3>
+  <table class="wk" id="wk-tbl"></table>
+  <p class="note">心情、睡眠是長輩自己點選的感覺；步數來自手機計步。這些只是生活紀錄，不是醫療判斷，身體不舒服請看醫生。</p>
+  <button class="btn line" id="wk-line">把這段時間的情況傳到 LINE 群組</button>
+  <button class="btn alt" id="wk-home" type="button">🏠 回首頁</button>
+</main>
+
+<!-- 設定總覽 -->
+<main id="v-food" hidden>
+  <div class="top"><button class="lnk" id="fd-back">‹ 返回</button><span></span></div>
+  <h2 data-pro>吃飯的選單</h2>
+  <p class="note">把長輩常吃的加進去，回報時就能直接點，不用打字。自己加的會排在最前面，按一下 ✕ 可以刪掉。<br>用不到的預設選項，點一下可以藏起來，再點一次就會出現。每一頁最後都有「✏️ 其他」，選單上沒有的可以自己寫。</p>
+  <div id="fd-list"></div>
+  <button class="btn" id="fd-ok">完成</button>
+</main>
+
+<main id="v-set" hidden>
+  <div class="top"><button class="lnk" id="st-back">‹ 返回</button><span></span></div>
+  <h2>設定</h2>
+  <div class="card"><h3>名字</h3><input type="text" id="st-name" maxlength="12"></div>
+  <div class="card"><h3>誰用這支手機回報</h3>
+    <div class="chips" id="st-role" style="justify-content:flex-start"><button class="chip" data-r="self" type="button">長輩自己</button><button class="chip" data-r="carer" type="button">看護或幫傭</button><button class="chip" data-r="family" type="button">同住家人</button></div>
+    <div id="st-repbox"><p class="note" style="margin:10px 0 4px">回報人的名字</p><input type="text" id="st-rep" maxlength="14">
+    <p class="note" style="margin:10px 0 4px">回報畫面的語言（卡片一律中文）</p><div class="chips" id="st-lang" style="justify-content:flex-start"><button class="chip" data-lang="zh" type="button">中文</button><button class="chip" data-lang="id" type="button">Bahasa Indonesia</button><button class="chip" data-lang="vi" type="button">Tiếng Việt</button><button class="chip" data-lang="en" type="button">English</button></div></div>
+    <label class="sw" style="padding:0;margin:10px 0 0"><input type="checkbox" id="st-carry"> 這支手機是長輩隨身帶著的（才記錄步數、活動時段）</label></div>
+  <div class="card"><h3>回報內容</h3>
+    <button class="btn soft" id="st-items">📝 回報項目、時間與詳細度</button>
+    <button class="btn soft" id="st-meds" hidden>💊 藥單與回診</button>
+    <button class="btn soft" id="st-food">🍚 吃飯的選單（加上我家常吃的）</button>
+    <button class="btn soft" id="st-rules">🔔 哪些狀況要通知家人</button>
+    <p class="note" style="margin-top:6px">在「要回報哪些事」裡，每一項都可以點「📨 回報完立刻傳給家人」：長輩回報完那一項，就直接跳到 LINE 傳出去，不用等晚上的總報告。</p></div>
+  <div class="card"><h3>🆘 緊急聯絡人</h3><p class="note">長輩按「緊急求助」時，可以一鍵打給這些人。</p><div id="st-sos"></div></div>
+  <div class="card"><h3>多久傳一次給家人</h3>
+    <div class="opts" id="st-share">
+      <button class="opt" type="button" data-s="daily"><span class="e">📮</span><span>每天傳一次總報告（有狀況才馬上傳）</span></button>
+      <button class="opt" type="button" data-s="each"><span class="e">📨</span><span>每完成一項就馬上傳</span></button>
+    </div><p class="note" style="margin-top:8px">建議每天一次，家族群組不會被洗版。身體不舒服、沒吃飯、心情不好、有話想說時，會請長輩馬上傳。</p></div>
+  <div class="card"><h3>給家人的小提醒</h3>
+    <label class="sw" style="padding:0;margin:4px 0"><input type="checkbox" id="st-flag"> 發現睡眠、心情、吃飯、步數跟平常不一樣時，在報平安卡上提醒家人</label></div>
+  <div class="card"><h3>字的大小</h3><div class="chips" id="st-fs"><button class="chip" data-fs="" type="button">標準</button><button class="chip" data-fs="fs-l" type="button">大</button><button class="chip" data-fs="fs-xl" type="button">特大</button></div></div>
+  <div class="card"><h3>語言</h3><div class="chips" id="s-lang" style="justify-content:flex-start"></div></div>
+  <div class="card"><h3>計步</h3><p class="note" id="st-steps-note"></p><button class="mini" id="st-steps" type="button">開啟計步</button></div>
+  <div class="card"><h3>資料與隱私</h3><p class="note">紀錄只存在這支手機，不上傳、不需要帳號。只有按「傳到 LINE」時，才會把那張卡交給 LINE。刪除 APP 會一併刪除所有紀錄。</p>
+    <button class="mini del" id="st-clear" type="button">清除所有紀錄</button></div>
+  <button class="btn" id="st-save">儲存</button>
+  <p class="note center" id="st-ver"></p>
+</main>
+
+<!-- money:start（由 shared/sync.js 產生，不要直接改） -->
+<script src="lang.js"></script>
+<script src="i18n.js"></script>
+<script>
+/* 加購＋廣告共用模組（factory 共用，改這裡再跑 node shared/sync.js）。
+   原生沒有放進收費元件時（PayBridge 不存在）＝全部免費，只標示「加購功能・現在免費」。
+   收費打開後：沒買的人進不去加購功能，但已經存的資料一律還看得到、刪得掉。 */
+(function(){
+  var PB=window.PayBridge||null,AB=window.AdsBridge||null,C=null,S={on:false,owned:false,pending:false,price:'',ready:false},T=0;
+  var CSS='.mny-chip{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#FFF1C9;color:#6B4A00;font-size:15px;font-weight:800;line-height:1.5;vertical-align:middle;white-space:nowrap}'+
+    '#mny{position:fixed;inset:0;z-index:40;overflow:auto;background:#FFFDF8;color:#2B2A26}#mny .in{max-width:600px;margin:0 auto;padding:12px 16px 40px}'+
+    '#mny ul{list-style:none;margin:12px 0;padding:0}#mny li{padding:12px 0;border-bottom:1px solid #EFE7D6;font-weight:700}#mny li:before{content:"✔ ";color:#1E6E4E;font-weight:900}'+
+    '#mny .pr{font-size:1.5em;font-weight:900;margin:10px 0 2px}#mny .fr{background:#E9F5EE;color:#14513A;border-radius:14px;padding:12px 14px;font-weight:800;margin:12px 0}';
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function read(){if(!PB)return;try{var o=JSON.parse(PB.state());['on','owned','pending','ready'].forEach(function(k){S[k]=!!o[k];});S.price=o.price||'';}catch(e){}}
+  function can(){return !S.on||S.owned;}
+  function chip(){var s=el('span','mny-chip');s.dataset.mnyChip='1';return s;}
+  function paint(s){var h=S.owned||(!S.on&&s.parentNode&&s.parentNode.dataset.pro==='lock'),t=S.on?'🔒 '+C.name:C.name+'・現在免費';if(s.hidden!==h)s.hidden=h;if(s.textContent!==t)s.textContent=t;}
+  /* 在有 data-pro 的元素後面加標示；重畫過的畫面也會補上 */
+  function deco(){if(!C)return;document.querySelectorAll('[data-pro]').forEach(function(e){if(!e.querySelector('[data-mny-chip]'))e.appendChild(chip());});
+    document.querySelectorAll('[data-mny-chip]').forEach(paint);}
+  function close(){var m=document.getElementById('mny');if(!m)return false;m.remove();clearTimeout(T);return true;}
+  function msg(t){var p=document.getElementById('mny-msg');if(p){p.textContent=t;p.hidden=!t;}}
+  function page(){
+    close();read();var m=el('div');m.id='mny';m.setAttribute('role','dialog');m.setAttribute('aria-label',C.name);var i=el('div','in');m.appendChild(i);
+    var b=el('button',C.back||'back','‹ 返回');b.type='button';b.onclick=close;i.appendChild(b);i.appendChild(el('h2','','⭐ '+C.name));
+    var st=S.owned?'你已經買了'+C.name+'，謝謝你！全部都可以用。':!S.on?'現在全部免費，直接用就好。以後如果要收費，會先在這裡告訴你；你已經存的資料都會留著。':'';
+    if(st)i.appendChild(el('div','fr',st));
+    i.appendChild(el('p','',S.owned?'包含：':C.name+'有這些：'));
+    var u=el('ul');C.feats.concat(C.ads?['沒有廣告']:[]).forEach(function(f){u.appendChild(el('li','',f));});i.appendChild(u);
+    if(S.on&&!S.owned){
+      i.appendChild(el('div','pr',S.price||C.price));i.appendChild(el('p','note','付一次，永久使用，沒有月費。由 Google Play 收款。'));
+      if(S.pending)i.appendChild(el('div','fr','付款還在處理中，完成後會自動打開，不用再買一次。'));
+      var y=el('button','btn','購買'+C.name);y.type='button';y.disabled=S.pending;y.onclick=function(){msg('正在打開 Google Play…');try{PB.buy();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};i.appendChild(y);
+      var r=el('button','btn alt','以前買過，恢復購買');r.type='button';r.onclick=function(){msg('正在檢查…');try{PB.restore();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};i.appendChild(r);
+      i.appendChild(el('p','note','不買也沒關係，其他功能照常免費使用。'));
+    }
+    var g=el('p','note');g.id='mny-msg';g.hidden=true;g.setAttribute('role','status');i.appendChild(g);document.body.appendChild(m);b.focus();
+  }
+  var MSG={ok:'',cancel:'沒有購買，沒有扣款。',pending:'付款還在處理中，完成後會自動打開。',none:'這個 Google 帳號沒有買過。請確認手機登入的是當時購買的帳號。',offline:'現在連不上 Google Play，請檢查網路後再試。',error:'沒有完成，沒有扣款。請稍後再試。'};
+  window.__money=function(ev){var was=S.owned;read();deco();ads(true);var o=document.getElementById('mny');
+    if(o){if(S.owned!==was||ev==='pending')page();msg(ev==='ok'&&S.owned?'完成了，謝謝你！':MSG[ev]||'');}
+    if(C.changed)try{C.changed();}catch(e){}};
+  var bn=null;
+  function ads(force){if(!AB||!C)return;var v=[].find.call(document.querySelectorAll('main'),function(x){return !x.hidden;}),w=!!(C.ads&&!S.owned&&v&&C.ads.indexOf(v.id)>=0&&!document.getElementById('mny'));
+    if(w===bn&&!force)return;bn=w;try{AB.banner(w);}catch(e){}}
+  window.Money={
+    init:function(c){C=c;read();var s=el('style');s.textContent=CSS;document.head.appendChild(s);
+      if(c.card){var h=document.getElementById(c.card),k=el('div','card'),b=el('button','btn alt');b.type='button';b.id='mny-open';b.style.margin='0';
+        var t=function(){b.textContent='⭐ '+c.name+(S.owned?'（已購買）':S.on?'':'（現在全部免費）');};t();b.onclick=page;k.appendChild(b);h.parentNode.insertBefore(k,h);var oc=c.changed;c.changed=function(){t();if(oc)oc();};}
+      var bk=window.__back;window.__back=function(){if(close()){ads();return true;}return bk?bk():false;};
+      new MutationObserver(function(){clearTimeout(T);T=setTimeout(function(){deco();ads();},30);}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+      deco();ads();},
+    can:can,page:page,
+    gate:function(fn){if(can())fn();else page();},
+    roundEnd:function(){if(AB&&!S.owned)try{AB.roundEnd();}catch(e){}},
+    get state(){return S;}
+  };
+})();
+</script>
+<!-- money:end -->
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const NB=window.AndroidBridge||null;
+const VER='1.4.0';
+const mem={};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch(e){return k in mem?mem[k]:d}},
+  set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ════════ 題目 ════════ */
+/* 多國語言：畫面、平安卡、傳出去的文字都跟著手機語言；看護自己的回報語言（印尼、越南、英文）照舊 */
+const LG=L10.lang,ZH=LG==='zh';
+/* 一句話裡有好幾段（標點隔開）的，整句翻不到就一段一段翻 */
+const LX=t=>{if(ZH||typeof t!=='string')return t;const J=LG==='ja',M={'，':', ','；':'; ','：':': ','、':', ','。':'. ','（':' (','）':') '};
+  return t.split('\n').map(x=>{const w=L10.q(x);if(w!==x)return w;return x.split(/([，；：、。（）])/).map((y,i)=>i%2?(J?(y==='，'?'、':y):M[y]||y):y&&L10.q(y)).join('').replace(/ {2,}/g,' ').replace(/ ([,.;:)])/g,'$1').trim();}).join('\n');};
+const dateL=d=>ZH?(d.getMonth()+1)+' 月 '+d.getDate()+' 日　星期'+WEEK[d.getDay()]:d.toLocaleDateString(L10.locale,{month:'long',day:'numeric',weekday:'long'});
+const MOOD=[{v:5,e:'😄',t:'很開心'},{v:4,e:'🙂',t:'不錯'},{v:3,e:'😐',t:'普通'},{v:2,e:'😟',t:'有點煩'},{v:1,e:'😢',t:'不開心'}];
+const SLEEPQ=[{v:5,e:'😴',t:'睡得很好'},{v:3,e:'🙂',t:'還可以'},{v:1,e:'😫',t:'睡不好'}];
+const SLEEPH=[{v:4,t:'4 小時以下'},{v:5,t:'5 小時'},{v:6,t:'6 小時'},{v:7,t:'7 小時'},{v:8,t:'8 小時'},{v:9,t:'9 小時以上'}];
+const WAKE=[{v:0,t:'沒有，一覺到天亮'},{v:1,t:'醒來 1、2 次'},{v:2,t:'醒來很多次'},{v:3,t:'幾乎沒睡（失眠）'}];
+const ATE=[{v:2,e:'😋',t:'吃了'},{v:1,e:'🥄',t:'吃了一點'},{v:0,e:'🚫',t:'還沒吃'}];
+const FOOD={
+  s:['水果','餅乾','麵包','牛奶','優格','地瓜','豆花','粥','泡麵','蛋糕甜點','堅果','豆漿','咖啡或茶','其他'],
+  b:['稀飯','饅頭包子','麵包','蛋','蛋餅','燒餅油條','蘿蔔糕','三明治','飯糰','麵','豆漿','米漿','牛奶','燕麥','優格','地瓜','水果','咖啡或茶'],
+  l:['飯','麵','炒飯','米粉冬粉','水餃','便當','自助餐','青菜','魚','肉','蛋','豆腐','湯','地瓜','水果','粥','素食','外食'],
+  d:['飯','麵','炒飯','米粉冬粉','水餃','青菜','魚','肉','蛋','豆腐','湯','地瓜','水果','粥','素食','火鍋','外食','家人一起吃']};
+/* 各國的選單不一樣：外語直接用當地常吃的，不翻台灣的菜名 */
+if(!ZH)Object.assign(FOOD,L10.pick(0,{
+ b:['Toast','Cereal','Oatmeal','Eggs','Yogurt','Fruit','Pancakes','Sandwich','Bagel','Bacon or sausage','Milk','Juice','Coffee or tea'],
+ l:['Sandwich','Soup','Salad','Pasta','Rice','Chicken','Fish','Meat','Vegetables','Beans','Leftovers','Fruit','Ate out'],
+ d:['Chicken','Fish','Meat','Pasta','Rice','Potatoes','Vegetables','Salad','Soup','Beans','Pizza','Takeout','Ate out','Ate with family'],
+ s:['Fruit','Cookies','Crackers','Yogurt','Nuts','Cheese','Cake','Ice cream','Milk','Coffee or tea','其他']},{
+ b:['ごはん','みそ汁','パン','卵','納豆','焼き魚','おにぎり','おかゆ','ヨーグルト','くだもの','牛乳','サラダ','お茶','コーヒー'],
+ l:['うどん','そば','ラーメン','パスタ','ごはん','おにぎり','弁当','パン','カレー','チャーハン','サラダ','みそ汁','外食'],
+ d:['ごはん','みそ汁','魚','肉','煮物','野菜','豆腐','卵','サラダ','鍋','カレー','めん類','刺身','惣菜','外食','家族と一緒'],
+ s:['くだもの','せんべい','クッキー','和菓子','ケーキ','アイス','ヨーグルト','パン','いも','ナッツ','牛乳','お茶','コーヒー','其他']},{
+ b:['밥','국','김치','계란','죽','빵','토스트','우유','요거트','과일','고구마','두유','시리얼','커피나 차'],
+ l:['밥','국','찌개','김치','나물','국수','비빔밥','김밥','라면','생선','고기','두부','도시락','외식'],
+ d:['밥','국','찌개','김치','나물','생선','고기','두부','계란','국수','전골','샐러드','외식','가족과 함께'],
+ s:['과일','떡','빵','과자','요거트','우유','고구마','견과류','케이크','아이스크림','라면','커피나 차','其他']}));
+const MEALN={b:'早餐',l:'午餐',d:'晚餐',s:'點心宵夜'};
+/* 吃飯選單：家人加的「我家常吃的」排前面，藏起來的不出現，最後一定有「其他」 */
+const foodCfg=(c,m)=>{const f=(c&&c.food&&c.food[m])||{};return {add:f.add||[],hide:f.hide||[]};};
+const foodList=(c,m)=>{const f=foodCfg(c,m),base=FOOD[m].filter(x=>x!=='其他'&&!f.hide.includes(x)&&!f.add.includes(x));return [...f.add,...base,'其他'];};
+const foodShow=(a,m)=>(a['food_'+m]||[]).map(x=>x==='其他'&&a['foodx_'+m]?a['foodx_'+m]:x);
+const WATERQ=[{v:3,e:'💧',t:'喝很多'},{v:2,e:'🙂',t:'普通'},{v:1,e:'🥤',t:'喝很少'}];
+const WATERN=[{v:2,t:'1～2 杯'},{v:4,t:'3～4 杯'},{v:6,t:'5～6 杯'},{v:8,t:'7 杯以上'}];
+const YESNO=[{v:1,e:'✅',t:'有'},{v:0,e:'➖',t:'沒有'}];
+const BOWELG=[{v:3,e:'🙂',t:'很順'},{v:2,e:'😣',t:'不太順'},{v:1,e:'💦',t:'拉肚子'},{v:0,e:'➖',t:'今天沒有'}];
+const MED=[{v:2,e:'💊',t:'吃了'},{v:0,e:'⏰',t:'還沒吃'},{v:1,e:'➖',t:'今天不用吃'}];
+const BATH=[{v:2,e:'🛁',t:'洗好了'},{v:0,e:'⏰',t:'還沒洗'},{v:1,e:'➖',t:'今天不用洗'}];
+const BODY=[{v:5,e:'💪',t:'很好'},{v:3,e:'🙂',t:'還可以'},{v:1,e:'🤒',t:'有點不舒服'}];
+const ACHE=['發燒','頭痛','頭暈','胸悶','喘','腰痠背痛','膝蓋腳痛','咳嗽','腸胃不舒服','很累','睡不好','其他'];
+const WALKY=['散步','運動','去公園','買菜'];
+const ACT=['散步','運動','做家事','買菜','煮飯','看電視','找朋友聊天','去公園','拜拜','照顧孫子','種花','上課活動','睡午覺','都在家休息'];
+const THINK=['想家人','想孫子','很開心','期待假日','有點無聊','有點孤單','擔心身體','擔心家裡的事','擔心錢','沒想什麼'];
+const SAY=['我很好，不用擔心','想你們了','有空回來吃飯','有空打電話給我','有事要請你們幫忙'];
+/* 每一種題目：標題（畫面上的問題）與名稱（設定頁的選項） */
+const QT={
+  sleep:{name:'昨晚睡眠'},mood:{name:'心情'},'meal:b':{name:'早餐'},'meal:l':{name:'午餐'},'meal:d':{name:'晚餐'},
+  med:{name:'吃藥'},bath:{name:'洗澡'},body:{name:'身體感覺'},'meal:s':{name:'點心宵夜'},bp:{name:'血壓'},bs:{name:'血糖'},water:{name:'喝水'},bowel:{name:'排便'},meds:{name:'吃藥'},act:{name:'今天做了什麼'},think:{name:'心裡在想什麼'},note:{name:'想跟家人說'},photo:{name:'📷 拍照'}};
+const I18N={
+id:{
+"🗣️ 按這裡，直接對家人說話":"🗣️ Tekan di sini untuk bicara langsung ke keluarga","⏹ 說完了，按這裡停":"⏹ Selesai bicara, tekan di sini","🔊 把剛剛說的話傳給家人":"🔊 Kirim suara tadi ke keluarga","傳完上面的報告後，再按這個綠色按鈕，家人就能聽到你說的話":"Setelah laporan terkirim, tekan tombol hijau ini agar keluarga bisa mendengar suaramu",
+"早安報平安":"Laporan pagi","午餐報平安":"Laporan siang","下午報平安":"Laporan sore","晚安報平安":"Laporan malam","今天第一次回報！傳一則平安給家人吧":"Laporan pertama hari ini! Kirim kabar ke keluarga",
+"🔊 把剛剛說的話傳給家人":"🎤 Kirim rekaman ke keluarga","傳完上面的報告後，再按這個綠色按鈕，家人就能聽到你說的話":"Setelah laporan terkirim, tekan ini untuk kirim rekaman ke grup yang sama","找不到這段錄音了，請再錄一次。":"Rekaman tidak ditemukan, silakan rekam lagi.",
+"量到的體溫是幾度？":"Berapa suhu tubuh {n}?","沒有量可以直接按下一步":"Kalau tidak diukur, langsung tekan Lanjut","正常":"normal","微燒":"demam ringan","發燒":"demam",
+"點心宵夜":"Camilan / makan malam larut","吃了什麼點心、宵夜？":"Makan camilan apa?","血壓":"Tekanan darah","血糖":"Gula darah","喝水":"Minum air","排便":"Buang air besar","走一走、動一動":"Jalan-jalan / bergerak","我不舒服":"Saya tidak enak badan","隨時可以回報":"Bisa lapor kapan saja","今天要回報的事":"Laporan hari ini","今天水喝得夠嗎？":"Apakah {n} cukup minum air hari ini?","喝很多":"Banyak","喝很少":"Sedikit","今天大概喝了幾杯水？":"Kira-kira minum berapa gelas air hari ini?","1～2 杯":"1–2 gelas","3～4 杯":"3–4 gelas","5～6 杯":"5–6 gelas","7 杯以上":"7 gelas atau lebih","今天有排便嗎？":"Apakah {n} sudah buang air besar hari ini?","有":"Ya","沒有":"Tidak","排便順利嗎？":"Apakah buang air besarnya lancar?","很順":"Lancar","不太順":"Kurang lancar","拉肚子":"Diare","今天沒有":"Belum hari ini","今天有出門走走或活動嗎？":"Apakah {n} keluar jalan-jalan atau beraktivitas hari ini?","血壓量起來多少？":"Berapa tekanan darah {n}?","收縮壓（上面的數字）":"Sistolik (angka atas)","舒張壓（下面的數字）":"Diastolik (angka bawah)","心跳":"Denyut nadi","今天沒量":"Hari ini tidak diukur","血糖量起來多少？":"Berapa gula darah {n}?","飯前":"Sebelum makan","飯後":"Sesudah makan","該吃藥了":"Waktunya minum obat","點一下已經吃的藥":"Ketuk obat yang sudah diminum","✅ 全部都吃了":"✅ Semua sudah diminum","今天這個時間沒有要吃的藥":"Tidak ada obat untuk jam ini hari ini","早安！傳一則平安給家人吧":"Selamat pagi! Kirim kabar baik ke keluarga","🔴 需要讓家人知道":"🔴 Perlu diberitahukan ke keluarga","📣 告訴家人":"📣 Beritahu keluarga","NR_T":"Belum lapor hari ini","NR_B":"Keluarga belum menerima kabar hari ini. Ketuk sekali saja.",
+"洗澡":"Mandi","今天洗澡了嗎？":"Apakah {n} sudah mandi hari ini?","BATH:洗好了":"Sudah mandi","BATH:還沒洗":"Belum mandi","今天不用洗":"Hari ini tidak perlu",
+"🆘 緊急求助":"🆘 Darurat","需要幫忙嗎？":"Butuh bantuan?","先打電話最快。不知道怎麼說，就按第一個按鈕。":"Menelepon paling cepat. Kalau bingung, tekan tombol pertama.","📞 打給 {n}":"📞 Telepon {n}","🚑 打 119（救護車）":"🚑 Telepon 119 (ambulans)","發生什麼事？":"Apa yang terjadi?","跌倒":"Jatuh","發燒":"Demam","胸痛／喘":"Nyeri dada / sesak","走丟了":"Tersesat","很不舒服":"Sangat tidak enak badan","🗣️ 按這裡，直接對家人說話":"🎤 Rekam penjelasan","⏹ 說完了，按這裡停":"⏹ Berhenti","▶ 聽一次":"▶ Dengar","刪除":"Hapus","錄好了（{s} 秒）":"Rekaman siap ({s} detik)","錄音中…再按一次停止":"Merekam… tekan lagi untuk berhenti","沒有允許錄音。":"Izin rekam tidak diberikan.","📣 傳求救訊息到家族群組":"📣 Kirim pesan darurat ke grup keluarga","🔊 把剛剛說的話傳給家人":"🎤 Kirim rekaman","按錯了，沒事":"Salah tekan, tidak apa-apa","剛剛按錯了，傳「沒事了」":"Tadi salah tekan — kirim \"tidak apa-apa\"","已傳出。家人會打電話過來，請把手機放在身邊。":"Terkirim. Keluarga akan menelepon, simpan HP di dekat Anda.","還沒設定緊急聯絡人，請家人在「設定」填寫。":"Kontak darurat belum diatur. Minta keluarga mengisinya di pengaturan.","📍 正在取得位置…":"📍 Mencari lokasi…","📍 已附上位置：":"📍 Lokasi terlampir: ","📍 這次沒有位置":"📍 Tanpa lokasi kali ini",
+"NA1":"😄 Baik","NA2":"🙂 Biasa","NA3":"😟 Kurang baik","NOK":"Sudah dicatat. Buka aplikasi untuk menambah detail.","NAG":"Belum lapor: {t}","記好了！":"Tersimpan!","晚上會一起把今天的情況傳給家人。":"Malam nanti semua laporan hari ini dikirim sekaligus ke keluarga.","回首頁":"Beranda","這一則現在就傳":"Kirim laporan ini sekarang","有狀況，建議現在就傳給家人":"Ada yang perlu diperhatikan — sebaiknya kirim sekarang","🔥 已經連續回報 {d} 天":"🔥 Sudah {d} hari berturut-turut melapor",
+'早安！今天回報 {n} 的情況':'Selamat pagi! Laporan hari ini untuk {n}','午安！今天回報 {n} 的情況':'Selamat siang! Laporan hari ini untuk {n}','晚安！今天回報 {n} 的情況':'Selamat malam! Laporan hari ini untuk {n}',
+'👍 {n}今天很好':'👍 {n} baik-baik saja hari ini','👍 {n}現在很好':'👍 {n} baik-baik saja sekarang','隨時都可以按，告訴家人現在平安':'Bisa ditekan kapan saja untuk kabari keluarga','說說今天的情況':'Ceritakan kondisi hari ini','今天的回報':'Laporan hari ini','已回報':'Sudah lapor','該回報了':'Waktunya lapor','還沒到':'Belum waktunya','（可拍照）':' (bisa foto)',
+'📮 把今天的總報告傳給家人':'📮 Kirim laporan harian ke keluarga','看這週、這個月的情況':'Lihat ringkasan minggu & bulan ini',
+'昨晚睡眠':'Tidur semalam','心情':'Suasana hati','早餐':'Sarapan','午餐':'Makan siang','晚餐':'Makan malam','吃藥':'Minum obat','身體感覺':'Kondisi badan','今天做了什麼':'Kegiatan hari ini','心裡在想什麼':'Isi pikiran','想跟家人說':'Pesan untuk keluarga',
+'‹ 先不回報':'‹ Nanti saja','上一步':'Kembali','好了，下一步':'Lanjut','完成':'Selesai',
+'昨晚睡得好嗎？':'Apakah {n} tidur nyenyak semalam?','大概睡了幾個小時？':'Kira-kira tidur berapa jam?','半夜有醒來嗎？':'Apakah {n} terbangun di malam hari?',
+'早餐吃了嗎？':'Apakah {n} sudah sarapan?','午餐吃了嗎？':'Apakah {n} sudah makan siang?','晚餐吃了嗎？':'Apakah {n} sudah makan malam?',
+'早餐吃了什麼？':'Sarapan apa?','午餐吃了什麼？':'Makan siang apa?','晚餐吃了什麼？':'Makan malam apa?',
+'可以點好幾個，點完按下一步':'Boleh pilih beberapa, lalu tekan Lanjut','可以點好幾個':'Boleh pilih beberapa',
+'今天的藥吃了嗎？':'Apakah {n} sudah minum obat hari ini?','現在心情怎麼樣？':'Bagaimana suasana hati {n} sekarang?','身體感覺怎麼樣？':'Bagaimana kondisi badan {n}?','哪裡不舒服？':'Bagian mana yang tidak enak?',
+'今天做了什麼？':'Apa kegiatan {n} hari ini?','心裡在想什麼？':'Apa yang sedang {n} pikirkan?','有什麼想跟家人說的嗎？':'Ada pesan untuk keluarga?',
+'點一句，或自己打字；沒有就直接按下一步':'Pilih satu, atau ketik sendiri; kalau tidak ada, tekan Lanjut','想說的話（可以不填）':'Pesan (boleh kosong)',
+'拍一張早餐給家人看':'Foto sarapannya untuk keluarga','拍一張午餐給家人看':'Foto makan siangnya untuk keluarga','拍一張晚餐給家人看':'Foto makan malamnya untuk keluarga',
+'有出去走走嗎？拍一張風景給家人看':'Sudah jalan-jalan? Foto pemandangan untuk keluarga','拍一張自拍給家人看':'Foto {n} untuk keluarga',
+'不想拍也沒關係，按「不用了」':'Tidak mau foto juga tidak apa-apa, tekan "Tidak usah"','拍一張':'Ambil foto','不用了':'Tidak usah','重拍':'Foto ulang','不要這張':'Hapus foto ini',
+'很開心':'Sangat senang','不錯':'Baik','普通':'Biasa saja','有點煩':'Agak kesal','不開心':'Sedih',
+'睡得很好':'Tidur nyenyak','還可以':'Lumayan','睡不好':'Tidak nyenyak',
+'沒有，一覺到天亮':'Tidak, tidur sampai pagi','醒來 1、2 次':'Bangun 1–2 kali','醒來很多次':'Sering terbangun','幾乎沒睡（失眠）':'Hampir tidak tidur (insomnia)',
+'ATE:吃了':'Sudah makan','吃了一點':'Makan sedikit','ATE:還沒吃':'Belum makan',
+'MED:吃了':'Sudah minum','MED:還沒吃':'Belum minum','今天不用吃':'Hari ini tidak perlu',
+'很好':'Sehat','有點不舒服':'Agak tidak enak badan',
+'頭痛':'Sakit kepala','頭暈':'Pusing','胸悶':'Dada sesak','喘':'Sesak napas','腰痠背痛':'Sakit pinggang/punggung','膝蓋腳痛':'Sakit lutut/kaki','咳嗽':'Batuk','腸胃不舒服':'Sakit perut','很累':'Sangat lelah','其他':'Lainnya',
+'散步':'Jalan-jalan','運動':'Olahraga','做家事':'Pekerjaan rumah','買菜':'Belanja ke pasar','煮飯':'Memasak','看電視':'Nonton TV','找朋友聊天':'Ngobrol dengan teman','去公園':'Ke taman','拜拜':'Sembahyang','照顧孫子':'Mengasuh cucu','種花':'Berkebun','上課活動':'Kegiatan/kelas','睡午覺':'Tidur siang','都在家休息':'Istirahat di rumah',
+'想家人':'Rindu keluarga','想孫子':'Rindu cucu','期待假日':'Menunggu hari libur','有點無聊':'Agak bosan','有點孤單':'Agak kesepian','擔心身體':'Khawatir kesehatan','擔心家裡的事':'Khawatir urusan keluarga','擔心錢':'Khawatir soal uang','沒想什麼':'Tidak memikirkan apa-apa',
+'我很好，不用擔心':'Saya baik, jangan khawatir','想你們了':'Kangen kalian','有空回來吃飯':'Kalau sempat pulang makan bersama','有空打電話給我':'Kalau sempat telepon saya','有事要請你們幫忙':'Ada yang perlu dibantu',
+'稀飯':'Bubur','饅頭包子':'Bakpao/mantou','麵包':'Roti','蛋':'Telur','豆漿':'Susu kedelai','牛奶':'Susu','燕麥':'Oatmeal','三明治':'Sandwich','蘿蔔糕':'Kue lobak','水果':'Buah','麵':'Mi','飯糰':'Nasi kepal','飯':'Nasi','水餃':'Pangsit rebus','便當':'Nasi kotak','青菜':'Sayur','魚':'Ikan','肉':'Daging','豆腐':'Tahu','湯':'Sup','粥':'Bubur','外食':'Makan di luar','火鍋':'Hot pot','家人一起吃':'Makan bersama keluarga','餅乾':'Biskuit','優格':'Yogurt','地瓜':'Ubi jalar','豆花':'Kembang tahu','泡麵':'Mi instan','蛋糕甜點':'Kue/makanan manis','堅果':'Kacang-kacangan','咖啡或茶':'Kopi atau teh','蛋餅':'Dan bing (crepe telur)','燒餅油條':'Shaobing & cakwe','米漿':'Susu beras kacang','炒飯':'Nasi goreng','米粉冬粉':'Bihun/soun','自助餐':'Nasi prasmanan','素食':'Makanan vegetarian',
+'記好了！傳給家人吧':'Tersimpan! Kirim ke keluarga','收到！跟家人說一聲吧':'Oke! Kabari keluarga','今天的總報告':'Laporan harian',
+'傳到 LINE 家族群組':'Kirim ke grup LINE keluarga','傳給家人':'Kirim ke keluarga','用其他方式傳':'Kirim cara lain','存到相簿':'Simpan ke galeri',
+'🤳 加一張自拍':'📷 Tambah foto','🤳 重拍自拍':'📷 Ganti foto','附上我現在在哪裡':'Sertakan lokasi sekarang','‹ 回首頁':'‹ Beranda',
+'正在找您現在的位置…':'Mencari lokasi…','已附上：':'Terlampir: ','目前位置':'lokasi sekarang',
+'沒有允許讀取位置，這次就不附上。':'Izin lokasi tidak diberikan, lokasi tidak dilampirkan.','手機的「定位」沒有開，這次就不附上。':'Lokasi HP tidak aktif, tidak dilampirkan.','找不到位置，這次就不附上。':'Lokasi tidak ditemukan, tidak dilampirkan.',
+'已存到相簿的「家人安心」資料夾。':'Tersimpan di galeri (folder 家人安心).',
+'RM_T':'Waktunya lapor: {t}','RM_B':'Ketuk di sini untuk melaporkan kondisi {n}.','SUM_T':'Kirim laporan harian ke keluarga','SUM_B':'Ketuk di sini untuk mengirim laporan hari ini ke grup keluarga.',
+'H9':'9 jam atau lebih','H4':'4 jam atau kurang','H':'{v} jam'},
+vi:{
+"🗣️ 按這裡，直接對家人說話":"🗣️ Bấm vào đây để nói trực tiếp với gia đình","⏹ 說完了，按這裡停":"⏹ Nói xong, bấm vào đây","🔊 把剛剛說的話傳給家人":"🔊 Gửi lời vừa nói cho gia đình","傳完上面的報告後，再按這個綠色按鈕，家人就能聽到你說的話":"Gửi báo cáo xong, bấm nút xanh này để gia đình nghe được lời bạn nói",
+"早安報平安":"Báo buổi sáng","午餐報平安":"Báo buổi trưa","下午報平安":"Báo buổi chiều","晚安報平安":"Báo buổi tối","今天第一次回報！傳一則平安給家人吧":"Lần báo đầu tiên hôm nay! Gửi tin cho gia đình nhé",
+"🔊 把剛剛說的話傳給家人":"🎤 Gửi ghi âm cho gia đình","傳完上面的報告後，再按這個綠色按鈕，家人就能聽到你說的話":"Gửi báo cáo xong, bấm đây để gửi ghi âm vào cùng nhóm","找不到這段錄音了，請再錄一次。":"Không tìm thấy ghi âm, vui lòng ghi lại.",
+"量到的體溫是幾度？":"Nhiệt độ của {n} là bao nhiêu?","沒有量可以直接按下一步":"Nếu không đo, bấm Tiếp","正常":"bình thường","微燒":"sốt nhẹ","發燒":"sốt",
+"點心宵夜":"Ăn vặt / ăn khuya","吃了什麼點心、宵夜？":"Ăn vặt món gì?","血壓":"Huyết áp","血糖":"Đường huyết","喝水":"Uống nước","排便":"Đi đại tiện","走一走、動一動":"Đi dạo / vận động","我不舒服":"Tôi thấy không khỏe","隨時可以回報":"Có thể báo bất cứ lúc nào","今天要回報的事":"Việc cần báo hôm nay","今天水喝得夠嗎？":"Hôm nay {n} uống đủ nước không?","喝很多":"Uống nhiều","喝很少":"Uống ít","今天大概喝了幾杯水？":"Hôm nay uống khoảng mấy cốc nước?","1～2 杯":"1–2 cốc","3～4 杯":"3–4 cốc","5～6 杯":"5–6 cốc","7 杯以上":"Từ 7 cốc trở lên","今天有排便嗎？":"Hôm nay {n} có đi đại tiện không?","有":"Có","沒有":"Không","排便順利嗎？":"Đi đại tiện có thuận lợi không?","很順":"Thuận lợi","不太順":"Hơi khó","拉肚子":"Tiêu chảy","今天沒有":"Hôm nay chưa đi","今天有出門走走或活動嗎？":"Hôm nay {n} có ra ngoài đi dạo hay vận động không?","血壓量起來多少？":"Huyết áp của {n} là bao nhiêu?","收縮壓（上面的數字）":"Tâm thu (số trên)","舒張壓（下面的數字）":"Tâm trương (số dưới)","心跳":"Nhịp tim","今天沒量":"Hôm nay không đo","血糖量起來多少？":"Đường huyết của {n} là bao nhiêu?","飯前":"Trước ăn","飯後":"Sau ăn","該吃藥了":"Đến giờ uống thuốc","點一下已經吃的藥":"Bấm vào thuốc đã uống","✅ 全部都吃了":"✅ Đã uống hết","今天這個時間沒有要吃的藥":"Giờ này hôm nay không có thuốc","早安！傳一則平安給家人吧":"Chào buổi sáng! Gửi tin bình an cho gia đình nhé","🔴 需要讓家人知道":"🔴 Cần báo cho gia đình","📣 告訴家人":"📣 Báo cho gia đình","NR_T":"Hôm nay chưa báo bình an","NR_B":"Gia đình chưa nhận được tin hôm nay, bấm một lần là xong.",
+"洗澡":"Tắm","今天洗澡了嗎？":"Hôm nay {n} đã tắm chưa?","BATH:洗好了":"Đã tắm","BATH:還沒洗":"Chưa tắm","今天不用洗":"Hôm nay không cần tắm",
+"🆘 緊急求助":"🆘 Khẩn cấp","需要幫忙嗎？":"Cần giúp đỡ không?","先打電話最快。不知道怎麼說，就按第一個按鈕。":"Gọi điện là nhanh nhất. Không biết nói sao thì bấm nút đầu tiên.","📞 打給 {n}":"📞 Gọi {n}","🚑 打 119（救護車）":"🚑 Gọi 119 (cấp cứu)","發生什麼事？":"Chuyện gì xảy ra?","跌倒":"Bị ngã","發燒":"Bị sốt","胸痛／喘":"Đau ngực / khó thở","走丟了":"Bị lạc","很不舒服":"Rất khó chịu","🗣️ 按這裡，直接對家人說話":"🎤 Ghi âm mô tả","⏹ 說完了，按這裡停":"⏹ Dừng ghi âm","▶ 聽一次":"▶ Nghe lại","刪除":"Xóa","錄好了（{s} 秒）":"Đã ghi ({s} giây)","錄音中…再按一次停止":"Đang ghi… bấm lần nữa để dừng","沒有允許錄音。":"Không được phép ghi âm.","📣 傳求救訊息到家族群組":"📣 Gửi tin khẩn cấp vào nhóm gia đình","🔊 把剛剛說的話傳給家人":"🎤 Gửi ghi âm","按錯了，沒事":"Bấm nhầm, không sao","剛剛按錯了，傳「沒事了」":"Bấm nhầm — gửi \"không sao rồi\"","已傳出。家人會打電話過來，請把手機放在身邊。":"Đã gửi. Gia đình sẽ gọi lại, hãy để điện thoại bên cạnh.","還沒設定緊急聯絡人，請家人在「設定」填寫。":"Chưa cài người liên hệ khẩn cấp. Nhờ gia đình điền trong phần cài đặt.","📍 正在取得位置…":"📍 Đang tìm vị trí…","📍 已附上位置：":"📍 Đã kèm vị trí: ","📍 這次沒有位置":"📍 Lần này không có vị trí",
+"NA1":"😄 Tốt","NA2":"🙂 Bình thường","NA3":"😟 Không tốt","NOK":"Đã ghi lại. Mở ứng dụng để thêm chi tiết.","NAG":"Chưa báo: {t}","記好了！":"Đã lưu!","晚上會一起把今天的情況傳給家人。":"Buổi tối sẽ gửi chung tình hình cả ngày cho gia đình.","回首頁":"Trang chủ","這一則現在就傳":"Gửi báo cáo này ngay","有狀況，建議現在就傳給家人":"Có điều cần chú ý — nên gửi cho gia đình ngay","🔥 已經連續回報 {d} 天":"🔥 Đã báo cáo liên tục {d} ngày",
+'早安！今天回報 {n} 的情況':'Chào buổi sáng! Báo cáo hôm nay về {n}','午安！今天回報 {n} 的情況':'Chào buổi chiều! Báo cáo hôm nay về {n}','晚安！今天回報 {n} 的情況':'Chào buổi tối! Báo cáo hôm nay về {n}',
+'👍 {n}今天很好':'👍 Hôm nay {n} khỏe','👍 {n}現在很好':'👍 {n} đang khỏe','隨時都可以按，告訴家人現在平安':'Bấm lúc nào cũng được để báo gia đình','說說今天的情況':'Báo tình hình hôm nay','今天的回報':'Báo cáo hôm nay','已回報':'Đã báo','該回報了':'Đến giờ báo','還沒到':'Chưa đến giờ','（可拍照）':' (có thể chụp ảnh)',
+'📮 把今天的總報告傳給家人':'📮 Gửi báo cáo cả ngày cho gia đình','看這週、這個月的情況':'Xem tình hình tuần này, tháng này',
+'昨晚睡眠':'Giấc ngủ đêm qua','心情':'Tâm trạng','早餐':'Bữa sáng','午餐':'Bữa trưa','晚餐':'Bữa tối','吃藥':'Uống thuốc','身體感覺':'Sức khỏe','今天做了什麼':'Hôm nay làm gì','心裡在想什麼':'Đang nghĩ gì','想跟家人說':'Lời nhắn cho gia đình',
+'‹ 先不回報':'‹ Để sau','上一步':'Quay lại','好了，下一步':'Tiếp theo','完成':'Xong',
+'昨晚睡得好嗎？':'Đêm qua {n} ngủ có ngon không?','大概睡了幾個小時？':'Ngủ khoảng mấy tiếng?','半夜有醒來嗎？':'Nửa đêm {n} có thức giấc không?',
+'早餐吃了嗎？':'{n} đã ăn sáng chưa?','午餐吃了嗎？':'{n} đã ăn trưa chưa?','晚餐吃了嗎？':'{n} đã ăn tối chưa?',
+'早餐吃了什麼？':'Bữa sáng ăn gì?','午餐吃了什麼？':'Bữa trưa ăn gì?','晚餐吃了什麼？':'Bữa tối ăn gì?',
+'可以點好幾個，點完按下一步':'Có thể chọn nhiều, xong bấm Tiếp theo','可以點好幾個':'Có thể chọn nhiều',
+'今天的藥吃了嗎？':'Hôm nay {n} đã uống thuốc chưa?','現在心情怎麼樣？':'Tâm trạng {n} bây giờ thế nào?','身體感覺怎麼樣？':'Sức khỏe {n} thế nào?','哪裡不舒服？':'Khó chịu ở đâu?',
+'今天做了什麼？':'Hôm nay {n} đã làm gì?','心裡在想什麼？':'{n} đang nghĩ gì?','有什麼想跟家人說的嗎？':'Có muốn nhắn gì cho gia đình không?',
+'點一句，或自己打字；沒有就直接按下一步':'Chọn một câu hoặc tự gõ; không có thì bấm Tiếp theo','想說的話（可以不填）':'Lời nhắn (có thể bỏ trống)',
+'拍一張早餐給家人看':'Chụp ảnh bữa sáng gửi gia đình','拍一張午餐給家人看':'Chụp ảnh bữa trưa gửi gia đình','拍一張晚餐給家人看':'Chụp ảnh bữa tối gửi gia đình',
+'有出去走走嗎？拍一張風景給家人看':'Có ra ngoài đi dạo không? Chụp ảnh cảnh vật gửi gia đình','拍一張自拍給家人看':'Chụp ảnh {n} gửi gia đình',
+'不想拍也沒關係，按「不用了」':'Không muốn chụp cũng không sao, bấm "Không cần"','拍一張':'Chụp ảnh','不用了':'Không cần','重拍':'Chụp lại','不要這張':'Bỏ ảnh này',
+'很開心':'Rất vui','不錯':'Khá tốt','普通':'Bình thường','有點煩':'Hơi bực bội','不開心':'Không vui',
+'睡得很好':'Ngủ rất ngon','還可以':'Tạm được','睡不好':'Ngủ không ngon',
+'沒有，一覺到天亮':'Không, ngủ một mạch tới sáng','醒來 1、2 次':'Thức dậy 1–2 lần','醒來很多次':'Thức dậy nhiều lần','幾乎沒睡（失眠）':'Gần như không ngủ (mất ngủ)',
+'ATE:吃了':'Đã ăn','吃了一點':'Ăn một ít','ATE:還沒吃':'Chưa ăn',
+'MED:吃了':'Đã uống','MED:還沒吃':'Chưa uống','今天不用吃':'Hôm nay không cần uống',
+'很好':'Rất khỏe','有點不舒服':'Hơi khó chịu',
+'頭痛':'Đau đầu','頭暈':'Chóng mặt','胸悶':'Tức ngực','喘':'Khó thở','腰痠背痛':'Đau lưng','膝蓋腳痛':'Đau gối, chân','咳嗽':'Ho','腸胃不舒服':'Khó chịu dạ dày','很累':'Rất mệt','其他':'Khác',
+'散步':'Đi dạo','運動':'Tập thể dục','做家事':'Làm việc nhà','買菜':'Đi chợ','煮飯':'Nấu ăn','看電視':'Xem TV','找朋友聊天':'Trò chuyện với bạn','去公園':'Đi công viên','拜拜':'Đi lễ, thắp hương','照顧孫子':'Trông cháu','種花':'Trồng hoa','上課活動':'Sinh hoạt, lớp học','睡午覺':'Ngủ trưa','都在家休息':'Nghỉ ở nhà',
+'想家人':'Nhớ gia đình','想孫子':'Nhớ cháu','期待假日':'Mong đến ngày nghỉ','有點無聊':'Hơi buồn chán','有點孤單':'Hơi cô đơn','擔心身體':'Lo về sức khỏe','擔心家裡的事':'Lo chuyện gia đình','擔心錢':'Lo chuyện tiền bạc','沒想什麼':'Không nghĩ gì',
+'我很好，不用擔心':'Tôi khỏe, đừng lo','想你們了':'Nhớ các con','有空回來吃飯':'Rảnh thì về ăn cơm','有空打電話給我':'Rảnh thì gọi điện cho tôi','有事要請你們幫忙':'Có việc cần nhờ giúp',
+'稀飯':'Cháo trắng','饅頭包子':'Bánh bao','麵包':'Bánh mì','蛋':'Trứng','豆漿':'Sữa đậu nành','牛奶':'Sữa','燕麥':'Yến mạch','三明治':'Bánh sandwich','蘿蔔糕':'Bánh củ cải','水果':'Trái cây','麵':'Mì','飯糰':'Cơm nắm','飯':'Cơm','水餃':'Sủi cảo','便當':'Cơm hộp','青菜':'Rau','魚':'Cá','肉':'Thịt','豆腐':'Đậu phụ','湯':'Canh','粥':'Cháo','外食':'Ăn ngoài','火鍋':'Lẩu','家人一起吃':'Ăn cùng gia đình','餅乾':'Bánh quy','優格':'Sữa chua','地瓜':'Khoai lang','豆花':'Tào phớ','泡麵':'Mì gói','蛋糕甜點':'Bánh ngọt','堅果':'Các loại hạt','咖啡或茶':'Cà phê hoặc trà','蛋餅':'Bánh trứng cuộn','燒餅油條':'Bánh nướng và quẩy','米漿':'Sữa gạo đậu phộng','炒飯':'Cơm chiên','米粉冬粉':'Bún/miến','自助餐':'Cơm tự chọn','素食':'Đồ chay',
+'記好了！傳給家人吧':'Đã lưu! Gửi cho gia đình nhé','收到！跟家人說一聲吧':'Được rồi! Báo cho gia đình nhé','今天的總報告':'Báo cáo cả ngày',
+'傳到 LINE 家族群組':'Gửi vào nhóm LINE gia đình','傳給家人':'Gửi cho gia đình','用其他方式傳':'Gửi cách khác','存到相簿':'Lưu vào thư viện ảnh',
+'🤳 加一張自拍':'📷 Thêm ảnh','🤳 重拍自拍':'📷 Chụp lại ảnh','附上我現在在哪裡':'Kèm vị trí hiện tại','‹ 回首頁':'‹ Trang chủ',
+'正在找您現在的位置…':'Đang tìm vị trí…','已附上：':'Đã kèm: ','目前位置':'vị trí hiện tại',
+'沒有允許讀取位置，這次就不附上。':'Không cho phép vị trí, lần này không kèm.','手機的「定位」沒有開，這次就不附上。':'Chưa bật định vị, lần này không kèm.','找不到位置，這次就不附上。':'Không tìm được vị trí, lần này không kèm.',
+'已存到相簿的「家人安心」資料夾。':'Đã lưu vào thư viện ảnh (thư mục 家人安心).',
+'RM_T':'Đến giờ báo: {t}','RM_B':'Bấm vào đây để báo tình hình của {n}.','SUM_T':'Gửi báo cáo cả ngày cho gia đình','SUM_B':'Bấm vào đây để gửi báo cáo hôm nay vào nhóm gia đình.',
+'H9':'Trên 9 tiếng','H4':'Dưới 4 tiếng','H':'{v} tiếng'},
+en:{
+"🗣️ 按這裡，直接對家人說話":"🗣️ Tap here to talk to the family","⏹ 說完了，按這裡停":"⏹ Done talking, tap here","🔊 把剛剛說的話傳給家人":"🔊 Send what you said to the family","傳完上面的報告後，再按這個綠色按鈕，家人就能聽到你說的話":"After sending the report, tap this green button so the family can hear you",
+"早安報平安":"Morning check-in","午餐報平安":"Lunch check-in","下午報平安":"Afternoon check-in","晚安報平安":"Evening check-in","今天第一次回報！傳一則平安給家人吧":"First check-in today! Send a note to the family",
+"🔊 把剛剛說的話傳給家人":"🎤 Send the recording to family","傳完上面的報告後，再按這個綠色按鈕，家人就能聽到你說的話":"After sending the report, tap here to send the recording to the same group","找不到這段錄音了，請再錄一次。":"Recording not found, please record again.",
+"量到的體溫是幾度？":"What is {n}'s temperature?","沒有量可以直接按下一步":"If not measured, just tap Next","正常":"normal","微燒":"low fever","發燒":"fever",
+"點心宵夜":"Snack / late-night snack","吃了什麼點心、宵夜？":"What snack was it?","血壓":"Blood pressure","血糖":"Blood sugar","喝水":"Water","排便":"Bowel movement","走一走、動一動":"Walk / activity","我不舒服":"Feeling unwell","隨時可以回報":"Report anytime","今天要回報的事":"Today's check-ins","今天水喝得夠嗎？":"Did {n} drink enough water today?","喝很多":"Plenty","喝很少":"Very little","今天大概喝了幾杯水？":"About how many glasses of water today?","1～2 杯":"1–2 glasses","3～4 杯":"3–4 glasses","5～6 杯":"5–6 glasses","7 杯以上":"7 or more","今天有排便嗎？":"Did {n} have a bowel movement today?","有":"Yes","沒有":"No","排便順利嗎？":"How was the bowel movement?","很順":"Normal","不太順":"A bit hard","拉肚子":"Diarrhea","今天沒有":"None today","今天有出門走走或活動嗎？":"Did {n} go out or get some activity today?","血壓量起來多少？":"What is {n}'s blood pressure?","收縮壓（上面的數字）":"Systolic (top number)","舒張壓（下面的數字）":"Diastolic (bottom number)","心跳":"Pulse","今天沒量":"Not measured today","血糖量起來多少？":"What is {n}'s blood sugar?","飯前":"Before meal","飯後":"After meal","該吃藥了":"Time for medicine","點一下已經吃的藥":"Tap each medicine taken","✅ 全部都吃了":"✅ Took all","今天這個時間沒有要吃的藥":"No medicine due at this time today","早安！傳一則平安給家人吧":"Good morning! Send a quick hello to the family","🔴 需要讓家人知道":"🔴 The family should know","📣 告訴家人":"📣 Tell the family","NR_T":"No check-in yet today","NR_B":"The family hasn't heard from you today — one tap is enough.",
+"洗澡":"Bath","今天洗澡了嗎？":"Has {n} bathed today?","BATH:洗好了":"Done","BATH:還沒洗":"Not yet","今天不用洗":"Not needed today",
+"🆘 緊急求助":"🆘 Emergency","需要幫忙嗎？":"Need help?","先打電話最快。不知道怎麼說，就按第一個按鈕。":"Calling is fastest. If unsure, press the first button.","📞 打給 {n}":"📞 Call {n}","🚑 打 119（救護車）":"🚑 Call 119 (ambulance)","發生什麼事？":"What happened?","跌倒":"Fell down","發燒":"Fever","胸痛／喘":"Chest pain / breathless","走丟了":"Got lost","很不舒服":"Feeling very unwell","🗣️ 按這裡，直接對家人說話":"🎤 Record a message","⏹ 說完了，按這裡停":"⏹ Stop","▶ 聽一次":"▶ Play","刪除":"Delete","錄好了（{s} 秒）":"Recorded ({s} sec)","錄音中…再按一次停止":"Recording… tap again to stop","沒有允許錄音。":"Microphone not allowed.","📣 傳求救訊息到家族群組":"📣 Send alert to family group","🔊 把剛剛說的話傳給家人":"🎤 Send recording","按錯了，沒事":"Pressed by mistake","剛剛按錯了，傳「沒事了」":"Sent by mistake — send \"all OK\"","已傳出。家人會打電話過來，請把手機放在身邊。":"Sent. Family will call — keep the phone nearby.","還沒設定緊急聯絡人，請家人在「設定」填寫。":"No emergency contact yet. Ask the family to add one in Settings.","📍 正在取得位置…":"📍 Finding location…","📍 已附上位置：":"📍 Location attached: ","📍 這次沒有位置":"📍 No location this time",
+"NA1":"😄 Good","NA2":"🙂 Okay","NA3":"😟 Not good","NOK":"Saved. Open the app to add more.","NAG":"Not reported yet: {t}","記好了！":"Saved!","晚上會一起把今天的情況傳給家人。":"Tonight everything from today will be sent to the family together.","回首頁":"Home","這一則現在就傳":"Send this one now","有狀況，建議現在就傳給家人":"Something to note — best to send it to the family now","🔥 已經連續回報 {d} 天":"🔥 {d}-day reporting streak",
+'早安！今天回報 {n} 的情況':"Good morning! Today's report for {n}",'午安！今天回報 {n} 的情況':"Good afternoon! Today's report for {n}",'晚安！今天回報 {n} 的情況':"Good evening! Today's report for {n}",
+'👍 {n}今天很好':'👍 {n} is fine today','👍 {n}現在很好':'👍 {n} is fine now','隨時都可以按，告訴家人現在平安':'Tap anytime to let the family know','說說今天的情況':"Report today's details",'今天的回報':"Today's reports",'已回報':'Reported','該回報了':'Time to report','還沒到':'Not yet','（可拍照）':' (photo optional)',
+'📮 把今天的總報告傳給家人':"📮 Send today's summary to family",'看這週、這個月的情況':'View this week & month',
+'昨晚睡眠':"Last night's sleep",'心情':'Mood','早餐':'Breakfast','午餐':'Lunch','晚餐':'Dinner','吃藥':'Medicine','身體感覺':'How the body feels','今天做了什麼':"Today's activities",'心裡在想什麼':"What's on their mind",'想跟家人說':'Message to family',
+'‹ 先不回報':'‹ Not now','上一步':'Back','好了，下一步':'Next','完成':'Done',
+'昨晚睡得好嗎？':'Did {n} sleep well last night?','大概睡了幾個小時？':'About how many hours of sleep?','半夜有醒來嗎？':'Did {n} wake up during the night?',
+'早餐吃了嗎？':'Has {n} had breakfast?','午餐吃了嗎？':'Has {n} had lunch?','晚餐吃了嗎？':'Has {n} had dinner?',
+'早餐吃了什麼？':'What was breakfast?','午餐吃了什麼？':'What was lunch?','晚餐吃了什麼？':'What was dinner?',
+'可以點好幾個，點完按下一步':'Pick as many as apply, then tap Next','可以點好幾個':'Pick as many as apply',
+'今天的藥吃了嗎？':"Has {n} taken today's medicine?",'現在心情怎麼樣？':"How is {n}'s mood now?",'身體感覺怎麼樣？':'How is {n} feeling physically?','哪裡不舒服？':'Where does it feel unwell?',
+'今天做了什麼？':'What did {n} do today?','心裡在想什麼？':"What's on {n}'s mind?",'有什麼想跟家人說的嗎？':'Any message for the family?',
+'點一句，或自己打字；沒有就直接按下一步':'Pick one or type your own; if none, tap Next','想說的話（可以不填）':'Message (optional)',
+'拍一張早餐給家人看':'Take a photo of breakfast for the family','拍一張午餐給家人看':'Take a photo of lunch for the family','拍一張晚餐給家人看':'Take a photo of dinner for the family',
+'有出去走走嗎？拍一張風景給家人看':'Went out for a walk? Take a scenery photo for the family','拍一張自拍給家人看':'Take a photo of {n} for the family',
+'不想拍也沒關係，按「不用了」':'No photo is fine too — tap "No thanks"','拍一張':'Take a photo','不用了':'No thanks','重拍':'Retake','不要這張':'Remove this photo',
+'很開心':'Very happy','不錯':'Good','普通':'So-so','有點煩':'A bit upset','不開心':'Unhappy',
+'睡得很好':'Slept very well','還可以':'Okay','睡不好':'Slept badly',
+'沒有，一覺到天亮':'No, slept through','醒來 1、2 次':'Woke 1–2 times','醒來很多次':'Woke many times','幾乎沒睡（失眠）':'Barely slept (insomnia)',
+'ATE:吃了':'Ate','吃了一點':'Ate a little','ATE:還沒吃':'Not yet',
+'MED:吃了':'Taken','MED:還沒吃':'Not yet','今天不用吃':'None needed today',
+'很好':'Very good','有點不舒服':'A bit unwell',
+'頭痛':'Headache','頭暈':'Dizzy','胸悶':'Chest tightness','喘':'Short of breath','腰痠背痛':'Back pain','膝蓋腳痛':'Knee/leg pain','咳嗽':'Cough','腸胃不舒服':'Stomach upset','很累':'Very tired','其他':'Other',
+'散步':'Walk','運動':'Exercise','做家事':'Housework','買菜':'Grocery shopping','煮飯':'Cooking','看電視':'Watched TV','找朋友聊天':'Chatted with friends','去公園':'Went to the park','拜拜':'Temple/prayers','照顧孫子':'Looked after grandkids','種花':'Gardening','上課活動':'Class/activity','睡午覺':'Nap','都在家休息':'Rested at home',
+'想家人':'Misses family','想孫子':'Misses grandkids','期待假日':'Looking forward to the weekend','有點無聊':'A bit bored','有點孤單':'A bit lonely','擔心身體':'Worried about health','擔心家裡的事':'Worried about family matters','擔心錢':'Worried about money','沒想什麼':'Nothing in particular',
+'我很好，不用擔心':"I'm fine, don't worry",'想你們了':'Missing you','有空回來吃飯':'Come home for a meal when you can','有空打電話給我':'Call me when you can','有事要請你們幫忙':'Need your help with something',
+'稀飯':'Congee','饅頭包子':'Steamed buns','麵包':'Bread','蛋':'Eggs','豆漿':'Soy milk','牛奶':'Milk','燕麥':'Oatmeal','三明治':'Sandwich','蘿蔔糕':'Turnip cake','水果':'Fruit','麵':'Noodles','飯糰':'Rice ball','飯':'Rice','水餃':'Dumplings','便當':'Lunch box','青菜':'Vegetables','魚':'Fish','肉':'Meat','豆腐':'Tofu','湯':'Soup','粥':'Porridge','外食':'Ate out','火鍋':'Hot pot','家人一起吃':'Ate with family','餅乾':'Crackers','優格':'Yogurt','地瓜':'Sweet potato','豆花':'Tofu pudding','泡麵':'Instant noodles','蛋糕甜點':'Cake/dessert','堅果':'Nuts','咖啡或茶':'Coffee or tea','蛋餅':'Egg crepe','燒餅油條':'Sesame flatbread & fried dough','米漿':'Rice-peanut milk','炒飯':'Fried rice','米粉冬粉':'Rice/glass noodles','自助餐':'Buffet-style meal','素食':'Vegetarian',
+'記好了！傳給家人吧':'Saved! Send it to the family','收到！跟家人說一聲吧':'Got it! Let the family know','今天的總報告':"Today's summary",
+'傳到 LINE 家族群組':'Send to family LINE group','傳給家人':'Send to family','用其他方式傳':'Share another way','存到相簿':'Save to gallery',
+'🤳 加一張自拍':'📷 Add a photo','🤳 重拍自拍':'📷 Retake photo','附上我現在在哪裡':'Attach current location','‹ 回首頁':'‹ Home',
+'正在找您現在的位置…':'Finding location…','已附上：':'Attached: ','目前位置':'current location',
+'沒有允許讀取位置，這次就不附上。':'Location not allowed; not attached this time.','手機的「定位」沒有開，這次就不附上。':'Location is off; not attached.','找不到位置，這次就不附上。':'Could not find location; not attached.',
+'已存到相簿的「家人安心」資料夾。':'Saved to the gallery (家人安心 folder).',
+'RM_T':'Time to report: {t}','RM_B':"Tap here to report {n}'s update.",'SUM_T':"Send today's summary to the family",'SUM_B':"Tap here to send today's report to the family group.",
+'H9':'9 hours or more','H4':'4 hours or less','H':'{v} hours'}};
+const LANG=()=>{const c=cfg()||st.draft;return (c&&c.lang)||'zh';};
+Object.assign(I18N.id||{},{'✅ 傳好了，回首頁':'✅ Sudah terkirim, ke beranda','🏠 回首頁':'🏠 Beranda','🔊 錄音沒傳到？按這裡再傳一次':'🔊 Rekaman belum terkirim? Kirim ulang','🎤 剛剛說的話會跟報告一起傳給家人':'🎤 Rekaman tadi ikut terkirim bersama laporan','接著把錄音也傳給家人…':'Sekarang kirim rekamannya juga…','📨 回報完立刻傳給家人':'📨 Langsung kirim ke keluarga'});
+Object.assign(I18N.vi||{},{'✅ 傳好了，回首頁':'✅ Đã gửi, về trang chủ','🏠 回首頁':'🏠 Trang chủ','🔊 錄音沒傳到？按這裡再傳一次':'🔊 Ghi âm chưa gửi được? Gửi lại','🎤 剛剛說的話會跟報告一起傳給家人':'🎤 Ghi âm vừa rồi sẽ gửi kèm báo cáo','接著把錄音也傳給家人…':'Tiếp theo gửi ghi âm cho gia đình…','📨 回報完立刻傳給家人':'📨 Gửi ngay cho gia đình'});
+Object.assign(I18N.id||{},{'吃了什麼？可以打字，或按鍵盤上的🎤用說的（不寫也可以）':'Makan apa? Boleh ketik, atau tekan 🎤 di keyboard untuk bicara (boleh dikosongkan)','例如：肉粽、滷肉飯':'Contoh: bakcang, nasi babi'});
+Object.assign(I18N.vi||{},{'吃了什麼？可以打字，或按鍵盤上的🎤用說的（不寫也可以）':'Đã ăn gì? Có thể gõ, hoặc bấm 🎤 trên bàn phím để nói (có thể bỏ trống)','例如：肉粽、滷肉飯':'Ví dụ: bánh ú, cơm thịt kho'});
+Object.assign(I18N.en||{},{'吃了什麼？可以打字，或按鍵盤上的🎤用說的（不寫也可以）':'What did you eat? Type it, or tap 🎤 on the keyboard to say it (optional)','例如：肉粽、滷肉飯':'e.g. rice dumpling, braised pork rice'});
+Object.assign(I18N.en||{},{'✅ 傳好了，回首頁':'✅ Sent, back to home','🏠 回首頁':'🏠 Home','🔊 錄音沒傳到？按這裡再傳一次':'🔊 Recording not sent? Send again','🎤 剛剛說的話會跟報告一起傳給家人':'🎤 Your recording will be sent with the report','接著把錄音也傳給家人…':'Now sending the recording too…','📨 回報完立刻傳給家人':'📨 Send to family right away'});
+Object.assign(I18N.id||{},{'🔔 提醒不會跳出來':'🔔 Pengingat tidak akan muncul','這支手機沒有允許通知，時間到了不會提醒。按下面的按鈕，把「通知」打開。':'HP ini belum mengizinkan notifikasi, jadi tidak ada pengingat. Tekan tombol di bawah, lalu nyalakan notifikasi.','打開通知':'Nyalakan notifikasi','⚙ 打開麥克風':'⚙ Izinkan mikrofon'});
+Object.assign(I18N.vi||{},{'🔔 提醒不會跳出來':'🔔 Lời nhắc sẽ không hiện','這支手機沒有允許通知，時間到了不會提醒。按下面的按鈕，把「通知」打開。':'Điện thoại này chưa cho phép thông báo nên sẽ không có lời nhắc. Bấm nút bên dưới rồi bật thông báo.','打開通知':'Bật thông báo','⚙ 打開麥克風':'⚙ Cho phép micro'});
+Object.assign(I18N.en||{},{'🔔 提醒不會跳出來':'🔔 Reminders will not show','這支手機沒有允許通知，時間到了不會提醒。按下面的按鈕，把「通知」打開。':'This phone does not allow notifications, so reminders will not appear. Tap the button below and turn notifications on.','打開通知':'Turn on notifications','⚙ 打開麥克風':'⚙ Allow microphone'});
+const tr=(x,ctx)=>{const l=LANG();if(l==='zh')return x;const d=I18N[l]||{};return (ctx&&d[ctx+':'+x])||d[x]||x;};
+const tn=x=>x.replace('{n}',((cfg()||st.draft||{}).name)||'');
+const QORDER=['sleep','meal:b','bp','bs','med','meds','meal:l','water','act','meal:d','meal:s','bath','bowel','mood','body','think','note','photo'];
+const DEFAULT_CHECKS=()=>[
+  {id:'c1',on:true,title:'早安報平安',min:540,qs:['sleep','meal:b','mood']},
+  {id:'c2',on:false,title:'午餐報平安',min:780,qs:['meal:l','mood','photo']},
+  {id:'c3',on:false,title:'下午做了什麼',min:1020,qs:['act','body','photo']},
+  {id:'c4',on:true,title:'晚安報平安',min:1200,qs:['meal:d','bath','mood','body']}];
+
+/* ════════ 1.1 回報項目模組 ════════ */
+const SLOTS={am:{t:'早上',min:540,title:'早安報平安',id:'c1'},noon:{t:'中午',min:780,title:'午餐報平安',id:'c2'},aft:{t:'下午',min:1020,title:'下午報平安',id:'c3'},pm:{t:'晚上',min:1200,title:'晚安報平安',id:'c4'}};
+const SLOTK=['am','noon','aft','pm'];
+const LVN={yn:'有沒有',grade:'好不好',amount:'多少',detail:'細項',voice:'可錄音'};
+const ITEMS={
+  sleep:{ic:'😴',n:'睡眠',slot:'am',lv:['grade','amount','detail'],ex:{grade:'昨晚睡得好嗎？',amount:'＋大概睡了幾小時',detail:'＋半夜有沒有醒來、失眠'}},
+  'meal:b':{ic:'🍚',n:'早餐',slot:'am',lv:['yn','detail'],photo:1,ex:{yn:'早餐吃了嗎？',detail:'＋吃了什麼'}},
+  med:{ic:'💊',n:'吃藥（簡單）',slot:'am',lv:['yn'],ex:{yn:'今天的藥吃了嗎？（有藥單時改用藥單提醒）'}},
+  bp:{ic:'🩺',n:'血壓',slot:'am',lv:['amount'],ex:{amount:'輸入收縮壓、舒張壓、心跳；沒量可以跳過'}},
+  bs:{ic:'🩸',n:'血糖',slot:'am',lv:['amount'],ex:{amount:'輸入血糖數字，選飯前或飯後'}},
+  'meal:l':{ic:'🍱',n:'午餐',slot:'noon',lv:['yn','detail'],photo:1,ex:{yn:'午餐吃了嗎？',detail:'＋吃了什麼'}},
+  water:{ic:'💧',n:'喝水',slot:'aft',lv:['yn','amount'],ex:{yn:'今天水喝得夠嗎？',amount:'今天大概喝了幾杯？'}},
+  act:{ic:'🚶',n:'走一走、動一動',slot:'aft',lv:['yn','detail'],photo:1,rep:1,ex:{yn:'今天有出門走走或活動嗎？',detail:'做了什麼（散步、運動、買菜…）'}},
+  'meal:d':{ic:'🍲',n:'晚餐',slot:'pm',lv:['yn','detail'],photo:1,ex:{yn:'晚餐吃了嗎？',detail:'＋吃了什麼'}},
+  bath:{ic:'🛁',n:'洗澡',slot:'pm',lv:['yn'],ex:{yn:'今天洗澡了嗎？'}},
+  bowel:{ic:'🚽',n:'排便',slot:'pm',lv:['yn','grade'],ex:{yn:'今天有排便嗎？',grade:'順不順、有沒有拉肚子'}},
+  mood:{ic:'😊',n:'心情',slot:'pm',lv:['grade','detail'],ex:{grade:'現在心情怎麼樣？',detail:'＋心裡在想什麼'}},
+  body:{ic:'🤒',n:'身體',slot:'pm',lv:['grade','detail'],ex:{grade:'身體感覺怎麼樣？',detail:'＋哪裡不舒服'}},
+  note:{ic:'💬',n:'想跟家人說',slot:'pm',lv:['detail','voice'],ex:{detail:'點一句或自己打字',voice:'＋可以錄一段話'}}};
+/* 個人開發者帳戶版：不含吃藥、血壓血糖、體溫、回診等醫療功能（Google Play 規定醫療類 App 須由機構帳戶發布） */
+const MEDF=false;
+if(!MEDF)['med','bp','bs'].forEach(k=>delete ITEMS[k]);
+const ITEMK=Object.keys(ITEMS);
+/* 家人自己加的問題（家人版）：c.custom=[{id:'c:1',q:'今天有澆花嗎？',slot:'pm',opts:['有','沒有']}]；問題裡不放在 ITEMK，跟著設定走 */
+const CQMAX=5,isC=k=>String(k).startsWith('c:');
+function regC(c){((c&&c.custom)||[]).forEach(x=>{ITEMS[x.id]={ic:'✏️',n:x.q,slot:x.slot,lv:['yn'],ex:{yn:'回答：'+x.opts.join('、')},opts:x.opts};QT[x.id]={name:x.q};});return c;}
+const keysOf=c=>ITEMK.concat(((c&&c.custom)||[]).map(x=>x.id));
+const orderOf=c=>{const i=QORDER.indexOf('note');return QORDER.slice(0,i).concat(((c&&c.custom)||[]).map(x=>x.id),QORDER.slice(i));};
+const PACKS={
+  light:{'meal:b':'yn','meal:d':'yn',mood:'grade'},
+  health:{sleep:'amount','meal:b':'yn','meal:d':'yn',med:'yn',bath:'yn',mood:'grade',body:'detail'},
+  full:{sleep:'detail','meal:b':'detail','meal:l':'detail','meal:d':'detail',med:'yn',water:'amount',act:'detail',bath:'yn',bowel:'grade',mood:'detail',body:'detail',note:'voice'}};
+function applyPack(c,key){const P=PACKS[key];c.items={};ITEMK.forEach(k=>{const it=ITEMS[k];c.items[k]={on:!!P[k],level:P[k]||it.lv[it.lv.length>1?1:0],photo:key==='full'&&(k==='meal:b'||k==='act')};});(c.custom||[]).forEach(x=>c.items[x.id]={on:true,level:'yn',photo:false});}
+const RULES=[
+  {k:'noReport',n:'到了設定的時間，今天都還沒有任何回報',def:'red',time:1},
+  {k:'streakBreak',n:'平常都準時回報，今天超過一小時沒回報',def:'sum'},
+  {k:'medMiss',n:'藥沒吃，或沒有回報吃藥',def:'sum'},
+  {k:'medMiss2',n:'同一種藥連續兩次沒吃',def:'red'},
+  {k:'symptom',n:'回報發燒、胸悶、喘、頭暈（就算沒按緊急鈕）',def:'red'},
+  {k:'unwell2',n:'身體不舒服連續兩天',def:'sum'},
+  {k:'mealMiss',n:'一天有兩餐以上沒吃',def:'sum'},
+  {k:'sleep',n:'睡得比平常少很多，或失眠',def:'sum'},
+  {k:'mood',n:'心情連續低落',def:'sum'},
+  {k:'steps',n:'走路、活動比平常少很多',def:'sum'},
+  {k:'bath',n:'三天沒洗澡',def:'sum'},
+  {k:'bowel',n:'三天沒排便',def:'sum'},
+  {k:'bp',n:'血壓超出設定的範圍',def:'red'},
+  {k:'bs',n:'血糖超出設定的範圍',def:'red'},
+  {k:'lonely',n:'常說覺得孤單',def:'sum'}];
+const FLAGRULE={sleep:'sleep',mood:'mood',meal:'mealMiss',body:'unwell2',body2:'symptom',steps:'steps',cross:'steps',cross2:'steps',walk:'steps',bath:'bath',bowel:'bowel',lonely:'lonely',sos:'sos',
+  medMiss:'medMiss',medMiss2:'medMiss2',medDrop:'medMiss',bp:'bp',bs:'bs',streakBreak:'streakBreak',noReport:'noReport'};
+const ADVICE={sleep:'可以問問昨晚怎麼了，是身體不舒服還是有心事；連續好幾天睡不好，可以陪他去看醫生。',
+  mood:'今晚打個電話聊聊天，問問最近有沒有煩心的事；週末有空回去看看。',
+  mealMiss:'問問是胃口不好、牙齒不舒服，還是沒人煮；可以幫忙訂餐，或準備好入口的食物。',
+  unwell2:'問清楚哪裡不舒服、多久了，必要時陪他去看醫生。',
+  symptom:'請盡快打電話確認狀況；如果有胸痛、呼吸困難，請撥 119。',
+  steps:'可能是身體不舒服或天氣不好，問問看，也可以約他出門走走。',
+  bath:'問問是不是怕冷、怕滑倒；浴室可以加止滑墊、扶手。',
+  bowel:'可以提醒多喝水、多吃蔬菜水果；持續好幾天，可以問問醫師或藥師。',
+  medMiss:'問問是忘了、藥吃完了，還是吃了不舒服不想吃；分藥盒、把藥放在看得到的地方會有幫助。藥的問題請問醫師或藥師。',
+  medMiss2:'請打電話確認藥有沒有吃、是不是藥吃完了；藥的問題請問醫師或藥師。',
+  bp:'請他休息一下再量一次；持續超出範圍，請聯絡醫師。',bs:'請他再量一次並留意身體狀況；持續超出範圍，請聯絡醫師。',
+  lonely:'多打電話或視訊聊天，假日安排家人陪伴。',
+  streakBreak:'平常都很準時，今天突然沒回報，建議打個電話確認。',
+  noReport:'今天到現在都沒有回報，請打電話確認平安。',sos:'請立刻打電話確認現在的狀況。'};
+if(!MEDF){Object.values(PACKS).forEach(p=>['med','bp','bs'].forEach(k=>delete p[k]));for(let i=RULES.length-1;i>=0;i--)if(['medMiss','medMiss2','bp','bs'].includes(RULES[i].k))RULES.splice(i,1);}
+function defRules(){const r={};RULES.forEach(x=>r[x.k]=x.def);r.noReportAt=720;return r;}
+const ruleLv=k=>{const c=cfg();if(k==='sos')return 'red';const rk=FLAGRULE[k]||k;return ((c&&c.rules)||defRules())[rk]||'sum';};
+/* 舊版設定（固定時段）轉成新版（項目＋詳細度） */
+function migrate(c){if(!c||c.v>=2)return c;const on={};(c.checks||[]).filter(x=>x.on).forEach(x=>x.qs.forEach(q=>on[q]=1));
+  c.items={};ITEMK.forEach(k=>{const it=ITEMS[k];c.items[k]={on:!!on[k],level:it.lv[it.lv.length-1]==='voice'?'detail':it.lv[it.lv.length-1],photo:false};});
+  if(on.think)c.items.mood.level='detail';if(c.items.med)c.items.med.level='yn';
+  (c.checks||[]).forEach(x=>{if(x.qs.includes('photo'))x.qs.forEach(q=>{if(c.items[q]&&ITEMS[q].photo)c.items[q].photo=true;});});
+  c.slots={};SLOTK.forEach(k=>{const old=(c.checks||[]).find(x=>x.id===SLOTS[k].id);c.slots[k]={min:old?old.min:SLOTS[k].min};});
+  c.meds=c.meds||[];c.visits=c.visits||[];c.rules=c.rules||defRules();c.first=c.first!==false;c.v=2;buildChecks(c);return c;}
+/* 依項目排出提醒時段（同一時段的項目一起問） */
+function buildChecks(c){c.slots=c.slots||{};const hasMeds=(c.meds||[]).length>0;
+  regC(c);c.checks=SLOTK.map(sk=>{const qs=orderOf(c).filter(q=>ITEMS[q]&&c.items[q]&&c.items[q].on&&ITEMS[q].slot===sk&&!(q==='med'&&hasMeds));
+    if(qs.some(q=>c.items[q].photo))qs.push('photo');const sl=c.slots[sk]||{min:SLOTS[sk].min};
+    return {id:SLOTS[sk].id,on:qs.length>0,title:SLOTS[sk].title,min:sl.min,qs,slot:sk};});return c;}
+/* 每一項要問多細（看護、家人回報時可以問詳細一點） */
+function lvOf(q,conf){conf=conf||cfg()||{};const it=ITEMS[q];if(!it)return null;const cur=conf.items&&conf.items[q]?conf.items[q].level:it.lv[it.lv.length-1];
+  if(conf.role&&conf.role!=='self'&&conf.carerDetail){const L=it.lv.filter(x=>x!=='voice');return L[L.length-1];}return cur;}
+
+/* ════════ 藥單 ════════ */
+const dayNum=ds=>Math.round(new Date(ds+'T00:00:00').getTime()/864e5);
+function medDue(m,ds){if(m.start&&ds<m.start)return false;if(m.end&&ds>m.end)return false;const d=new Date(ds+'T00:00:00');
+  if(m.freq==='alt')return ((dayNum(ds)-dayNum(m.start||ds))%2+2)%2===0;if(m.freq==='week')return (m.wd||[]).includes(d.getDay());return true;}
+function medSlots(ds){const c=cfg()||{},o={};(c.meds||[]).forEach(m=>{if(!medDue(m,ds))return;(m.times||[]).forEach(t=>{(o[t]=o[t]||[]).push(m);});});
+  return Object.keys(o).map(Number).sort((a,b)=>a-b).map(t=>({min:t,meds:o[t]}));}
+const MEDTIMES=[[420,'起床'],[510,'早餐後'],[780,'午餐後'],[1140,'晚餐後'],[1290,'睡前']];
+/* 某一天每一顆藥的狀況：ok 有吃、miss 沒吃或沒回報、pend 還沒到 */
+function medStatus(ds){const R=dayRecs(ds),today=dkey(new Date()),out=[];
+  medSlots(ds).forEach(sl=>{const r=R.filter(x=>x.cid==='m'+sl.min).pop();sl.meds.forEach(m=>{let st;if(m.created){const cd=new Date(m.created);if(ds<dkey(cd)||(ds===dkey(cd)&&sl.min<cd.getHours()*60+cd.getMinutes()&&!(r&&r.ans&&r.ans.meds&&m.id in r.ans.meds)))return;}
+    if(r&&r.ans&&r.ans.meds&&m.id in r.ans.meds)st=r.ans.meds[m.id]===1?'ok':'miss';
+    else if(ds<today||(ds===today&&nowMin()>sl.min+120))st='miss';else st='pend';
+    out.push({m,min:sl.min,st,told:!!(r&&r.ans&&r.ans.meds&&m.id in r.ans.meds)});});});return out;}
+function medRate(n,off){let ok=0,all=0;for(let i=off||0;i<n+(off||0);i++){const d=new Date();d.setDate(d.getDate()-i);medStatus(dkey(d)).forEach(x=>{if(x.st==='pend')return;all++;if(x.st==='ok')ok++;});}return all?{ok,all,r:ok/all}:null;}
+
+/* ════════ 資料 ════════ */
+const cfg=()=>{const c=store.get('bp.cfg',null);if(c&&!MEDF){c.meds=[];c.visits=[];}if(c&&!(c.v>=2)){migrate(c);store.set('bp.cfg',c);}
+  else if(c&&(!c.checks||!c.items||ITEMK.some(k=>!c.items[k]))){c.items=c.items||{};ITEMK.forEach(k=>{if(!c.items[k])c.items[k]={on:false,level:ITEMS[k].lv[0],photo:false};});c.meds=c.meds||[];c.visits=c.visits||[];c.rules=Object.assign(defRules(),c.rules||{});buildChecks(c);store.set('bp.cfg',c);}return regC(c);};
+const setCfg=c=>{store.set('bp.cfg',c);pushSchedule();};
+const logs=()=>store.get('bp.logs',{});
+const pad=n=>(n<10?'0':'')+n;
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const hmText=m=>{if(!ZH)return new Date(2027,0,1,Math.floor(m/60),m%60).toLocaleTimeString(L10.locale,m%60||LG==='ja'?{hour:'numeric',minute:'2-digit'}:{hour:'numeric'});const h=Math.floor(m/60),mm=m%60,ap=h<12?'早上':h<18?(h<13?'中午':'下午'):'晚上',hh=h>12?h-12:h;return ap+' '+hh+' 點'+(mm?(mm===30?'半':' '+mm+' 分'):'');};
+const WEEK=L10.pick('日一二三四五六',['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],'日月火水木金土','일월화수목금토');
+const dayRecs=k=>logs()[k]||[];
+function addRec(rec){const L=logs(),k=dkey(new Date(rec.t));L[k]=L[k]||[];while(L[k].some(x=>x.t===rec.t))rec.t++;L[k].push(rec);
+  /* 只留最近 120 天 */
+  const keys=Object.keys(L).sort();while(keys.length>120)delete L[keys.shift()];
+  store.set('bp.logs',L);}
+function patchRec(rec){const L=logs(),k=dkey(new Date(rec.t)),a=L[k]||[];const i=a.findIndex(x=>x.t===rec.t&&x.cid===rec.cid);if(i>=0){a[i]=rec;store.set('bp.logs',L);}}
+
+function pushSchedule(){const c=cfg();if(!NB||!NB.setSchedule||!c)return;
+  const zh=LANG()==='zh',D=I18N[LANG()]||{};
+  const acts=zh?['😄 很好','🙂 普通','😟 不太好']:[D.NA1,D.NA2,D.NA3],ok=zh?'記下來了，晚上會一起告訴家人。打開 App 可以多說一些。':D.NOK;
+  const list=c.checks.filter(x=>x.on).map(x=>({id:x.id,min:x.min,title:zh?x.title+'時間到了':D.RM_T.replace('{t}',tr(x.title)),body:zh?remindBody(x):D.RM_B.replace('{n}',c.name),
+    acts:x.qs.includes('mood')?acts:null,ok,items:x.qs.filter(q=>q!=='photo'),againTitle:zh?'還沒回報喔：'+x.title:D.NAG.replace('{t}',tr(x.title))}));
+  /* 藥：同一時間的藥合成一則 */
+  const byT={};(c.meds||[]).forEach(m=>(m.times||[]).forEach(t=>(byT[t]=byT[t]||[]).push(m)));
+  Object.keys(byT).map(Number).sort((a,b)=>a-b).forEach(t=>{const ms=byT[t];
+    list.push({id:'m'+t,min:t,title:zh?'吃藥時間到了':tr('該吃藥了'),body:ms.map(m=>m.name+(m.dose?' '+m.dose:'')).join('、'),acts:[zh?'✅ 都吃了':tr('✅ 全部都吃了')],ok:zh?'記下來了 👍':D.NOK,
+      againTitle:zh?'還沒回報吃藥喔':tr('該吃藥了'),meds:ms.map(m=>({start:m.start||'',end:m.end||'',wd:m.freq==='week'?(m.wd||[]):null,alt:m.freq==='alt'?dayNum(m.start||dkey(new Date())):-1}))});});
+  /* 回診：前一天晚上、當天早上 */
+  const today=dkey(new Date());(c.visits||[]).filter(v=>v.date&&v.date>=today).slice(0,4).forEach((v,i)=>{const d=new Date(v.date+'T00:00:00');d.setDate(d.getDate()-1);
+    list.push({id:'v'+i,min:1170,date:dkey(d),title:'明天要回診',body:(v.title||'回診')+'，記得帶健保卡和藥袋。'});list.push({id:'w'+i,min:450,date:v.date,title:'今天要回診',body:(v.title||'回診')+'，記得帶健保卡和藥袋。'});});
+  if(c.sum&&c.sum.on)list.push({id:'sum',min:c.sum.min,title:zh?'把今天的情況傳給家人':D.SUM_T,body:zh?'點這裡，一鍵把今天的總報告傳到家族群組。':D.SUM_B});
+  const R=c.rules||defRules();if(R.noReport&&R.noReport!=='off')list.push({id:'noreport',min:R.noReportAt||720,cond:'any',title:zh?'今天還沒報平安':tr('NR_T'),body:zh?'家人還沒收到你今天的平安，點一下「我很好」就可以。':tr('NR_B'),acts:[zh?'👍 我很好':tn(tr('👍 {n}現在很好'))],ok:zh?'收到了，家人會安心的 👍':D.NOK});
+  if(!ZH)list.forEach(x=>{x.title=L10.t(x.title);x.againTitle=x.againTitle&&L10.t(x.againTitle);x.body=L10.t(x.body);x.ok=L10.t(x.ok);x.acts=x.acts&&x.acts.map(a=>L10.t(a));});
+  try{NB.setSchedule(JSON.stringify(list));}catch(e){}
+  if(NB.setWalk){const w=c.walk;let out={on:false};if(w&&w.on){const ws=walkWins(w).filter(x=>x.end>x.start);if(ws.length)out={on:true,goal:w.goal||0,wins:ws,start:ws[0].start,end:ws[0].end};}try{NB.setWalk(JSON.stringify(out));}catch(e){}}}
+function remindBody(ck){if(!ZH)return '點這裡跟家人說說今天的情況。';const n=ck.qs.filter(q=>q!=='photo').map(q=>q.startsWith('meal')?MEALN[q.slice(5)]+'吃了嗎':({bp:'血壓多少',bs:'血糖多少',water:'水喝夠嗎',bowel:'有沒有排便',sleep:'睡得好嗎',mood:'心情如何',med:'藥吃了嗎',bath:'洗澡了嗎',body:'身體還好嗎',act:'做了什麼',think:'在想什麼',note:'想說的話'})[q]);
+  return '點這裡跟家人說說：'+n.slice(0,3).join('、')+'。';}
+
+const other=()=>{const c=cfg()||st.draft;return !!c&&c.role&&c.role!=='self';};
+const who=()=>{const c=cfg()||st.draft;return other()?c.name:'';};
+const carry=()=>{const c=cfg();return !c||c.carry!==false;};
+
+/* ════════ 畫面切換 ════════ */
+const st={view:'',from:null,self:false};
+function show(id){document.querySelectorAll('main').forEach(m=>m.hidden=m.id!==id);st.view=id;window.scrollTo(0,0);}
+function applyFs(){document.documentElement.className=store.get('bp.fs','');}
+
+/* ════════ 首次設定 ════════ */
+$('w-family').onclick=()=>{st.self=false;openName();};
+$('w-self').onclick=()=>{st.self=true;openName();};
+document.querySelectorAll('#n-role .opt').forEach(b=>b.onclick=()=>{st.role=b.dataset.r;document.querySelectorAll('#n-role .opt').forEach(x=>x.classList.toggle('on',x===b));$('n-carerbox').hidden=st.role==='self';});
+function langChips(box,cur,on){if(!ZH)document.querySelectorAll('#'+box+' .chip').forEach(b=>{if(b.dataset.lang==='zh'){b.dataset.raw='';b.textContent=L10.pick('','English','日本語','한국어');}if(LG==='en'&&b.dataset.lang==='en')b.remove();});document.querySelectorAll('#'+box+' .chip').forEach(b=>{b.classList.toggle('on',b.dataset.lang===cur);b.onclick=()=>{on(b.dataset.lang);document.querySelectorAll('#'+box+' .chip').forEach(x=>x.classList.toggle('on',x===b));};});}
+function openName(){st.role='self';st.lang='zh';langChips('n-lang','zh',l=>st.lang=l);document.querySelectorAll('#n-role .opt').forEach(x=>x.classList.toggle('on',x.dataset.r==='self'));$('n-carerbox').hidden=true;$('n-rolebox').hidden=st.self;$('n-carer').value='';$('n-h').textContent=st.self?'您的名字':'長輩的名字';$('n-p').textContent=st.self?'會寫在報平安卡上，例如「王美玉」。':'會寫在報平安卡上，例如「王美玉」或「阿嬤」。';
+  $('n-name').value=(cfg()||{}).name||'';$('n-err').hidden=true;show('v-name');}
+$('n-back').onclick=()=>show('v-welcome');
+$('n-next').onclick=()=>{const v=$('n-name').value.trim();if(!v){$('n-err').hidden=false;return;}const role=st.self?'self':st.role,carry=role==='self';
+  st.draft={v:2,name:v,role,lang:role==='self'?'zh':st.lang,reporter:role==='self'?'':($('n-carer').value.trim()||L10.t(role==='carer'?'看護':'家人')),carry,share:'daily',first:true,
+    flag:true,carerDetail:role!=='self',sum:{on:true,min:1260},walk:{on:carry,start:600,end:720,goal:1000,wins:[{start:600,end:720}]},slots:{},meds:[],visits:[],rules:defRules()};
+  SLOTK.forEach(k=>st.draft.slots[k]={min:SLOTS[k].min});const pk=role==='carer'?'full':'light';applyPack(st.draft,pk);st.pack=pk;
+  ['light','health','full'].forEach(k=>$('pk-r-'+k).textContent=k===pk?'（建議）':'');
+  document.querySelectorAll('#pk-list .opt').forEach(b=>b.classList.toggle('on',b.dataset.p===pk));st.setup=true;show('v-pack');};
+$('pm-back').onclick=()=>{if(MEDF)show('v-meds');else openItems(st.draft,true);};
+$('pk-back').onclick=()=>show('v-name');
+document.querySelectorAll('#pk-list .opt').forEach(b=>b.onclick=()=>{st.pack=b.dataset.p;document.querySelectorAll('#pk-list .opt').forEach(x=>x.classList.toggle('on',x===b));});
+$('pk-next').onclick=()=>{applyPack(st.draft,st.pack);openItems(st.draft,true);};
+let pmAsked=false;
+const pmNotify=()=>{if(!pmAsked)return;const ok=!NB||!NB.notifyOk||NB.notifyOk();$('pm-notify').textContent=ok?'已設定提醒 ✓':'通知還沒打開，按這裡打開';};
+$('pm-notify').onclick=()=>{setCfg(st.draft);if(pmAsked&&NB&&NB.notifyOk&&!NB.notifyOk()&&NB.openNotify){NB.openNotify();return;}pmAsked=true;setTimeout(pmNotify,300);};
+$('pm-steps').onclick=()=>{if(NB&&NB.refreshSteps){st.stepsWait=true;NB.refreshSteps();}else{$('pm-steps-r').hidden=false;$('pm-steps-r').textContent='這個畫面沒有計步功能（手機 APP 裡才有）。';}};
+$('pm-sosperm').onclick=()=>{if(NB&&NB.prepareSos)NB.prepareSos();$('pm-sosperm').textContent='已設定 ✓';};
+$('pm-done').onclick=()=>{st.setup=false;buildChecks(st.draft);if(NB&&NB.prepareSos&&sosList(st.draft).length)NB.prepareSos();setCfg(st.draft);store.set('bp.setup',true);goHome();};
+
+function newCheck(list){let n=1;while(list.some(x=>x.id==='c'+n))n++;return {id:'c'+n,on:true,title:'報平安',min:600,qs:['mood','note']};}
+function validWalk(c){const w=c.walk;if(!w||!w.on)return true;const ws=walkWins(w);
+  for(let i=0;i<ws.length;i++){if(ws[i].end<=ws[i].start){alert('活動時段第 '+(i+1)+' 段的結束時間要比開始晚');return false;}if(i&&ws[i].start<ws[i-1].end){alert('活動時段第 '+i+' 段和第 '+(i+1)+' 段的時間重疊了，請調整一下');return false;}}return true;}
+function validChecks(list){if(!list.some(x=>x.on&&x.qs.length)){alert('請至少留一個要回報的時段');return false;}list.forEach(x=>{if(!x.title.trim())x.title='報平安';});list.sort((a,b)=>a.min-b.min);return true;}
+function renderSched(boxId,list){const box=$(boxId);box.textContent='';
+  list.forEach((ck,i)=>{const d=document.createElement('div');d.className='cfgck'+(ck.on?'':' offck');
+    const hd=document.createElement('div');hd.className='hd';
+    const on=document.createElement('input');on.type='checkbox';on.checked=ck.on;on.style.cssText='width:26px;height:26px;accent-color:#1E5B47';on.setAttribute('aria-label','開啟這個時段');
+    on.onchange=()=>{ck.on=on.checked;d.classList.toggle('offck',!ck.on);};
+    const t=document.createElement('input');t.type='text';t.value=ck.title;t.maxLength=10;t.oninput=()=>ck.title=t.value;
+    hd.append(on,t);
+    const tm=document.createElement('div');tm.className='hd';tm.style.marginTop='8px';
+    const hs=document.createElement('select'),ms=document.createElement('select');hs.setAttribute('aria-label','幾點');ms.setAttribute('aria-label','幾分');
+    for(let h=5;h<=23;h++){const o=document.createElement('option');o.value=h;o.textContent=(h<12?'早上 ':h<13?'中午 ':h<18?'下午 ':'晚上 ')+(h>12?h-12:h)+' 點';hs.append(o);}
+    [0,15,30,45].forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m?m+' 分':'整';ms.append(o);});
+    hs.value=Math.floor(ck.min/60);ms.value=[0,15,30,45].includes(ck.min%60)?ck.min%60:0;
+    const upd=()=>ck.min=(+hs.value)*60+(+ms.value);hs.onchange=upd;ms.onchange=upd;
+    const del=document.createElement('button');del.className='mini del';del.type='button';del.textContent='刪除';del.style.marginLeft='auto';
+    del.onclick=()=>{list.splice(i,1);renderSched(boxId,list);};
+    tm.append(hs,ms,del);
+    const qc=document.createElement('div');qc.className='qchips';
+    QORDER.forEach(q=>{const b=document.createElement('button');b.type='button';b.className='chip'+(ck.qs.includes(q)?' on':'');b.textContent=QT[q].name;
+      b.onclick=()=>{const k=ck.qs.indexOf(q);if(k>=0)ck.qs.splice(k,1);else{ck.qs.push(q);ck.qs.sort((a,b2)=>QORDER.indexOf(a)-QORDER.indexOf(b2));}b.classList.toggle('on',k<0);};qc.append(b);});
+    const lab=document.createElement('p');lab.className='note';lab.style.margin='8px 0 0';lab.textContent='要問的事（點選開關；「拍照」是請長輩拍一張，可以不拍）：';
+    d.append(hd,tm,lab,qc);box.append(d);});}
+
+function renderSum(boxId,c){const box=$(boxId);box.textContent='';c.sum=c.sum||{on:true,min:1290};
+  const row=document.createElement('div');row.className='hd';row.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap';
+  const on=document.createElement('input');on.type='checkbox';on.checked=c.sum.on;on.style.cssText='width:26px;height:26px;accent-color:#1E5B47';on.setAttribute('aria-label','每天提醒傳總報告');
+  on.onchange=()=>c.sum.on=on.checked;
+  const hs=document.createElement('select'),ms=document.createElement('select');hs.setAttribute('aria-label','幾點');ms.setAttribute('aria-label','幾分');
+  [hs,ms].forEach(x=>x.style.cssText='font:inherit;font-size:1em;border:2px solid #D9D3C2;border-radius:12px;padding:8px;background:#fff');
+  for(let h=12;h<=23;h++){const o=document.createElement('option');o.value=h;o.textContent=(h<13?'中午 ':h<18?'下午 ':'晚上 ')+(h>12?h-12:h)+' 點';hs.append(o);}
+  [0,15,30,45].forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m?m+' 分':'整';ms.append(o);});
+  hs.value=Math.floor(c.sum.min/60);ms.value=c.sum.min%60;const upd=()=>c.sum.min=(+hs.value)*60+(+ms.value);hs.onchange=upd;ms.onchange=upd;
+  const lab=document.createElement('span');lab.textContent='每天';row.append(on,lab,hs,ms);box.append(row);}
+function selHM(min,from,to,step,onch){const w=document.createElement('span');const hs=document.createElement('select'),ms=document.createElement('select');
+  [hs,ms].forEach(x=>x.style.cssText='font:inherit;font-size:1em;border:2px solid #D9D3C2;border-radius:12px;padding:8px;background:#fff');
+  for(let h=from;h<=to;h++){const o=document.createElement('option');o.value=h;o.textContent=(h<12?'早上 ':h<13?'中午 ':h<18?'下午 ':'晚上 ')+(h>12?h-12:h)+' 點';hs.append(o);}
+  [0,30].forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m?'半':'整';ms.append(o);});
+  hs.value=Math.floor(min/60);ms.value=min%60>=30?30:0;const f=()=>onch((+hs.value)*60+(+ms.value));hs.onchange=f;ms.onchange=f;w.append(hs,' ',ms);return w;}
+function renderWalk(boxId,c){const box=$(boxId);box.textContent='';c.walk=c.walk||{on:true,start:600,end:720,goal:1000};const w=c.walk;walkWins(w);
+  const r0=document.createElement('label');r0.className='sw';r0.style.margin='0 0 6px';const on=document.createElement('input');on.type='checkbox';on.checked=w.on;on.onchange=()=>w.on=on.checked;r0.append(on,' 開啟活動時段');box.append(r0);
+  w.wins.forEach((x,i)=>{const r1=document.createElement('div');r1.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0';
+    const lb=document.createElement('b');lb.textContent='第 '+(i+1)+' 段';r1.append(lb,'從',selHM(x.start,6,20,30,v=>x.start=v),'到',selHM(x.end,7,22,30,v=>x.end=v));
+    if(w.wins.length>1){const del=document.createElement('button');del.type='button';del.className='chip';del.textContent='🗑 刪除';del.onclick=()=>{w.wins.splice(i,1);walkWins(w);renderWalk(boxId,c);};r1.append(del);}
+    box.append(r1);});
+  if(w.wins.length<3){const add=document.createElement('button');add.type='button';add.className='btn alt';add.style.margin='6px 0';add.textContent='＋ 再加一段活動時段';
+    add.onclick=()=>{const last=w.wins[w.wins.length-1];const st0=Math.min(20*60,Math.max(last.end+60,15*60));w.wins.push({start:st0,end:Math.min(22*60,st0+60)});renderWalk(boxId,c);};box.append(add);}
+  const r2=document.createElement('div');r2.className='qchips';const lab=document.createElement('p');lab.className='note';lab.style.margin='10px 0 0';lab.textContent=w.wins.length>1?'每一段希望走到：':'這段時間希望走到：';
+  [500,1000,2000,3000,5000].forEach(g=>{const b=document.createElement('button');b.type='button';b.className='chip'+(w.goal===g?' on':'');b.textContent=g.toLocaleString()+' 步';
+    b.onclick=()=>{w.goal=g;[...r2.children].forEach(x=>x.classList.toggle('on',x===b));};r2.append(b);});
+  box.append(lab,r2);}
+function walkWins(w){if(!w)return [];if(!Array.isArray(w.wins)||!w.wins.length)w.wins=[{start:w.start!=null?w.start:600,end:w.end!=null?w.end:720}];
+  w.wins.sort((a,b)=>a.start-b.start);w.start=w.wins[0].start;w.end=w.wins[w.wins.length-1].end;return w.wins;}
+function walkLog(){if(NB&&NB.walkLog){try{return JSON.parse(NB.walkLog()||'{}');}catch(e){}}return store.get('bp.walklog',{});}
+function renderSosContacts(boxId,c){const box=$(boxId);box.textContent='';c.sos=c.sos||[{name:'',phone:''},{name:'',phone:''}];while(c.sos.length<2)c.sos.push({name:'',phone:''});
+  c.sos.forEach((x,i)=>{const r=document.createElement('div');r.style.cssText='display:flex;gap:8px;margin:8px 0';
+    const n=document.createElement('input');n.type='text';n.maxLength=10;n.placeholder=i?'第二位（例如：女兒）':'稱呼（例如：兒子）';n.value=x.name;n.oninput=()=>x.name=n.value;n.style.flex='1';
+    const ph=document.createElement('input');ph.type='tel';ph.inputMode='tel';ph.maxLength=20;ph.placeholder='電話號碼';ph.value=x.phone;ph.oninput=()=>x.phone=ph.value;ph.style.cssText='flex:1.3 1 0;min-width:0;font:inherit;font-size:1em;border:2px solid #D9D3C2;border-radius:14px;padding:12px;background:#fff';
+    r.append(n,ph);box.append(r);});
+  if(LG==='en'){const l=document.createElement('p');l.className='note';l.style.margin='10px 0 4px';l.textContent='Emergency number for an ambulance where they live';const i=document.createElement('input');i.type='tel';i.maxLength=6;i.value=c.sosNum||SOSN();i.oninput=()=>c.sosNum=i.value.replace(/[^0-9]/g,'');box.append(l,i);}}
+const sosList=c=>((c&&c.sos)||[]).filter(x=>x.phone&&x.phone.replace(/[^0-9]/g,'').length>=3).map(x=>({name:x.name.trim()||x.phone,phone:x.phone}));
+const HELLO=()=>{const c=st.draft||cfg()||{},sum=c.sum&&c.sum.on?hmText(c.sum.min):'晚上';
+  if(!ZH){const nm=c.name||L10.pick('','I','わたし','저'),f1=c.first!==false;return L10.pick('',
+    `Hi everyone! We've started using "All Good Today" for ${nm} 😊\n${f1?'After the first check-in each day (usually the morning), a short note comes here. ':''}The daily summary comes around ${sum==='晚上'?'the evening':sum}.\nIf there's no note by noon, or no summary at night, please give a call!`,
+    `みなさん、${nm}の「きょうも元気」を始めました😊\n${f1?'毎日さいしょの報告のあと（たいてい朝）、ここに「元気です」を送ります。':''}${sum==='晚上'?'夜':sum}ごろに1日のまとめを送ります。\n昼までに連絡がない、または夜のまとめが届かないときは、電話をお願いします！`,
+    `안녕하세요! ${nm} 님의 ‘오늘도 안녕’을 시작했어요 😊\n${f1?'매일 첫 안부(보통 아침)를 남기면 여기로 짧게 보낼게요. ':''}${sum==='晚上'?'저녁':sum}쯤 하루 정리를 보냅니다.\n점심때까지 소식이 없거나 밤에 정리가 안 오면 전화 한 통 부탁드려요!`);}
+  return '大家好，'+(c.name||'我')+'開始用「家人安心」了😊\n'+(c.first!==false?'每天第一次回報（通常是早上）會先在這裡傳一則平安，':'')+sum+'會傳今天的總報告。\n如果中午還沒看到平安、或晚上沒收到總報告，請打個電話關心喔！';};
+$('pm-line').onclick=()=>{const t=HELLO();
+  if(NB&&NB.shareToLine){try{NB.shareToLine('',t);}catch(e){}}else location.href='https://line.me/R/share?text='+encodeURIComponent(t);
+  $('pm-line').textContent='已開啟 LINE ✓（選家族群組送出）';};
+
+/* ════════ 編輯器 ════════ */
+let ED=null;   /* 正在編輯的設定：首次設定時是 st.draft，設定頁是 st.edit */
+function edSave(){if(!st.setup){buildChecks(ED);const c=cfg();Object.assign(c,{medsNow:ED.medsNow,items:ED.items,custom:ED.custom||[],slots:ED.slots,meds:ED.meds,visits:ED.visits,rules:ED.rules,lim:ED.lim,carerDetail:ED.carerDetail,first:ED.first,sum:ED.sum,walk:ED.walk});buildChecks(c);setCfg(c);st.edit=JSON.parse(JSON.stringify(c));}}
+function openItems(conf,setup){ED=conf;st.setup=!!setup;regC(ED);ED.slots=ED.slots||{};SLOTK.forEach(k=>ED.slots[k]=ED.slots[k]||{min:SLOTS[k].min});
+  const cb=$('it-carer');cb.textContent='';if(ED.role&&ED.role!=='self'){const l=document.createElement('label');l.className='sw';l.innerHTML='<input type="checkbox"> 看護、家人回報時問詳細一點（吃了什麼、哪裡不舒服…）';
+    const i=l.querySelector('input');i.checked=!!ED.carerDetail;i.onchange=()=>{ED.carerDetail=i.checked;burden();};cb.append(l);}
+  const box=$('it-list');box.textContent='';
+  SLOTK.forEach(sk=>{const hd=document.createElement('div');hd.className='slothd';hd.append(SLOTS[sk].t+'提醒');
+    hd.append(selHM(ED.slots[sk].min,sk==='am'?5:sk==='noon'?10:sk==='aft'?13:17,sk==='am'?11:sk==='noon'?14:sk==='aft'?18:23,30,v=>{ED.slots[sk].min=v;}));box.append(hd);
+    keysOf(ED).filter(k=>ITEMS[k].slot===sk).forEach(k=>{const it=ITEMS[k],cur=ED.items[k]=ED.items[k]||{on:true,level:'yn',photo:false};const d=document.createElement('div');d.className='it'+(cur.on?'':' off');
+      const h=document.createElement('label');h.className='hd';h.innerHTML='<input type="checkbox"><span></span>';h.querySelector('span').textContent=it.ic+' '+it.n;const cbx=h.querySelector('input');cbx.checked=cur.on;
+      const lv=document.createElement('div');lv.className='lv';const ex=document.createElement('div');ex.className='ex';
+      const upd=()=>{ex.textContent=[it.ex[cur.level]||'',cur.photo?'；可拍照':'',it.rep?'；一天可以回報好幾次':'',cur.now?'；回報完這一項，就馬上跳到 LINE 傳給家人，不等晚上的總報告':''].map(x=>x&&L10.t(x)).join('');};
+      if(it.lv.length>1)it.lv.forEach(L=>{const b=document.createElement('button');b.type='button';b.className='chip'+(cur.level===L?' on':'');b.textContent=LVN[L];
+        b.onclick=()=>{cur.level=L;[...lv.querySelectorAll('.chip[data-l]')].forEach(x=>x.classList.toggle('on',x===b));upd();burden();};b.dataset.l=L;lv.append(b);});
+      {const b=document.createElement('button');b.type='button';b.className='chip'+(cur.now?' on':'');b.textContent=tr('📨 回報完立刻傳給家人');b.onclick=()=>{cur.now=!cur.now;b.classList.toggle('on',cur.now);upd();};lv.append(b);}
+      if(it.photo){const b=document.createElement('button');b.type='button';b.className='chip'+(cur.photo?' on':'');b.textContent='📷 拍照';b.onclick=()=>{cur.photo=!cur.photo;b.classList.toggle('on',cur.photo);upd();burden();};lv.append(b);}
+      cbx.onchange=()=>{cur.on=cbx.checked;d.classList.toggle('off',!cur.on);burden();};
+      if(k==='med'&&(ED.meds||[]).length){ex.textContent='已經有藥單，會依藥單提醒每一種藥。';d.append(h,ex);}else{upd();d.append(h,lv,ex);}
+      if(isC(k)){d.dataset.cq=k;const r=document.createElement('div');r.className='lv';[['修改',()=>cqForm(k)],['刪除',null]].forEach(([t,f])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;
+          b.onclick=f||(()=>{if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='再按一次刪除';return;}ED.custom=ED.custom.filter(x=>x.id!==k);delete ED.items[k];redraw();});r.append(b);});d.append(r);}
+      box.append(d);});});
+  $('cq-add').hidden=(ED.custom||[]).length>=CQMAX;$('cq-full').hidden=!$('cq-add').hidden;$('cq-box').hidden=true;$('it-burden').hidden=false;
+  renderWalk('it-walk',ED);renderSum('it-sum',ED);
+  const f=$('it-first');f.textContent='';const l=document.createElement('label');l.className='sw';l.style.cssText='padding:0;margin:0';
+  l.innerHTML='<input type="checkbox"> 每天第一次回報後，請長輩傳一則「早安平安」到群組。家人中午前沒看到，就知道要打電話關心。';const fi=l.querySelector('input');fi.checked=ED.first!==false;fi.onchange=()=>ED.first=fi.checked;f.append(l);
+  $('it-next').textContent=st.setup?'下一步':'完成';burden();show('v-items');}
+/* ── 自己加問題 ── */
+function redraw(){const y=window.scrollY;openItems(ED,st.setup);window.scrollTo(0,y);}
+let CQ=null;
+function cqForm(id){const x=id&&(ED.custom||[]).find(z=>z.id===id);if(!x&&!Money.can()){Money.page();return;}
+  CQ={id:id||'',slot:x?x.slot:'pm'};$('cq-q').value=x?x.q:'';const o=x?x.opts:['有','沒有'];[0,1,2,3].forEach(i=>$('cq-o'+i).value=o[i]||'');
+  $('cq-t').textContent=x?'修改這個問題':'加一個問題';$('cq-err').hidden=true;cqSlot();$('cq-box').hidden=false;$('it-burden').hidden=true;$('cq-add').hidden=true;$('cq-box').scrollIntoView({block:'start'});}
+function cqSlot(){const b=$('cq-slot');b.textContent='';SLOTK.forEach(k=>{const e=document.createElement('button');e.type='button';e.className='chip'+(CQ.slot===k?' on':'');e.textContent=SLOTS[k].t;e.onclick=()=>{CQ.slot=k;cqSlot();};b.append(e);});}
+$('cq-add').onclick=()=>cqForm('');$('cq-no').onclick=()=>{$('cq-box').hidden=true;$('it-burden').hidden=false;$('cq-add').hidden=(ED.custom||[]).length>=CQMAX;};
+document.querySelectorAll('#cq-ex .chip').forEach(b=>b.onclick=()=>{$('cq-q').value=b.dataset.q;b.dataset.o.split('|').concat('','','').slice(0,4).forEach((t,i)=>$('cq-o'+i).value=t);});
+$('cq-ok').onclick=()=>{const er=t=>{$('cq-err').textContent=t;$('cq-err').hidden=false;};let q=$('cq-q').value.trim();const o=[0,1,2,3].map(i=>$('cq-o'+i).value.trim()).filter(Boolean);
+  if(!q){er('請寫一個問題');return;}if(o.length<2){er('至少要有兩個回答讓長輩點');return;}if(new Set(o).size!==o.length){er('有兩個回答一樣，請改掉一個');return;}
+  if(!/[？?。！!]$/.test(q))q+='？';ED.custom=ED.custom||[];if(ED.custom.some(x=>x.q===q&&x.id!==CQ.id)){er('已經有這個問題了');return;}
+  const old=ED.custom.find(x=>x.id===CQ.id);if(old)Object.assign(old,{q,slot:CQ.slot,opts:o});
+  else{const id='c:'+Date.now().toString(36);ED.custom.push({id,q,slot:CQ.slot,opts:o});ED.items[id]={on:true,level:'yn',photo:false};CQ.id=id;}
+  openItems(ED,st.setup);const row=document.querySelector('[data-cq="'+CQ.id+'"]');if(row)row.scrollIntoView({block:'center'});};
+/* 負擔量表：長輩一天大概要回答幾題 */
+function burden(){const c=JSON.parse(JSON.stringify(ED));buildChecks(c);let n=0,worst=null;
+  c.checks.filter(x=>x.on).forEach(ck=>{const k=stepsFor(ck.qs,c).filter(x=>!x.skip).length;n+=k;if(!worst||k>worst.k)worst={k,t:SLOTS[ck.slot].t};});
+  n+=medTimesCount(ED);const b=$('it-burden');b.className='burden '+(n<=8?'g':n<=15?'y':'r');
+  b.innerHTML='';b.append((n<=8?'🟢 很輕鬆':n<=15?'🟡 還可以':'🔴 有點多')+'：長輩每天大約要回答 '+n+' 題（約 '+Math.max(1,Math.ceil(n*6/60))+' 分鐘）');
+  const sm=document.createElement('small');sm.textContent=worst&&worst.k>5?worst.t+'一次要回答 '+worst.k+' 題，建議少問幾項，或改成「有沒有」。':n>15?'建議減少項目，或把某些項目改簡單，長輩比較會持續。':'問得少，長輩比較會天天回報。';b.append(sm);}
+const medTimesCount=c=>{const t={};(c.meds||[]).forEach(m=>(m.times||[]).forEach(x=>t[x]=1));return Object.keys(t).length;};
+$('it-back').onclick=()=>show(st.setup?'v-pack':'v-set');
+$('it-next').onclick=()=>{if(!validWalk(ED))return;if(!$('cq-box').hidden&&$('cq-q').value.trim()){$('cq-err').textContent='這個問題還沒加進去，請按「加進去」或「不加了」';$('cq-err').hidden=false;$('cq-box').scrollIntoView({block:'center'});return;}if(!keysOf(ED).some(k=>ED.items[k]&&ED.items[k].on)&&!(ED.meds||[]).length){alert('請至少勾選一項要回報的事');return;}
+  buildChecks(ED);if(st.setup){if(MEDF)openMeds(ED,true);else{ED.meds=[];ED.visits=[];setCfg(ED);renderSosContacts('pm-sos',ED);show('v-perm');stepsUI();}}else{edSave();openSet();}};
+
+function openMeds(conf,setup){ED=conf;st.setup=!!setup;ED.meds=ED.meds||[];ED.visits=ED.visits||[];renderMeds();renderVisits();$('md-now').checked=!!ED.medsNow;
+  $('md-next').textContent=st.setup?'下一步':'完成';$('md-skip').hidden=!st.setup;show('v-meds');}
+function newMed(){return {id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:Date.now(),name:'',dose:'1 顆',times:[510],freq:'daily',wd:[1,3,5],start:dkey(new Date()),end:'',photo:''};}
+function renderMeds(){const box=$('md-list');box.textContent='';
+  if(!ED.meds.length){const p=document.createElement('p');p.className='note';p.textContent='還沒有藥。按下面「新增一種藥」。';box.append(p);}
+  ED.meds.forEach((m,i)=>{const d=document.createElement('div');d.className='medcard';
+    const top=document.createElement('div');top.style.cssText='display:flex;gap:10px;align-items:center';
+    const ph=document.createElement('button');ph.type='button';ph.className='medrow';ph.style.cssText='width:auto;border:0;padding:0;margin:0;background:none';
+    ph.innerHTML=m.photo?'<img alt="藥的照片">':'<span class="ph">📷</span>';if(m.photo)ph.querySelector('img').src=m.photo;ph.title='拍藥的照片';
+    ph.onclick=()=>{st.medPhoto=m;takePhoto('med');};
+    const nm=document.createElement('input');nm.type='text';nm.maxLength=16;nm.placeholder='藥的名字或用途（例如：血壓藥）';nm.value=m.name;nm.oninput=()=>m.name=nm.value;
+    top.append(ph,nm);d.append(top);
+    const row=(label,els)=>{const r=document.createElement('div');r.className='row2';const l=document.createElement('span');l.className='note';l.style.cssText='width:100%;margin:4px 0 0';l.textContent=label;r.append(l,...els);d.append(r);};
+    const chipSet=(opts,isOn,onTap)=>opts.map(([v,t])=>{const b=document.createElement('button');b.type='button';b.className='chip'+(isOn(v)?' on':'');b.textContent=t;b.onclick=()=>{onTap(v);renderMeds();};return b;});
+    row('一次吃多少',chipSet([['半顆','半顆'],['1 顆','1 顆'],['2 顆','2 顆'],['1 包','1 包']],v=>m.dose===v,v=>m.dose=v));
+    row('什麼時候吃（可以點好幾個）',chipSet(MEDTIMES.map(([v,t])=>[v,t+' '+hm(v)]),v=>m.times.includes(v),v=>{const k=m.times.indexOf(v);if(k>=0)m.times.splice(k,1);else m.times.push(v);m.times.sort((a,b)=>a-b);}));
+    {const cs=m.times.filter(t=>!MEDTIMES.some(x=>x[0]===t));const r=document.createElement('div');r.className='row2';
+      cs.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip on';b.textContent=hm(t)+' ✕';b.onclick=()=>{m.times.splice(m.times.indexOf(t),1);renderMeds();};r.append(b);});
+      const add=document.createElement('span');add.append('其他時間：',selHM(600,5,23,30,v=>{st.medT=v;}));const ok=document.createElement('button');ok.type='button';ok.className='mini';ok.textContent='加入';
+      ok.onclick=()=>{const v=st.medT||600;if(!m.times.includes(v))m.times.push(v);m.times.sort((a,b)=>a-b);renderMeds();};add.append(' ',ok);r.append(add);d.append(r);}
+    row('多久吃一次',chipSet([['daily','每天'],['alt','隔天'],['week','每週固定幾天']],v=>m.freq===v,v=>m.freq=v));
+    if(m.freq==='week')row('星期幾',chipSet([[1,'一'],[2,'二'],[3,'三'],[4,'四'],[5,'五'],[6,'六'],[0,'日']],v=>m.wd.includes(v),v=>{const k=m.wd.indexOf(v);if(k>=0)m.wd.splice(k,1);else m.wd.push(v);}));
+    {const r=document.createElement('div');r.className='row2';const l=document.createElement('span');l.className='note';l.style.cssText='width:100%;margin:4px 0 0';l.textContent='吃到哪一天（長期吃的藥不用填）';
+      const en=document.createElement('input');en.type='date';en.value=m.end||'';en.onchange=()=>m.end=en.value;r.append(l,en);d.append(r);}
+    const del=document.createElement('button');del.type='button';del.className='mini del';del.textContent='刪除這種藥';del.onclick=()=>{if(confirm('刪除「'+(m.name||'這種藥')+'」？')){ED.meds.splice(i,1);renderMeds();}};d.append(del);
+    box.append(d);});}
+function renderVisits(){const box=$('md-visits');box.textContent='';ED.visits.forEach((v,i)=>{const r=document.createElement('div');r.style.cssText='display:flex;gap:8px;margin:6px 0;align-items:center';
+  const d=document.createElement('input');d.type='date';d.value=v.date||'';d.onchange=()=>v.date=d.value;d.style.cssText='font:inherit;border:2px solid #D9D3C2;border-radius:12px;padding:8px';
+  const t=document.createElement('input');t.type='text';t.maxLength=16;t.placeholder='例如：台大心臟科';t.value=v.title||'';t.oninput=()=>v.title=t.value;t.style.flex='1';
+  const x=document.createElement('button');x.type='button';x.className='mini del';x.textContent='✕';x.onclick=()=>{ED.visits.splice(i,1);renderVisits();};r.append(d,t,x);box.append(r);});}
+$('md-add').onclick=()=>{ED.meds.push(newMed());renderMeds();};
+$('md-now').onchange=()=>{ED.medsNow=$('md-now').checked;};
+$('md-vadd').onclick=()=>{ED.visits.push({date:'',title:''});renderVisits();};
+$('md-back').onclick=()=>{if(st.setup)openItems(ED,true);else show('v-set');};
+function medsOk(){for(const m of ED.meds){if(!m.name.trim()){alert('請幫每一種藥填名字或用途');return false;}if(!m.times.length){alert('「'+m.name+'」請選什麼時候吃');return false;}if(m.freq==='week'&&!m.wd.length){alert('「'+m.name+'」請選星期幾');return false;}}
+  ED.visits=ED.visits.filter(v=>v.date);return true;}
+$('md-next').onclick=()=>{if(!medsOk())return;buildChecks(ED);if(st.setup){setCfg(ED);renderSosContacts('pm-sos',ED);show('v-perm');stepsUI();}else{edSave();openSet();}};
+$('md-skip').onclick=()=>{ED.meds=[];ED.visits=ED.visits.filter(v=>v.date);buildChecks(ED);setCfg(ED);renderSosContacts('pm-sos',ED);show('v-perm');stepsUI();};
+
+function openRules(conf){ED=conf;st.setup=false;ED.rules=Object.assign(defRules(),ED.rules||{});ED.lim=ED.lim||{sys:160,dia:100,low:90,hi:250,lo:70};
+  const box=$('ru-list');box.textContent='';
+  RULES.forEach(r=>{const d=document.createElement('div');d.className='rule';const t=document.createElement('div');t.style.fontWeight='800';t.textContent=r.n;d.append(t);
+    const cs=document.createElement('div');cs.className='chips';[['red','🔴 馬上通知'],['sum','🟡 寫進總報告'],['off','⚪ 不用']].forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.className='chip'+(ED.rules[r.k]===v?' on':'');b.textContent=l;
+      b.onclick=()=>{ED.rules[r.k]=v;[...cs.children].forEach(x=>x.classList.toggle('on',x===b));};cs.append(b);});d.append(cs);
+    if(r.time){const w=document.createElement('div');w.className='note';w.style.marginTop='6px';w.append('幾點還沒回報就提醒：',selHM(ED.rules.noReportAt||720,8,20,30,v=>ED.rules.noReportAt=v));d.append(w);}
+    box.append(d);});
+  const sos=document.createElement('div');sos.className='rule';sos.innerHTML='<div style="font-weight:800">按了緊急求助</div><div class="note">一定是 🔴 馬上通知，不能關掉。</div>';box.append(sos);
+  const L=$('ru-lim');L.hidden=!MEDF;L.innerHTML='<h3>血壓、血糖的範圍</h3><p class="note">請依醫師建議修改。超出範圍時會依上面的設定通知。</p>';
+  [['sys','收縮壓高於'],['dia','舒張壓高於'],['low','收縮壓低於'],['hi','血糖高於'],['lo','血糖低於']].forEach(([k,l])=>{const r=document.createElement('div');r.style.cssText='display:flex;align-items:center;gap:8px;margin:6px 0';
+    const i=document.createElement('input');i.type='number';i.inputMode='numeric';i.value=ED.lim[k];i.style.cssText='width:110px;font:inherit;border:2px solid #D9D3C2;border-radius:12px;padding:8px';i.oninput=()=>ED.lim[k]=+i.value||ED.lim[k];
+    const s2=document.createElement('span');s2.textContent=l;r.append(s2,i);L.append(r);});
+  show('v-rules');}
+$('ru-back').onclick=()=>show('v-set');$('ru-done').onclick=()=>{edSave();openSet();};
+
+/* ════════ 步數 ════════ */
+let stepsNow=-1;
+function stepsUI(){const has=carry()&&!!(NB&&NB.stepsAvailable&&NB.stepsAvailable());const ok=has&&NB.stepsAllowed&&NB.stepsAllowed();
+  if(has&&ok){try{stepsNow=NB.stepsToday();}catch(e){}}
+  $('h-steps').hidden=!has;$('h-steps-btn').hidden=ok;$('h-steps-n').textContent=ok&&stepsNow>=0?stepsNow.toLocaleString():'—';
+  $('st-steps-note').textContent=!has?'這支手機沒有計步功能。':ok?'已開啟。報平安時會自動附上今天走了幾步。':'還沒開啟。';$('st-steps').hidden=!has||ok;
+  if(ok){$('pm-steps').textContent='已允許 ✓';$('pm-steps').disabled=true;}}
+window.__steps=n=>{if(n>=0)stepsNow=n;if(n===-2&&st.stepsWait){$('pm-steps-r').hidden=false;$('pm-steps-r').textContent='沒有允許也沒關係，之後可以在「設定」再開啟。';}st.stepsWait=false;stepsUI();
+  if(n>=0){const k=dkey(new Date()),s=store.get('bp.steps',{});s[k]=n;store.set('bp.steps',s);}};
+$('h-steps-btn').onclick=()=>{if(NB&&NB.refreshSteps)NB.refreshSteps();};
+$('st-steps').onclick=()=>{if(NB&&NB.refreshSteps)NB.refreshSteps();};
+const stepsOf=k=>{const s=store.get('bp.steps',{});return typeof s[k]==='number'?s[k]:null;};
+
+/* ════════ 首頁 ════════ */
+function nowMin(){const n=new Date();return n.getHours()*60+n.getMinutes();}
+function checkStatus(ck,recs){const r=recs.filter(x=>x.cid===ck.id);if(r.length)return {s:'done',r:r[r.length-1]};return {s:nowMin()>=ck.min-30?'due':'later'};}
+function ingestQuick(){if(!NB||!NB.takeQuick)return;let q=[];try{q=JSON.parse(NB.takeQuick()||'[]');}catch(e){}const c=cfg();
+  q.forEach(x=>{if(/^m\d+$/.test(x.id||'')){const min=+x.id.slice(1),ds=dkey(new Date(x.t)),sl=medSlots(ds).find(y=>y.min===min),ans={meds:{}};(sl?sl.meds:[]).forEach(m=>ans.meds[m.id]=1);
+      addRec({t:x.t,cid:x.id,title:'吃藥 '+hm(min),qs:['meds'],ans,min,via:'notif'});return;}
+    if(x.id==='noreport'){addRec({t:x.t,cid:'quick',title:'報平安',qs:['ok'],ans:{ok:1},via:'notif'});return;}
+    const ck=c&&c.checks.find(k=>k.id===x.id);addRec({t:x.t,cid:x.id,title:ck?ck.title:'報平安',qs:['mood'],ans:{mood:x.mood},via:'notif'});});}
+function markDone(id){if(NB&&NB.markDone)try{NB.markDone(id);}catch(e){}}
+function streak(){let n=0;const d=new Date();if(!dayRecs(dkey(d)).length)d.setDate(d.getDate()-1);while(dayRecs(dkey(d)).length&&n<999){n++;d.setDate(d.getDate()-1);}return n;}
+function goHome(){const c=cfg();if(!c||!store.get('bp.setup',false)){show('v-welcome');return;}ingestQuick();
+  const n=new Date(),h=n.getHours();
+  $('h-lang').hidden=!other();langChips('h-lang',LANG(),l=>{c.lang=l;setCfg(c);goHome();});
+  $('h-sos').textContent=tr('🆘 緊急求助');$('h-tl-h').textContent=tr('今天的回報');$('h-sum').textContent=tr('📮 把今天的總報告傳給家人');$('h-week').textContent=tr('看這週、這個月的情況');
+  $('h-hello').textContent=other()?tn(tr((h<11?'早安':h<18?'午安':'晚安')+'！今天回報 {n} 的情況')):(h<11?'早安':h<14?'午安':h<18?'午安':'晚安')+'，'+c.name;
+  {const q=$('h-quick');q.textContent=other()?tn(tr('👍 {n}現在很好')):'👍 我現在很好';const sm=document.createElement('small');sm.textContent=tr('隨時都可以按，告訴家人現在平安');q.append(sm);}
+  $('h-date').textContent=dateL(n);
+  {const sk=streak();$('h-streak').hidden=sk<2;$('h-streak').textContent=tr('🔥 已經連續回報 {d} 天').replace('{d}',sk);}
+  stepsUI();if(NB&&NB.refreshSteps&&NB.stepsAllowed&&NB.stepsAllowed())NB.refreshSteps();
+  const recs=dayRecs(dkey(n)),tl=$('h-tl');tl.textContent='';const ds=dkey(n);
+  const task=(ic,title,sub,min,st2,fn)=>{const b=document.createElement('button');b.type='button';b.className='ck '+st2.s;
+    b.innerHTML='<span class="tm"></span><span class="tt"><b></b><span></span></span><span class="st"></span>';b.querySelector('.tm').textContent=ic+'\n'+(min!=null?hm(min):'');
+    b.querySelector('b').textContent=title;b.querySelector('.tt span').textContent=sub;b.querySelector('.st').textContent=st2.t;b.onclick=fn;tl.append(b);};
+  const stOf=(q,min)=>{const r=recs.filter(x=>(x.qs||[]).includes(q)&&x.cid!=='sum');if(r.length){const d=new Date(r[r.length-1].t);return {s:'done',t:'✅ '+tr('已回報')+'\n'+pad(d.getHours())+':'+pad(d.getMinutes())+(r.length>1?' ×'+r.length:'')};}
+    return nowMin()>=min-30?{s:'due',t:'⏰\n'+tr('該回報了')}:{s:'later',t:tr('還沒到')};};
+  const items=[];c.checks.filter(x=>x.on).forEach(ck=>ck.qs.filter(q=>q!=='photo').forEach(q=>items.push({q,min:ck.min,ck})));
+  medSlots(ds).forEach(sl=>items.push({q:'meds',min:sl.min,sl}));items.sort((a,b)=>a.min-b.min);
+  items.forEach(x=>{if(x.q==='meds'){const ms=medStatus(ds).filter(y=>y.min===x.min),okN=ms.filter(y=>y.st==='ok').length,told=ms.some(y=>y.told);
+      task('💊',tr('吃藥'),x.sl.meds.map(m=>m.name).join(LANG()==='zh'?'、':', '),x.min,told?{s:'done',t:okN===ms.length?'✅\n'+tr('已回報'):'⚠️\n'+okN+'/'+ms.length}:nowMin()>=x.min-30?{s:'due',t:'⏰\n'+tr('該回報了')}:{s:'later',t:tr('還沒到')},()=>startMeds(x.min));return;}
+    const it=ITEMS[x.q];if(!it)return;task(it.ic,tr(QT[x.q]?QT[x.q].name:it.n),'',x.min,stOf(x.q,x.min),()=>startAsk({id:x.ck.id,title:tr(QT[x.q]?QT[x.q].name:it.n),qs:[x.q].concat(c.items[x.q]&&c.items[x.q].photo?['photo']:[])},true));});
+  if(!items.length){const p=document.createElement('p');p.className='note';p.textContent='家人還沒設定要回報的事。';tl.append(p);}
+  const ex=$('h-ex');ex.textContent='';
+  [['🍪',tr('點心宵夜'),()=>startAsk({id:'free',title:tr('點心宵夜'),qs:['meal:s']},true)],
+   ['🚶',tr('走一走、動一動'),()=>startAsk({id:'free',title:tr('走一走、動一動'),qs:['act'].concat(c.items&&c.items.act&&c.items.act.photo?['photo']:[])},true)],
+   ['🤒',tr('我不舒服'),()=>startAsk({id:'free',title:tr('我不舒服'),qs:['body']},true)],
+   ['💬',tr('想跟家人說'),()=>startAsk({id:'free',title:tr('想跟家人說'),qs:['note']},true)]].forEach(([ic,t,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=ic+' '+t;b.onclick=fn;ex.append(b);});
+  $('h-ex-h').textContent=tr('隨時可以回報');$('h-tl-h').textContent=tr('今天要回報的事');
+  renderAlert();
+  renderFlags($('h-flags'),findFlags(),true);
+  show('v-home');}
+if($('h-now'))$('h-now').onclick=()=>{const c=cfg(),recs=dayRecs(dkey(new Date()));
+  const due=c.checks.filter(x=>x.on&&checkStatus(x,recs).s==='due');
+  startAsk(due.length?due[due.length-1]:{id:'free',title:'隨時報平安',qs:['mood','body','note']});};
+$('h-week').onclick=()=>openWeek(7);
+$('h-quick').onclick=()=>{markDone('quick');const rec={t:Date.now(),cid:'quick',title:'報平安',qs:['ok'],ans:{ok:1}};if(stepsNow>=0&&carry())rec.steps=stepsNow;addRec(rec);afterRecord(rec,[]);};
+$('h-sum').onclick=()=>openSummary();
+$('h-set').onclick=openSet;
+window.__openCheck=()=>{if(!NB||!NB.takeOpen)return;const id=NB.takeOpen();if(!id)return;const c=cfg();if(!c)return;if(id==='sum'){openSummary();return;}
+  if(id[0]==='m'&&/^m\d+$/.test(id)){startMeds(+id.slice(1));return;}if(id==='noreport'){goHome();return;}const ck=c.checks.find(x=>x.id===id);if(ck)startAsk(ck);};
+function startMeds(min){startAsk({id:'m'+min,title:'吃藥 '+hm(min),qs:['meds'],min});}
+
+function alertedToday(){const a=store.get('bp.alerted',{});return a[dkey(new Date())]||[];}
+function renderAlert(){const box=$('h-alert');box.textContent='';const sent=alertedToday();
+  const red=findFlags().filter(f=>f.lv==='red'&&f.k!=='sos'&&f.k!=='noReport'&&!sent.includes(f.k));if(!red.length)return;
+  const d=document.createElement('div');d.className='alertbox';d.innerHTML='<b></b>';d.querySelector('b').textContent=tr('🔴 需要讓家人知道');
+  red.forEach(f=>{const p=document.createElement('div');p.textContent='・'+f.t;d.append(p);});
+  const b=document.createElement('button');b.type='button';b.className='btn sos-red';b.style.marginBottom='0';b.textContent=tr('📣 告訴家人');
+  b.onclick=()=>{const rec={t:Date.now(),cid:'alert',title:'需要關心',qs:[],ans:{},flags:red.map(f=>({t:f.t,k:f.k}))};openCard(rec,false,[]);
+    const a=store.get('bp.alerted',{}),k=dkey(new Date());a[k]=(a[k]||[]).concat(red.map(f=>f.k));Object.keys(a).sort().slice(0,-3).forEach(x=>delete a[x]);store.set('bp.alerted',a);};
+  d.append(b);box.append(d);}
+
+/* ════════ 回報問答 ════════ */
+let A=null;
+function stepsFor(qs,conf){const out=[];qs.forEach(q=>{const L=lvOf(q,conf);
+  if(q==='sleep'){out.push({k:'sleepQ'});if(L!=='grade')out.push({k:'sleepH'});if(L==='detail')out.push({k:'wake'});}
+  else if(q==='meal:s'){out.push({k:'food',m:'s'});}
+  else if(q.startsWith('meal')){const m=q.slice(5);out.push({k:'ate',m});if(L==='detail'||!L)out.push({k:'food',m,skip:a=>a['ate_'+m]===0});}
+  else if(q==='body'){out.push({k:'body'});if(L!=='grade'){out.push({k:'ache',skip:a=>a.body!==1});if(MEDF)out.push({k:'temp',skip:a=>a.body!==1||!(a.ache||[]).includes('發燒')});}}
+  else if(q==='mood'){out.push({k:'mood'});if(L==='detail')out.push({k:'think'});}
+  else if(q==='water'){out.push({k:L==='amount'?'waterN':'waterQ'});}
+  else if(q==='bowel'){out.push({k:L==='grade'?'bowelG':'bowelY'});}
+  else if(q==='act'){out.push({k:L==='yn'?'actY':'act'});}
+  else if(q==='note'){out.push({k:'say',voice:true});}
+  else if(q==='photo'){out.push({k:'photo'});}
+  else out.push({k:q});});return out;}
+function photoKind(qs){const m=qs.find(q=>q.startsWith('meal'));return m?{kind:'food',label:'拍一張'+MEALN[m.slice(5)]+'給家人看',tag:MEALN[m.slice(5)]}:qs.includes('act')?{kind:'scene',label:'有出去走走嗎？拍一張風景給家人看',tag:'風景'}:{kind:'selfie',label:'拍一張自拍給家人看',tag:'自拍'};}
+function takePhoto(kind){if(NB&&NB.takePhoto){NB.takePhoto(kind,kind==='selfie');return;}
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.capture=kind==='selfie'?'user':'environment';
+  inp.onchange=()=>{const f=inp.files[0];if(!f){window.__photo(kind,'');return;}const r=new FileReader();r.onload=()=>shrink(r.result,1280).then(u=>window.__photo(kind,u));r.readAsDataURL(f);};inp.click();}
+function shrink(url,max){return new Promise(res=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+  cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.8));};im.onerror=()=>res('');im.src=url;});}
+window.__photo=(kind,url)=>{if(!url)return;if(kind==='med'&&st.medPhoto){shrink(url,240).then(u=>{st.medPhoto.photo=u;st.medPhoto=null;renderMeds();});return;}const ph={kind,url,t:Date.now(),tag:{food:'吃飯',scene:'風景',selfie:'自拍'}[kind]};
+  if(st.view==='v-ask'&&A){A.photo=ph;renderAsk();return;}
+  if(st.view==='v-card'&&CUR){CUR.photos=(CUR.photos||[]).filter(x=>x.kind!=='selfie').concat([ph]).slice(-3);CUR.rec.photoN=CUR.photos.length;patchRec(CUR.rec);savePhotos(CUR.rec.t,[ph]);drawCard();}};
+/* 照片縮圖只留最近 7 天，給總報告用 */
+function savePhotos(t,list){if(!list||!list.length)return;Promise.all(list.map(p=>shrink(p.url,360).then(u=>({kind:p.kind,url:u,t:p.t})))).then(sm=>{
+  const P=store.get('bp.photos',{}),k=dkey(new Date(t));(P[k]=P[k]||[]).push(...sm);const keys=Object.keys(P).sort();while(keys.length>7)delete P[keys.shift()];store.set('bp.photos',P);});}
+function doneToday(q){return dayRecs(dkey(new Date())).some(r=>(r.qs||[]).includes(q)&&r.cid!=='sum');}
+function startAsk(ck,all){let qs=ck.qs.slice();if(!all&&ck.slot){qs=qs.filter(q=>q==='photo'||!doneToday(q));if(!qs.filter(q=>q!=='photo').length){goHome();return;}if(qs[0]==='photo')qs=[];}
+  if(ck.id&&ck.id[0]==='m'&&!ck.qs.length)qs=['meds'];ck=Object.assign({},ck,{qs});A={ck,steps:stepsFor(qs),i:0,ans:{},photo:null};$('a-title').textContent=ck.title;renderAsk();show('v-ask');}
+function visible(i){const s=A.steps[i];return s&&!(s.skip&&s.skip(A.ans));}
+function renderAsk(){const s=A.steps[A.i],body=$('a-body');body.textContent='';
+  const vis=A.steps.map((_,i)=>i).filter(visible),pos=vis.indexOf(A.i);
+  $('a-prog').innerHTML=vis.map((_,j)=>'<i class="'+(j<=pos?'on':'')+'"></i>').join('');
+  const Q=(t,sub)=>{const h=document.createElement('div');h.className='q';h.textContent=LANG()!=='zh'?tn(tr(t)):(who()&&!/^(拍一張|有出去)/.test(t)?who():'')+t;body.append(h);if(sub){const p=document.createElement('p');p.className='qs';p.textContent=tr(sub);body.append(p);}};
+  const hl=v=>{const d=I18N[LANG()];return v<=4?d.H4:v>=9?d.H9:d.H.replace('{v}',v);};
+  const single=(key,opts,two,ctx)=>{const g=document.createElement('div');g.className='opts'+(two?' two':'');
+    opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='opt'+(A.ans[key]===o.v?' on':'');
+      b.innerHTML=(o.e?'<span class="e"></span>':'')+'<span></span>';if(o.e)b.querySelector('.e').textContent=o.e;b.lastChild.textContent=key==='sleepH'&&LANG()!=='zh'?hl(o.v):tr(o.t,ctx);
+      b.onclick=()=>{A.ans[key]=o.v;[...g.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');setTimeout(next,260);};g.append(b);});body.append(g);};
+  const multi=(key,list,xkey)=>{const sel=A.ans[key]=A.ans[key]||[];const g=document.createElement('div');g.className='chips';let xbox=null;
+    if(xkey){xbox=document.createElement('div');xbox.className='foodx';xbox.hidden=!sel.includes('其他');const p=document.createElement('p');p.className='qs';p.textContent=tr('吃了什麼？可以打字，或按鍵盤上的🎤用說的（不寫也可以）');
+      const ta=document.createElement('textarea');ta.rows=2;ta.maxLength=40;ta.placeholder=tr('例如：肉粽、滷肉飯');ta.value=A.ans[xkey]||'';ta.oninput=()=>{A.ans[xkey]=ta.value.trim()||undefined;};xbox.append(p,ta);}
+    list.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip'+(sel.includes(t)?' on':'');b.textContent=(xkey&&t==='其他'?'✏️ ':'')+tr(t);
+      b.onclick=()=>{const k=sel.indexOf(t);if(k>=0)sel.splice(k,1);else sel.push(t);b.classList.toggle('on',k<0);
+        if(xbox&&t==='其他'){xbox.hidden=k>=0;if(k<0)setTimeout(()=>{const ta=xbox.querySelector('textarea');ta.focus();ta.scrollIntoView({block:'center'});},60);else delete A.ans[xkey];}};g.append(b);});body.append(g);if(xbox)body.append(xbox);};
+  let showNext=false;
+  switch(s.k){
+    case 'sleepQ':Q('昨晚睡得好嗎？');single('sleepQ',SLEEPQ);break;
+    case 'sleepH':Q('大概睡了幾個小時？');single('sleepH',SLEEPH,true);break;
+    case 'wake':Q('半夜有醒來嗎？');single('wake',WAKE);break;
+    case 'ate':Q(MEALN[s.m]+'吃了嗎？');single('ate_'+s.m,ATE,false,'ATE');break;
+    case 'food':Q(s.m==='s'?'吃了什麼點心、宵夜？':MEALN[s.m]+'吃了什麼？','可以點好幾個，點完按下一步');multi('food_'+s.m,foodList(cfg(),s.m),'foodx_'+s.m);showNext=true;break;
+    case 'med':Q('今天的藥吃了嗎？');single('med',MED,false,'MED');break;
+    case 'bath':Q('今天洗澡了嗎？');single('bath',BATH,false,'BATH');break;
+    case 'waterQ':Q('今天水喝得夠嗎？');single('waterQ',WATERQ);break;
+    case 'waterN':Q('今天大概喝了幾杯水？');single('waterN',WATERN,true);break;
+    case 'bowelY':Q('今天有排便嗎？');single('bowelY',YESNO,true);break;
+    case 'bowelG':Q('排便順利嗎？');single('bowelG',BOWELG);break;
+    case 'actY':Q('今天有出門走走或活動嗎？');single('actY',YESNO,true);break;
+    case 'bp':{Q('血壓量起來多少？');const v=A.ans.bp||{};[['sys','收縮壓（上面的數字）'],['dia','舒張壓（下面的數字）'],['hr','心跳']].forEach(([k,l])=>{const p=document.createElement('p');p.className='qs';p.style.margin='8px 0 0';p.textContent=tr(l);
+        const i=document.createElement('input');i.type='number';i.inputMode='numeric';i.className='numin';i.value=v[k]||'';i.oninput=()=>{A.ans.bp=A.ans.bp||{};A.ans.bp[k]=+i.value||undefined;delete A.ans.bpSkip;};body.append(p,i);});
+      const sk=document.createElement('button');sk.type='button';sk.className='btn alt';sk.textContent=tr('今天沒量');sk.onclick=()=>{A.ans.bp=null;A.ans.bpSkip=1;next();};body.append(sk);showNext=true;break;}
+    case 'bs':{Q('血糖量起來多少？');const v=A.ans.bs||{when:'飯前'};const i=document.createElement('input');i.type='number';i.inputMode='numeric';i.className='numin';i.value=v.v||'';
+      i.oninput=()=>{A.ans.bs=A.ans.bs||{when:'飯前'};A.ans.bs.v=+i.value||undefined;delete A.ans.bsSkip;};body.append(i);
+      const g=document.createElement('div');g.className='chips';['飯前','飯後'].forEach(w=>{const b=document.createElement('button');b.type='button';b.className='chip'+((A.ans.bs||v).when===w?' on':'');b.textContent=tr(w);
+        b.onclick=()=>{A.ans.bs=A.ans.bs||{};A.ans.bs.when=w;[...g.children].forEach(x=>x.classList.toggle('on',x===b));};g.append(b);});body.append(g);
+      const sk=document.createElement('button');sk.type='button';sk.className='btn alt';sk.textContent=tr('今天沒量');sk.onclick=()=>{A.ans.bs=null;A.ans.bsSkip=1;next();};body.append(sk);showNext=true;break;}
+    case 'meds':{Q('該吃藥了','點一下已經吃的藥');const due=(medSlots(dkey(new Date())).find(x=>x.min===A.ck.min)||{meds:[]}).meds;A.ans.meds=A.ans.meds||{};
+      if(!due.length){const p=document.createElement('p');p.className='tip';p.textContent=tr('今天這個時間沒有要吃的藥');body.append(p);showNext=true;break;}
+      due.forEach(m=>{const b=document.createElement('button');b.type='button';b.className='medrow'+(A.ans.meds[m.id]===1?' on':'');
+        b.innerHTML=(m.photo?'<img alt="">':'<span class="ph">💊</span>')+'<span><b></b><br><span class="note"></span></span><span class="ck2"></span>';if(m.photo)b.querySelector('img').src=m.photo;
+        b.querySelector('b').textContent=m.name;b.querySelector('.note').textContent=m.dose||'';b.querySelector('.ck2').textContent=A.ans.meds[m.id]===1?'✅':'⬜';
+        b.onclick=()=>{A.ans.meds[m.id]=A.ans.meds[m.id]===1?0:1;renderAsk();};body.append(b);});
+      const all=document.createElement('button');all.type='button';all.className='btn big';all.textContent=tr('✅ 全部都吃了');all.onclick=()=>{due.forEach(m=>A.ans.meds[m.id]=1);next();};
+      const no=document.createElement('button');no.type='button';no.className='btn alt';no.textContent=tr('還沒吃','MED');no.onclick=()=>{due.forEach(m=>{if(A.ans.meds[m.id]!==1)A.ans.meds[m.id]=0;});next();};
+      body.append(all,no);due.forEach(m=>{if(A.ans.meds[m.id]===undefined)A.ans.meds[m.id]=0;});showNext=Object.values(A.ans.meds).some(v=>v===1);break;}
+    case 'mood':Q('現在心情怎麼樣？');single('mood',MOOD);break;
+    case 'body':Q('身體感覺怎麼樣？');single('body',BODY);break;
+    case 'ache':Q('哪裡不舒服？','可以點好幾個');multi('ache',ACHE);showNext=true;break;
+    case 'temp':{Q('量到的體溫是幾度？','沒有量可以直接按下一步');const g=document.createElement('div');g.className='temps';
+      for(let v=36;v<=41.001;v+=.5){const b=document.createElement('button');b.type='button';b.className=(v>=38?'f':v>=37.5?'w':'')+(A.ans.temp===v?' on':'');b.textContent=v.toFixed(1)+'°';
+        b.onclick=()=>{A.ans.temp=A.ans.temp===v?undefined:v;[...g.children].forEach(x=>x.classList.remove('on'));if(A.ans.temp!==undefined)b.classList.add('on');};g.append(b);}
+      const lg=document.createElement('div');lg.className='tlegend';lg.innerHTML='<span></span><span></span><span></span>';lg.children[0].textContent='36.0～37.0 '+tr('正常');lg.children[1].textContent='🟡 37.5 '+tr('微燒');lg.children[2].textContent='🔴 38.0+ '+tr('發燒');
+      body.append(g,lg);showNext=true;break;}
+    case 'act':Q('今天做了什麼？','可以點好幾個');multi('act',ACT);showNext=true;break;
+    case 'think':Q('心裡在想什麼？','可以點好幾個');multi('think',THINK);showNext=true;break;
+    case 'photo':{const pk=photoKind(A.ck.qs);Q(pk.label,'不想拍也沒關係，按「不用了」');
+      if(A.photo){const im=document.createElement('img');im.className='pic';im.src=A.photo.url;im.alt='剛拍的照片';body.append(im);
+        const r=document.createElement('div');r.className='row';r.style.marginTop='12px';const re=document.createElement('button');re.className='btn alt';re.type='button';re.textContent=tr('重拍');re.onclick=()=>takePhoto(pk.kind);
+        const no=document.createElement('button');no.className='btn alt';no.type='button';no.textContent=tr('不要這張');no.onclick=()=>{A.photo=null;renderAsk();};r.append(re,no);body.append(r);A.ans.photo=1;showNext=true;}
+      else{const g=document.createElement('div');g.className='opts';
+        [['📷','拍一張',()=>takePhoto(pk.kind)],['➖','不用了',()=>{A.ans.photo=0;next();}]].forEach(([e,t,f])=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<span class="e"></span><span></span>';b.firstChild.textContent=e;b.lastChild.textContent=tr(t);b.onclick=f;g.append(b);});body.append(g);}
+      break;}
+    case 'say':{Q('有什麼想跟家人說的嗎？','點一句，或自己打字；沒有就直接按下一步');multi('say',SAY);
+      const ta=document.createElement('textarea');ta.rows=2;ta.maxLength=60;ta.placeholder=tr('想說的話（可以不填）');ta.value=A.ans.sayText||'';ta.oninput=()=>A.ans.sayText=ta.value;ta.className='sub';body.append(ta);
+      if(s.voice&&NB&&NB.recStart){const r=document.createElement('div');r.className='recbox';const b=document.createElement('button');b.type='button';b.className='btn alt'+(recOn?' rec-on':'');b.style.fontSize='1.15em';b.id='a-rec';
+        b.textContent=tr(recOn?'⏹ 說完了，按這裡停':'🗣️ 按這裡，直接對家人說話');b.onclick=()=>{if(recOn)NB.recStop();else NB.recStart();};const n=document.createElement('span');n.className='note';n.id='a-rec-r';
+        n.textContent=A.ans.voiceMs?tr('錄好了（{s} 秒）').replace('{s}',Math.round(A.ans.voiceMs/1000)):'';r.append(b,n);if(A.micNo){n.textContent=tr('沒有允許錄音。');r.append(micBtn());}body.append(r);}
+      showNext=true;break;}
+  }
+  if(isC(s.k)&&ITEMS[s.k]){Q(ITEMS[s.k].n);single(s.k,ITEMS[s.k].opts.map(t=>({v:t,t})),ITEMS[s.k].opts.every(t=>t.length<=4));}
+  const last=vis[vis.length-1]===A.i;
+  $('a-next').textContent=tr(last?'完成':'好了，下一步');$('a-prev').textContent=tr('上一步');$('a-close').textContent=tr('‹ 先不回報');
+  $('a-next').hidden=!showNext&&!last&&A.ans[keyOf(s)]===undefined;
+  if(!showNext&&!last)$('a-next').hidden=A.ans[keyOf(s)]===undefined;
+  if(!showNext&&last)$('a-next').hidden=A.ans[keyOf(s)]===undefined;
+  $('a-prev').hidden=pos<=0;}
+function keyOf(s){return s.k==='ate'?'ate_'+s.m:s.k==='food'?'food_'+s.m:s.k;}
+
+function next(){let j=A.i+1;while(j<A.steps.length&&!visible(j))j++;if(j>=A.steps.length){finishAsk();return;}A.i=j;renderAsk();window.scrollTo(0,0);}
+function prev(){let j=A.i-1;while(j>=0&&!visible(j))j--;if(j<0)return;A.i=j;renderAsk();}
+$('a-next').onclick=next;$('a-prev').onclick=prev;
+$('a-close').onclick=goHome;
+
+/* ════════ 完成：存檔、畫卡 ════════ */
+let CUR=null;
+function concern(a){a=a||{};const c=cfg()||{},R=Object.assign(defRules(),c.rules||{}),L=c.lim||{sys:160,dia:100,low:90,hi:250,lo:70};
+  if(R.bp!=='off'&&a.bp&&((a.bp.sys&&(a.bp.sys>=L.sys||a.bp.sys<=L.low))||(a.bp.dia&&a.bp.dia>=L.dia)))return true;
+  if(R.bs!=='off'&&a.bs&&a.bs.v&&(a.bs.v>=L.hi||a.bs.v<=L.lo))return true;
+  if(R.symptom!=='off'&&a.ache&&a.ache.some(x=>['發燒','胸悶','喘','頭暈'].includes(x)))return true;
+  if(R.medMiss==='red'&&a.meds&&Object.values(a.meds).some(v=>v===0))return true;
+  if(a.voiceMs)return true;
+  if(a.temp&&a.temp>=38)return true;
+  if(a.bowelG===1)return true;
+  return a.mood<=2||a.body===1||['b','l','d'].some(m=>a['ate_'+m]===0)||a.med===0||a.sleepQ===1||a.wake===3||
+  !!(a.say&&a.say.length)||!!(a.sayText&&a.sayText.trim())||!!(a.ache&&a.ache.some(x=>x==='胸悶'||x==='喘'));}
+function afterRecord(rec,photos){const c=cfg();markDone(rec.cid);(rec.qs||[]).forEach(q=>markDone(q));
+  const first=c.first!==false&&dayRecs(dkey(new Date())).filter(r=>r.cid!=='sum'&&r.cid!=='alert').length===1;
+  if(first){openCard(rec,false,photos);$('c-h').textContent=tr('今天第一次回報！傳一則平安給家人吧');return;}
+  const nowQ=(rec.qs||[]).some(q=>c.items&&c.items[q]&&c.items[q].now)||((rec.qs||[]).includes('meds')&&c.medsNow);
+  if((c.share||'daily')==='each'||nowQ||concern(rec.ans)){openCard(rec,false,photos);if(concern(rec.ans))$('c-h').textContent=tr('有狀況，建議現在就傳給家人');return;}
+  st.doneRec=[rec,photos];const now=nowMin(),later=c.checks.some(x=>x.on&&x.min>now&&!dayRecs(dkey(new Date())).some(r=>r.cid===x.id)),sumOn=c.sum&&c.sum.on;
+  const chain=!later||(sumOn&&now>=c.sum.min-90);
+  $('d-h').textContent=tr('記好了！');$('d-p').textContent=chain?'':(sumOn?(LANG()==='zh'?hmText(c.sum.min)+'會一起把今天的情況傳給家人。':tr('晚上會一起把今天的情況傳給家人。')):'');
+  $('d-sum').hidden=!chain;$('d-sum').textContent=tr('📮 把今天的總報告傳給家人');$('d-home').textContent=tr('回首頁');$('d-home').className=chain?'btn alt':'btn big';$('d-now').textContent=tr('這一則現在就傳');
+  show('v-done');}
+$('d-sum').onclick=()=>openSummary();$('d-home').onclick=goHome;$('d-now').onclick=()=>{const [r,p]=st.doneRec;openCard(r,false,p);};
+function finishAsk(){Object.keys(A.ans).forEach(k=>{if(/^foodx_/.test(k)){const fk='food_'+k.slice(6),v=(A.ans[k]||'').trim(),a=A.ans[fk];if(v&&Array.isArray(a)&&a.includes('其他'))a[a.indexOf('其他')]=v;delete A.ans[k];}});const rec={t:Date.now(),cid:A.ck.id,title:A.ck.title,qs:A.ck.qs.filter(q=>q!=='photo'),ans:A.ans};rec.qs.filter(isC).forEach(q=>{if(QT[q])(rec.cq=rec.cq||{})[q]=QT[q].name;});if(A.ck.min!=null&&A.ck.id[0]==='m')rec.min=A.ck.min;if(A.ans.voiceMs)rec.audio=1;
+  if(stepsNow>=0&&carry())rec.steps=stepsNow;const ph=A.photo?[Object.assign({tag:photoKind(A.ck.qs).tag},A.photo)]:[];rec.photoN=ph.length;
+  addRec(rec);savePhotos(rec.t,ph);afterRecord(rec,ph);}
+function openCard(rec,sum,photos){CUR={rec,loc:null,sum:!!sum,photos:photos||[]};{const au=!!(rec.audio||(rec.ans&&rec.ans.voiceMs))&&!sum&&rec.cid!=='sos';CUR.au=au;$('c-audio').hidden=true;$('c-audio-t').hidden=!au;$('c-audio').textContent=tr('🔊 錄音沒傳到？按這裡再傳一次');$('c-audio-t').textContent=tr('🎤 剛剛說的話會跟報告一起傳給家人');const h=$('c-home2');h.textContent=tr('🏠 回首頁');h.className='btn alt';}$('c-loc').checked=false;$('c-loc-r').hidden=true;$('c-tip').hidden=true;
+  $('c-line').textContent=tr(NB&&NB.hasLine&&!NB.hasLine()?'傳給家人':'傳到 LINE 家族群組');
+  $('c-h').textContent=tr(sum?'今天的總報告':rec.cid==='quick'?'收到！跟家人說一聲吧':'記好了！傳給家人吧');
+  $('c-share').textContent=tr('用其他方式傳');$('c-save').textContent=tr('存到相簿');$('c-home').textContent=tr('‹ 回首頁');$('c-loc').nextSibling.textContent=' '+tr('附上我現在在哪裡');
+  drawCard().then(()=>show('v-card'));}
+/* 今天的總報告：有填任何一項就算平安；沒回報的時段列出來提醒家人 */
+function openSummary(){ingestQuick();const c0=cfg(),k=dkey(new Date()),R=dayRecs(k).filter(r=>r.cid!=='sum');const Rn=R.filter(r=>r.cid!=='sos');
+  const ans={},qs=[],ACC=['food_s','act','ache','say'];Rn.forEach(r=>{const a=r.ans||{};Object.keys(a).forEach(k=>{
+      if(ACC.includes(k)&&Array.isArray(a[k]))ans[k]=[...new Set((ans[k]||[]).concat(a[k]))];
+      else if(k==='temp')ans.temp=Math.max(ans.temp||0,a.temp||0)||undefined;
+      else if(k==='body'&&ans.body!==undefined)ans.body=Math.min(ans.body,a.body);
+      else ans[k]=a[k];});(r.qs||[]).forEach(q=>{if(!qs.includes(q))qs.push(q);});});
+  const cnt={};Rn.forEach(r=>(r.qs||[]).forEach(q=>cnt[q]=(cnt[q]||0)+1));ans.__cnt=cnt;
+  {const od=orderOf(c0);qs.sort((a,b)=>od.indexOf(a)-od.indexOf(b));}const qs2=qs.filter(q=>q!=='meds');qs.length=0;qs.push(...qs2);
+  const sosR=R.filter(r=>r.cid==='sos');
+  const now=nowMin(),miss=[];c0.checks.filter(x=>x.on&&x.min<=now).forEach(x=>x.qs.filter(q=>q!=='photo').forEach(q=>{if(!R.some(r=>(r.qs||[]).includes(q)))miss.push((QT[q]?QT[q].name:q).replace(/[？?。！!]+$/,''));}));
+  const meds=medStatus(k).filter(x=>x.st!=='pend'),vis=((c0.visits||[]).filter(v=>v.date>=k&&dayNum(v.date)-dayNum(k)<=3));
+  const cq={};Rn.forEach(r=>Object.assign(cq,r.cq||{}));const rec={t:Date.now(),cid:'sum',title:'今日總報告',cq,streak:streak(),meds:meds.map(x=>({n:x.m.name,min:x.min,st:x.st})),visits:vis,sos:sosR.map(r=>{const d=new Date(r.t);return pad(d.getHours())+':'+pad(d.getMinutes())+' '+r.ans.sos;}),qs:qs.filter(q=>q!=='ok'),ans,n:Rn.length,miss,done:c0.checks.filter(x=>x.on&&R.some(r=>r.cid===x.id)).map(x=>{const r=R.filter(y=>y.cid===x.id).pop(),d=new Date(r.t);return x.title+' '+pad(d.getHours())+':'+pad(d.getMinutes());})};
+  const s=!carry()?null:stepsNow>=0?stepsNow:stepsOf(k);if(s!=null)rec.steps=s;const wl=carry()&&walkLog()[k];if(wl)rec.walk=wl;
+  const ph=(store.get('bp.photos',{})[k]||[]).slice(-3).map(p=>Object.assign({tag:{food:'吃飯',scene:'風景',selfie:'自拍'}[p.kind]},p));openCard(rec,true,ph);}
+function lines(rec){return ZH?lines0(rec):lines0(rec).map(r=>[r[0],r[1]&&L10.t(r[1]),LX(String(r[2]))]);}
+function lines0(rec){const a=rec.ans,out=[];
+  if(rec.cid==='sum'){const sp=typeof rec.steps==='number'?rec.steps:null;
+    out.push(rec.n?['✅','今天平安','已回報 '+rec.n+' 次'+(rec.done.length?'：'+rec.done.join('、'):'')]
+      :sp!=null&&sp>=300?['🚶','今天還沒回報','但手機記錄到今天有走動 '+sp.toLocaleString()+' 步']
+      :['⚠️','今天還沒有回報',(sp!=null?'手機也幾乎沒有走動紀錄，':'')+'請家人打個電話問問']);
+    if(rec.miss.length)out.push(['⏰','沒有回報',rec.miss.join('、')]);
+    if(rec.sos&&rec.sos.length)out.push(['🆘','今天按過緊急求助',rec.sos.join('、')]);
+    if(rec.meds&&rec.meds.length){const ok=rec.meds.filter(x=>x.st==='ok').length;out.push(['💊','吃藥 '+ok+'/'+rec.meds.length,rec.meds.map(x=>hm(x.min)+' '+x.n+(x.st==='ok'?' ✅':' ❌')).join('、')]);}
+    if(rec.visits&&rec.visits.length)out.push(['📅','回診',rec.visits.map(v=>{const d=new Date(v.date+'T00:00:00');return (d.getMonth()+1)+'/'+d.getDate()+' '+(v.title||'');}).join('、')]);
+    if(rec.streak>=2)out.push(['🔥','連續回報',rec.streak+' 天']);
+    if(rec.walk){const W=rec.walk,ws=Array.isArray(W.wins)&&W.wins.length?W.wins:null;
+      if(ws&&ws.length>1)out.push(['🚶','活動時段',ws.map(x=>hm(x.start)+'–'+hm(x.end)+' 走了 '+x.steps.toLocaleString()+' 步'+(x.goal?(x.steps>=x.goal?' ✅':'（目標 '+x.goal.toLocaleString()+'）'):'')).join('\n')]);
+      else{const x=ws?ws[0]:W;out.push(['🚶','活動時段 '+hm(x.start)+'–'+hm(x.end),'走了 '+x.steps.toLocaleString()+' 步'+(x.goal?'（目標 '+x.goal.toLocaleString()+(x.steps>=x.goal?'，達標 ✅）':'，還差一些）'):'')]);}}}
+  if(rec.qs.includes('ok'))out.push(['👍','報平安',(other()?'現在很好':'我現在很好')+'（'+pad(new Date(rec.t).getHours())+':'+pad(new Date(rec.t).getMinutes())+'）']);
+  if(rec.cid==='alert'){(rec.flags||[]).forEach(f=>out.push(['🔴','',f.t]));out.push(['💡','建議',ADVICE[FLAGRULE[rec.flags[0].k]||rec.flags[0].k]||'請打個電話關心。']);return out;}
+  if(rec.cid==='sos'){out.push(['🆘','狀況',rec.ans.sos]);if(rec.audio)out.push(['🎤','錄音說明','一起傳在群組裡，請點開來聽']);out.push(['📞','請家人','馬上打電話'+(other()?'給 '+cfg().reporter:'')]);return out;}
+  rec.qs.forEach(q=>{
+    if(isC(q)){if(a[q]!==undefined)out.push(['✏️',(rec.cq&&rec.cq[q])||(QT[q]?QT[q].name:'家人加的問題'),a[q]]);}
+    else if(q==='sleep'){if(SLEEPQ.some(x=>x.v===a.sleepQ)){const s=SLEEPQ.find(x=>x.v===a.sleepQ),h=SLEEPH.find(x=>x.v===a.sleepH),w=WAKE.find(x=>x.v===a.wake);
+      out.push(['😴','昨晚睡眠',s.t+(h?'，約 '+h.t:'')+(w?'；'+(a.wake===0?'沒有醒來':w.t):'')]);}}
+    else if(q.startsWith('meal')&&q!=='meal:s'){const m=q.slice(5),v=a['ate_'+m];if(v!==undefined){const f=foodShow(a,m);out.push([v===0?'🍽️':'🍚',MEALN[m],ATE.find(x=>x.v===v).t+(f.length&&v>0?'：'+f.join('、'):'')+(a.__cnt&&a.__cnt[q]>1?'（回報 '+a.__cnt[q]+' 次，以最後一次為準）':'')]);}}
+    else if(q==='med'){if(a.med!==undefined)out.push(['💊','吃藥',MED.find(x=>x.v===a.med).t]);}
+    else if(q==='bath'){if(a.bath!==undefined)out.push(['🛁','洗澡',BATH.find(x=>x.v===a.bath).t]);}
+    else if(q==='meds'){if(a.meds){const c0=cfg()||{},names=Object.keys(a.meds).map(id=>{const m=(c0.meds||[]).find(x=>x.id===id);return (m?m.name:'藥')+(a.meds[id]===1?' ✅':' ❌');});if(names.length)out.push(['💊','吃藥'+(rec.min!=null?' '+hm(rec.min):''),names.join('、')]);}}
+    else if(q==='water'){if(a.waterQ!==undefined)out.push(['💧','喝水',WATERQ.find(x=>x.v===a.waterQ).t]);else if(a.waterN!==undefined)out.push(['💧','喝水',WATERN.find(x=>x.v===a.waterN).t]);}
+    else if(q==='bowel'){if(a.bowelY!==undefined)out.push(['🚽','排便',a.bowelY?'有':'沒有']);else if(a.bowelG!==undefined)out.push(['🚽','排便',BOWELG.find(x=>x.v===a.bowelG).t]);}
+    else if(q==='bp'){if(a.bp&&(a.bp.sys||a.bp.dia))out.push(['🩺','血壓',(a.bp.sys||'—')+' / '+(a.bp.dia||'—')+(a.bp.hr?'，心跳 '+a.bp.hr:'')]);else if(a.bpSkip)out.push(['🩺','血壓','今天沒量']);}
+    else if(q==='bs'){if(a.bs&&a.bs.v)out.push(['🩸','血糖',a.bs.v+'（'+(a.bs.when||'飯前')+'）']);else if(a.bsSkip)out.push(['🩸','血糖','今天沒量']);}
+    else if(q==='meal:s'){const f=foodShow(a,'s');if(f.length)out.push(['🍪','點心宵夜'+(a.__cnt&&a.__cnt[q]>1?' ×'+a.__cnt[q]:''),f.join('、')]);}
+    else if(q==='act'&&a.actY!==undefined){out.push(['🚶','活動',a.actY?'有出門走走':'今天沒有']);}
+    else if(q==='mood'){if(a.mood!==undefined){const m=MOOD.find(x=>x.v===a.mood);out.push([m.e,'心情',m.t]);}}
+    else if(q==='body'){if(a.body!==undefined){const b=BODY.find(x=>x.v===a.body);out.push([b.e,'身體',b.t+(a.body===1&&a.ache&&a.ache.length?'：'+a.ache.join('、'):'')+(a.temp?'，體溫 '+a.temp.toFixed(1)+'°C':'')]);}}
+    else if(q==='act'){if(a.act&&a.act.length)out.push(['🚶','做了什麼',a.act.join('、')]);}
+    else if(q==='think'){if(a.think&&a.think.length)out.push(['💭','心裡想',a.think.join('、')]);}
+    else if(q==='note'){const t=(a.say||[]).concat(a.sayText&&a.sayText.trim()?[a.sayText.trim()]:[]);if(t.length)out.push(['💬','想說',t.join('；')]);if(a.voiceMs&&rec.cid!=='sum')out.push(['🎤','錄音',Math.round(a.voiceMs/1000)+' 秒，下一則訊息傳送']);}
+  });
+  if(typeof rec.steps==='number')out.push(['👟','今天走了',rec.steps.toLocaleString()+' 步']);
+  return out;}
+function wrapText(c,t,w){const out=[];String(t).split('\n').forEach(par=>{
+  if(LG==='en'||LG==='ko'){let cur='';for(const w0 of par.split(/(?<= )/)){if(cur&&c.measureText(cur+w0.trimEnd()).width>w){out.push(cur);cur=w0;}else cur+=w0;}out.push(cur);return;}
+  /* 英數字、時間、數字（如 20:32、1,000）當成一整塊，不從中間斷開；中文一個字一塊；開頭不放標點 */
+  const toks=par.match(/[A-Za-z0-9][A-Za-z0-9:,.\-–~%+\/]*|[\s\S]/g)||[''];let cur='';
+  for(const tk of toks){if(c.measureText(cur+tk).width>w&&cur.trim()){if(/^[，。、；：）！？,.)」]/.test(tk)){out.push(cur+tk);cur='';continue;}out.push(cur);cur=tk.replace(/^\s+/,'');}else cur+=tk;}
+  out.push(cur);});return out;}
+const FONT=ZH?'"Noto Sans CJK TC","Noto Sans TC",sans-serif':LG==='ja'?'"Noto Sans CJK JP","Noto Sans JP",sans-serif':LG==='ko'?'"Noto Sans CJK KR","Noto Sans KR",sans-serif':'Roboto,"Noto Sans",sans-serif';
+const EMO='"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
+const loadImg=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u;});
+async function drawCard(){const c0=cfg(),rec=CUR.rec,L=lines(rec),fl=c0.flag===false||rec.cid==='sos'||rec.cid==='alert'?[]:rec.cid==='sum'?insights(rec).slice(0,5):findFlags().filter(f=>f.lv==='red').slice(0,2);
+  const RED=rec.cid==='sos'||rec.cid==='alert';const PH=(await Promise.all((CUR.photos||[]).map(p=>loadImg(p.url).then(im=>im&&{im,p})))).filter(Boolean);
+  const phH=!PH.length?0:PH.length===1?Math.min(760,Math.round(960*PH[0].im.height/PH[0].im.width)):PH.length===2?560:420;
+  $('c-selfie').textContent=tr((CUR.photos||[]).some(p=>p.kind==='selfie')?'🤳 重拍自拍':'🤳 加一張自拍');
+  const W=1080,cv=document.createElement('canvas'),c=cv.getContext('2d');
+  /* 先量高度 */
+  c.font='700 44px '+FONT;const lay=L.map(r=>({r,w:wrapText(c,r[2],700)}));
+  c.font='600 38px '+FONT;const flw=fl.map(f=>wrapText(c,L10.ts(f.t),880));
+  const locLines=CUR.loc&&CUR.loc.ok?wrapText(c,'📍 '+(CUR.loc.addr||L10.t('我在這裡')),880):[];
+  let H=300+(phH?phH+40:0)+lay.reduce((s,x)=>s+Math.max(1,x.w.length)*58+44,0)+(flw.length?100+flw.reduce((s,x)=>s+x.length*52+14,0):0)+(locLines.length?locLines.length*52+30:0)+120;
+  H=Math.max(H,RED?620:900);cv.width=W;cv.height=H;
+  c.fillStyle='#F6F2E6';c.fillRect(0,0,W,H);
+  c.fillStyle=RED?'#B3261E':'#1E5B47';c.fillRect(0,0,W,230);c.fillStyle=RED?'#FFD54F':'#E2B44B';c.fillRect(0,230,W,8);
+  const d=new Date(rec.t);c.textAlign='left';c.textBaseline='middle';
+  c.fillStyle='#FFE9A6';c.font='700 40px '+FONT;c.fillText((ZH?(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WEEK[d.getDay()]:dateL(d))+'　'+pad(d.getHours())+':'+pad(d.getMinutes()),60,70);
+  c.fillStyle='#FFFFFF';c.font='900 76px '+FONT;c.fillText(rec.cid==='alert'?'⚠️ '+c0.name+' 需要關心':RED?'🆘 '+c0.name+' 需要幫忙':c0.name+(ZH?'　':LG==='ja'?'　':' · ')+L10.t(rec.cid==='sum'?(rec.n?'今日平安':'今日回報'):rec.title),60,160,960);
+  let y=300;
+  if(PH.length){const top=268,gap=16,n=PH.length,w=(960-gap*(n-1))/n;
+    PH.forEach(({im,p},i)=>{const x=60+i*(w+gap),h=phH,sc=Math.max(w/im.width,h/im.height),sw=w/sc,sh=h/sc;
+      c.save();roundRect(c,x,top,w,h,24);c.clip();c.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,top,w,h);
+      const d2=new Date(p.t||rec.t),lab=L10.t(p.tag||'')+'　'+pad(d2.getHours())+':'+pad(d2.getMinutes())+(ZH?' 拍攝':'');c.font='700 30px '+FONT;const lw=c.measureText(lab).width+28;
+      c.fillStyle='rgba(0,0,0,.55)';roundRect(c,x+w-lw-12,top+h-58,lw,46,14);c.fill();c.fillStyle='#fff';c.textAlign='left';c.fillText(lab,x+w-lw+2,top+h-35);c.restore();});
+    y=top+phH+72;}
+  lay.forEach(({r,w})=>{c.font='64px '+EMO;c.fillText(r[0],60,y+8);
+    c.fillStyle='#5E6B65';c.font='700 34px '+FONT;c.fillText(r[1],150,y-18);
+    c.fillStyle='#23302B';c.font='700 44px '+FONT;w.forEach((t,i)=>c.fillText(t,150+0,y+30+i*58));
+    y+=Math.max(1,w.length)*58+34+10;c.fillStyle='#23302B';});
+  if(locLines.length){c.fillStyle='#1E5B47';c.font='600 38px '+FONT;locLines.forEach((t,i)=>c.fillText(t,60,y+i*52));y+=locLines.length*52+30;}
+  if(flw.length){y+=10;const h=flw.reduce((s,x)=>s+x.length*52+14,0)+60;c.fillStyle='#FFF1C9';roundRect(c,40,y-30,W-80,h,24);c.fill();
+    c.fillStyle='#7A5400';c.font='800 36px '+FONT;c.fillText(rec.cid==='sum'?'💡 觀察與建議':'💛 給家人的小提醒',70,y+4);y+=56;c.font='600 38px '+FONT;
+    flw.forEach(ls=>{ls.forEach(t=>{c.fillText(t,70,y);y+=52;});y+=14;});}
+  c.fillStyle=RED?'#B3261E':'#1E5B47';c.fillRect(0,H-90,W,90);c.fillStyle='#FFE9A6';c.font='700 34px '+FONT;c.textAlign='center';c.fillText(rec.cid==='alert'?'家人安心　請打個電話關心':RED?'家人安心　緊急求助':other()?'由 '+c0.reporter+' 回報　家人安心':'家人安心　收到請回一句喔',540,H-45,1000);
+  return await new Promise(r=>cv.toBlob(b=>{CUR.blob=b;if(CUR.url)URL.revokeObjectURL(CUR.url);CUR.url=URL.createObjectURL(b);$('c-img').src=CUR.url;r();},'image/png'));}
+function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function shareText(){const c0=cfg(),rec=CUR.rec,d=new Date(rec.t);
+  let s='【'+c0.name+' '+L10.t(rec.title)+'】'+(d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())+'\n'+((rec.cid==='sum'&&!rec.n)||rec.cid==='alert'?'':(other()?c0.name+'今天平安😊（由 '+c0.reporter+' 回報）\n':'我今天平安😊\n'));
+  lines(rec).forEach(r=>s+=r[0]+' '+(r[1]?r[1]+(LG==='en'||LG==='ko'?': ':'：'):'')+String(r[2]).split('\n').join(LG==='en'||LG==='ko'?', ':'、')+'\n');
+  if(CUR.photos&&CUR.photos.length)s+='📷 照片 '+CUR.photos.length+' 張（在圖上）\n';
+  if(CUR.au)s+='🎤 附上一段錄音，請點開來聽\n';
+  if(CUR.loc&&CUR.loc.ok)s+='📍 '+(CUR.loc.addr?CUR.loc.addr+'\n':'')+'https://maps.google.com/?q='+CUR.loc.lat.toFixed(5)+','+CUR.loc.lng.toFixed(5)+'\n';
+  if(c0.flag!==false&&rec.cid!=='sos'&&rec.cid!=='alert'){const fl=rec.cid==='sum'?insights(rec):findFlags().filter(f=>f.lv==='red');if(fl.length)s+=(rec.cid==='sum'?'\n💡 觀察與建議\n':'💛 給家人的小提醒：\n')+fl.map(f=>'・'+L10.ts(f.t)).join('\n')+'\n';}
+  return L10.tx(s+(rec.cid==='sum'&&!rec.n?'（家人安心 每日總報告）':other()?'家人收到請回一句喔！':'家人收到請回我一句喔！'));}
+const b64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(blob);});
+function tip(t){$('c-tip').hidden=false;$('c-tip').textContent=t;}
+function markSent(){CUR.rec.sent=Date.now();patchRec(CUR.rec);if(CUR.sum)markDone('sum');const h=$('c-home2');h.textContent=tr('✅ 傳好了，回首頁');h.className='btn big';setTimeout(()=>{try{h.scrollIntoView({block:'end',behavior:'smooth'});}catch(e){}},300);}
+function audioCap(){const d=new Date(CUR.rec.t);return L10.f('🗣️ {0} 想對家人說的話（{1}）',cfg().name,pad(d.getHours())+':'+pad(d.getMinutes()));}
+function sendAudioOnly(){if(!CUR||!NB||!NB.shareAudio)return;const ok=NB.shareAudio(audioCap());if(!ok)tip(tr('找不到這段錄音了，請再錄一次。'));}
+$('c-audio').onclick=sendAudioOnly;
+/* 報告圖和錄音一起交給 LINE；LINE 不收多個檔案時，回到這個畫面會自動接著傳錄音 */
+let PENDAUDIO=null;
+async function lineWithAudio(t,cap){const img=await b64(CUR.blob);
+  if(NB.shareToLineWithAudio){let ok=false;try{ok=NB.shareToLineWithAudio(img,t,cap);}catch(e){}if(ok)return;}
+  NB.shareToLine(img,t);PENDAUDIO={cap,at:Date.now()};}
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!PENDAUDIO)return;const p=PENDAUDIO;PENDAUDIO=null;if(Date.now()-p.at>10*60000)return;
+  const v=st.view;if(v!=='v-card'&&v!=='v-sos')return;if(v==='v-card')tip(tr('接著把錄音也傳給家人…'));setTimeout(()=>{if(NB&&NB.shareAudio)NB.shareAudio(p.cap);},900);});
+$('c-line').onclick=async()=>{if(!CUR)return;const t=shareText();
+  if(NB&&NB.shareToLine){try{if(CUR.au)await lineWithAudio(t,audioCap());else NB.shareToLine(await b64(CUR.blob),t);markSent();if(CUR.au)$('c-audio').hidden=false;}catch(e){tip('無法開啟 LINE，請改按「用其他方式傳」。');}return;}
+  location.href='https://line.me/R/share?text='+encodeURIComponent(t);markSent();};
+$('c-share').onclick=async()=>{if(!CUR)return;const t=shareText();
+  if(NB&&NB.shareImage){try{NB.shareImage(await b64(CUR.blob),t);markSent();}catch(e){tip('無法開啟分享，請先按「存到相簿」。');}return;}
+  try{const f=new File([CUR.blob],'報平安.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});markSent();return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  tip('這個畫面無法直接分享，請長按圖片存起來，再傳到 LINE。');};
+$('c-save').onclick=async()=>{if(!CUR)return;if(NB&&NB.saveImage){let ok=false;try{ok=NB.saveImage(await b64(CUR.blob),'報平安.png');}catch(e){}tip(ok?tr('已存到相簿的「家人安心」資料夾。'):'存不起來，請改用分享。');return;}
+  const a=document.createElement('a');a.href=CUR.url;a.download='報平安.png';a.click();};
+$('c-home').onclick=goHome;$('c-home2').onclick=goHome;if($('wk-home'))$('wk-home').onclick=goHome;$('c-selfie').onclick=()=>takePhoto('selfie');
+$('c-loc').onchange=()=>{if(!$('c-loc').checked){CUR.loc=null;CUR.rec.loc=null;patchRec(CUR.rec);drawCard();return;}
+  $('c-loc-r').hidden=false;$('c-loc-r').textContent=tr('正在找您現在的位置…');
+  if(NB&&NB.requestLocation){NB.requestLocation();return;}
+  if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>window.__loc({ok:true,lat:p.coords.latitude,lng:p.coords.longitude,addr:''}),()=>window.__loc({ok:false}),{timeout:15000});
+  else window.__loc({ok:false});};
+window.__loc=o=>{if(st.view==='v-sos'&&SOS){SOS.loc=o&&o.ok?o:null;$('s-loc').textContent=o&&o.ok?tr('📍 已附上位置：')+(o.addr||tr('目前位置')):tr('📍 這次沒有位置');return;}if(!CUR)return;if(!o||!o.ok){$('c-loc').checked=false;$('c-loc-r').hidden=false;
+    $('c-loc-r').textContent=tr(o&&o.denied?'沒有允許讀取位置，這次就不附上。':o&&o.off?'手機的「定位」沒有開，這次就不附上。':'找不到位置，這次就不附上。');return;}
+  CUR.loc=o;CUR.rec.loc={addr:o.addr||'',lat:o.lat,lng:o.lng};patchRec(CUR.rec);$('c-loc-r').hidden=false;$('c-loc-r').textContent=tr('已附上：')+(o.addr||tr('目前位置'));drawCard();};
+
+/* ════════ 緊急求助 ════════ */
+let SOS=null;
+const REASONS=['跌倒','發燒','頭暈','胸痛／喘','走丟了','很不舒服','其他'];
+function openSos(){const c=cfg();SOS={reason:'',loc:null,recMs:0,sent:false,t:Date.now()};
+  $('s-h').textContent=tr('需要幫忙嗎？');$('s-p').textContent=tr('先打電話最快。不知道怎麼說，就按第一個按鈕。');$('s-119').textContent=LG==='en'&&LANG()==='zh'?'🚑 Call '+SOSN()+' (ambulance)':tr('🚑 打 119（救護車）').replace('119',SOSN());$('s-what').textContent=tr('發生什麼事？');
+  $('s-send').textContent=tr('📣 傳求救訊息到家族群組');$('s-audio').textContent=tr('🔊 錄音沒傳到？按這裡再傳一次');$('s-cancel').textContent=tr('按錯了，沒事');$('s-play').textContent=tr('▶ 聽一次');$('s-del').textContent=tr('刪除');
+  $('s-audio').hidden=true;$('s-tip').hidden=true;$('s-home').hidden=true;$('s-home').textContent=tr('回首頁');$('s-rec-r').textContent='';recUI(false);
+  const calls=$('s-calls');calls.textContent='';const L=sosList(c);
+  if(!L.length){const p=document.createElement('p');p.className='tip';p.textContent=tr('還沒設定緊急聯絡人，請家人在「設定」填寫。');calls.append(p);}
+  L.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='btn sos-call'+(i?'':' big');b.textContent=tr('📞 打給 {n}').replace('{n}',x.name);
+    b.onclick=()=>{if(NB&&NB.callNow)NB.callNow(x.phone);else location.href='tel:'+x.phone;};calls.append(b);});
+  const rs=$('s-reasons');rs.textContent='';REASONS.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=tr(r);
+    b.onclick=()=>{SOS.reason=SOS.reason===r?'':r;[...rs.children].forEach(x=>x.classList.toggle('on',x===b&&SOS.reason===r));};rs.append(b);});
+  $('s-loc').textContent=tr('📍 正在取得位置…');
+  if(NB&&NB.requestLocation)NB.requestLocation();else if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>window.__loc({ok:true,lat:p.coords.latitude,lng:p.coords.longitude,addr:''}),()=>window.__loc({ok:false}),{timeout:15000});else window.__loc({ok:false});
+  show('v-sos');}
+function recUI(on){$('s-rec').textContent=tr(on?'⏹ 說完了，按這裡停':'🗣️ 按這裡，直接對家人說話');$('s-rec').classList.toggle('rec-on',on);$('s-play').hidden=$('s-del').hidden=on||!SOS||!SOS.recMs;$('s-audio').hidden=!SOS||!SOS.sent||!SOS.recMs;}
+let recOn=false;
+$('s-rec').onclick=()=>{if(!NB||!NB.recStart){$('s-rec-r').textContent='（錄音只有在手機 App 裡能用）';return;}if(recOn)NB.recStop();else NB.recStart();};
+window.__rec=(st2,ms)=>{if(st.view==='v-ask'&&A){recOn=st2==='start';if(st2==='stop')A.ans.voiceMs=ms;if(st2==='denied')A.ans.voiceMs=0;A.micNo=st2==='denied';renderAsk();return;}if(!SOS)return;if(st2==='start'){recOn=true;$('s-rec-r').textContent=tr('錄音中…再按一次停止');recUI(true);return;}
+  recOn=false;if(st2==='stop'){SOS.recMs=ms;$('s-rec-r').textContent=ms?tr('錄好了（{s} 秒）').replace('{s}',Math.round(ms/1000)):'';}
+  else if(st2==='denied'){$('s-rec-r').textContent=tr('沒有允許錄音。');$('s-rec-r').append(micBtn());}recUI(false);};
+/* 拒絕過麥克風後，手機不會再跳出詢問，要帶他去手機設定打開 */
+function micBtn(){const b=document.createElement('button');b.type='button';b.className='btn soft';b.style.marginTop='8px';b.textContent=tr('⚙ 打開麥克風');b.onclick=()=>{if(NB&&NB.openAppInfo)NB.openAppInfo();};b.hidden=!(NB&&NB.openAppInfo);return b;}
+$('s-play').onclick=()=>{if(NB&&NB.recPlay)NB.recPlay();};
+$('s-del').onclick=()=>{if(NB&&NB.recDelete)NB.recDelete();SOS.recMs=0;$('s-rec-r').textContent='';recUI(false);};
+/* 台灣、日本、韓國的救護車都是 119；英文版依手機地區，家人可以在設定改 */
+const SOSN=()=>{if(LG!=='en')return '119';const c=cfg()||{};if(c.sosNum)return c.sosNum;const r=((navigator.language||'').split('-')[1]||'').toUpperCase();return {US:'911',CA:'911',PH:'911',MX:'911',GB:'999',IE:'112',HK:'999',SG:'995',MY:'999',AU:'000',NZ:'111',TW:'119',JP:'119',KR:'119'}[r]||'112';};
+$('s-119').onclick=()=>{const n=SOSN();if(NB&&NB.dial)NB.dial(n);else location.href='tel:'+n;};
+function sosText(){const c=cfg(),d=new Date(),R=SOS.reason;
+  let t='🆘 緊急！'+c.name+' 需要幫忙'+(other()?'（'+c.reporter+' 回報）':'')+'\n'+(d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())+'\n';
+  t+='狀況：'+(R||'沒有說明')+'\n';if(SOS.recMs)t+='🎤 附上錄音說明，請點開來聽\n';
+  if(SOS.loc&&SOS.loc.ok)t+='📍 '+(SOS.loc.addr?SOS.loc.addr+'\n':'')+'https://maps.google.com/?q='+SOS.loc.lat.toFixed(5)+','+SOS.loc.lng.toFixed(5)+'\n';
+  return L10.tx(t+'請馬上打電話'+(other()?'給 '+c.reporter:'給我')+'！');}
+$('s-send').onclick=async()=>{const t=sosText();
+  const rec={t:SOS.t,cid:'sos',title:'緊急求助',qs:[],ans:{sos:SOS.reason||'沒有說明'},audio:SOS.recMs?1:0};
+  if(SOS.loc&&SOS.loc.ok)rec.loc={addr:SOS.loc.addr||'',lat:SOS.loc.lat,lng:SOS.loc.lng};
+  if(!SOS.sent)addRec(rec);SOS.sent=true;CUR={rec,loc:SOS.loc,photos:[]};await drawCard();
+  if(NB&&NB.shareToLine){try{if(SOS.recMs)await lineWithAudio(t,L10.f('🎤 {0} 的緊急錄音說明',cfg().name));else NB.shareToLine(await b64(CUR.blob),t);}catch(e){}}else location.href='https://line.me/R/share?text='+encodeURIComponent(t);
+  $('s-tip').hidden=false;$('s-tip').textContent=tr('已傳出。家人會打電話過來，請把手機放在身邊。');$('s-cancel').textContent=tr('剛剛按錯了，傳「沒事了」');$('s-home').hidden=false;recUI(false);};
+$('s-audio').onclick=()=>{if(NB&&NB.shareAudio)NB.shareAudio(L10.f('🎤 {0} 的緊急錄音說明',cfg().name));};
+$('s-cancel').onclick=()=>{if(recOn&&NB&&NB.recStop)NB.recStop();
+  if(SOS&&SOS.sent){const t=L10.f('剛剛的緊急訊息是按錯了，{0}沒事，不用擔心🙏',cfg().name);if(NB&&NB.shareToLine){try{NB.shareToLine('',t);}catch(e){}}else location.href='https://line.me/R/share?text='+encodeURIComponent(t);
+    const L=logs(),k=dkey(new Date(SOS.t)),a=L[k]||[],r=a.find(x=>x.t===SOS.t&&x.cid==='sos');if(r){r.ans.sos+='（後來說按錯了）';r.mistake=1;store.set('bp.logs',L);}}
+  if(NB&&NB.recDelete)NB.recDelete();SOS=null;goHome();};
+function sosHome(){if(recOn&&NB&&NB.recStop)NB.recStop();if(NB&&NB.recDelete)NB.recDelete();SOS=null;goHome();}
+$('s-home').onclick=sosHome;
+$('h-sos').onclick=openSos;
+
+/* ════════ 統計與異常 ════════ */
+function dayStats(k){const R=dayRecs(k);const s={k,n:R.filter(r=>r.cid!=='sum'&&r.cid!=='alert').length,mood:[],sleepH:null,sleepQ:null,wake:null,ate:0,miss:0,body:[],ache:[],lonely:0,steps:stepsOf(k)};
+  R.forEach(r=>{const a=r.ans||{};if(a.mood!==undefined)s.mood.push(a.mood);
+    if(a.sleepH!==undefined)s.sleepH=a.sleepH;if(a.sleepQ!==undefined)s.sleepQ=a.sleepQ;if(a.wake!==undefined)s.wake=a.wake;
+    ['b','l','d'].forEach(m=>{if(a['ate_'+m]!==undefined){if(a['ate_'+m]===0)s.miss++;else s.ate++;}});
+    if(a.body!==undefined)s.body.push(a.body);if(a.ache)s.ache=s.ache.concat(a.ache);
+    if(a.think&&a.think.includes('有點孤單'))s.lonely++;
+    if(a.bath!==undefined)s.bath=Math.max(s.bath==null?-1:s.bath,a.bath);
+    if(a.bowelY!==undefined)s.bowel=Math.max(s.bowel==null?-1:s.bowel,a.bowelY?1:0);if(a.bowelG!==undefined)s.bowel=Math.max(s.bowel==null?-1:s.bowel,a.bowelG>0?1:0);
+    if(a.bp&&a.bp.sys)(s.bp=s.bp||[]).push(a.bp);if(a.bs&&a.bs.v)(s.bs=s.bs||[]).push(a.bs);
+    if(a.waterN!==undefined)s.water=a.waterN;
+    if(a.actY===1||(a.act&&a.act.length))s.act=(s.act||0)+1;
+    if(r.cid==='sos'&&!r.mistake)s.sos=(s.sos||0)+1;
+    if(typeof r.steps==='number')s.steps=Math.max(s.steps||0,r.steps);});
+  const wl=walkLog()[k];if(wl){s.walk=wl.steps;s.walkOk=wl.goal?wl.steps>=wl.goal:null;}
+  s.moodAvg=s.mood.length?s.mood.reduce((x,y)=>x+y,0)/s.mood.length:null;return s;}
+function lastDays(n,offset){const out=[];for(let i=offset||0;i<n+(offset||0);i++){const d=new Date();d.setDate(d.getDate()-i);out.push(dayStats(dkey(d)));}return out;}
+const avg=a=>{const v=a.filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null;};
+function findFlags(){const f=findFlags0(),c=cfg()||{},R=Object.assign(defRules(),c.rules||{}),L=c.lim||{sys:160,dia:100,low:90,hi:250,lo:70},today=dkey(new Date());
+  const on=k=>c.items&&c.items[k]&&c.items[k].on;
+  /* 藥 */
+  if((c.meds||[]).length){const st0=medStatus(today).filter(x=>x.st==='miss'),y=new Date();y.setDate(y.getDate()-1);const st1=medStatus(dkey(y)).filter(x=>x.st==='miss'&&x.min>=nowMin());
+    const miss=st1.concat(st0);if(miss.length)f.push({k:'medMiss',t:miss.slice(0,3).map(x=>(x.min<720?'早上':x.min<1080?'下午':'晚上')+' '+hm(x.min)+' 的'+x.m.name).join('、')+' 沒吃（或沒回報）'});
+    (c.meds||[]).forEach(m=>{const seq=[];for(let i=0;i<4&&seq.length<2;i++){const d=new Date();d.setDate(d.getDate()-i);medStatus(dkey(d)).filter(x=>x.m.id===m.id&&x.st!=='pend').reverse().forEach(x=>{if(seq.length<2)seq.push(x.st);});}
+      if(seq.length===2&&seq.every(x=>x==='miss'))f.push({k:'medMiss2',t:m.name+' 已經連續兩次沒吃'});});
+    const w=medRate(7),pw=medRate(7,7);if(w&&pw&&w.all>=4&&w.r<.8&&pw.r>=.95)f.push({k:'medDrop',t:'這週吃藥比較不規律（按時 '+Math.round(w.r*100)+'%，上週 '+Math.round(pw.r*100)+'%）'});}
+  /* 血壓、血糖（今天） */
+  const td=dayStats(today);
+  (td.bp||[]).forEach(b=>{if(b.sys>=L.sys||b.sys<=L.low||(b.dia&&b.dia>=L.dia))f.push({k:'bp',t:'今天血壓 '+b.sys+'/'+(b.dia||'—')+'，超出設定的範圍'});});
+  (td.bs||[]).forEach(b=>{if(b.v>=L.hi||b.v<=L.lo)f.push({k:'bs',t:'今天血糖 '+b.v+'（'+(b.when||'')+'），超出設定的範圍'});});
+  /* 排便 */
+  if(on('bowel')){const b3=lastDays(3,1);if(b3.every(x=>x.bowel===0))f.push({k:'bowel',t:'已經三天沒有排便'});}
+  /* 平常準時，今天超過一小時沒回報 */
+  (c.checks||[]).filter(x=>x.on).forEach(ck=>{if(nowMin()<ck.min+60)return;const q=ck.qs.find(x=>x!=='photo');if(!q||doneToday(q))return;
+    let reg=0;for(let i=1;i<=7;i++){const d=new Date();d.setDate(d.getDate()-i);if(dayRecs(dkey(d)).some(r=>(r.qs||[]).includes(q)))reg++;}
+    if(reg>=5)f.push({k:'streakBreak',t:'平常'+hmText(ck.min)+'都會回報「'+ck.title+'」，今天到現在還沒有'});});
+  /* 到設定時間都沒有回報 */
+  if(nowMin()>=(R.noReportAt||720)&&!dayRecs(today).some(r=>r.cid!=='sum'&&r.cid!=='alert'))f.push({k:'noReport',t:'今天到現在都還沒有任何回報'});
+  const seen={};return f.map(x=>Object.assign(x,{lv:ruleLv(x.k)})).filter(x=>x.lv!=='off'&&!seen[x.t]&&(seen[x.t]=1)).sort((a,b)=>(a.lv==='red'?0:1)-(b.lv==='red'?0:1));}
+function findFlags0(){const f=[];const recent=lastDays(3),base=lastDays(14,3);
+  const baseDays=base.filter(x=>x.n>0).length;
+  const sh=avg(recent.map(x=>x.sleepH)),bsh=avg(base.map(x=>x.sleepH));
+  if(sh!=null&&recent.filter(x=>x.sleepH!=null).length>=2&&((bsh!=null&&baseDays>=4&&sh<=bsh-1.5)||sh<=4.5))f.push({k:'sleep',t:'最近幾天睡得比較少（平均約 '+sh.toFixed(1)+' 小時）'});
+  else if(recent.filter(x=>x.wake===3||x.sleepQ===1).length>=2)f.push({k:'sleep',t:'最近有兩、三晚睡不好'});
+  const md=avg(recent.map(x=>x.moodAvg)),bmd=avg(base.map(x=>x.moodAvg));
+  if(recent.filter(x=>x.moodAvg!=null&&x.moodAvg<=2).length>=2||(md!=null&&bmd!=null&&baseDays>=4&&md<=bmd-1))f.push({k:'mood',t:'最近心情比較低落，有空打個電話聊聊'});
+  if(lastDays(2).reduce((s,x)=>s+x.miss,0)>=2)f.push({k:'meal',t:'這兩天有好幾餐沒吃'});
+  if(recent.filter(x=>x.body.includes(1)).length>=2)f.push({k:'body',t:'這幾天常說身體不舒服'});
+  {const sy=[...new Set([].concat(...lastDays(1).map(x=>x.ache)).filter(a=>['發燒','胸悶','喘','頭暈'].includes(a)))];const tp=Math.max(0,...dayRecs(dkey(new Date())).map(r=>(r.ans&&r.ans.temp)||0));if(sy.length)f.push({k:'body2',t:'今天說有'+sy.join('、')+(tp?'（體溫 '+tp.toFixed(1)+'°C）':'')+'，請打電話問問看'});}
+  const st=avg(recent.slice(1).map(x=>x.steps)),bst=avg(base.map(x=>x.steps));
+  if(carry()&&st!=null&&bst!=null&&bst>=1500&&st<bst*.5)f.push({k:'steps',t:'這兩天走路比平常少很多'});
+  if(carry()){const k=dkey(new Date()),R=dayRecs(k),sp=stepsNow>=0?stepsNow:stepsOf(k),acts=[].concat(...R.map(r=>(r.ans&&r.ans.act)||[])),said=acts.filter(a=>WALKY.includes(a));
+   if(said.length&&sp!=null&&sp<800&&nowMin()>=600)f.push({k:'cross',t:'回報有「'+said.join('、')+'」，但手機今天只記到 '+sp.toLocaleString()+' 步（也可能出門沒帶手機）'});
+   const wl=walkLog()[k];if(wl&&wl.goal&&wl.steps<wl.goal*.3&&said.length)f.push({k:'cross2',t:'活動時段'+(wl.wins&&wl.wins.length>1?'':' '+hm(wl.start)+'–'+hm(wl.end))+' 只記到 '+wl.steps.toLocaleString()+' 步'});}
+  {const sr=dayRecs(dkey(new Date())).filter(r=>r.cid==='sos'&&!r.mistake);if(sr.length)f.unshift({k:'sos',t:'今天按過緊急求助（'+sr.map(r=>r.ans.sos).join('、')+'），請確認現在的狀況'});}
+  if(lastDays(3).filter(x=>x.walkOk===false).length>=2)f.push({k:'walk',t:'這幾天的活動時段走得比目標少'});
+  {const c0=cfg();if(c0&&(c0.checks||[]).some(x=>x.on&&x.qs.includes('bath'))){const b3=lastDays(3,1);if(b3.every(x=>x.bath!=null&&x.bath!==2&&x.bath!==1)||(b3.filter(x=>x.bath===0).length>=3))f.push({k:'bath',t:'已經三天沒有洗澡'});}}
+  if(lastDays(7).reduce((s,x)=>s+x.lonely,0)>=3)f.push({k:'lonely',t:'這週好幾次說覺得孤單，多陪陪聊天'});
+  return f;}
+function insights(rec){const out=[],c=cfg()||{};let fl=findFlags().filter(f=>f.k!=='noReport'||!rec.n);const nr=fl.some(f=>f.k==='noReport');
+  if(nr)fl=fl.filter(f=>f.k!=='streakBreak');const seenA={};
+  fl.forEach(f=>{const ak=FLAGRULE[f.k]||f.k,adv=ADVICE[ak]&&!seenA[ADVICE[ak]]?ADVICE[ak]:'';if(adv)seenA[adv]=1;out.push({t:(f.lv==='red'?'🔴 ':'')+f.t+'。'+(adv?'建議：'+adv:''),lv:f.lv});});
+  if(!nr&&rec.miss&&rec.miss.length)out.push({t:'今天沒回報：'+rec.miss.join('、')+'。可能是忘了，也可能沒做，打電話時可以順便問問。',lv:'sum'});
+  const sk=rec.streak||0;if(sk>=7&&!fl.some(f=>f.lv==='red'))out.push({t:'已經連續回報 '+sk+' 天，在群組誇獎一下，長輩會更有動力 👍',lv:'good'});
+  const w=medRate(7);if(w&&w.all>=5&&w.r===1)out.push({t:'這週的藥都有按時吃 👏',lv:'good'});
+  if(!out.length&&rec.n)out.push({t:'今天一切正常，回一句問候就很好 😊',lv:'good'});
+  return out;}
+function renderFlags(box,fl,home){box.textContent='';fl=fl.filter(x=>!home||x.lv!=='red');if(!fl.length)return;const d=document.createElement('div');d.className='flag';
+  d.innerHTML='<b>💛 '+(home?'最近要多留意':'給家人的小提醒')+'</b>';const ul=document.createElement('div');fl.forEach(x=>{const p=document.createElement('div');p.textContent='・'+x.t;ul.append(p);});d.append(ul);box.append(d);}
+let WKN=7;
+function openWeek(n){WKN=n||7;const W7=lastDays(WKN),P7=lastDays(WKN,WKN);
+  $('wk-h').toggleAttribute('data-pro',WKN===30);$('wk-h').textContent=WKN===7?'這週的情況':'這個月的情況';$('wk-cmp-h').textContent=WKN===7?'跟上週比':'跟上個月比';
+  $('wk-tbl-h').textContent='最近 '+WKN+' 天';$('wk-t7').classList.toggle('on',WKN===7);$('wk-t30').classList.toggle('on',WKN===30);
+  {const fl=findFlags(),box=$('wk-flags');box.textContent='';const red=fl.filter(f=>f.lv==='red'),ye=fl.filter(f=>f.lv!=='red');
+    [[red,'flag red','🔴 需要關心'],[ye,'flag','💛 要多留意']].forEach(([L,cls,h])=>{if(!L.length)return;const d=document.createElement('div');d.className=cls;d.innerHTML='<b></b>';d.firstChild.textContent=h;
+      L.forEach(f=>{const p=document.createElement('div');p.textContent='・'+f.t;d.append(p);const a=ADVICE[FLAGRULE[f.k]||f.k];if(a){const q=document.createElement('div');q.className='note';q.style.margin='0 0 6px 14px';q.textContent='建議：'+a;d.append(q);}});box.append(d);});}
+  /* 吃藥 */
+  {const c0=cfg()||{},mb=$('wk-meds');mb.textContent='';if((c0.meds||[]).length){const h=document.createElement('h3');h.textContent='💊 按時吃藥';mb.append(h);
+    const r=medRate(WKN),pr=medRate(WKN,WKN);const p=document.createElement('p');p.textContent='全部：'+(r?Math.round(r.r*100)+'%（'+r.ok+'/'+r.all+' 次）':'—')+'　'+(WKN===7?'上週':'上個月')+'：'+(pr?Math.round(pr.r*100)+'%':'—');mb.append(p);
+    const tb=document.createElement('table');tb.className='wk';let hd='<tr><th>藥</th>';const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d);hd+='<th>'+(d.getMonth()+1)+'/'+d.getDate()+'</th>';}tb.innerHTML=hd+'</tr>';
+    c0.meds.forEach(m=>{const tr2=document.createElement('tr');const td0=document.createElement('td');td0.textContent=m.name;tr2.append(td0);
+      days.forEach(d=>{const x=medStatus(dkey(d)).filter(y=>y.m.id===m.id),td=document.createElement('td');const ok=x.filter(y=>y.st==='ok').length,ms=x.filter(y=>y.st==='miss').length;
+        td.textContent=!x.length?'—':ms===0&&ok?'✅':ok?'⚠️':x.every(y=>y.st==='pend')?'…':'❌';tr2.append(td);});tb.append(tr2);});mb.append(tb);}}
+  const m=(a,f)=>avg(a.map(f));
+  const items=[['心情',m(W7,x=>x.moodAvg),m(P7,x=>x.moodAvg),v=>v==null?'—':moodFace(v)+' '+v.toFixed(1)],
+    ['睡眠(小時)',m(W7,x=>x.sleepH),m(P7,x=>x.sleepH),v=>v==null?'—':v.toFixed(1)],
+    ['每天步數',m(W7,x=>x.steps),m(P7,x=>x.steps),v=>v==null?'—':Math.round(v).toLocaleString()],
+    ['活動時段步數',m(W7,x=>x.walk),m(P7,x=>x.walk),v=>v==null?'—':Math.round(v).toLocaleString()]];
+  {const bp=a=>{const v=[].concat(...a.map(x=>x.bp||[]));return v.length?v.reduce((s,x)=>s+x.sys,0)/v.length:null;};if(W7.some(x=>x.bp))items.push(['平均收縮壓',bp(W7),bp(P7),v=>v==null?'—':Math.round(v)]);
+   const bsv=a=>{const v=[].concat(...a.map(x=>x.bs||[]));return v.length?v.reduce((s,x)=>s+x.v,0)/v.length:null;};if(W7.some(x=>x.bs))items.push(['平均血糖',bsv(W7),bsv(P7),v=>v==null?'—':Math.round(v)]);}
+  const cmp=$('wk-cmp');cmp.textContent='';
+  items.forEach(([n,a,b,fmt])=>{const d=document.createElement('div');const diff=a!=null&&b!=null?a-b:null;
+    d.innerHTML='<span></span><b></b><small></small>';d.children[0].textContent=n;d.children[1].textContent=fmt(a);
+    const P=WKN===7?'上週':'上個月';d.children[2].textContent=diff==null?P+'沒有資料':(Math.abs(diff)<(n.includes('步數')?200:.3)?'跟'+P+'差不多':(diff>0?'比'+P+'多 ':'比'+P+'少 ')+(n.includes('步數')?Math.round(Math.abs(diff)).toLocaleString():Math.abs(diff).toFixed(1)));
+    d.children[2].className=diff==null||Math.abs(diff)<(n.includes('步數')?200:.3)?'':(diff>0?'up':'down');cmp.append(d);});
+  const tb=$('wk-tbl');tb.innerHTML='<tr><th>日期</th><th>回報</th><th>心情</th><th>睡眠</th><th>吃飯</th><th>身體</th><th>步數</th><th>活動</th></tr>';
+  W7.slice().reverse().forEach(x=>{const d=new Date(x.k+'T00:00:00'),tr=document.createElement('tr');
+    const cells=[(d.getMonth()+1)+'/'+d.getDate()+'('+WEEK[d.getDay()]+')',x.n?String(x.n):'—',x.moodAvg!=null?moodFace(x.moodAvg):'—',x.sleepH!=null?(x.sleepH>=9?'9+':x.sleepH<=4?'≤4':x.sleepH)+'h':'—',
+      x.ate+x.miss?x.ate+'/'+(x.ate+x.miss):'—',x.body.length?(Math.min.apply(null,x.body)===1?'🤒':'🙂'):'—',x.steps!=null?x.steps.toLocaleString():'—',x.walk!=null?(x.walkOk?'✅':x.walkOk===false?'⚠️':'')+x.walk.toLocaleString():'—'];
+    cells.forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td);});tb.append(tr);});
+  show('v-week');}
+const moodFace=v=>v>=4.5?'😄':v>=3.5?'🙂':v>=2.5?'😐':v>=1.5?'😟':'😢';
+$('wk-back').onclick=goHome;$('wk-t7').onclick=()=>openWeek(7);$('wk-t30').onclick=()=>Money.gate(()=>openWeek(30));
+$('wk-line').onclick=async()=>{const c0=cfg(),W7=lastDays(WKN),P7=lastDays(WKN,WKN),m=(a,f)=>avg(a.map(f)),P=WKN===7?'上週':'上個月';
+  const fmt=(v,d)=>v==null?'—':v.toFixed(d);let t='【'+c0.name+' '+(WKN===7?'這週':'這個月')+'情況】\n';
+  t+='有回報的天數：'+W7.filter(x=>x.n>0).length+' / '+WKN+' 天\n';
+  t+='回報 '+W7.reduce((s,x)=>s+x.n,0)+' 次\n';
+  const md=m(W7,x=>x.moodAvg);t+='心情：'+(md==null?'—':moodFace(md)+' '+fmt(md,1)+'（'+P+' '+fmt(m(P7,x=>x.moodAvg),1)+'）')+'\n';
+  t+='睡眠：平均 '+fmt(m(W7,x=>x.sleepH),1)+' 小時（'+P+' '+fmt(m(P7,x=>x.sleepH),1)+'）\n';
+  const ws=m(W7,x=>x.steps);t+='步數：平均每天 '+(ws==null?'—':Math.round(ws).toLocaleString())+' 步\n';
+  const wd=W7.filter(x=>x.walkOk!=null);if(wd.length)t+='活動時段達標：'+wd.filter(x=>x.walkOk).length+' / '+wd.length+' 天\n';
+  const miss=W7.reduce((s,x)=>s+x.miss,0);t+='吃飯：'+(miss?'有 '+miss+' 餐沒吃':'都有吃')+'\n';
+  {const r=medRate(WKN);if(r)t+='按時吃藥：'+Math.round(r.r*100)+'%（'+r.ok+'/'+r.all+' 次）\n';}
+  const fl=findFlags();if(fl.length)t+='\n💡 觀察與建議\n'+fl.map(f=>'・'+(f.lv==='red'?'🔴 ':'')+f.t+(ADVICE[FLAGRULE[f.k]||f.k]?'。建議：'+ADVICE[FLAGRULE[f.k]||f.k]:'')).join('\n')+'\n';
+  t=LG==='zh'?t:t.split('\n').map(x=>x.startsWith('・')?'・'+L10.ts(x.slice(1)):L10.t(x)).join('\n');
+  if(NB&&NB.shareToLine){try{NB.shareToLine('',t);}catch(e){alert('無法開啟 LINE');}return;}
+  location.href='https://line.me/R/share?text='+encodeURIComponent(t);};
+
+/* ════════ 設定 ════════ */
+function openSet(){const c=cfg();st.edit=JSON.parse(JSON.stringify(c));$('st-name').value=c.name;$('st-flag').checked=c.flag!==false;
+  st.edit.role=st.edit.role||'self';const sr=()=>{document.querySelectorAll('#st-role .chip').forEach(b=>b.classList.toggle('on',b.dataset.r===st.edit.role));$('st-repbox').hidden=st.edit.role==='self';};sr();
+  document.querySelectorAll('#st-role .chip').forEach(b=>b.onclick=()=>{st.edit.role=b.dataset.r;$('st-carry').checked=b.dataset.r==='self';sr();});
+  st.edit.share=st.edit.share||'daily';const ss=()=>document.querySelectorAll('#st-share .opt').forEach(b=>b.classList.toggle('on',b.dataset.s===st.edit.share));ss();
+  document.querySelectorAll('#st-share .opt').forEach(b=>b.onclick=()=>{st.edit.share=b.dataset.s;ss();});
+  $('st-rep').value=c.reporter||'';st.edit.lang=st.edit.lang||'zh';langChips('st-lang',st.edit.lang,l=>st.edit.lang=l);$('st-carry').checked=c.carry!==false;
+  renderSosContacts('st-sos',st.edit);stepsUI();
+  const fs=store.get('bp.fs','');document.querySelectorAll('#st-fs .chip').forEach(b=>b.classList.toggle('on',b.dataset.fs===fs));
+  $('st-ver').textContent='家人安心 '+VER;show('v-set');}
+$('st-items').onclick=()=>{st.setup=false;st.edit.items=st.edit.items||{};openItems(st.edit,false);};
+$('st-meds').onclick=()=>openMeds(st.edit,false);if(MEDF)$('st-meds').hidden=false;
+$('st-rules').onclick=()=>openRules(st.edit);
+document.querySelectorAll('#st-fs .chip').forEach(b=>b.onclick=()=>{store.set('bp.fs',b.dataset.fs);applyFs();document.querySelectorAll('#st-fs .chip').forEach(x=>x.classList.toggle('on',x===b));});
+$('st-save').onclick=()=>{const n=$('st-name').value.trim();if(!n){alert('請填名字');return;}buildChecks(st.edit);
+  st.edit.name=n;st.edit.flag=$('st-flag').checked;st.edit.carry=$('st-carry').checked;
+  st.edit.reporter=st.edit.role==='self'?'':($('st-rep').value.trim()||L10.t(st.edit.role==='carer'?'看護':'家人'));
+  if(!st.edit.carry&&st.edit.walk)st.edit.walk.on=false;buildChecks(st.edit);setCfg(st.edit);goHome();};
+$('st-back').onclick=goHome;
+/* ── 吃飯的選單（家人設定） ── */
+let FD=null;
+function openFood(){FD=JSON.parse(JSON.stringify(st.edit.food||{}));renderFood();show('v-food');}
+function renderFood(){const box=$('fd-list');box.textContent='';
+  ['b','l','d','s'].forEach(m=>{FD[m]=FD[m]||{add:[],hide:[]};const f=FD[m];FD[m].add=f.add||[];FD[m].hide=f.hide||[];
+    const card=document.createElement('div');card.className='card';const h=document.createElement('h3');h.textContent=MEALN[m];card.append(h);
+    const g=document.createElement('div');g.className='chips';g.style.justifyContent='flex-start';
+    f.add.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='chip on mine';b.textContent=x+'  ✕';b.title='刪掉';
+      b.onclick=()=>{f.add=f.add.filter(y=>y!==x);renderFood();};g.append(b);});
+    FOOD[m].filter(x=>x!=='其他'&&!f.add.includes(x)).forEach(x=>{const hid=f.hide.includes(x);const b=document.createElement('button');b.type='button';b.className='chip'+(hid?' hid':'');b.textContent=x;
+      b.onclick=()=>{if(hid)f.hide=f.hide.filter(y=>y!==x);else f.hide.push(x);renderFood();};g.append(b);});
+    card.append(g);
+    const r=document.createElement('div');r.className='row2';r.style.cssText='display:flex;gap:8px;margin-top:12px';
+    const i=document.createElement('input');i.type='text';i.maxLength=10;i.placeholder='例如：肉粽';i.style.flex='1';
+    const ok=document.createElement('button');ok.type='button';ok.className='mini';ok.textContent='加入';
+    const add=()=>{const v=i.value.trim();if(!v)return;if(!Money.can()){Money.page();return;}if(f.add.length>=12){alert('每一餐最多加 12 樣');return;}if(!f.add.includes(v))f.add.push(v);f.hide=f.hide.filter(y=>y!==v);renderFood();
+      const ni=$('fd-list').querySelectorAll('input')[['b','l','d','s'].indexOf(m)];if(ni)ni.focus();};
+    ok.onclick=add;i.onkeydown=e=>{if(e.key==='Enter')add();};r.append(i,ok);card.append(r);box.append(card);});}
+$('st-food').onclick=openFood;
+$('fd-back').onclick=()=>show('v-set');
+$('fd-ok').onclick=()=>{st.edit.food=FD;const c=cfg();c.food=FD;setCfg(c);show('v-set');};
+$('st-clear').onclick=()=>{if(confirm('確定要清除所有回報紀錄嗎？清除後無法復原。')){store.set('bp.logs',{});store.set('bp.steps',{});goHome();}};
+
+/* Android 返回鍵 */
+window.__back=()=>{const v=st.view;if(v==='v-home'||v==='v-welcome')return false;if(v==='v-done'){goHome();return true;}if(v==='v-sos'){if(SOS&&SOS.sent)sosHome();else $('s-cancel').click();return true;}
+  if(v==='v-ask'){if(A&&A.i>0&&A.steps.slice(0,A.i).some((_,i)=>visible(i))){prev();return true;}goHome();return true;}
+  if(v==='v-name'){show('v-welcome');return true;}if(v==='v-pack'){show('v-name');return true;}if(v==='v-items'){$('it-back').click();return true;}if(v==='v-meds'){$('md-back').click();return true;}
+  if(v==='v-rules'||v==='v-food'){show('v-set');return true;}if(v==='v-perm'){show('v-meds');return true;}
+  goHome();return true;};
+
+/* ════════ 通知沒打開 ════════
+   選了提醒、手機卻不允許通知，時間到了不會跳出來；首頁和設定都要說清楚，並帶到手機的通知設定。 */
+function ntfUI(){
+  let bad=false;try{bad=!!(NB&&NB.notifyOk&&(cfg()&&store.get('bp.setup',false)&&((cfg().checks||[]).some(x=>x.on)||(cfg().meds||[]).length))&&!NB.notifyOk());}catch(e){}
+  const t=x=>tr(x);
+  [['ntf-h','h-quick',(h,d)=>h.after(d)],['ntf-s','st-items',(h,d)=>h.after(d)]].forEach(([id,host,put])=>{let d=$(id);
+    if(!d){if(!bad)return;const h=$(host);if(!h)return;d=document.createElement('div');d.id=id;d.setAttribute('role','alert');
+      d.style.cssText='background:#FFF3D1;color:#4A3000;border:2px solid #D99A1C;border-radius:16px;padding:14px 16px;margin:10px 0;font-size:18px;line-height:1.5;text-align:left';
+      const b=document.createElement('b'),p=document.createElement('p'),g=document.createElement('button');b.style.cssText='display:block;font-size:20px';p.style.cssText='margin:4px 0 10px;color:inherit;font-size:inherit';
+      g.type='button';g.style.cssText='display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#8A5200;color:#fff;font:700 19px inherit;font-family:inherit;font-weight:700;font-size:19px;cursor:pointer';
+      g.onclick=()=>{if(NB&&NB.openNotify)NB.openNotify();};d.append(b,p,g);put(h,d);}
+    d.hidden=!bad;d.style.display=bad?'':'none';if(!bad)return;
+    d.children[0].textContent=t('🔔 提醒不會跳出來');d.children[1].textContent=t('這支手機沒有允許通知，時間到了不會提醒。按下面的按鈕，把「通知」打開。');d.children[2].textContent=t('打開通知');});
+}
+window.__notify=()=>{ntfUI();pmNotify();};
+['click','change'].forEach(e=>document.addEventListener(e,()=>setTimeout(ntfUI,80)));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)ntfUI();});
+setTimeout(ntfUI,400);
+
+applyFs();goHome();setTimeout(()=>window.__openCheck(),300);
+L10.picker($('s-lang'),'chip');
+Money.init({name:'家人版',price:'NT$90',feats:['自己加每天要問的問題（最多 5 個）','看這個月的情況，跟上個月比','吃飯的選單，加上長輩平常吃的'],card:'st-save',back:'lnk'});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.view==='v-home')goHome();});
+if(window.__SEED)window.__ev=x=>eval(x);
+if(location.protocol==='file:')window.__t={store,findFlags,addRec,dkey,lastDays,medStatus,medRate,insights,buildChecks,cfg,startAsk,foodList,get A(){return A;}}; /* 只在本機測試時使用 */
+})();
+</script>
+</body>
+</html>
