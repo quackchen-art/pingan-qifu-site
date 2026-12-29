@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>東西放哪裡</title>
+<style>
+:root{--fs:1;--bg:#FFF8EE;--ink:#2B2620;--sub:#5E554A;--pri:#2F6B5E;--pri2:#24564B;--acc:#E39B2F;--card:#FFFFFF;--line:#E7DCCB;--warn:#B4452F}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans TC","PingFang TC",sans-serif;font-size:calc(20px * var(--fs));line-height:1.45;-webkit-user-select:none;user-select:none}
+input,textarea{font:inherit;-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:48px;min-width:48px}
+.view{display:none;min-height:100vh;padding:16px 16px 40px}
+.view.on{display:block}
+h1{font-size:1.5em;margin:6px 0 4px}
+h2{font-size:1.25em;margin:4px 0 10px}
+.sub{color:var(--sub)}
+.small{font-size:.9em}
+:root:lang(en) *,:root:lang(ko) *{word-break:normal!important;overflow-wrap:anywhere}:root:lang(ko) *{word-break:keep-all!important}
+.top{display:flex;align-items:center;gap:8px;margin:-4px 0 10px}
+.top h2{margin:0;flex:1;min-width:0}
+.back{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:4px 14px;font-weight:700;white-space:nowrap}
+.big{display:flex;align-items:center;gap:14px;width:100%;border-radius:22px;padding:16px 16px;margin:10px 0;font-size:1.3em;font-weight:800;text-align:left;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.big .em{font-size:1.7em;line-height:1}
+.big small{display:block;font-size:.7em;font-weight:500;opacity:.9;margin-top:2px}
+.b-pri{background:var(--pri);color:#fff}
+.b-acc{background:var(--acc);color:#2B2620}
+.btn{display:block;width:100%;border-radius:16px;padding:12px 14px;margin:10px 0;font-weight:700;font-size:1.05em;text-align:center}
+.btn.pri{background:var(--pri);color:#fff}
+.btn.ghost{background:var(--card);border:2px solid var(--line)}
+.btn.warn{background:#fff;border:2px solid var(--warn);color:var(--warn)}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;margin:10px 0}
+.banner{background:#FFF0D6;border:2px solid var(--acc);border-radius:18px;padding:12px 14px;margin:8px 0}
+.item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;margin:10px 0}
+.thumb{width:84px;height:84px;border-radius:12px;object-fit:cover;background:#EFE6D8;flex:none;display:flex;align-items:center;justify-content:center;font-size:2em}
+.it-t{font-weight:800;font-size:1.08em;word-break:break-all}
+.it-p{color:var(--sub);word-break:break-all}
+.it-d{color:var(--sub);font-size:.9em}
+.mic{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;border-radius:26px;padding:22px 12px;margin:12px 0;background:var(--pri);color:#fff;font-weight:800;font-size:1.25em;box-shadow:0 4px 0 var(--pri2)}
+.mic .em{font-size:2.2em;line-height:1.1}
+.mic small{font-weight:500;font-size:.72em;opacity:.95}
+.mic.cmp{padding:14px 12px}
+.mic.cmp .em{font-size:1.8em}
+.say{width:100%;min-height:3.2em;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;resize:none;font-size:1.05em}
+.inrow{display:flex;gap:8px;align-items:stretch}
+.inrow input{flex:1;min-width:0;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;font-size:1.05em}
+.inrow button{background:var(--pri);color:#fff;border-radius:14px;padding:0 16px;font-weight:800;white-space:nowrap}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.cat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 2px;text-align:center;font-weight:700;font-size:.9em;line-height:1.25}
+.cat .em{display:block;font-size:1.6em;line-height:1.2}
+.cat.on{border-color:var(--pri);background:#E2F0EC;box-shadow:inset 0 0 0 2px var(--pri)}
+.slots{display:flex;gap:12px}
+.slot{flex:1;border:3px dashed #C9B89F;border-radius:18px;background:#fff;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;position:relative;overflow:hidden;font-weight:700}
+.slot .em{font-size:2.2em}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .x{position:absolute;right:6px;top:6px;background:rgba(0,0,0,.6);color:#fff;border-radius:50%;width:48px;height:48px;font-size:1.1em;z-index:2}
+.slot .lb{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.9em;padding:4px;z-index:1}
+.alts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.alt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:.95em}.alt.pri-on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.result{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px;margin:12px 0}
+.result .photos{display:flex;gap:8px;margin-bottom:8px}
+.result .photos img{flex:1;min-width:0;height:180px;object-fit:cover;border-radius:14px;background:#EFE6D8}
+.where{font-size:1.25em;font-weight:800;word-break:break-all}
+.where .arrow{color:var(--pri)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.acts button{background:#F3ECE1;border-radius:14px;padding:8px 6px;font-weight:700;font-size:.92em;line-height:1.25}
+.acts button.p{background:var(--pri);color:#fff}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0}
+.tile img,.tile .ph{width:100%;height:120px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:2.4em;background:#EFE6D8}
+.tile div.c{padding:6px 8px;font-weight:700;font-size:.92em;word-break:break-all;line-height:1.3}
+.sec{font-weight:800;margin:16px 0 4px;font-size:1.05em}
+.photo-full{position:fixed;inset:0;background:#000;z-index:50;display:none;align-items:center;justify-content:center}
+.photo-full.on{display:flex}
+.photo-full img{max-width:100%;max-height:100%}
+.photo-full button{position:absolute;right:12px;top:12px;background:#fff;border-radius:14px;padding:6px 16px;font-weight:800}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:440px}
+.toast{position:fixed;left:16px;right:16px;bottom:24px;background:#2B2620;color:#fff;border-radius:16px;padding:12px 16px;z-index:60;font-weight:700;text-align:center;display:none}
+.toast.on{display:block}
+.pin{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.pin i{width:22px;height:22px;border-radius:50%;border:3px solid var(--pri);display:block}
+.pin i.f{background:var(--pri)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:340px;margin:0 auto}
+.pad button{background:var(--card);border:2px solid var(--line);border-radius:18px;font-size:1.4em;font-weight:800;min-height:64px}
+.done-card{background:#E2F0EC;border:3px solid var(--pri);border-radius:22px;padding:16px;text-align:center;margin:12px 0}
+.done-card .em{font-size:3em}
+.hist{border-top:2px dashed var(--line);margin-top:10px;padding-top:6px}
+.loc{background:#E8F3EF;border:3px solid var(--pri);border-radius:18px;padding:10px 14px;margin:4px 0 6px}
+.loc .lt{font-size:1em;color:var(--pri2);font-weight:700}
+.loc .lp{font-size:1.6em;font-weight:900;line-height:1.3;word-break:break-all;color:var(--ink)}
+.loc .ld{color:var(--sub);font-size:.95em;margin-top:2px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+html[data-fs="l"] .acts2,html[data-fs="x"] .acts2{grid-template-columns:1fr}
+.acts2 button{background:#fff;border:2px solid #CDBFA9;border-radius:16px;padding:10px 6px;font-weight:800;font-size:1.05em;line-height:1.25;min-height:64px}
+.prevcard{background:#FFF3E0;border:2px solid #E9C98F;border-radius:20px;padding:12px;margin:12px 0}
+.prevcard .ph{font-weight:900;font-size:1.15em;margin-bottom:2px}
+.prevcard .pn{color:var(--sub);font-size:.95em;margin-bottom:6px}
+.pvbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:#fff;border:2px solid #E9C98F;border-radius:16px;padding:10px;margin-top:8px;word-break:break-all}
+.pvbox img{order:3;width:100%;height:120px;object-fit:cover;border-radius:12px;flex:none}
+.pvbox .pt{font-size:1.2em;font-weight:800;line-height:1.3}
+.pvbox .pw{color:var(--sub);font-size:.95em}
+.pvbox .no{flex:none;width:40px;height:40px;border-radius:50%;background:#E9C98F;color:#5A3E0E;font-weight:900;display:flex;align-items:center;justify-content:center}
+.more-link{display:block;width:100%;margin-top:10px;background:#F3ECE1;border-radius:14px;color:var(--ink);font-size:1em;font-weight:700;padding:8px}
+.btn.choice{background:#fff;border:2px solid #CDBFA9;text-align:left;padding:12px 14px;line-height:1.35}
+.btn.choice small{display:block;font-weight:500;color:var(--sub);font-size:.9em}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;background:var(--card);border:2px solid var(--line);border-radius:14px;font-weight:700;padding:6px 4px}
+.seg button.on{border-color:var(--pri);background:#E2F0EC;box-shadow:inset 0 0 0 2px var(--pri)}
+.dots{display:flex;justify-content:center;gap:8px;margin:10px 0}
+.dots i{width:12px;height:12px;border-radius:50%;background:#D8CCB9;display:block}
+.dots i.on{background:var(--pri)}
+.intro-em{font-size:4em;text-align:center;margin:20px 0 6px}
+ul.tips{padding-left:1.1em;margin:6px 0}
+ul.tips li{margin:4px 0}
+.hl{color:var(--pri);font-weight:800}
+.empty{text-align:center;color:var(--sub);padding:12px}
+</style>
+</head>
+<body>
+
+<!-- 密碼鎖 -->
+<section class="view" id="v-lock">
+  <h1 style="text-align:center;margin-top:30px" id="lock-title">🔒 請輸入密碼</h1>
+  <p class="sub" style="text-align:center" id="lock-msg">4 個數字</p>
+  <div class="pin" id="lock-dots"></div>
+  <div class="pad" id="lock-pad"></div>
+  <button class="btn ghost" style="max-width:340px;margin:16px auto" onclick="forgotPin()" id="lock-alt">忘記密碼</button>
+</section>
+
+<!-- 第一次教學 -->
+<section class="view" id="v-intro">
+  <div id="intro-body"></div>
+  <div class="dots" id="intro-dots"></div>
+  <button class="btn pri" id="intro-next" onclick="introNext()">下一步</button>
+  <button class="btn ghost" id="intro-skip" onclick="introDone()">跳過，直接開始</button>
+</section>
+
+<!-- 首頁 -->
+<section class="view" id="v-home">
+  <h1>東西放哪裡</h1>
+  <div id="home-banner"></div>
+  <button class="big b-pri" onclick="startSave()"><span class="em">📷</span><span>記住我的東西<br>放在哪裡<small>收好時說一句、拍張照</small></span></button>
+  <button class="big b-acc" onclick="go('v-find')"><span class="em">🔍</span><span>找我的東西<br>放在哪裡<small>說要找什麼，馬上告訴你</small></span></button>
+  <div id="home-recent"></div>
+  <div class="row">
+    <button class="btn ghost" onclick="openAll()" id="home-all">全部</button>
+    <button class="btn ghost" onclick="openSettings()">設定</button>
+  </div>
+</section>
+
+<!-- 記錄：第一步 說話 -->
+<section class="view" id="v-save2">
+  <div class="top"><button class="back" onclick="back()">← 回去</button><h2 id="save2-title">① 說放哪裡</h2></div>
+  <div id="move-hint" class="loc" style="display:none"></div>
+  <button class="mic cmp" onclick="voiceSave()"><span class="em">🎤</span>按這裡說話<small id="save2-eg">例如：「存摺放在衣櫃第二層抽屜」</small></button>
+  <div class="sub small">也可以直接打字：</div>
+  <textarea class="say" id="say" rows="2" placeholder="什麼東西，放在哪裡" oninput="sayChanged()"></textarea>
+  <div id="save-split" class="card" style="display:none"></div>
+  <button class="btn pri" onclick="toPhoto()">下一步</button>
+  <div class="alts" id="save-alts"></div>
+  <div id="save-cats-wrap"><div class="sec">分類（我先幫你選好，不對再點）</div>
+  <div class="cats" id="save-cats"></div></div>
+</section>
+
+<!-- 記錄：第二步 照片（可以不拍） -->
+<section class="view" id="v-save1">
+  <div class="top"><button class="back" onclick="back()">← 回去</button><h2 id="save1-title">② 拍張照</h2></div>
+  <p class="sub" id="save1-tip">建議拍一張放的地方，以後比較好認（不拍也可以）</p>
+  <div class="slots">
+    <button class="slot" id="slot0" onclick="slotTap(0)"></button>
+    <button class="slot" id="slot1" onclick="slotTap(1)"></button>
+  </div>
+  <button class="btn ghost small" onclick="pickFromAlbum()">從相簿選照片</button>
+  <button class="btn pri" id="save1-next" onclick="saveItem()">✔ 記好了</button>
+</section>
+
+<!-- 記好了 -->
+<section class="view" id="v-done">
+  <div class="done-card"><div class="em">✅</div><div style="font-weight:800;font-size:1.2em">記好了！</div><div id="done-text" class="where" style="margin-top:6px"></div><div class="sub small" style="margin-top:6px">以後想不起來，按「找我的東西放在哪裡」問我就好。</div></div>
+  <button class="btn ghost" onclick="speakDone()">🔊 再唸一次</button>
+  <button class="btn pri" onclick="startSave()">再記一樣東西</button>
+  <button class="btn ghost" onclick="home()">回首頁</button>
+</section>
+
+<!-- 找東西 -->
+<section class="view" id="v-find">
+  <div class="top"><button class="back" onclick="back()">← 回去</button><h2>要找什麼？</h2></div>
+  <button class="mic" onclick="voiceFind()"><span class="em">🎤</span>按這裡，說要找什麼<small>例如：「存摺」「健保卡在哪裡」</small></button>
+  <div class="inrow"><input id="q" placeholder="或打字，例如 存摺" enterkeyhint="search" onkeydown="if(event.key==='Enter')findText()"><button onclick="findText()">找</button></div>
+  <div class="sec">或點一類來看</div>
+  <div class="cats" id="find-cats"></div>
+</section>
+
+<!-- 找的結果 -->
+<section class="view" id="v-results">
+  <div class="top"><button class="back" onclick="back()">← 回去</button><h2 id="res-title"></h2></div>
+  <div id="res-body"></div>
+</section>
+
+<!-- 單一東西 -->
+<section class="view" id="v-item">
+  <div class="top"><button class="back" onclick="back()">← 回去</button><h2>放在這裡</h2></div>
+  <div id="item-body"></div>
+</section>
+
+<!-- 改文字 -->
+<section class="view" id="v-edit">
+  <div class="top"><button class="back" onclick="back()">← 回去</button><h2>改文字</h2></div>
+  <button class="mic" onclick="voiceEdit()"><span class="em">🎤</span>重新說一次</button>
+  <textarea class="say" id="edit-say" rows="2"></textarea>
+  <button class="btn pri" onclick="saveEdit()">✔ 改好了</button>
+  <div class="sec">分類</div>
+  <div class="cats" id="edit-cats"></div>
+</section>
+
+<!-- 全部東西 -->
+<section class="view" id="v-all">
+  <div class="top"><button class="back" onclick="back()">← 回去</button><h2>全部東西</h2></div>
+  <div id="all-body"></div>
+</section>
+
+<!-- 半年檢查 -->
+<section class="view" id="v-check">
+  <div class="top"><button class="back" onclick="back()">← 先不看</button><h2 id="check-title">看看還在嗎</h2></div>
+  <div id="check-body"></div>
+</section>
+
+<!-- 設定 -->
+<section class="view" id="v-settings">
+  <div class="top"><button class="back" onclick="back()">← 回去</button><h2>設定</h2></div>
+  <div class="card"><div class="sec" style="margin-top:0">字的大小</div><div class="seg" id="fs-seg"></div></div>
+  <div class="card"><div class="sec" style="margin-top:0">語言</div><div class="alts" id="s-lang"></div></div>
+  <div class="card"><div class="sec" style="margin-top:0">🔒 密碼鎖</div><div class="sub small" id="pin-state"></div><div id="pin-btns"></div></div>
+  <div class="card"><div class="sec" style="margin-top:0">💾 備份（換手機時用）</div>
+    <div class="sub small">把全部紀錄和照片存成一個檔案，放到雲端硬碟或傳給家人保管；換新手機時再讀回來。</div>
+    <button class="btn ghost" onclick="doBackup()">存成備份檔</button>
+    <button class="btn ghost" onclick="doRestore()">讀回備份檔</button>
+  </div>
+  <div class="card"><div class="sec" style="margin-top:0">🎤 說話聽不懂、沒反應？</div>
+    <ul class="tips small">
+      <li>說話是用手機內建的「Google 語音輸入」，請說國語，慢慢說。</li>
+      <li>說話時手機要連上網路（有下載「離線語音辨識：中文（台灣）」的手機，不連網路也能說）。</li>
+      <li>不想說話也沒關係，點分類圖示或打字一樣能用。</li>
+    </ul></div>
+  <div class="card"><div class="sec" style="margin-top:0">👨‍👩‍👧 子女可以幫忙</div>
+    <ul class="tips small">
+      <li>回家時，幫爸媽把存摺、印章、證件、保單、備用鑰匙一樣一樣說好、拍好。</li>
+      <li>爸媽以後只要會按「找我的東西放在哪裡」就好。</li>
+      <li>每天在用的鑰匙、錢包，建議另外買藍牙防丟器。這個 App 適合不常拿、一忘就很麻煩的東西。</li>
+    </ul></div>
+  <div class="card"><div class="sec" style="margin-top:0">🛡 隱私</div>
+    <div class="small sub">照片和紀錄只存在這支手機的 App 裡，不會放進相簿，也不會上傳。這個 App 沒有網路權限。說話時是由手機內建的語音輸入把聲音變成文字。</div></div>
+  <button class="btn ghost" onclick="replayIntro()">再看一次教學</button>
+  <div class="sub small" style="text-align:center;margin-top:8px">東西放哪裡 1.1.0｜平安祈福工作室</div>
+</section>
+
+<div class="photo-full" id="photo-full" onclick="closePhoto()"><img id="photo-full-img" alt=""><button>關閉</button></div>
+<div class="modal" id="modal"><div class="box" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="lang.js"></script>
+<script src="i18n.js"></script>
+<script src="find-i18n.js"></script>
+<script src="words.js"></script>
+<script src="py.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const B = window.AndroidBridge || null;
+const K_ITEMS = 'fangna.items', K_SET = 'fangna.settings', K_MEM = 'fangna.memphotos';
+const DAY = 86400000;
+let items = [], S = {};
+let stack = ['v-home'];
+let draft = null;          // 正在記錄的東西
+let memPhotos = {};        // 沒有原生功能時（瀏覽器測試）照片暫存
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function load(){
+  try{items=JSON.parse(localStorage.getItem(K_ITEMS)||'[]');if(!Array.isArray(items))items=[];}catch(e){items=[];}
+  try{S=JSON.parse(localStorage.getItem(K_SET)||'{}')||{};}catch(e){S={};}
+  if(!B){try{memPhotos=JSON.parse(localStorage.getItem(K_MEM)||'{}')||{};}catch(e){memPhotos={};}}
+}
+function saveAll(){
+  try{localStorage.setItem(K_ITEMS,JSON.stringify(items));localStorage.setItem(K_SET,JSON.stringify(S));}catch(e){toast('手機空間不夠，存不進去');}
+  if(!B){try{localStorage.setItem(K_MEM,JSON.stringify(memPhotos));}catch(e){}}
+}
+function photoSrc(n){return B?('it/'+n):(memPhotos[n]||'');}
+function newId(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function toast(t,ms){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('on'),ms||2600);}
+function fmtDate(ts){if(L10.lang!=='zh'){const d0=new Date(ts);return d0.toLocaleDateString(L10.locale,d0.getFullYear()===new Date().getFullYear()?{month:'short',day:'numeric'}:{year:'numeric',month:'short',day:'numeric'});}const d=new Date(ts);const now=new Date();let s=(d.getMonth()+1)+'月'+d.getDate()+'日';if(d.getFullYear()!==now.getFullYear())s=d.getFullYear()+'年'+s;return s;}
+function speak(t){if(B&&B.speak)B.speak(L10.ts(t));}
+window.__tts=st=>{if(st==='none')toast('這支手機沒有中文朗讀，請看畫面上的字');};
+
+/* ── 畫面切換與返回鍵 ── */
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));window.scrollTo(0,0);}
+function go(id){if(stack[stack.length-1]!==id)stack.push(id);render(id);show(id);}
+function back(){if(B&&B.stopSpeak)B.stopSpeak();if(stack.length>1){stack.pop();const id=stack[stack.length-1];render(id);show(id);return true;}return false;}
+function home(){lastFind=null;stack=['v-home'];render('v-home');show('v-home');}
+window.__back=()=>{
+  if($('photo-full').classList.contains('on')){closePhoto();return true;}
+  if($('modal').classList.contains('on')){closeModal();return true;}
+  if(stack[0]==='v-lock'||stack[0]==='v-intro')return false;
+  return back();
+};
+function render(id){
+  if(id==='v-home')renderHome();
+  else if(id==='v-save1')renderSave1();
+  else if(id==='v-save2')renderSave2();
+  else if(id==='v-find')renderCats('find-cats',null,c=>showCategory(c));
+  else if(id==='v-all')renderAll();
+  else if(id==='v-settings')renderSettings();
+  else if(id==='v-item')renderItem();
+  else if(id==='v-check')renderCheck();
+}
+
+/* ── 對話框 ── */
+function modal(html,btns){
+  $('modal-box').innerHTML=html+'<div style="margin-top:10px">'+btns.map((b,i)=>'<button class="btn '+(b.cls||'ghost')+'" data-i="'+i+'">'+(b.h||esc(b.t))+'</button>').join('')+'</div>';
+  $('modal-box').querySelectorAll('button[data-i]').forEach(el=>el.onclick=()=>{closeModal();const f=btns[+el.dataset.i].f;f&&f();});
+  $('modal').classList.add('on');
+}
+function closeModal(){$('modal').classList.remove('on');}
+
+/* ── 首頁 ── */
+function renderHome(){
+  const ban=$('home-banner');ban.innerHTML='';
+  if(items.length&&needCheck()){
+    ban.innerHTML='<div class="banner"><b>📋 好一陣子沒看了</b><div class="small">重要東西還在原來的地方嗎？花一分鐘看看。</div><button class="btn pri" onclick="startCheck()">一樣一樣看</button></div>';
+  }
+  const r=$('home-recent');
+  if(!items.length){r.innerHTML='<div class="card small"><b>還沒有記任何東西</b><div class="sub">先從最怕找不到的開始：存摺、印章、健保卡、保單、備用鑰匙。</div></div>';}
+  else{
+    const list=items.slice().sort((a,b)=>b.ts-a.ts).slice(0,3);
+    r.innerHTML='<div class="sec">最近記的</div>'+list.map(itemRow).join('');
+  }
+  $('home-all').textContent='全部（'+items.length+'）';
+}
+function thumbHtml(it){const p=it.photos&&it.photos[0];const c=catOf(it.cat);return p&&photoSrc(p)?'<img class="thumb" src="'+esc(photoSrc(p))+'" alt="">':'<div class="thumb">'+c.icon+'</div>';}
+function itemRow(it){return '<button class="item" onclick="openItem(\''+it.id+'\')">'+thumbHtml(it)+'<div style="min-width:0"><div class="it-t">'+esc(it.thing||it.text)+'</div>'+(it.place?'<div class="it-p">→ '+esc(it.place)+'</div>':'')+'<div class="it-d">'+fmtDate(it.ts)+' 記的</div></div></button>';}
+function catOf(id){return CATS.find(c=>c.id===id)||CATS[CATS.length-1];}
+
+/* ── 記錄 ── */
+function startSave(editOf){
+  draft={photos:[null,null],text:'',cat:'',catTouched:false,alts:[],moveOf:editOf||null};
+  if(editOf){const it=items.find(x=>x.id===editOf);if(it){draft.cat=it.cat;draft.thing=it.thing;draft.catTouched=true;}}
+  if(editOf&&stack.length>1&&stack[stack.length-1]!=='v-save2')go('v-save2');else{stack=['v-home'];go('v-save2');}
+}
+function toPhoto(){
+  const text=($('say').value||'').trim();
+  if(!text){modal('<h2>還沒說放在哪裡</h2><div class="sub">按上面的「按這裡說話」，或在格子裡打字，例如「存摺放在衣櫃第二層抽屜」。</div>',[{t:'好',cls:'pri'}]);return;}
+  draft.text=text;
+  if(draft.moveOf){const mp=moveParse(text,draft.thing);
+    if(mp.other){modal('<h2>你說的是「'+esc(mp.other)+'」</h2><div class="sub">現在是在改「'+esc(draft.thing)+'」放的地方，要怎麼記？</div>',
+      [{h:'只改「'+esc(draft.thing)+'」的地方<small>'+esc(draft.thing)+' → '+esc(mp.place)+'</small>',cls:'choice',f:()=>{moveOnly(mp.place);go('v-save1');}},
+       {h:'「'+esc(mp.other)+'」是另一樣東西<small>另外記成新的一筆</small>',cls:'choice',f:()=>{moveToNew();go('v-save1');}},{t:'回去改'}]);return;}
+  }
+  go('v-save1');
+}
+function renderSave1(){
+  if(!draft){home();return;}
+  const mv=draft&&draft.moveOf;
+  $('save1-title').textContent='② 拍張照';
+  $('save1-tip').textContent=mv?'建議拍一張「'+(draft.thing||'東西')+'」現在放的地方（不拍也可以）':'建議拍一張放的地方，以後比較好認（不拍也可以）';
+  for(let i=0;i<2;i++){
+    const el=$('slot'+i),p=draft.photos[i],lab=i===0?'拍放的地方':'拍東西',em=i===0?'🗄️':'📷';
+    el.innerHTML=p?'<img src="'+esc(p)+'" alt=""><span class="lb">點一下重拍</span><span class="x" onclick="event.stopPropagation();clearSlot('+i+')">✕</span>':'<span class="em">'+em+'</span>'+lab;
+  }
+  $('save1-next').textContent=(draft.photos[0]||draft.photos[1])?'✔ 記好了':'不拍照，✔ 記好了';
+}
+let slotWaiting=-1;
+function slotTap(i){slotWaiting=i;if(B&&B.takePhoto)B.takePhoto();else testPhoto();}
+function pickFromAlbum(){slotWaiting=draft.photos[0]?(draft.photos[1]?1:1):0;if(B&&B.pickPhoto)B.pickPhoto();else testPhoto();}
+function clearSlot(i){draft.photos[i]=null;renderSave1();}
+function testPhoto(){ // 瀏覽器測試用：畫一張假照片
+  const c=document.createElement('canvas');c.width=600;c.height=450;const g=c.getContext('2d');g.fillStyle=slotWaiting?'#9C7A54':'#3F7F6E';g.fillRect(0,0,600,450);g.fillStyle='#fff';g.font='bold 60px sans-serif';g.fillText(slotWaiting?'位置':'東西',220,240);
+  window.__photo(c.toDataURL('image/jpeg',.7),'ok');
+}
+window.__photo=(url,st)=>{
+  if(!draft||slotWaiting<0)return;
+  if(url){draft.photos[slotWaiting]=url;}
+  else if(st==='nocam')toast('這支手機打不開相機，可以從相簿選');
+  else if(st==='error')toast('照片讀不到，再試一次');
+  slotWaiting=-1;renderSave1();
+};
+function pickSaveCat(c){draft.cat=c;draft.catTouched=true;}
+function renderSave2(){
+  if(!draft){home();return;}
+  const mv=!!draft.moveOf,old=mv?items.find(x=>x.id===draft.moveOf):null;
+  $('save2-title').textContent=mv?'① 換地方：「'+(draft.thing||'東西')+'」':'① 說放哪裡';
+  $('say').value=draft.text||'';
+  if(!draft.photos)draft.photos=[null,null];
+  $('save2-eg').textContent=mv?'例如：「餐桌上面」':'例如：「存摺放在衣櫃第二層抽屜」';
+  $('say').placeholder=mv?'只要打地方，例如：餐桌上面':'什麼東西，放在哪裡';
+  $('save-cats-wrap').style.display=mv?'none':'';
+  const mh=$('move-hint');mh.style.display=mv?'block':'none';
+  if(mv)mh.innerHTML='<div class="lt">📍 「'+esc(draft.thing||'東西')+'」現在放到哪裡了？</div><div style="font-size:1.15em;font-weight:800;margin-top:2px">只要說新的地方就好</div>'+(old&&old.place?'<div class="ld">原本放在：'+esc(old.place)+'</div>':'');
+  renderAlts();renderSplit();renderCats('save-cats',draft.cat,pickSaveCat);
+}
+function renderCats(el,sel,cb){
+  const box=$(el);box.innerHTML=CATS.map(c=>'<button class="cat'+(c.id===sel?' on':'')+'" data-c="'+c.id+'"><span class="em">'+c.icon+'</span>'+c.name+'</button>').join('');
+  box.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{cb(b.dataset.c);box.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b&&el!=='find-cats'));});
+}
+function voiceSave(){startVoice('save',draft&&draft.moveOf?'「'+(draft.thing||'東西')+'」現在放在哪裡？說地方就好':'說：什麼東西，放在哪裡');}
+function voiceFind(){startVoice('find','要找什麼東西？');}
+function voiceEdit(){startVoice('edit','什麼東西，放在哪裡');}
+let voiceFor='',voiceFails=0;
+function startVoice(f,prompt){voiceFor=f;if(B&&B.voice)B.voice(L10.t(prompt));else{const el=f==='find'?$('q'):f==='edit'?$('edit-say'):$('say');el.focus();toast('請直接打字');}}
+window.__voice=(st,json)=>{
+  let alts=[];try{alts=JSON.parse(json)||[];}catch(e){}
+  alts=alts.map(s=>String(s).trim()).filter(Boolean);
+  if(st==='none'){modal('<h2>這支手機沒有語音輸入</h2><div class="sub">可以打字，或點分類圖示。也可以請家人到 Play 商店安裝「Google」App 後再試。</div>',[{t:'知道了',cls:'pri'}]);return;}
+  if(st!=='ok'||!alts.length){
+    voiceFails++;
+    if(voiceFails>=2)modal('<h2>說話好像不能用</h2><div class="sub">沒關係，可以直接在格子裡打字。<br>如果一直不能說話，請家人幫忙看看：<br>・手機有沒有連上網路<br>・Play 商店裡的「Google」App 有沒有更新</div>',[{t:'好，我用打字',cls:'pri',f:()=>{const el=voiceFor==='find'?$('q'):voiceFor==='edit'?$('edit-say'):$('say');el.focus();}}]);
+    else toast('沒有聽到，再按一次說說看');
+    return;}
+  voiceFails=0;
+  if(voiceFor==='save'&&draft){draft.text=alts[0];draft.alts=alts.slice(1,3);$('say').value=draft.text;sayChanged();renderAlts();}
+  else if(voiceFor==='edit'){$('edit-say').value=alts[0];editChanged();}
+  else if(voiceFor==='find'){$('q').value=alts[0];doFind(alts,alts[0]);}
+};
+function renderAlts(){
+  const box=$('save-alts');if(!draft||!draft.alts||!draft.alts.length){box.innerHTML='';return;}
+  box.innerHTML='<div class="sub small" style="width:100%">聽得不對？是不是：</div>'+draft.alts.map((a,i)=>'<button class="alt" data-i="'+i+'">'+esc(a)+'</button>').join('');
+  box.querySelectorAll('.alt').forEach(b=>b.onclick=()=>{const a=draft.alts[+b.dataset.i];draft.alts[+b.dataset.i]=draft.text;draft.text=a;$('say').value=a;sayChanged();renderAlts();});
+}
+function sayChanged(){
+  draft.text=$('say').value.trim();
+  if(!draft.catTouched){draft.cat=guessCat(draft.text);renderCats('save-cats',draft.cat,pickSaveCat);}
+  renderSplit();
+}
+function renderSplit(){
+  const box=$('save-split');
+  if(!draft.text){box.style.display='none';return;}
+  box.style.display='block';
+  if(draft.moveOf){
+    const mp=moveParse(draft.text,draft.thing);
+    if(mp.other){
+      box.innerHTML='<div style="font-weight:800;color:var(--warn)">⚠️ 你說的是「'+esc(mp.other)+'」</div><div class="sub">現在是在改「'+esc(draft.thing)+'」放的地方。</div>'+
+        '<button class="btn choice" id="mv-only"><b>只改「'+esc(draft.thing)+'」的地方</b><small>'+esc(draft.thing)+' → '+esc(mp.place)+'</small></button>'+
+        '<button class="btn choice" id="mv-new"><b>「'+esc(mp.other)+'」是另一樣東西</b><small>另外記成新的一筆，'+esc(draft.thing)+'不動</small></button>';
+      $('mv-only').onclick=()=>moveOnly(mp.place);$('mv-new').onclick=moveToNew;
+    }else box.innerHTML='<div class="sub small">會改成：</div><div class="where">'+esc(draft.thing)+' <span class="arrow">→</span> '+esc(mp.place)+'</div>';
+    return;
+  }
+  const sp=splitText(draft.text,'');
+  const sug=draft.moveOf?'':suggestThing(sp.thing);
+  box.innerHTML='<div class="where">'+esc(sp.thing)+(sp.place?' <span class="arrow">→</span> '+esc(sp.place):'')+'</div>'+(sp.place?'':'<div class="sub small">說「放在」哪裡，以後比較好找</div>')+
+    (sug?'<div style="margin-top:6px">是不是「<b>'+esc(sug)+'</b>」？ <button class="alt" id="sug-yes" style="margin-left:6px">是，改成'+esc(sug)+'</button></div>':'');
+  if(sug)$('sug-yes').onclick=()=>{draft.text=draft.text.replace(sp.thing,sug);$('say').value=draft.text;sayChanged();};
+}
+function moveOnly(place){draft.text=place;$('say').value=place;renderSplit();}
+function moveToNew(){draft.moveOf=null;draft.thing=undefined;draft.catTouched=false;draft.cat=guessCat(draft.text);renderSave2();toast('好，另外記成新的一樣東西');}
+// 東西名稱跟詞庫字不一樣、讀音很像時，問一句（不自動改）
+function suggestThing(th){if(FN)return '';
+  th=normText(th);if(!th||th.length<2)return '';
+  if(VT.some(v=>th.indexOf(v.w)>=0))return '';
+  for(const g of SYN)if(g.some(w=>th.indexOf(w)>=0))return '';
+  const tp=pySeq(th);
+  for(const v of VT){if(v.w.length>=2&&v.w.length>=th.length-1&&(seqHas(tp,v.py)||seqNear(tp,v.py)))return v.w;}
+  return '';
+}
+function sameThing(a,b){if(FN)return FN.same(a,b);const na=normText(a),nb=normText(b);if(!na||!nb)return false;if(na===nb||na.indexOf(nb)>=0||nb.indexOf(na)>=0)return true;const ca=canonTerms(a),cb=canonTerms(b);return ca.some(x=>cb.indexOf(x)>=0);}
+/* 換地方：只要地方。說成「皮包放在…」時標出來，不要變成「藥品 → 皮包放在…」 */
+function moveParse(t,thing){if(FN)return FN.move(t,thing);
+  t=(t||'').replace(/[，。！？、,.!?\s]+$/,'').replace(/^[，。、,.\s]+/,'').trim();
+  const strip=x=>x.replace(/^(我把|把|我)?(放在|收在|擺在|藏在|放到|收到|換到|移到|改放|放進|收進|現在在|現在放在|在|放|收)/,'').trim();
+  if(!t)return{place:'',other:''};
+  const t2=strip(t)||t;
+  // 只有明確說「某某放在／收在…」才當成講了別的東西（「餐桌上面」這種只講地方的不算）
+  let bi=-1,bw='';for(const w of SPLITS){if(w.length<2)continue;const i=t2.indexOf(w);if(i>0&&i+w.length<t2.length&&(bi<0||i<bi)){bi=i;bw=w;}}
+  if(bi>0){
+    const th=t2.slice(0,bi).replace(/^(我把|把|我將|將|我)/,'').trim(),pl=t2.slice(bi+bw.length).trim();
+    if(!th||/^(我|現在|改|換|已經|它|這個|東西|那個)$/.test(th)||sameThing(th,thing))return{place:pl,other:''};
+    return{place:pl,other:th};
+  }
+  // 「鑰匙在門口」：前面是認得的東西名稱才算講了別的東西
+  const zi=t2.indexOf('在');
+  if(zi>0&&zi<t2.length-1){const th=t2.slice(0,zi).replace(/^(我把|把|我)/,'').replace(/現在$/,'').trim();
+    if(th&&canonTerms(th).length&&!sameThing(th,thing))return{place:t2.slice(zi+1).trim(),other:th};}
+  const n=normText(thing),nt=normText(t);
+  if(n&&nt.indexOf(n)===0)return{place:strip(t.slice(thing.length))||t,other:''};
+  return{place:strip(t)||t,other:''};
+}
+function splitText(t,thingHint){if(FN)return FN.split(t);
+  t=(t||'').replace(/[，。！？、,.!?\s]+$/,'').replace(/^[，。、,.\s]+/,'').trim();
+  if(thingHint){
+    const rest=t.replace(/^(我把|把|我)?(放在|收在|擺在|藏在|放到|收到|換到|移到|改放|放進|收進|現在在|在|放|收)/,'').trim();
+    if(t.indexOf(thingHint)<0)return{thing:thingHint,place:rest||t};
+  }
+  for(const w of SPLITS){const i=t.indexOf(w);if(i>0&&i+w.length<t.length){const th=t.slice(0,i).replace(/^(我把|把|我將|將|我)/,'').trim();return{thing:th||t.slice(0,i),place:t.slice(i+w.length).trim()};}}
+  let pi=-1;for(const w of VP){const i=t.indexOf(w);if(i>0&&(pi<0||i<pi))pi=i;}
+  if(pi>0)return{thing:t.slice(0,pi).replace(/^(我把|把|我)/,'').trim(),place:t.slice(pi).trim()};
+  return{thing:t.replace(/^(放在|收在|在)/,'')||t,place:''};
+}
+function guessCat(t){if(FN)return FN.cat(t);
+  t=normText(t);let best='other',bl=0;
+  for(const c of CATS)for(const w of c.words){if(t.indexOf(w)>=0&&w.length>bl){best=c.id;bl=w.length;}}
+  if(best==='other'){const ex=expandTerms([t]);for(const c of CATS)for(const w of c.words)if(ex.some(e=>e.indexOf(w)>=0)){return c.id;}}
+  if(best==='other'){const th=splitText(t,'').thing;const cn=canonTerms(th);if(cn.length){const c=vocabCat(cn[0]);if(c)return c;}}
+  return best;
+}
+function saveItem(){
+  const text=(draft&&draft.text||$('say').value||'').trim();
+  if(!text){modal('<h2>還沒說放在哪裡</h2><div class="sub">按上面的「按這裡說話」，或在格子裡打字，例如「存摺放在衣櫃第二層抽屜」。</div>',[{t:'好',cls:'pri'}]);return;}
+  const sp=draft.moveOf?{thing:draft.thing,place:moveParse(text,draft.thing).place}:splitText(text,'');
+  // 同一樣東西以前記過：問是不是換地方了（老人常直接按「記住我的東西放在哪裡」再記一次）
+  if(!draft.moveOf&&!draft.forceNew&&sp.thing){
+    const same=items.filter(x=>normText(x.thing)===normText(sp.thing)).sort((a,b)=>b.ts-a.ts)[0];
+    if(same){
+      modal('<h2>以前記過「'+esc(same.thing)+'」</h2><div class="sub">上次記的是放在：</div><div class="loc" style="margin-top:6px"><div class="lp" style="font-size:1.3em">'+esc(same.place||same.text)+'</div><div class="ld">'+fmtDate(same.ts)+' 記的</div></div><div class="sub">這次是同一個「'+esc(same.thing)+'」換地方了嗎？</div>',
+        [{h:'是，同一個，換地方了<small>改成新位置，舊位置留著當參考</small>',cls:'choice',f:()=>{draft.moveOf=same.id;draft.thing=same.thing;saveItem();}},
+         {h:'不是，是另一個<small>分開記成兩樣東西</small>',cls:'choice',f:()=>{draft.forceNew=true;saveItem();}}]);
+      return;
+    }
+  }
+  const names=[];
+  for(const p of draft.photos){if(!p)continue;const n=newId('p')+'.jpg';const b64=p.split(',')[1]||'';
+    if(B&&B.savePhoto){if(B.savePhoto(n,b64))names.push(n);}else{memPhotos[n]=p;names.push(n);}}
+  const now=Date.now();let it;
+  if(draft.moveOf&&(it=items.find(x=>x.id===draft.moveOf))){
+    it.hist=it.hist||[];it.hist.unshift({text:it.text,place:it.place,photos:it.photos,ts:it.ts});
+    if(it.hist.length>3){const old=it.hist.pop();(old.photos||[]).forEach(delPhoto);}
+    it.text=L10.lang==='zh'?it.thing+'放在'+sp.place:L10.pick('',it.thing+(/^(in|on|under|at|by|near|behind|inside|next|above|below|beside|between|over|up|down)/i.test(sp.place)?' ':': ')+sp.place,it.thing+'：'+sp.place,it.thing+': '+sp.place);it.place=sp.place;it.cat=draft.cat||it.cat;it.photos=names.length?names:[];it.ts=now;it.checked=now;
+  }else{
+    it={id:newId('i'),text,thing:sp.thing,place:sp.place,cat:draft.cat||guessCat(text),photos:names,ts:now,checked:now,hist:[],alias:[]};
+    items.push(it);
+  }
+  it.canon=canonTerms(it.thing||it.text);
+  if(!S.lastCheck)S.lastCheck=now;
+  saveAll();
+  draft.saved=it.id;
+  const said=sayLine(it);
+  $('done-text').innerHTML=esc(it.thing)+(it.place?' <span class="arrow">→</span> '+esc(it.place):'');
+  stack=['v-home','v-done'];show('v-done');speak('記好了。'+said);
+  if(pendingCheck){const pc=pendingCheck;pendingCheck=null;setTimeout(()=>{stack=['v-home','v-check'];checkIdx=pc+1;render('v-check');show('v-check');},1600);}
+}
+function sayLine(it){if(L10.lang!=='zh')return it.place?L10.f('{0}，放在{1}。',it.thing,it.place):it.text;return it.place?(it.thing+'，放在'+it.place+'。'):(it.text+'。');}
+function speakDone(){const it=items.find(x=>x.id===(draft&&draft.saved));if(it)speak(sayLine(it));}
+function delPhoto(n){if(!n)return;if(B&&B.deletePhoto)B.deletePhoto(n);else delete memPhotos[n];}
+
+/* ── 比對：去贅字、同義詞、讀音近似、分類保底 ── */
+function normText(s){if(FN)return FN.norm(s);return String(s||'').toLowerCase().replace(/[\s，。！？、；：「」『』（）()《》,.!?;:'"~～…\-_/]+/g,'').replace(/[Ａ-Ｚａ-ｚ０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));}
+function stripFillers(s){if(FN)return FN.strip(s);let t=normText(s);for(const f of FILLERS){if(t.length>f.length)t=t.split(f).join('');}return t;}
+const PYMAP={};(function(){for(const k in PY_GROUPS){const s=PY_GROUPS[k];for(const ch of s)PYMAP[ch]=fz(k);}})();
+// 讀音正規化：不分聲調；台灣口音常混的音當成一樣（ㄓㄗ、ㄔㄘ、ㄕㄙ、ㄋㄌ、ㄈㄏ、ㄣㄥ、ㄢㄤ）
+function fz(p){
+  p=p.replace(/^zh/,'z').replace(/^ch/,'c').replace(/^sh/,'s');
+  p=p.replace(/^([bpmdtnlgkhzcsrjqxyw]?)ui$/,'$1uei').replace(/^([bpmdtnlgkhzcsrjqxyw]?)iu$/,'$1iou').replace(/^([dtnlgkhzcsr])un$/,'$1uen');
+  p=p.replace(/^n(?=[aeiouv])/,'l');
+  if(/^fu/.test(p))p='hu'+p.slice(2);else if(/^f/.test(p))p='hu'+p.slice(1);
+  p=p.replace(/ing$/,'in').replace(/eng$/,'en').replace(/ang$/,'an');
+  return p;
+}
+function pySeq(s){return Array.from(s).map(ch=>PYMAP[ch]||ch);}
+function seqHas(hay,nd){if(!nd.length||nd.length>hay.length)return false;outer:for(let i=0;i<=hay.length-nd.length;i++){for(let j=0;j<nd.length;j++)if(hay[i+j]!==nd[j])continue outer;return true;}return false;}
+// 三個字以上的詞，讀音錯一個字也算（兩個字的不放寬，免得找錯）
+function seqNear(hay,nd){if(nd.length<3||nd.length>hay.length)return false;for(let i=0;i<=hay.length-nd.length;i++){let miss=0;for(let j=0;j<nd.length&&miss<2;j++)if(hay[i+j]!==nd[j])miss++;if(miss<=1)return true;}return false;}
+// 詞庫
+const VT=[];(function(){for(const c in VOCAB_THINGS)for(const w of VOCAB_THINGS[c])VT.push({w,c,py:pySeq(w)});VT.sort((a,b)=>b.w.length-a.w.length);})();
+const VP=VOCAB_PLACES.slice().sort((a,b)=>b.length-a.length);
+// 文字裡出現的詞庫東西（字一樣、讀音一樣、長詞讀音差一個字）
+function canonTerms(text){if(FN)return FN.canon(text);
+  const t=normText(text),tp=pySeq(t),out=[];
+  const add=w=>{if(!out.some(o=>o.indexOf(w)>=0))out.push(w);};
+  for(const v of VT)if(t.indexOf(v.w)>=0||(v.w.length>=2&&seqHas(tp,v.py)))add(v.w);
+  if(!out.length)for(const v of VT)if(seqNear(tp,v.py))add(v.w);   // 字和讀音都對不上時，才放寬錯一個字
+  return out;
+}
+function vocabCat(w){const v=VT.find(x=>x.w===w);return v?v.c:'';}
+function expandTerms(terms){if(FN)return FN.expand(terms);
+  const out=new Set();
+  for(const t of terms){if(!t)continue;out.add(t);
+    for(const g of SYN){if(g.some(w=>t.indexOf(w)>=0||(w.length>=2&&seqHas(pySeq(t),pySeq(w))))){g.forEach(w=>out.add(w));}}}
+  return Array.from(out);
+}
+function bigrams(s){const a=[];for(let i=0;i<s.length-1;i++)a.push(s.slice(i,i+2));return a;}
+function scoreItem(it,terms,cat,orig){if(FN)return FN.score(it,terms,cat,orig);
+  const text=normText(it.text),thing=normText(it.thing),hist=(it.hist||[]).map(h=>normText(h.text)).join('|');
+  const canon=it.canon||canonTerms(it.text),alias=(it.alias||[]).map(normText);
+  const tp=pySeq(thing);let best=0;   // 讀音只比「東西」那段，避免跨詞誤判（例如「鏡在」≠「金仔」）
+  for(const t of terms){
+    if(!t)continue;
+    const o=orig&&orig.indexOf(t)>=0?5:0;
+    if(alias.indexOf(t)>=0)best=Math.max(best,98);
+    if(thing.indexOf(t)>=0)best=Math.max(best,95+o);
+    else if(text.indexOf(t)>=0)best=Math.max(best,80+o);
+    else if(canon.indexOf(t)>=0)best=Math.max(best,78);
+    else if(t.length>=2&&seqHas(tp,pySeq(t)))best=Math.max(best,65);
+    else if(seqNear(tp,pySeq(t)))best=Math.max(best,52);
+    else if(t.length>=3){const bg=bigrams(t);const hit=bg.filter(b=>text.indexOf(b)>=0).length;if(bg.length&&hit/bg.length>=0.5)best=Math.max(best,Math.round(55*hit/bg.length));}
+    if(!best&&hist&&hist.indexOf(t)>=0)best=Math.max(best,30);
+  }
+  if(cat&&it.cat===cat)best+= best?10:20;
+  return best;
+}
+function search(raw){
+  const qs=(Array.isArray(raw)?raw:[raw]).map(stripFillers).filter(Boolean);
+  if(!qs.length)return{q:'',hits:[],near:[]};
+  // 詞庫只補「幾乎整個詞」的對應（例如 見包卡→健保卡），不拆出短詞（健康保險卡 不會變成 保險）
+  const can=[];qs.forEach(q=>canonTerms(q).forEach(w=>{if(w.length>=q.length-1&&can.indexOf(w)<0)can.push(w);}));
+  const terms=expandTerms(qs.concat(can));
+  const cat=(()=>{const g=guessCat(qs[0]);return g==='other'?'':g;})();
+  const scored=items.map(it=>({it,s:scoreItem(it,terms,cat,qs)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||b.it.ts-a.it.ts);
+  return{q:qs[0],hits:scored.filter(x=>x.s>=40).map(x=>x.it),near:scored.filter(x=>x.s<40).map(x=>x.it),cat};
+}
+function findText(){const v=$('q').value.trim();if(!v){toast('先打要找的東西，例如 存摺');return;}doFind([v],v);}
+function doFind(alts,shown){
+  const r=search(alts);
+  lastFind={q:r.q||stripFillers(shown),strong:r.hits.length>0,ts:Date.now()};
+  $('res-title').textContent='找「'+(r.q||shown)+'」';
+  const body=$('res-body');
+  if(!items.length){body.innerHTML='<div class="card"><b>還沒有記任何東西</b><div class="sub">東西收好時，先按首頁的「記住我的東西放在哪裡」記一下，以後才找得到。</div></div><button class="btn pri" onclick="startSave()">現在去記</button>';}
+  else if(r.hits.length){
+    body.innerHTML=(r.hits.length>1?'<div class="sub">找到 '+r.hits.length+' 筆，最近記的在最上面</div>':'')+r.hits.map(resultCard).join('')+(r.near.length?'<div class="sec">同一類的其他東西</div>'+r.near.map(itemRow).join(''):'');
+    if(r.hits.length===1){const h0=r.hits[0];speak(sayLine(h0)+(h0.hist&&h0.hist.length?'以前放過'+prevPlace(h0.hist[0])+'。':''));}
+  }else{
+    body.innerHTML='<div class="card"><b>沒有記到「'+esc(r.q||shown)+'」</b><div class="sub small">可能當初說的是別的名字。看看下面的照片，認得出來就點它。</div></div>'+(r.near.length?'<div class="sec">同一類的東西</div>'+r.near.map(itemRow).join(''):'')+'<div class="sec">全部東西</div>'+wallHtml(items);
+    speak('沒有找到'+(r.q||shown)+'，看看下面的照片。');
+  }
+  go('v-results');
+}
+let lastFind=null;
+function prevPlace(h){return h.place||splitText(h.text||'','').place||h.text||'';}
+function prevBlock(it){
+  if(!it.hist||!it.hist.length)return '';
+  return '<div class="prevcard"><div class="ph">🕘 以前放過的地方</div><div class="pn">最近的在最上面</div>'+it.hist.map((h,k)=>{const p=(h.photos||[]).filter(n=>photoSrc(n))[0];
+    return '<div class="pvbox"><span class="no">'+(k+1)+'</span>'+(p?'<img src="'+esc(photoSrc(p))+'" alt="" onclick="openPhoto(\''+p+'\')">':'')+'<div style="flex:1;min-width:0;order:2"><div class="pt">'+esc(prevPlace(h))+'</div><div class="pw">'+fmtDate(h.ts)+' 放在這裡</div></div></div>';}).join('')+'</div>';
+}
+function resultCard(it,inItem){
+  const ph=(it.photos||[]).filter(n=>photoSrc(n));
+  return '<div class="result">'+(ph.length?'<div class="photos">'+ph.map(n=>'<img src="'+esc(photoSrc(n))+'" alt="" onclick="openPhoto(\''+n+'\')">').join('')+'</div>':'')+
+    '<div class="loc"><div class="lt">📍 '+esc(it.thing||'東西')+' 放在：</div><div class="lp">'+esc(it.place||it.text)+'</div><div class="ld">'+fmtDate(it.ts)+' 記的</div></div>'+
+    '<div class="acts2"><button onclick="speakItem(\''+it.id+'\')">🔊 唸給我聽</button><button onclick="foundIt(\''+it.id+'\')">✔ 找到了</button><button onclick="startSave(\''+it.id+'\')">📷 換地方了</button><button onclick="notFound(\''+it.id+'\')">🤔 找不到</button></div>'+
+    (inItem?'':'<button class="more-link" onclick="openItem(\''+it.id+'\')">看詳細、改文字 ›</button>')+'</div>'+prevBlock(it);
+}
+/* 找不到：先提示以前放過的地方；在那裡找到就把紀錄改回來 */
+function notFound(id){const it=items.find(x=>x.id===id);if(!it)return;
+  const hs=it.hist||[];
+  if(hs.length){
+    const names=hs.map(prevPlace);
+    speak('可能還在以前放的地方：'+names.join(L10.pick('，或是',', or ','、または',', 또는 '))+'。');
+    modal('<h2>先找找以前放過的地方</h2><div class="sub">「'+esc(it.thing)+'」可能還在以前放的地方。<br>在哪裡找到了，就點那一個，紀錄會改回來。</div>',
+      hs.map((h,k)=>({h:'📍 '+esc(names[k])+'<small>'+fmtDate(h.ts)+' 放過，在這裡找到了就點我</small>',cls:'choice',f:()=>restoreHist(id,k)})).concat([{t:'這些地方都沒有'},{t:'先不用'}]));
+  }else notFoundTips(id);
+}
+function notFoundTips(id){const it=items.find(x=>x.id===id);if(!it)return;
+  const has=it.hist&&it.hist.length;
+  speak('想想最後一次用'+it.thing+'是什麼時候。');
+  modal('<h2>再想想看</h2>'+(has?'':'<div class="sub">「'+esc(it.thing)+'」沒有以前放過別的地方的紀錄。</div>')+
+    '<div class="small" style="line-height:1.7;margin-top:6px">・最後一次用它是什麼時候？用完可能順手放在旁邊<br>・家裡有沒有人拿去用、幫忙收起來？<br>・同一類的東西常放在一起，可以到附近找找<br>・找到後按「換地方」說一次，下次就記得了</div>',
+    [{t:'看全部東西的照片',f:openAll},{t:'好'}]);
+}
+function restoreHist(id,k){const it=items.find(x=>x.id===id);if(!it||!it.hist||!it.hist[k])return;
+  const h=it.hist.splice(k,1)[0],now=Date.now();
+  it.hist.unshift({text:it.text,place:it.place,photos:it.photos,ts:it.ts});
+  while(it.hist.length>3){const old=it.hist.pop();(old.photos||[]).forEach(delPhoto);}
+  it.text=h.text||it.text;it.place=prevPlace(h);it.photos=h.photos||[];it.ts=now;it.checked=now;saveAll();
+  toast('改好了：'+it.thing+' → '+it.place,3200);speak(sayLine(it));
+  if(stack[stack.length-1]==='v-item')renderItem();else home();
+}
+function speakItem(id){const it=items.find(x=>x.id===id);if(it)speak(sayLine(it));}
+function foundIt(id){const it=items.find(x=>x.id===id);if(!it)return;
+  modal('<div style="text-align:center"><div style="font-size:3em">🎉</div><h2>太好了，找到了！</h2><div class="sub">是在「'+esc(it.place||it.text)+'」找到的嗎？</div></div>',
+    [{t:'是，就在這裡',f:()=>{it.checked=Date.now();saveAll();toast('好的，記錄不用改');home();}},
+     {t:'不是，在別的地方找到的',f:()=>{startSave(id);toast('說一下它現在放在哪裡');}}]);}
+function showCategory(c){
+  const cat=catOf(c);const list=items.filter(x=>x.cat===c).sort((a,b)=>b.ts-a.ts);
+  $('res-title').textContent=cat.icon+' '+cat.name;
+  $('res-body').innerHTML=list.length?list.map(resultCard).join(''):'<div class="card"><b>這一類還沒有記東西</b><div class="sub">東西收好時按首頁的「記住我的東西放在哪裡」記一下。</div></div>'+(items.length?'<div class="sec">全部東西</div>'+wallHtml(items):'');
+  go('v-results');
+}
+
+/* ── 單一東西 ── */
+let curItem=null;
+function openItem(id){curItem=id;learnAlias(id);go('v-item');}
+// 搜尋沒找到、後來從照片或分類點了某樣東西：記住這個說法（可在詳情頁刪掉）
+function learnAlias(id){
+  const lf=lastFind;if(!lf||lf.strong||!lf.q||Date.now()-lf.ts>5*60000)return;
+  const it=items.find(x=>x.id===id);if(!it)return;
+  it.alias=it.alias||[];if(it.alias.indexOf(lf.q)>=0||normText(it.text).indexOf(lf.q)>=0)return;
+  it.alias.unshift(lf.q);if(it.alias.length>8)it.alias.length=8;saveAll();lastFind=null;
+  toast('記住了：以後說「'+lf.q+'」，就會找到「'+it.thing+'」',3600);
+}
+function removeAlias(id,i){const it=items.find(x=>x.id===id);if(!it||!it.alias)return;it.alias.splice(i,1);saveAll();renderItem();toast('拿掉了');}
+function renderItem(){
+  const it=items.find(x=>x.id===curItem);const body=$('item-body');
+  if(!it){body.innerHTML='<div class="empty">這筆已經刪掉了</div>';return;}
+  const c=catOf(it.cat);
+  body.innerHTML=resultCard(it,true)+
+    '<div class="card small"><div>分類：'+c.icon+' '+c.name+'</div><div class="sub">當初說的：「'+esc(it.text)+'」</div>'+
+    (it.alias&&it.alias.length?'<div class="hist"><b>也叫做</b>'+it.alias.map((a,i)=>'<div class="row" style="align-items:center"><span>「'+esc(a)+'」</span><button class="alt" style="flex:none;font-size:1em" onclick="removeAlias(\''+it.id+'\','+i+')">拿掉</button></div>').join('')+'</div>':'')+'</div>'+
+    '<button class="btn ghost" onclick="editItem(\''+it.id+'\')">✏️ 改文字</button>'+
+    '<button class="btn warn" onclick="askDelete(\''+it.id+'\')">🗑 不用記這樣東西了</button>';
+}
+function editItem(id){curItem=id;const it=items.find(x=>x.id===id);if(!it)return;editCat=it.cat;$('edit-say').value=it.text;go('v-edit');renderCats('edit-cats',editCat,c=>{editCat=c;});}
+let editCat='';
+function editChanged(){}
+function saveEdit(){const it=items.find(x=>x.id===curItem);const t=$('edit-say').value.trim();if(!it)return back();if(!t){toast('文字不能空白');return;}
+  const sp=splitText(t,'');it.text=t;it.thing=sp.thing;it.place=sp.place;it.cat=editCat||it.cat;it.canon=canonTerms(it.thing||t);saveAll();toast('改好了');back();}
+function askDelete(id){const it=items.find(x=>x.id===id);if(!it)return;
+  modal('<h2>不用再記「'+esc(it.thing)+'」了嗎？</h2><div class="sub">只會刪掉這筆紀錄和照片，東西本身不會怎樣。</div>',[{t:'不要刪'},{t:'刪掉這筆',cls:'warn',f:()=>{doDelete(id);toast('刪掉了');home();}}]);}
+function doDelete(id){const i=items.findIndex(x=>x.id===id);if(i<0)return;const it=items[i];(it.photos||[]).forEach(delPhoto);(it.hist||[]).forEach(h=>(h.photos||[]).forEach(delPhoto));items.splice(i,1);saveAll();}
+
+/* ── 照片大圖 ── */
+function openPhoto(n){$('photo-full-img').src=photoSrc(n);$('photo-full').classList.add('on');}
+function closePhoto(){$('photo-full').classList.remove('on');}
+
+/* ── 全部東西 ── */
+function openAll(){go('v-all');}
+function wallHtml(list){return '<div class="wall">'+list.slice().sort((a,b)=>b.ts-a.ts).map(it=>{const p=(it.photos||[]).find(n=>photoSrc(n));return '<button class="tile" onclick="openItem(\''+it.id+'\')">'+(p?'<img src="'+esc(photoSrc(p))+'" alt="">':'<div class="ph">'+catOf(it.cat).icon+'</div>')+'<div class="c">'+esc(it.thing)+'</div></button>';}).join('')+'</div>';}
+function renderAll(){
+  const body=$('all-body');
+  if(!items.length){body.innerHTML='<div class="card"><b>還沒有記任何東西</b><div class="sub">先從最怕找不到的開始：存摺、印章、健保卡、保單、備用鑰匙。</div></div><button class="btn pri" onclick="startSave()">現在去記</button>';return;}
+  body.innerHTML=CATS.map(c=>{const l=items.filter(x=>(catOf(x.cat).id)===c.id);return l.length?'<div class="sec">'+c.icon+' '+L10.t(c.name)+(L10.lang==='zh'?'（'+l.length+'）':' ('+l.length+')')+'</div>'+wallHtml(l):'';}).join('');
+}
+
+/* ── 半年檢查 ── */
+function needCheck(){const last=S.lastCheck||0;return last&&Date.now()-last>180*DAY;}
+let checkIdx=0,pendingCheck=null,checkList=[];
+function startCheck(){checkList=items.slice().sort((a,b)=>a.ts-b.ts).map(x=>x.id);checkIdx=0;go('v-check');}
+function renderCheck(){
+  const body=$('check-body');
+  if(!checkList.length)checkList=items.map(x=>x.id);
+  while(checkIdx<checkList.length&&!items.find(x=>x.id===checkList[checkIdx]))checkIdx++;
+  if(checkIdx>=checkList.length){S.lastCheck=Date.now();saveAll();
+    $('check-title').textContent='看完了';
+    body.innerHTML='<div class="done-card"><div class="em">👍</div><div style="font-weight:800;font-size:1.2em">全部看完了，辛苦了！</div><div class="sub small">半年後我會再提醒你看一次。</div></div><button class="btn pri" onclick="home()">回首頁</button>';
+    speak('全部看完了，辛苦了。');return;}
+  const it=items.find(x=>x.id===checkList[checkIdx]);
+  $('check-title').textContent='第 '+(checkIdx+1)+'／'+checkList.length+' 樣';
+  body.innerHTML=resultCard(it).replace(/<div class="acts">[\s\S]*<\/div><\/div>$/,'</div>')+'<div class="sec">它還在這裡嗎？</div>'+
+    '<button class="btn pri" onclick="checkKeep()">✔ 還在這裡</button><button class="btn ghost" onclick="checkMove()">📷 換地方了，重新記</button><button class="btn ghost" onclick="checkDrop()">已經不用了，不記了</button>';
+}
+function checkKeep(){const it=items.find(x=>x.id===checkList[checkIdx]);if(it){it.checked=Date.now();saveAll();}checkIdx++;renderCheck();window.scrollTo(0,0);}
+function checkMove(){pendingCheck=checkIdx;const id=checkList[checkIdx];draft=null;startSave(id);stack=['v-home','v-save2'];}
+function checkDrop(){const id=checkList[checkIdx];const it=items.find(x=>x.id===id);
+  modal('<h2>不用再記「'+esc(it?it.thing:'')+'」了嗎？</h2><div class="sub">只會刪掉這筆紀錄，東西本身不會怎樣。</div>',[{t:'不要刪'},{t:'刪掉這筆',cls:'warn',f:()=>{doDelete(id);checkIdx++;renderCheck();}}]);}
+
+/* ── 設定 ── */
+function openSettings(){go('v-settings');}
+function applyFs(){document.documentElement.style.setProperty('--fs',{n:1,l:1.15,x:1.3}[S.fs||'n']||1);document.documentElement.dataset.fs=S.fs||'n';}
+function renderSettings(){
+  const seg=$('fs-seg');seg.innerHTML=[['n','標準'],['l','大'],['x','特大']].map(([k,t])=>'<button class="'+((S.fs||'n')===k?'on':'')+'" data-k="'+k+'">'+t+'</button>').join('');
+  seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.fs=b.dataset.k;saveAll();applyFs();renderSettings();});
+  $('pin-state').textContent=S.pin?'已開啟：打開 App 要輸入 4 個數字。':'沒有開。開了以後，別人拿到手機也看不到存摺、印章放哪裡。';
+  $('pin-btns').innerHTML=S.pin?'<button class="btn ghost" onclick="pinFlow(\'change\')">換密碼</button><button class="btn warn" onclick="pinFlow(\'off\')">關掉密碼鎖</button>':'<button class="btn ghost" onclick="pinFlow(\'set\')">設定密碼</button>';
+}
+function replayIntro(){introPage=0;stack=['v-intro'];renderIntro();show('v-intro');}
+
+/* ── 密碼鎖 ── */
+function hashPin(p){let h=5381;const s='fangna:'+p;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36);}
+let pinMode='',pinBuf='',pinFirst='',pinFail=0;
+function pinFlow(m){pinMode=m;pinBuf='';pinFirst='';
+  if(m==='set'){modal('<h2>設定密碼前</h2><div class="sub">請把 4 個數字寫在安全的地方。忘記密碼的話要請家人幫忙，紀錄可能會不見；建議先做一次「存成備份檔」。</div>',[{t:'我知道了，設定',cls:'pri',f:()=>openPin('請設定 4 個數字')},{t:'先不要'}]);return;}
+  openPin(m==='off'||m==='change'?'請輸入現在的密碼':'請輸入密碼');}
+let prevStack=null;
+function openPin(msg){const un=pinMode==='unlock';$('lock-title').textContent=un?'🔒 請輸入密碼':pinMode==='off'?'🔒 關掉密碼鎖':'🔒 設定密碼';$('lock-alt').textContent=un?'忘記密碼':'取消，不改了';$('lock-msg').textContent=msg;pinBuf='';drawPin();stack=pinMode==='unlock'?['v-lock']:stack.concat('v-lock');show('v-lock');}
+function drawPin(){$('lock-dots').innerHTML=[0,1,2,3].map(i=>'<i class="'+(i<pinBuf.length?'f':'')+'"></i>').join('');}
+(function(){const pad=$('lock-pad');pad.innerHTML=['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?'<button data-k="'+k+'">'+k+'</button>':'<span></span>').join('');
+  pad.querySelectorAll('button').forEach(b=>b.onclick=()=>pinKey(b.dataset.k));})();
+function pinKey(k){
+  if(k==='⌫'){pinBuf=pinBuf.slice(0,-1);drawPin();return;}
+  if(pinBuf.length>=4)return;pinBuf+=k;drawPin();
+  if(pinBuf.length<4)return;
+  const v=pinBuf;setTimeout(()=>pinDone(v),150);
+}
+function pinDone(v){
+  if(pinMode==='unlock'){if(hashPin(v)===S.pin){pinFail=0;unlocked();}else{pinFail++;$('lock-msg').textContent='密碼不對，再試一次'+(pinFail>=3?'（忘記可以按下面）':'');pinBuf='';drawPin();}return;}
+  if(pinMode==='off'||pinMode==='change'){
+    if(hashPin(v)!==S.pin){$('lock-msg').textContent='密碼不對，再試一次';pinBuf='';drawPin();return;}
+    if(pinMode==='off'){S.pin='';saveAll();secure(false);toast('密碼鎖關掉了');stack=['v-home','v-settings'];render('v-settings');show('v-settings');return;}
+    pinMode='set';$('lock-msg').textContent='請設定新的 4 個數字';pinBuf='';drawPin();return;}
+  if(pinMode==='set'){if(!pinFirst){pinFirst=v;$('lock-msg').textContent='再輸入一次，確認';pinBuf='';drawPin();return;}
+    if(v!==pinFirst){pinFirst='';$('lock-msg').textContent='兩次不一樣，請重新設定';pinBuf='';drawPin();return;}
+    S.pin=hashPin(v);saveAll();secure(true);toast('密碼設好了');stack=['v-home','v-settings'];render('v-settings');show('v-settings');}
+}
+function forgotPin(){
+  if(pinMode!=='unlock'){stack=['v-home','v-settings'];render('v-settings');show('v-settings');return;}
+  modal('<h2>忘記密碼</h2><div class="sub">為了保護你的紀錄，沒有密碼就打不開。<br>請家人幫忙：手機「設定」→「應用程式」→「東西放哪裡」→「儲存空間」→「清除資料」，再讀回之前存的備份檔。<br><b>清除資料後，沒備份的紀錄會不見。</b></div>',[{t:'我再想想',cls:'pri'}]);}
+function secure(on){if(B&&B.setSecure)B.setSecure(!!on);}
+function unlocked(){pinMode='';if(prevStack){stack=prevStack;prevStack=null;const id=stack[stack.length-1];render(id);show(id);}else afterUnlock();}
+
+/* ── 備份 ── */
+function doBackup(){
+  if(!items.length){toast('還沒有紀錄可以備份');return;}
+  const d=new Date();const fn=L10.pick('東西放哪裡備份-','Where-I-Put-It-backup-','どこに置いた-バックアップ-','어디뒀지-백업-')+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.json';
+  const data=JSON.stringify({items,ver:1});
+  if(B&&B.exportBackup)B.exportBackup(data,fn);else toast('只能在手機上備份');
+}
+window.__backup=st=>{if(st==='ok')modal('<h2>✅ 備份好了</h2><div class="sub">這個檔案裡有你的紀錄和照片，請放在安全的地方，不要傳給不認識的人。</div>',[{t:'好',cls:'pri'}]);else if(st==='error')toast('沒有存成功，換個地方再試一次');};
+function doRestore(){if(B&&B.importBackup)B.importBackup();else toast('只能在手機上讀回');}
+window.__restore=(st,data)=>{
+  if(st==='cancel')return;
+  if(st!=='ok'){modal('<h2>讀不出來</h2><div class="sub">請選「東西放哪裡備份」開頭的檔案。</div>',[{t:'好',cls:'pri'}]);return;}
+  let got=[];try{got=(JSON.parse(data).items)||[];}catch(e){}
+  let add=0;for(const it of got){if(it&&it.id&&!items.find(x=>x.id===it.id)){items.push(it);add++;}}
+  if(!S.lastCheck)S.lastCheck=Date.now();
+  saveAll();modal('<h2>✅ 讀回來了</h2><div class="sub">加回 '+add+' 樣東西'+(got.length>add?'（'+(got.length-add)+' 樣本來就有）':'')+'。</div>',[{t:'看全部東西',cls:'pri',f:()=>{stack=['v-home'];go('v-all');}}]);
+};
+
+/* ── 第一次教學 ── */
+const INTRO=[
+  {em:'📷',t:'東西收好時，記一下',d:'存摺、印章、證件、保單、備用鑰匙……收好的時候，按「<span class="hl">記住我的東西放在哪裡</span>」，說一句「<span class="hl">存摺放在衣櫃第二層抽屜</span>」，再拍張照（不拍也可以）。'},
+  {em:'🔍',t:'想不起來時，問我',d:'按「<span class="hl">找我的東西放在哪裡</span>」，說「<span class="hl">存摺</span>」，就會跳出照片和放的地方，還會唸給你聽。'},
+  {em:'🔒',t:'只存在你的手機裡',d:'照片和紀錄不會上傳、不會進相簿。可以設密碼。<br>不想說話的話，打字或點分類也可以。'}
+];
+let introPage=0;
+function renderIntro(){const p=INTRO[introPage];$('intro-body').innerHTML='<div class="intro-em">'+p.em+'</div><h1 style="text-align:center">'+p.t+'</h1><p style="font-size:1.05em">'+p.d+'</p>';
+  $('intro-dots').innerHTML=INTRO.map((_,i)=>'<i class="'+(i===introPage?'on':'')+'"></i>').join('');
+  $('intro-next').textContent=introPage<INTRO.length-1?'下一步':'開始使用';$('intro-skip').style.display=introPage<INTRO.length-1?'block':'none';}
+function introNext(){if(introPage<INTRO.length-1){introPage++;renderIntro();}else introDone();}
+function introDone(){S.introDone=1;saveAll();home();}
+
+/* ── 開始 ── */
+function cleanupPhotos(){
+  if(!B||!B.listPhotos)return;
+  let files=[];try{files=JSON.parse(B.listPhotos());}catch(e){return;}
+  const used=new Set();items.forEach(it=>{(it.photos||[]).forEach(n=>used.add(n));(it.hist||[]).forEach(h=>(h.photos||[]).forEach(n=>used.add(n)));});
+  files.forEach(n=>{if(!used.has(n))B.deletePhoto(n);});
+}
+function afterUnlock(){if(!S.introDone){introPage=0;stack=['v-intro'];renderIntro();show('v-intro');}else home();}
+let hiddenAt=0;
+window.__stop=()=>{hiddenAt=Date.now();};
+window.__resume=()=>{if(S.pin&&hiddenAt&&Date.now()-hiddenAt>60000&&!$('v-lock').classList.contains('on')){prevStack=stack.slice();pinMode='unlock';openPin('請輸入密碼');}hiddenAt=0;};
+load();applyFs();cleanupPhotos();L10.picker($('s-lang'),'alt','pri-on');
+if(window.__SEED)window.__ev=x=>eval(x);
+if(S.pin){secure(true);pinMode='unlock';openPin('請輸入密碼');}else afterUnlock();
+</script>
+</body>
+</html>

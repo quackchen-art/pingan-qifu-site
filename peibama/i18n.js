@@ -17,7 +17,7 @@ var L=window.L10={lang:lang,miss:MISS,langs:[['zh','繁體中文'],['en','Englis
   picker:function(el,cls,on){L.langs.forEach(function(x){var b=document.createElement('button');b.type='button';b.setAttribute('data-raw','');b.setAttribute('aria-pressed',x[0]===lang?'true':'false');b.className=(cls||'')+(x[0]===lang?' '+(on||'on'):'');b.textContent=x[1];b.addEventListener('click',function(){L.set(x[0])});el.appendChild(b)})}};
 document.documentElement.lang=lang==='zh'?'zh-Hant':lang;
 try{if(window.AndroidBridge&&AndroidBridge.setLang)AndroidBridge.setLang(lang)}catch(e){}
-if(lang==='zh'){L.t=L.tx=L.ts=L.html=function(s){return s};L.f=function(s){var a=arguments;return s.replace(/\{(\d)\}/g,function(_,i){return a[+i+1]})};return}
+if(lang==='zh'){L.t=L.q=L.tx=L.ts=L.html=function(s){return s};L.f=function(s){var a=arguments;return s.replace(/\{(\d)\}/g,function(_,i){return a[+i+1]})};return}
 var li=LI[lang],JOSA={'을':'를','이':'가','은':'는','과':'와','으로':'로'};
 function josa(w,j){var c=w.charCodeAt(w.length-1)-0xAC00,f;if(c<0||c>11171){f=/[013678]$/.test(w)?1:0;if(j==='으로'&&/[178]$/.test(w))f=0}else{f=c%28;if(j==='으로'&&f===8)f=0}return w+(f?j:JOSA[j])}
 function fill(o,a){return o.replace(/\{(\d)(?::([^}]+))?\}/g,function(_,i,j){var w=String(a[+i]);return j?josa(w,j):w}).replace(lang==='en'?/(^|[^\d.,])1 (day|point|pt|round|game|player|level|stop|time|shot|item|photo|phrase|person|minute|hour|week|month|ball|rail|coin|name|task|visit|record|place|thing|card|box|year|second)s\b/g:/$^/,'$11 $2')}
@@ -36,12 +36,12 @@ function T(s,quiet){
   if(r==null&&/\n/.test(b)){r=b.split('\n').map(function(x){return T(x,quiet)}).join('\n')}
   if(r==null&&/[・｜]/.test(b)){var gs=b.split(/([・｜])/),good=true,h2=gs.map(function(x,i){if(i%2)return lang==='ja'?x:(x==='・'?' · ':' / ');if(!CJK.test(x)||OUT.has(x))return x;var t=T(x,true);if(t===x)good=false;return t});if(good)r=h2.join('')}
   if(r==null&&/[、・／｜]/.test(b)){var ps=b.split(/([、・／｜])/),all=true,q=ps.map(function(x,i){if(i%2)return lang==='ja'?x:(x==='、'?', ':x==='・'?' · ':' / ');if(!CJK.test(x))return x;var t=look(x.trim());if(t==null){all=false;return x}return t});if(all)r=q.join('')}
-  if(r==null){var g=/^([^\w\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3「『（(]*\s*)([\s\S]*?)(\s*[^\w\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3。！？」』）)…]*)$/.exec(b);if(g&&g[2]!==b&&g[2]){var z=look(g[2]);if(z!=null)r=g[1]+z+g[3]}} /* 前後的表情符號、箭頭 */
+  if(r==null){var g=/^([^\w\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3「『（(]*\s*)([\s\S]*?)(\s*[^\w\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3。！？」』）)…]*)$/.exec(b);if(g&&g[2]!==b&&g[2]){var z=look(g[2]);if(z==null&&/。$/.test(g[2])){z=look(g[2].slice(0,-1));if(z!=null)z+=lang==='ja'?'。':'.'}if(z!=null)r=g[1]+z+g[3]}} /* 前後的表情符號、箭頭 */
   if(r==null&&/。$/.test(b)){var y=look(b.slice(0,-1));if(y!=null)r=y+(lang==='ja'?'。':'.')}
   if(r==null)r=look(b,true);
   if(r==null){if(!quiet&&!OUT.has(b)&&MISS.indexOf(b)<0)MISS.push(b);return s}
   r=h+P(r)+e;OUT.add(r);OUT.add(r.trim());if(cache.size>4000)cache.clear();cache.set(s,r);return r}
-L.t=function(s){return T(s)};
+L.t=function(s){return T(s)};L.q=function(s){return T(s,true)};
 L.f=function(k){var a=[].slice.call(arguments,1),v=X.d[k];if(!v){if(MISS.indexOf(k)<0)MISS.push(k);return fill(k,a)}var r=fill(v[li],a.map(function(w){return typeof w==='string'?T(w,true):w}));OUT.add(r);return r};
 /* 整段文字（分享、複製）：一行一行換 */
 L.tx=function(s){return typeof s==='string'?s.split('\n').map(function(x){return T(x)}).join('\n'):s};
