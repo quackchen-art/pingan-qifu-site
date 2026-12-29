@@ -1,0 +1,148 @@
+(function(){
+'use strict';
+var VER='0.1.0',$=function(i){return document.getElementById(i)},NB=window.AndroidBridge,mem={};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
+function get(k,d){try{var v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch(e){return k in mem?mem[k]:d}}
+function put(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+var S=Object.assign({fs:'m',len:'n',per:'4',again:'1',th:'a'},get('dj.set',{})),L=get('dj.list',[]),cur=null,view='',tt=0;
+function save(){if(!put('dj.list',L))toast('手機空間不夠，這次的進度沒有存進去')}
+function day(t){var d=new Date(t);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+function dayGap(t){var a=new Date(t),b=new Date();a.setHours(12,0,0,0);b.setHours(12,0,0,0);return Math.round((b-a)/864e5)}
+function when(t){var g=dayGap(t);return g<=0?'今天':g===1?'昨天':g===2?'前天':(new Date(t).getMonth()+1)+' 月 '+new Date(t).getDate()+' 日'}
+function show(v){view=v;document.querySelectorAll('main').forEach(function(m){m.hidden=m.id!==v});if(v!=='v-read')scrollTo(0,0)}
+function toast(t){var x=$('toast');x.textContent=t;x.hidden=false;clearTimeout(tt);tt=setTimeout(function(){x.hidden=true},2600)}
+function dlg(h){$('dlg-b').innerHTML=h;$('dlg').hidden=false}
+function undlg(){$('dlg').hidden=true;$('dlg-b').textContent=''}
+function ask(q,p,yes,fn){dlg('<h2>'+esc(q)+'</h2>'+(p?'<p class="sub gap">'+esc(p)+'</p>':'')+'<div class="row gap2"><button class="btn alt" type="button" id="d-n">不要</button><button class="btn" type="button" id="d-y">'+esc(yes)+'</button></div>');$('d-n').onclick=undlg;$('d-y').onclick=function(){undlg();fn()}}
+function theme(){var d=S.th==='d'||S.th==='a'&&matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.dataset.t=d?'dark':'light';document.documentElement.style.setProperty('--s',{s:'22px',m:'26px',l:'31px',x:'37px'}[S.fs]);var c=document.querySelector('meta[name=theme-color]');c.content=d?'#12151D':'#F6F6F3';try{NB&&NB.setDark&&NB.setDark(d)}catch(e){}}
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme)}catch(e){}
+
+/* ── 練習用的文章（自己寫的） ── */
+var SMP=[
+['社區停水通知','社區停水通知\n因為要清洗水塔，本社區將在 1 月 8 日（星期五）上午 9 點到下午 5 點停水。請各住戶提前一天儲水。\n如果家中有嬰兒或行動不便的長輩，可以先向管理室登記，由保全送桶裝水到府。每戶最多兩桶，沒有登記的住戶不另外提供。\n水塔清洗完成後，剛開始的水可能會有點濁。請先打開水龍頭放水三分鐘，再拿來煮飯或洗澡。\n停水期間請關閉熱水器，也不要使用洗衣機，以免機器空轉。如果下雨，清洗會延到 1 月 15 日，時間不變。'],
+['專案進度信','各位同仁好，\n新系統的測試環境預計 1 月 15 日開放，但前提是資安審查要先通過。審查資料請在 1 月 6 日下班前交給小陳，晚交的模組會排到第二批，第二批的開放時間還沒有定。\n第一批只測三個功能：登入、查詢和匯款。報表功能這次不測，請不要先開測試案例，等下週的會議決定之後再說。\n測試期間發現的問題，一律登記在問題清單上，不要用私訊或電話回報，否則不會列入修正。嚴重的問題當天處理，其他的三個工作天內回覆。\n如果你的組員在 1 月 15 日到 1 月 22 日之間要請假，請先找好代理人，並在週五以前告訴我。'],
+['慢郵差（小故事）','山上的村子有一位郵差，大家都叫他慢郵差。\n別的郵差一天跑三個村子，他一天只送一個。送信之前，他會先在門口站一下，看看信封上的名字，想一想這家人最近好不好。\n有一次，他送信給一位老太太。信很薄，老太太拿在手上，卻遲遲沒有打開。慢郵差沒有走，他說他正好走累了，想借一杯水喝。\n他喝水喝得很慢。老太太終於打開了信，讀完之後笑了，說孫子下個月要回來。\n回程的路上天已經黑了。有人問他，今天怎麼又只送一個村子？他說，信都送到了，人也看到了，這樣才算送完。']];
+
+/* ── 首頁 ── */
+var nSec=function(x){return x.secs.length},nSt=function(x){return x.secs.reduce(function(a,s){return a+s.s.length},0)};
+function home(){cur=null;undlg();show('v-home');
+  var d=S.again==='1'&&L.filter(function(x){return x.done&&!x.rec&&!x.skip&&dayGap(x.done)>=1&&dayGap(x.done)<=14}).sort(function(a,b){return a.done-b.done})[0];
+  $('due').hidden=!d;if(d){$('due-w').textContent=when(d.done)+'讀的';$('due-t').textContent=d.t;$('due-go').onclick=function(){again(d)};$('due-no').onclick=function(){d.skip=1;save();home()}}
+  $('h-how').hidden=L.length>0;$('h-lt').textContent=L.length?'你的文章':'手邊沒有文章？用這些試試';$('h-smp').hidden=!L.length;$('smp').hidden=true;$('smp-b').hidden=false;
+  var b=$('list');b.textContent='';if(L.length)L.slice().sort(function(a,c){return c.at-a.at}).forEach(function(x){
+    var r=item(x.t,x.done?when(x.done)+'讀完':x.sec||x.st?'讀到第 '+(x.sec+1)+' 小段，共 '+nSec(x)+' 段':'還沒開始，共 '+nSec(x)+' 小段',x.done?'看筆記':'接著讀',function(){x.done?note(x):resume(x)});b.append(r)});
+  else samples(b);
+  $('go').disabled=!$('in').value.trim()}
+function item(t,s,a,fn){var r=document.createElement('button');r.type='button';r.className='item';r.innerHTML='<span class="g"><b>'+esc(t)+'</b><small>'+esc(s)+'</small></span><span class="lnk">'+esc(a)+'</span>';r.onclick=fn;return r}
+function samples(b){b.textContent='';SMP.forEach(function(x){b.append(item(x[0],nSec({secs:cut(x[1])})+' 小段','試讀',function(){prep(x[1],x[0])}))})}
+$('smp-b').onclick=function(){samples($('smp'));$('smp').hidden=false;this.hidden=true};
+$('in').oninput=function(){$('go').disabled=!this.value.trim()};
+$('paste').onclick=function(){var ok=function(t){if(!t||!t.trim()){toast('剪貼簿裡沒有文字，先去複製要讀的內容');return}$('in').value=t;$('in').oninput();$('in').scrollTop=0};
+  if(NB&&NB.paste){try{ok(NB.paste())}catch(e){ok('')}return}
+  if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(ok,function(){$('in').focus();toast('請在格子裡長按，選「貼上」')});else{$('in').focus();toast('請在格子裡長按，選「貼上」')}};
+$('file').onclick=function(){if(NB&&NB.openText)NB.openText();else $('f').click()};
+$('f').onchange=function(){var f=this.files[0];this.value='';if(!f)return;if(f.size>2e6){toast('檔案太大了，請先挑一部分');return}var r=new FileReader();r.onload=function(){take(decode(r.result),f.name.replace(/\.[^.]+$/,''))};r.onerror=function(){toast('打不開這個檔案')};r.readAsArrayBuffer(f)};
+function decode(b){try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){try{return new TextDecoder('big5').decode(b)}catch(e2){return ''}}}
+/* 別的 App 分享過來、或打開檔案 */
+function take(t,name){t=String(t||'').trim();if(!t){toast('裡面沒有文字');return}if(/^https?:\/\/\S+$/.test(t)){home();dlg('<h2>這是網址，不是文章</h2><p class="sub gap">這個 App 不會連上網路抓文章。請在網頁上長按、全選文字、複製，再回來按「貼上」。</p><button class="btn gap2" type="button" id="d-y">知道了</button>');$('d-y').onclick=undlg;return}prep(t,name)}
+window.__share=take;
+$('go').onclick=function(){take($('in').value)};
+function cut(t){return TX.split(t,{max:S.len==='s'?34:58,per:+S.per})}
+
+/* ── 開始前 ── */
+var P=null,QS=['重點是什麼','要我做什麼','時間和條件','跟我有什麼關係'];
+function prep(t,name){var secs=cut(t);if(!secs.length){toast('裡面沒有文字');return}if(t.length>60000){toast('太長了，請先貼其中一章')
+    ;return}
+  P={raw:t,secs:secs};$('p-t').value=(name||TX.title(t)).slice(0,40);var n=nSt(P),m=Math.max(2,Math.round((TX.units(t)/230+secs.length*.7)));
+  $('p-n').textContent=n+' 句，分成 '+secs.length+' 小段，大約 '+m+' 分鐘。'+(secs.length>14?'不用一次讀完。':'');
+  $('p-q').value='';var c=$('p-c');c.textContent='';QS.forEach(function(q){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=q;b.setAttribute('aria-pressed','false');b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';c.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',String(!on));$('p-q').value=''};c.append(b)});
+  show('v-prep')}
+$('p-q').oninput=function(){$('p-c').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')})};
+$('p-go').onclick=function(){if(!P)return;var s=$('p-c').querySelector('[aria-pressed=true]');
+  var x={id:Date.now().toString(36),t:$('p-t').value.trim()||TX.title(P.raw)||'沒有標題',raw:P.raw,secs:P.secs,q:$('p-q').value.trim()||(s?s.textContent:''),sec:0,st:0,ph:'read',notes:[],ideas:[],sum:[],at:Date.now()};
+  P=null;L.push(x);$('in').value='';save();resume(x)};
+function resume(x){cur=x;x.at=Date.now();save();if(x.ph==='tell')tell();else if(x.ph==='cmp')cmp();else if(x.ph==='three')three();else if(x.ph==='ideas')ideas();else read()}
+
+/* ── 一次一句 ── */
+var pos=function(){return '第 '+(cur.sec+1)+' 小段，共 '+nSec(cur)+' 段'};
+function read(all){cur.ph='read';show('v-read');var s=cur.secs[cur.sec];$('r-n').textContent=(cur.sec+1)+' / '+nSec(cur);$('r-n').setAttribute('aria-label',pos());
+  var done=cur.secs.slice(0,cur.sec).reduce(function(a,q){return a+q.s.length},0)+cur.st;$('prog').firstChild.style.width=(done/nSt(cur)*100)+'%';
+  $('r-q').hidden=!cur.q;$('r-q').textContent='想找：'+cur.q;
+  var b=$('r-b');b.innerHTML=(s.h?'<p class="hd">'+esc(s.h)+'</p>':'')+s.s.slice(0,all?s.s.length:cur.st+1).map(function(t,i){return '<p class="st'+(!all&&i<cur.st?' old':'')+'">'+esc(t)+'</p>'}).join('');
+  var last=all||cur.st>=s.s.length-1;$('next').innerHTML=all?'好，再說一次':last?'這段讀完了':'下一句';$('next').dataset.all=all?1:'';
+  if(!all&&!get('dj.tip',0)&&cur.sec===0&&cur.st===0)$('next').innerHTML='下一句<small>這句讀完了再按，不急</small>';
+  $('prev').disabled=!!all||cur.st===0&&cur.sec===0;
+  $('idea').textContent='💭 我想到…'+(cur.ideas.length?'（'+cur.ideas.length+'）':'');
+  var p=$('page');requestAnimationFrame(function(){var c=b.lastElementChild;if(all){p.scrollTop=0;return}var a=c.getBoundingClientRect(),v=p.getBoundingClientRect();p.scrollTop+=a.height>v.height-24?a.top-v.top-10:Math.max(-p.scrollTop,a.bottom-v.bottom+22)})}
+var lock=0;
+$('next').onclick=function(){var n=Date.now();if(n-lock<350)return;lock=n;var s=cur.secs[cur.sec];if(this.dataset.all){tell();return}put('dj.tip',1);if(cur.st<s.s.length-1){cur.st++;save();read()}else tell()};
+$('prev').onclick=function(){if(cur.st>0)cur.st--;else if(cur.sec>0){cur.sec--;cur.st=cur.secs[cur.sec].s.length-1}save();read()};
+$('idea').onclick=function(){dlg('<h2>想到什麼，先放在這裡</h2><p class="sub gap">寫幾個字就好，讀完再回來看原文有沒有說。</p><textarea id="d-i" class="gap" rows="3" maxlength="120" placeholder="例如：會不會延期？"></textarea><div class="row gap"><button class="btn alt" type="button" id="d-n">取消</button><button class="btn" type="button" id="d-y">放好</button></div>');
+  $('d-n').onclick=undlg;$('d-y').onclick=function(){var t=$('d-i').value.trim();undlg();if(t){cur.ideas.push({t:t,sec:cur.sec,v:''});save();$('idea').textContent='💭 我想到…（'+cur.ideas.length+'）'}};setTimeout(function(){var e=$('d-i');e&&e.focus()},60)};
+
+/* ── 蓋起來，說一遍 ── */
+function tell(){cur.ph='tell';save();show('v-tell');$('t-n').textContent=(cur.sec+1)+' / '+nSec(cur);var n=cur.notes[cur.sec]||{};$('t-in').value=n.m||'';$('t-ok').disabled=!$('t-in').value.trim()}
+$('t-in').oninput=function(){$('t-ok').disabled=!this.value.trim();cur.notes[cur.sec]=Object.assign(cur.notes[cur.sec]||{fx:[]},{m:this.value.trim(),say:0});clearTimeout(tell.t);tell.t=setTimeout(save,500)};
+$('t-ok').onclick=function(){told($('t-in').value.trim(),0)};
+$('t-say').onclick=function(){told('',1)};
+$('t-re').onclick=function(){cur.st=cur.secs[cur.sec].s.length-1;read(true)};
+function told(m,say){var o=cur.notes[cur.sec]||{};cur.notes[cur.sec]={m:m,say:say,fx:o.fx||[]};cmp()}
+
+/* ── 對照 ── */
+var KN={num:'數字、時間',if:'條件',no:'不、沒有',but:'例外、轉折'};
+function paint(s){var o='',i=0;TX.find(s).forEach(function(m){o+=esc(s.slice(i,m.a))+'<mark class="k-'+m.k+'">'+esc(m.w)+'</mark>';i=m.e});return o+esc(s.slice(i))}
+function cmp(){cur.ph='cmp';save();show('v-cmp');var s=cur.secs[cur.sec],n=cur.notes[cur.sec]||(cur.notes[cur.sec]={m:'',say:1,fx:[]});
+  $('c-n').textContent=(cur.sec+1)+' / '+nSec(cur);$('c-m').textContent=n.m||'說給自己聽了，沒有寫下來。';$('c-m').classList.toggle('sub',!n.m);
+  $('c-o').innerHTML=s.s.map(function(t){return '<p>'+paint(t)+'</p>'}).join('');
+  var ms=TX.missed(s.s,n.m).slice(0,8),b=$('c-fx');b.textContent='';
+  if(ms.length){var h=document.createElement('div');h.innerHTML='<p class="lb" style="margin:0">'+(n.m?'這些地方你沒寫到':'這些地方，剛剛有說到嗎？')+'</p><p class="sub">'+(n.m?'重要的點一下，補進筆記。':'沒說到又重要的，點一下補進筆記。')+'</p>';b.append(h);
+    ms.forEach(function(m){var f=document.createElement('button');f.type='button';f.className='fix';var on=n.fx.indexOf(m.c)>=0;var set=function(){f.setAttribute('aria-pressed',String(on));f.querySelector('.a').textContent=on?'✓ 補好了':'＋ 補上'};
+      f.innerHTML='<span class="g">'+m.ks.map(function(k){return '<span class="tag k-'+k+'">'+KN[k]+'</span>'}).join(' ')+'<br>'+esc(m.c)+'</span><span class="a"></span>';set();
+      f.onclick=function(){on=!on;var i=n.fx.indexOf(m.c);if(on&&i<0)n.fx.push(m.c);if(!on&&i>=0)n.fx.splice(i,1);set();save()};b.append(f)})}
+  else b.innerHTML=n.m?'<p><b>這段的數字、條件和「不」，你都寫到了。</b></p>':'<p class="sub">這段沒有容易看漏的數字或條件，跟你說的對一下就好。</p>';
+  $('c-ok').textContent=cur.sec<nSec(cur)-1?'下一小段':'全部讀完了'}
+$('c-ok').onclick=function(){if(cur.sec<nSec(cur)-1){cur.sec++;cur.st=0;save();read()}else three()};
+
+/* ── 讀完：三句話、我想到的、筆記 ── */
+function three(){cur.ph='three';save();show('v-three');$('e-q').textContent=cur.q?'一開始想找的是：'+cur.q:'不用寫得漂亮，自己看得懂就好。';
+  $('e-in').innerHTML=[0,1,2].map(function(i){return '<div class="three"><b>'+(i+1)+'</b><textarea rows="2" maxlength="160" aria-label="第 '+(i+1)+' 句">'+esc(cur.sum[i]||'')+'</textarea></div>'}).join('');
+  $('e-in').querySelectorAll('textarea').forEach(function(t,i){t.oninput=function(){cur.sum[i]=t.value.trim();clearTimeout(three.t);three.t=setTimeout(save,500)}})}
+$('e-ok').onclick=$('e-no').onclick=function(){if(this.id==='e-no')cur.sum=[];cur.sum=[0,1,2].map(function(i){return cur.sum[i]||''}).filter(Boolean);if(cur.ideas.length)ideas();else finish()};
+function ideas(){cur.ph='ideas';save();show('v-idea');var b=$('i-l');b.textContent='';cur.ideas.forEach(function(d){var x=document.createElement('div');x.className='box';x.style.cssText='padding:14px 16px;margin-top:12px';x.innerHTML='<p style="font-weight:700">'+esc(d.t)+'</p><div class="seg gap"></div><details><summary>看當時那一段</summary><p>'+esc((cur.secs[d.sec]||{s:[]}).s.join(''))+'</p></details>';
+    var g=x.querySelector('.seg');[['y','原文有說'],['n','說的不同'],['?','還不知道']].forEach(function(o){var c=document.createElement('button');c.type='button';c.textContent=o[1];c.setAttribute('aria-pressed',String(d.v===o[0]));c.onclick=function(){d.v=d.v===o[0]?'':o[0];save();g.querySelectorAll('button').forEach(function(z,i){z.setAttribute('aria-pressed',String(d.v===['y','n','?'][i]))})};g.append(c)});b.append(x)})}
+$('i-ok').onclick=finish;$('i-back').onclick=three;
+function finish(){cur.ph='done';cur.done=cur.done||Date.now();save();note(cur,true)}
+var VN={y:'原文有說',n:'原文說的不同','?':'還不知道','':'還沒對照'};
+function note(x,fresh){cur=x;show('v-note');$('n-t').textContent=x.t;$('n-d').textContent=when(x.done)+'讀完'+(x.q?'，想找：'+x.q:'')+(fresh&&S.again==='1'?'。明天打開時，會問你還記得什麼。':'');
+  var h='',any=x.notes.some(function(n){return n&&(n.m||n.fx.length)});
+  if(x.sum.length)h+='<p class="lb gap2">三句話</p><div class="box">'+x.sum.map(function(t){return '<div class="sec">'+esc(t)+'</div>'}).join('')+'</div>';
+  if(x.rec&&x.rec.m)h+='<p class="lb gap2">隔天還記得的</p><div class="box said">'+esc(x.rec.m)+'</div>';
+  if(x.ideas.length)h+='<p class="lb gap2">我想到的</p><div class="box">'+x.ideas.map(function(d){return '<div class="sec">'+esc(d.t)+'<br><span class="sub">'+VN[d.v]+'</span></div>'}).join('')+'</div>';
+  h+='<p class="lb gap2">每一小段</p>'+(any?'':'<p class="sub" style="margin-bottom:8px">這次沒有寫筆記，原文都還在。</p>')+'<div class="box">'+x.secs.map(function(s,i){var n=x.notes[i]||{fx:[]};return '<div class="sec">'+(s.h?'<p class="hd" style="margin:0">'+esc(s.h)+'</p>':'')+(n.m?'<p>'+esc(n.m)+'</p>':'')+(n.fx.length?'<ul>'+n.fx.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>':'')+'<details><summary>第 '+(i+1)+' 小段的原文</summary><p>'+s.s.map(paint).join('<br>')+'</p></details></div>'}).join('')+'</div>';
+  $('n-b').innerHTML=h}
+function text(x){var o=['《'+x.t+'》讀後筆記'];if(x.q)o.push('想找：'+x.q);if(x.sum.length)o.push('','【三句話】',x.sum.map(function(t,i){return (i+1)+'. '+t}).join('\n'));
+  var a=[];x.secs.forEach(function(s,i){var n=x.notes[i];if(!n||!n.m&&!n.fx.length)return;a.push((n.m?'・'+n.m:'・第 '+(i+1)+' 小段')+n.fx.map(function(f){return '\n　＋'+f}).join(''))});if(a.length)o.push('','【原文說】',a.join('\n'));
+  if(x.ideas.length)o.push('','【我想到的】',x.ideas.map(function(d){return '・'+d.t+'（'+VN[d.v]+'）'}).join('\n'));return o.join('\n')}
+function copy(t){if(NB&&NB.copy){NB.copy(t);toast('複製好了');return}var f=function(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();var k=false;try{k=document.execCommand('copy')}catch(e){}a.remove();toast(k?'複製好了':'這裡不能複製')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('複製好了')},f);else f()}
+$('n-cp').onclick=function(){copy(text(cur))};
+$('n-sh').onclick=function(){var t=text(cur);if(NB&&NB.shareText){NB.shareText(t);return}if(navigator.share)navigator.share({text:t}).catch(function(e){if(!e||e.name!=='AbortError')copy(t)});else copy(t)};
+$('n-del').onclick=function(){var x=cur;ask('刪除這篇？','文章和筆記都會刪掉，不能復原。','刪除',function(){L=L.filter(function(y){return y!==x});save();home()})};
+$('n-re').onclick=function(){var x=cur;ask('從頭再讀一次？','會另外存一份，現在的筆記留著。','再讀一次',function(){prep(x.raw,x.t)})};
+
+/* ── 隔天 ── */
+function again(x){cur=x;show('v-again');$('a-w').textContent=when(x.done)+'讀的';$('a-t').textContent=x.t;$('a-in').value='';$('a-ok').disabled=false}
+$('a-ok').onclick=function(){cur.rec={at:Date.now(),m:$('a-in').value.trim()};save();note(cur)};
+
+/* ── 設定 ── */
+function sets(){show('v-set');$('s-v').textContent='讀進去 '+VER+'｜平安祈福工作室';document.querySelectorAll('.seg[data-k]').forEach(function(g){g.textContent='';g.dataset.o.split(',').forEach(function(o){var i=o.indexOf(':'),v=o.slice(0,i),b=document.createElement('button');b.type='button';b.textContent=o.slice(i+1);b.setAttribute('aria-pressed',String(String(S[g.dataset.k])===v));b.onclick=function(){S[g.dataset.k]=v;put('dj.set',S);theme();sets()};g.append(b)})})}
+$('h-set').onclick=sets;
+$('s-clr').onclick=function(){if(!L.length){toast('現在沒有文章');return}ask('刪除全部文章和筆記？','共 '+L.length+' 篇，刪掉就不能復原。','全部刪除',function(){L=[];save();home();toast('都刪掉了')})};
+document.querySelectorAll('[data-home]').forEach(function(b){b.onclick=function(){save();home()}});
+$('dlg').onclick=function(e){if(e.target===this&&!$('d-i'))undlg()};
+/* 手機的返回鍵：true＝我處理了 */
+window.__back=function(){if(!$('dlg').hidden){undlg();return true}if(view==='v-home')return false;if(view==='v-idea'){three();return true}save();home();return true};
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',function(){if(document.hidden)save();else if(view==='v-home')home()});
+window.__dj={get L(){return L},set L(v){L=v;save()},get cur(){return cur},text:text,home:home,note:note,S:S,theme:theme};
+theme();home();
+try{if(NB&&NB.ready)NB.ready()}catch(e){}
+})();

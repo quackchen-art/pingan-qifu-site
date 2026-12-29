@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F6F3">
+<title>讀進去</title>
+<link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#F6F6F3;--ink:#1B2130;--dim:#5B6275;--line:#D9DAD6;--card:#FFFFFF;--sheet:#2B3A78;--sheet2:#223064;--on:#FFFFFF;--on2:#D5DBF4;--sel:#E6E9F7;
+ --num:#0F5C9C;--numb:#DCEBF8;--if:#8A4B00;--ifb:#FBE8CB;--no:#A3222B;--nob:#FADCDD;--but:#5C2E91;--butb:#EBDDF8;--s:26px}
+:root[data-t=dark]{--bg:#12151D;--ink:#E9EBF1;--dim:#A2A9BB;--line:#2F3546;--card:#1B202C;--sheet:#33448C;--sheet2:#293870;--on:#FFFFFF;--on2:#CDD5F5;--sel:#2A3252;
+ --num:#9ACBF5;--numb:#17364F;--if:#F6C27A;--ifb:#44300F;--no:#FF9EA3;--nob:#4C1D22;--but:#D0ACF5;--butb:#3A2553}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;min-height:48px;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sheet);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+main{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-bottom:10px}
+.top h1{font-size:26px;font-weight:800;letter-spacing:.02em}
+.lnk{color:var(--sheet);font-weight:700;padding:0 6px;margin:0 -6px;white-space:nowrap}
+:root[data-t=dark] .lnk{color:#AFBDF7}
+.sub{color:var(--dim)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px}
+textarea,input[type=text]{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;resize:none;display:block}
+textarea::placeholder,input::placeholder{color:var(--dim);opacity:.85}
+.btn{display:block;width:100%;min-height:56px;border-radius:14px;background:var(--sheet);color:var(--on);font-weight:700;font-size:20px;padding:10px 16px}
+.btn:active{background:var(--sheet2)}.btn:disabled{opacity:.4}
+.alt{background:none;border:2px solid var(--sheet);color:var(--sheet)}
+:root[data-t=dark] .alt{border-color:#7F92E6;color:#C3CDFB}
+.alt:active{background:var(--sel)}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.gap{margin-top:12px}.gap2{margin-top:26px}
+.lb{font-weight:700;margin-bottom:8px}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item b{display:block;font-weight:700;line-height:1.4}.item small{color:var(--dim);font-size:16px}
+.item .g{flex:1;min-width:0}
+.del{color:var(--dim);min-width:48px;font-size:16px;white-space:nowrap}
+.due{background:var(--sel);border-radius:14px;padding:16px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:24px;padding:6px 16px;min-height:48px;text-align:left}
+.chip[aria-pressed=true]{background:var(--sheet);border-color:var(--sheet);color:var(--on)}
+/* 讀的畫面：上面是紙，下面是遮著的板子 */
+#v-read{padding:0;display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:none}
+#page{flex:1;overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) 22px 26px;overscroll-behavior:contain}
+#page>div,.sheet>div{max-width:640px;margin:0 auto}
+#prog{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin:2px 0 16px}#prog i{display:block;height:100%;width:0;background:var(--sheet);transition:width .25s}
+:root[data-t=dark] #prog i{background:#8496E8}
+.hd{font-weight:800;color:var(--dim);margin-bottom:8px}
+.st{font-size:var(--s);line-height:1.7;font-weight:500;margin:0 0 .55em;transition:color .25s}
+.st.old{color:var(--dim);font-size:calc(var(--s)*.8);opacity:.72}
+.sheet{background:var(--sheet);color:var(--on);border-radius:22px 22px 0 0;padding:14px 20px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(10,16,40,.16)}
+#cover{min-height:34vh;display:flex;flex-direction:column}
+#cover>div{flex:1;width:100%;display:flex;flex-direction:column}
+#next{flex:1;width:100%;min-height:96px;font-size:24px;font-weight:800;color:var(--on);border-radius:16px}
+#next:active{background:var(--sheet2)}
+#next small{display:block;font-size:16px;font-weight:500;color:var(--on2)}
+.sheet .bar{display:flex;gap:10px}
+.sheet .bar button{flex:1;min-width:0;border:1.5px solid rgba(255,255,255,.5);border-radius:12px;color:var(--on);font-weight:600;padding:6px 10px}
+.sheet .bar button:disabled{opacity:.35}
+/* 蓋起來：整張板子蓋住原文，直接在上面寫 */
+#v-tell,#v-three,#v-again{min-height:100vh;min-height:100dvh;max-width:none;background:var(--sheet);color:var(--on);padding-left:0;padding-right:0;animation:up .28s ease-out}
+#v-tell>div,#v-three>div,#v-again>div{max-width:640px;margin:0 auto;padding:0 20px}
+#v-tell .lnk,#v-three .lnk,#v-again .lnk{color:var(--on)}
+#v-tell h2,#v-three h2,#v-again h2{font-size:28px;line-height:1.35;font-weight:800}
+.on2{color:var(--on2)}
+.dark textarea,.dark input[type=text]{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45);color:var(--on)}
+.dark textarea::placeholder,.dark input::placeholder{color:var(--on2)}
+.dark textarea:focus-visible,.dark input:focus-visible,.dark button:focus-visible,.sheet button:focus-visible{outline-color:#fff}
+.dark .btn{background:#fff;color:#223064}.dark .btn:active{background:#DDE2F6}
+.dark .alt{background:none;border-color:rgba(255,255,255,.6);color:#fff}.dark .alt:active{background:var(--sheet2)}
+@keyframes up{from{transform:translateY(24vh)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.said{padding:14px 16px;white-space:pre-wrap}
+.org{padding:14px 16px;font-size:20px;line-height:1.75}.org p+p{margin-top:.4em}
+mark{color:inherit;border-radius:5px;padding:1px 3px;font-weight:700}
+.k-num{background:var(--numb);color:var(--num)}.k-if{background:var(--ifb);color:var(--if)}.k-no{background:var(--nob);color:var(--no)}.k-but{background:var(--butb);color:var(--but)}
+.fix{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px;min-height:56px}
+.fix .g{flex:1;min-width:0}.fix .a{color:var(--dim);font-size:16px;font-weight:700;white-space:nowrap}
+.fix[aria-pressed=true]{border-color:var(--sheet);background:var(--sel)}.fix[aria-pressed=true] .a{color:var(--ink)}
+.tag{font-size:15px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap;display:inline-block}
+.sec{padding:14px 16px;border-top:1px solid var(--line)}.sec:first-child{border-top:0}
+.sec ul{margin:6px 0 0;padding-left:1.2em}
+details summary{min-height:48px;display:flex;align-items:center;color:var(--sheet);font-weight:700;cursor:pointer}
+:root[data-t=dark] details summary{color:#AFBDF7}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{flex:1;min-width:0;padding:6px 4px;border-left:1.5px solid var(--line)}.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--sheet);color:var(--on);font-weight:700}
+.set{margin-top:22px}
+.dlg{position:fixed;inset:0;background:rgba(8,11,22,.55);display:flex;align-items:flex-end;z-index:9}
+.dlg>div{width:100%;max-width:640px;margin:0 auto;background:var(--bg);border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto}
+.dlg h2{font-size:22px;font-weight:800}
+#toast{position:fixed;left:20px;right:20px;bottom:calc(24px + env(safe-area-inset-bottom));margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;text-align:center;z-index:12}
+.three{display:flex;gap:10px;align-items:flex-start;margin-top:12px}.three b{font-size:22px;line-height:52px;width:20px}
+</style>
+</head>
+<body>
+
+<main id="v-home">
+  <div class="top"><h1>讀進去</h1><button class="lnk" id="h-set" type="button">設定</button></div>
+  <div class="due" id="due" hidden><p class="sub" id="due-w"></p><p style="font-weight:800;font-size:22px;line-height:1.4" id="due-t"></p><p>不看原文，還記得什麼？</p><div class="row gap"><button class="btn" id="due-go" type="button">想想看</button><button class="btn alt" id="due-no" type="button">不用了</button></div></div>
+  <textarea id="in" rows="6" placeholder="把要讀的文章、信件、公告貼在這裡" aria-label="要讀的文章"></textarea>
+  <div class="row gap"><button class="btn alt" id="paste" type="button">貼上</button><button class="btn" id="go" type="button">開始讀</button></div>
+  <button class="lnk" id="file" type="button">打開文字檔（.txt）</button><input type="file" id="f" accept=".txt,.md,text/plain" hidden>
+  <div id="h-how" class="gap2"><p class="lb">怎麼讀進去</p><p class="sub">一次只出現一句，你按了才有下一句。讀完一小段就停下來，用自己的話說一遍，再對照原文，看漏了什麼。</p></div>
+  <div class="gap2"><p class="lb" id="h-lt">手邊沒有文章？用這些試試</p><div class="box" id="list"></div></div>
+  <div class="gap2" id="h-smp" hidden><button class="lnk" id="smp-b" type="button">看練習用的文章</button><div class="box" id="smp" hidden></div></div>
+</main>
+
+<main id="v-prep" hidden>
+  <div class="top"><button class="lnk" data-home type="button">‹ 返回</button></div>
+  <p class="lb">標題</p><input type="text" id="p-t" maxlength="40" aria-label="標題">
+  <p class="sub gap" id="p-n"></p>
+  <p class="lb gap2">你想從這篇找到什麼？</p>
+  <div class="chips" id="p-c"></div>
+  <input type="text" id="p-q" class="gap" maxlength="40" placeholder="或自己寫，也可以不填" aria-label="想找到什麼">
+  <button class="btn gap2" id="p-go" type="button">開始</button>
+  <p class="sub gap">不計時。中途離開也沒關係，下次從同一句接著讀。</p>
+</main>
+
+<main id="v-read" hidden>
+  <div id="page"><div>
+    <div class="top" style="margin-bottom:0"><button class="lnk" data-home type="button">‹ 先讀到這</button><span class="sub" id="r-n"></span></div>
+    <div id="prog"><i></i></div>
+    <p class="sub" id="r-q" style="margin-bottom:14px" hidden></p>
+    <div id="r-b" aria-live="polite"></div>
+  </div></div>
+  <div class="sheet" id="cover"><div>
+    <button id="next" type="button"></button>
+    <div class="bar gap"><button id="prev" type="button">‹ 上一句</button><button id="idea" type="button">💭 我想到…</button></div>
+  </div></div>
+</main>
+
+<main id="v-tell" class="dark" hidden><div>
+  <div class="top"><button class="lnk" data-home type="button">‹ 先讀到這</button><span class="on2" id="t-n"></span></div>
+  <h2>剛剛這段說了什麼？</h2>
+  <p class="on2 gap">用自己的話，一兩句就好。<br>誰？做什麼？什麼時候？有沒有條件？</p>
+  <textarea id="t-in" class="gap" rows="5" placeholder="打字，或按鍵盤上的🎤用說的" aria-label="這段說了什麼"></textarea>
+  <button class="btn gap" id="t-ok" type="button">對照原文</button>
+  <div class="row gap"><button class="btn alt" id="t-say" type="button">我用說的</button><button class="btn alt" id="t-re" type="button">想不起來</button></div>
+</div></main>
+
+<main id="v-cmp" hidden>
+  <div class="top"><button class="lnk" data-home type="button">‹ 先讀到這</button><span class="sub" id="c-n"></span></div>
+  <p class="lb">你說的</p><div class="box said" id="c-m"></div>
+  <p class="lb gap2">原文</p><div class="box org" id="c-o"></div>
+  <div id="c-fx" class="gap2"></div>
+  <button class="btn gap2" id="c-ok" type="button"></button>
+</main>
+
+<main id="v-three" class="dark" hidden><div>
+  <div class="top"><button class="lnk" data-home type="button">‹ 先讀到這</button></div>
+  <p class="on2">全部讀完了</p><h2>用三句話說說這篇</h2>
+  <p class="on2 gap" id="e-q"></p>
+  <div id="e-in"></div>
+  <button class="btn gap2" id="e-ok" type="button">好了</button>
+  <button class="btn alt gap" id="e-no" type="button">這次不寫</button>
+</div></main>
+
+<main id="v-idea" hidden>
+  <div class="top"><button class="lnk" id="i-back" type="button">‹ 返回</button></div>
+  <h2 style="font-size:26px;line-height:1.35">讀的時候，你想到這些</h2>
+  <p class="sub gap">現在讀完了，原文到底有沒有說？</p>
+  <div id="i-l" class="gap"></div>
+  <button class="btn gap2" id="i-ok" type="button">看整理好的筆記</button>
+</main>
+
+<main id="v-note" hidden>
+  <div class="top"><button class="lnk" data-home type="button">‹ 首頁</button><button class="lnk" id="n-del" type="button">刪除</button></div>
+  <h2 id="n-t" style="font-size:26px;line-height:1.35"></h2>
+  <p class="sub" id="n-d"></p>
+  <div id="n-b" class="gap"></div>
+  <button class="btn gap2" id="n-sh" type="button">分享筆記</button>
+  <button class="btn alt gap" id="n-cp" type="button">複製筆記</button>
+  <button class="btn alt gap" id="n-re" type="button">從頭再讀一次</button>
+</main>
+
+<main id="v-again" class="dark" hidden><div>
+  <div class="top"><button class="lnk" data-home type="button">‹ 返回</button></div>
+  <p class="on2" id="a-w"></p>
+  <h2 id="a-t"></h2>
+  <p class="on2 gap">不看原文，還記得哪些事？</p>
+  <textarea id="a-in" class="gap" rows="6" placeholder="想到什麼寫什麼" aria-label="還記得什麼"></textarea>
+  <button class="btn gap" id="a-ok" type="button">對照當時的筆記</button>
+</div></main>
+
+<main id="v-set" hidden>
+  <div class="top"><button class="lnk" data-home type="button">‹ 返回</button></div>
+  <h2 style="font-size:26px">設定</h2>
+  <div class="set"><p class="lb">字的大小</p><div class="seg" data-k="fs" data-o="s:小,m:中,l:大,x:特大"></div></div>
+  <div class="set"><p class="lb">一次出現多長</p><div class="seg" data-k="len" data-o="n:一整句,s:短一點"></div><p class="sub gap">很長的句子會在逗號的地方分開。新加進來的文章才會套用。</p></div>
+  <div class="set"><p class="lb">幾句停一次</p><div class="seg" data-k="per" data-o="3:約 3 句,4:約 4 句,6:約 6 句"></div></div>
+  <div class="set"><p class="lb">隔天問我還記得什麼</p><div class="seg" data-k="again" data-o="1:要,0:不要"></div></div>
+  <div class="set"><p class="lb">顏色</p><div class="seg" data-k="th" data-o="a:跟手機,l:亮,d:暗"></div></div>
+  <div class="set"><p class="lb">你的文章</p><p class="sub">文章和筆記只存在這支手機裡，不會上傳，也不用註冊。</p><button class="btn alt gap" id="s-clr" type="button">刪除全部文章和筆記</button></div>
+  <p class="sub gap2" id="s-v"></p>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" hidden><div id="dlg-b"></div></div>
+<div id="toast" role="status" hidden></div>
+
+<script src="text.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
