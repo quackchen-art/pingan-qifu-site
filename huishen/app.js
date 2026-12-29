@@ -1,7 +1,7 @@
-/* 回神 0.4.0 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
+/* 回神 0.4.1 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
 (function(){
 'use strict';
-var VER='0.4.0';
+var VER='0.4.1';
 var Q=new URLSearchParams(location.search),TEST=Q.get('test')==='1',K=TEST?0.03:1;
 function $(s,r){return (r||document).querySelector(s)}
 function h(tag,a){var e=document.createElement(tag),k,i;if(a)for(k in a){if(k==='text')e.textContent=a[k];else if(k==='class')e.className=a[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k])}
@@ -68,9 +68,9 @@ function cleanup(){tok++;timers.forEach(clearTimeout);timers=[];stopBed();try{na
 function start(steps,meta){audio();run={steps:steps,i:0,meta:meta||{}};run.meta.acts=steps.map(function(x){return x.a});show('play');next()}
 function elapsed(){return run&&run.timed?(now()-run.t0)/(TEST?K:1):0}
 function next(){cleanup();if(!run)return;
-  if(run.timed){if(run.i>=3&&elapsed()>=run.target-20000){finish();return}run.steps.push(pickNext())}
+  if(run.timed&&run.i>=run.steps.length){if(run.i>=3&&elapsed()>=run.target-20000){finish();return}run.steps.push(pickNext())}
   if(run.i>=run.steps.length){finish();return}
-  var st=run.steps[run.i++],pd=$('#pd'),stage=$('#stage'),vk=vkey(st);S.cnt[vk]=(S.cnt[vk]||0)+1;save();pd.innerHTML='';
+  var st=run.steps[run.i++],pd=$('#pd'),stage=$('#stage'),vk=vkey(st);if(run.i>(run.maxi||0)){run.maxi=run.i;S.cnt[vk]=(S.cnt[vk]||0)+1;save()}pd.innerHTML='';$('#back').style.visibility=run.i>1?'visible':'hidden';
   if(run.timed){var bar=h('i',{class:'bar'}),fill=h('b');fill.style.width=Math.min(100,Math.round(elapsed()/run.target*100))+'%';bar.appendChild(fill);pd.appendChild(bar)}
   else if(run.steps.length>1)run.steps.forEach(function(_,j){pd.appendChild(h('i',{class:j<run.i?'on':''}))});
   stage.innerHTML='';hs.cur=st.a;hs.state={};hs.n=(hs.n||0)+1;var me=META[st.a],bd=$('#badge');$('#play').setAttribute('data-s',me.s);bd.innerHTML='';bd.appendChild(icon(me.i,18));bd.appendChild(document.createTextNode(me.n));favSync();var my=tok;cleanFn=ACT[st.a](stage,st.p||{},function(){if(my!==tok)return;setTimeout(function(){if(my===tok)next()},350*K)})||null}
@@ -85,7 +85,9 @@ function heart(on){return HEART.replace('FILL',on?'currentColor':'none')}
 function favSync(){var b=$('#fav'),k=fkey(hs.cur),on=!!(S.fav&&S.fav[k]);b.innerHTML=heart(on);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.setAttribute('aria-label',on?'已在我的最愛，按一下移除':'加到我的最愛')}
 function favToggle(k){S.fav=S.fav||{};if(S.fav[k])delete S.fav[k];else S.fav[k]=now();save();return !!S.fav[k]}
 function favList(){return SINGLE.filter(function(s){return S.fav&&S.fav[s[2]]})}
-function quit(){cleanup();if(run&&run.timed&&run.i>=2){run.steps.pop();run.i--;finish();return}run=null;home()}
+function quit(){cleanup();if(run&&run.timed&&(run.maxi||0)>=2){if(run.maxi===run.steps.length)run.steps.pop();finish();return}run=null;home()}
+function redo(){if(!run)return;run.i=Math.max(0,run.i-1);next()}
+function back(){if(!run||run.i<2)return;run.i-=2;next()}
 
 /* ---------- 活動一：擦霧（手） ---------- */
 function hills(x,W,H,y0,amp,col,ph){x.fillStyle=col;x.beginPath();x.moveTo(0,H);for(var i=0;i<=W;i+=6)x.lineTo(i,y0+Math.sin(i/W*Math.PI*2*1.3+ph)*amp+Math.sin(i/W*9+ph*2)*amp*0.25);x.lineTo(W,H);x.closePath();x.fill()}
@@ -191,21 +193,21 @@ function zone(label,ic){var z=h('button',{class:'zone',type:'button'},h('span',{
 function dotsEl(){var d=h('div',{class:'dots','aria-hidden':'true'});d.set=function(n,k){d.innerHTML='';for(var i=0;i<n;i++)d.appendChild(h('i',{class:i<k?'on':''}))};return d}
 ACT.listen=function(root,p,done){
   var targets=p.targets||['bell'],need=p.need||3,real=p.real==null?2:p.real,ti=0,hits=0,played=0,since=0,lastT=-1e9,claimed=true,phase=0,lastTap=-1e9,rn=0,gen=0;
-  var say=h('p',{class:'say'}),z=zone('聽到就點','ear'),dots=dotsEl(),alt=h('button',{class:'link',type:'button',text:'聽不到聲音？'});
-  root.appendChild(say);root.appendChild(z);root.appendChild(dots);root.appendChild(alt);
+  var say=h('p',{class:'say'}),z=zone('聽到就點','ear'),dots=dotsEl(),alt=h('button',{class:'link',type:'button',text:'手機沒有聲音？'}),note=h('p',{class:'hint',text:'手機的媒體音量要打開'});
+  root.appendChild(say);root.appendChild(z);root.appendChild(dots);root.appendChild(note);root.appendChild(alt);
   function p1(){if(!audio()){p2();return}phase=1;say.textContent='雨聲裡，聽到「'+NAME[targets[ti]]+'」就點一下';dots.set(need,0);startBed();loop()}
   function loop(){var g=gen;later(function(){if(phase!==1||g!==gen)return;var isT=since>=2||Math.random()<0.5,others=Object.keys(SND).filter(function(s){return s!==targets[ti]}),s=isT?targets[ti]:pick(others);play(s);
       if(isT){lastT=now();claimed=false;played++;since=0}else since++;hs.state.last=s;hs.state.claimed=claimed;hs.state.target=targets[ti];
       if(played>=need*3)later(function(){advance(g)},3200);else loop()},2400+Math.random()*2600)}
   function advance(g){if(g!==gen||phase<1||phase>=2)return;gen++;phase=1;
     if(ti<targets.length-1){ti++;hits=0;played=0;since=0;claimed=true;hs.state.claimed=true;say.textContent='好。現在換聽「'+NAME[targets[ti]]+'」';dots.set(need,0);loop()}else p2()}
-  function p2(){gen++;phase=2;stopBed(1.5);alt.style.visibility='hidden';hs.state.phase=2;if(!real){phase=3;say.textContent=GOOD.listen;later(done,READ);return}
-    say.textContent=(AC&&S.sound?'現在，':'')+'聽聽你身邊真正的聲音。\n聽到一個，就點一下。';z.label('聽到了');dots.set(real,0)}
+  function p2(){gen++;phase=2;stopBed(1.5);hs.state.phase=2;if(!real){alt.style.visibility='hidden';note.textContent=' ';phase=3;say.textContent=GOOD.listen;later(done,READ);return}
+    say.textContent=(AC&&S.sound?'手機現在不出聲了。\n':'')+'換聽你身邊真正的聲音，\n聽到一個就點一下。';note.textContent='冷氣、車聲、說話聲、自己的呼吸，都算';alt.textContent='現在很安靜，聽不到';z.label('聽到了');dots.set(real,0)}
   z.addEventListener('click',function(){var t=now();
     if(phase===1){if(!claimed&&t-lastT<3500){claimed=true;hits++;hs.state.claimed=true;z.ripple(true);vib(15);dots.set(need,hits);if(hits>=need){var g=gen;phase=1.5;later(function(){advance(g)},1200)}}else z.ripple(false)}
     else if(phase===2){if(t-lastTap<(TEST?0:1200))return;lastTap=t;rn++;z.ripple(true);vib(15);dots.set(real,rn);
-      if(rn>=real){phase=3;say.textContent=GOOD.listen;later(done,READ)}else say.textContent=rn===1?'再聽一個，遠一點的。':'還有一個最小聲的。'}});
-  alt.addEventListener('click',function(){if(phase<2)p2()});
+      if(rn>=real){phase=3;say.textContent=GOOD.listen;later(done,READ)}else say.textContent=rn===1?'再聽一個身邊的聲音，\n遠一點的。':'再一個身邊的聲音，\n最小聲的。'}});
+  alt.addEventListener('click',function(){if(phase<2)p2();else if(phase===2){phase=3;alt.style.visibility='hidden';note.textContent=' ';say.textContent='安靜也是聽見的一種。\n你的耳朵剛剛一直在這裡。';later(done,READ)}});
   function vis(){if(!document.hidden&&phase>=1&&phase<2&&!bed)startBed()}
   document.addEventListener('visibilitychange',vis);
   hs.state={phase:1,claimed:true};p1();
@@ -399,7 +401,7 @@ $('#go').addEventListener('click',function(){timed(S.min||5)});$('#quick').addEv
 function durSync(){var m=S.min||5;[].forEach.call($('#durs').children,function(b){var on=+b.getAttribute('data-min')===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});$('#gomin').textContent=m+' 分鐘';var fg=$('#favgo');if(fg)fg.textContent='只做我的最愛・'+m+' 分鐘'}
 $('#pathgo').addEventListener('click',function(){var nx=nextStation();goStation(nx<0?leastStation():nx)});
 $('#pathall').addEventListener('click',pathView);$('#pathback').addEventListener('click',home);
-$('#quit').addEventListener('click',quit);$('#skip').addEventListener('click',function(){if(run)next()});
+$('#quit').addEventListener('click',quit);$('#skip').addEventListener('click',function(){if(run)next()});$('#redo').addEventListener('click',redo);$('#back').addEventListener('click',back);hs.redo=redo;hs.back=back;
 function chipFor(s){var a=s[2];return h('button',{class:'chip',type:'button','data-s':META[a].s,'data-a':a,onclick:function(){start(s[1](),{kind:'single',again:s[1]})}},ci(a,20),s[0])}
 SINGLE.forEach(function(s){$('#chips').appendChild(chipFor(s))});
 function favHome(){var fl=favList(),box=$('#favchips');box.innerHTML='';$('#favcard').hidden=!fl.length;$('#favtip').hidden=!!fl.length;fl.forEach(function(s){box.appendChild(chipFor(s))});$('#favgo').hidden=fl.length<2;$('#favgo').textContent='只做我的最愛・'+(S.min||5)+' 分鐘';
