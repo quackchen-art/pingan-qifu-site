@@ -789,7 +789,7 @@ function unlocked(){pinMode='';if(prevStack){stack=prevStack;prevStack=null;cons
 /* ── 備份 ── */
 function doBackup(){
   if(!items.length){toast('還沒有紀錄可以備份');return;}
-  const d=new Date();const fn=L10.pick('東西放哪裡備份-','Where-I-Put-It-backup-','どこに置いた-バックアップ-','어디뒀지-백업-')+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.json';
+  const d=new Date();const fn=L10.pick('東西放哪裡備份-','Drawer-Memo-backup-','どこに置いた-バックアップ-','어디뒀지-백업-')+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.json';
   const data=JSON.stringify({items,ver:1});
   if(B&&B.exportBackup)B.exportBackup(data,fn);else toast('只能在手機上備份');
 }

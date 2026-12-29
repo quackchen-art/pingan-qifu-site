@@ -908,7 +908,7 @@ function renderSosContacts(boxId,c){const box=$(boxId);box.textContent='';c.sos=
 const sosList=c=>((c&&c.sos)||[]).filter(x=>x.phone&&x.phone.replace(/[^0-9]/g,'').length>=3).map(x=>({name:x.name.trim()||x.phone,phone:x.phone}));
 const HELLO=()=>{const c=st.draft||cfg()||{},sum=c.sum&&c.sum.on?hmText(c.sum.min):'晚上';
   if(!ZH){const nm=c.name||L10.pick('','I','わたし','저'),f1=c.first!==false;return L10.pick('',
-    `Hi everyone! We've started using "All Good Today" for ${nm} 😊\n${f1?'After the first check-in each day (usually the morning), a short note comes here. ':''}The daily summary comes around ${sum==='晚上'?'the evening':sum}.\nIf there's no note by noon, or no summary at night, please give a call!`,
+    `Hi everyone! We've started using "Hello from Home" for ${nm} 😊\n${f1?'After the first check-in each day (usually the morning), a short note comes here. ':''}The daily summary comes around ${sum==='晚上'?'the evening':sum}.\nIf there's no note by noon, or no summary at night, please give a call!`,
     `みなさん、${nm}の「きょうも元気」を始めました😊\n${f1?'毎日さいしょの報告のあと（たいてい朝）、ここに「元気です」を送ります。':''}${sum==='晚上'?'夜':sum}ごろに1日のまとめを送ります。\n昼までに連絡がない、または夜のまとめが届かないときは、電話をお願いします！`,
     `안녕하세요! ${nm} 님의 ‘오늘도 안녕’을 시작했어요 😊\n${f1?'매일 첫 안부(보통 아침)를 남기면 여기로 짧게 보낼게요. ':''}${sum==='晚上'?'저녁':sum}쯤 하루 정리를 보냅니다.\n점심때까지 소식이 없거나 밤에 정리가 안 오면 전화 한 통 부탁드려요!`);}
   return '大家好，'+(c.name||'我')+'開始用「家人安心」了😊\n'+(c.first!==false?'每天第一次回報（通常是早上）會先在這裡傳一則平安，':'')+sum+'會傳今天的總報告。\n如果中午還沒看到平安、或晚上沒收到總報告，請打個電話關心喔！';};
