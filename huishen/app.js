@@ -1,7 +1,7 @@
-/* 回神 0.7.0 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
+/* 回神 0.7.1 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
 (function(){
 'use strict';
-var VER='0.7.0';
+var VER='0.7.1';
 var Q=new URLSearchParams(location.search),TEST=Q.get('test')==='1',K=TEST?0.03:1,NOQ=Q.get('noq')==='1';
 function $(s,r){return (r||document).querySelector(s)}
 function h(tag,a){var e=document.createElement(tag),k,i;if(a)for(k in a){if(k==='text')e.textContent=a[k];else if(k==='class')e.className=a[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k])}
@@ -367,14 +367,39 @@ nature:[['採菊東籬下，悠然見南山。','陶淵明〈飲酒・其五〉'
 smell:[['人閒桂花落，夜靜春山空。','王維〈鳥鳴澗〉','人閒下來，才聞得到、聽得到桂花落下。'],['遙知不是雪，為有暗香來。','王安石〈梅花〉','眼睛分不出來的，鼻子知道。'],['如入芝蘭之室，久而不聞其香。','《孔子家語・六本》','待久了就聞不到。停一下，味道才又回來。']],
 kind:[['日日是好日。','雲門文偃（《碧巖錄》）','不是每天都順利，而是每一天都可以好好過。'],['平常心是道。','南泉普願（《無門關》）','不用特別厲害，平平常常的心就是路。'],['不以物喜，不以己悲。','范仲淹〈岳陽樓記〉','心情不用跟著外面的好壞一直起落。'],['此心安處是吾鄉。','蘇軾〈定風波〉','心安下來的地方，就是家。']]
 };
-function quoteFor(a){var k=fkey(a),L=QUOTES[k];if(!L)return null;S.qc=S.qc||{};var m=Infinity,c=[];L.forEach(function(q,i){var n=S.qc[k+i]||0;if(n<m){m=n;c=[i]}else if(n===m)c.push(i)});var i=pick(c);S.qc[k+i]=(S.qc[k+i]||0)+1;save();return {id:k+i,t:L[i][0],s:L[i][1],g:L[i][2]}}
-function quoteById(id){var m=/^([a-z]+)(\d+)$/.exec(id);if(!m||!QUOTES[m[1]]||!QUOTES[m[1]][+m[2]])return null;var q=QUOTES[m[1]][+m[2]];return {id:id,t:q[0],s:q[1],g:q[2]}}
+/* 回神小語：自己寫的短句（使用者 12/29 10:53：現代的觀念不必照抄，理解意思後用自己的話寫）。
+   寫法：從正念、接納這類常見的觀念出發，配合活動重新寫；不改寫任何一句特定的名言，不掛任何人的名字。 */
+var QOWN={
+wipe:['不用一次擦完。擦到哪裡，就看見哪裡。','霧不是敵人，它只是還沒散。','慢不是落後。慢的時候，你才跟得上自己。'],
+ripple:['水面不用你去撫平。等一下，它自己會靜。','心亂的時候，先別急著做什麼，等漣漪走完。','每一下都會散開，也都會過去。'],
+trace:['只要顧眼前這一小段線，整條路就走完了。','走偏了就回到線上。回來的那一下，就是練習。','手到哪裡，心就到哪裡。'],
+listen:['聲音只發生在現在。聽得到，你就在現在。','不用喜歡每個聲音，只要聽見它。','安靜不是沒有聲音，是你終於聽得到小聲的。'],
+find:['東西一直都在，是你現在才看它。','眼睛往外找的時候，腦子就歇一下。','不用去別的地方，這裡就有東西可以看。'],
+touch:['手碰得到的，都是真的、現在的。','擔心在腦子裡，桌子在手底下。','涼的、暖的、粗的、滑的，身體比想法更早知道。'],
+pulse:['不用做什麼，握著就好。','這幾秒，你只負責感覺。','注意力像手，一次握一樣東西就好。'],
+count:['一次數一個，心就一次只在一個地方。','數到哪裡忘了，就從那裡再數。沒有人在計分。','平常沒注意的東西，其實一直在陪你。'],
+body:['身體不活在昨天，也不活在明天，它只在這裡。','緊的地方不用趕它走。知道它緊，就鬆了一半。','心跑遠的時候，身體是回家的路。'],
+sip:['一口水，就是一小段完整的現在。','慢慢喝，是對自己客氣一點。','味道只在嘴裡這幾秒，所以值得專心。'],
+rest:['把眼睛放遠，事情也跟著小一點。','遠方不會催你。','螢幕外面的世界，一直比螢幕大。'],
+watch:['念頭會自己來。你不用趕它，也不用跟它走。','想法只是想法，不一定是事實。','發現自己分心的那一刻，你就已經回來了。','雲來了又走，天空還是天空。'],
+breath:['呼吸不用管，它一直在做它的事。你只是來看看它。','這一口氣，只需要這一口氣的力氣。','不順也沒關係。知道它不順，就好。'],
+cat:['讓腦子做一件小事，它就沒空亂跑。','想不到也沒關係，找的過程就是休息。','腦袋不一定要停下來，一次只走一條路就好。'],
+describe:['看得夠仔細，平常的東西也會變新鮮。','你給它的每一秒注意，也是給自己的。','先看清楚眼前這一樣，其他的等一下再說。'],
+clench:['不知道自己多用力，直到你放開。','放鬆不用學，放開就是。','一直握緊的東西，不一定要一直握著。'],
+water:['水流過去就過去了，它不回頭。','涼涼的那一下，把你叫回這裡。','洗手是每天都有的機會：停幾秒，只感覺水。'],
+nature:['山不趕時間，雲也不趕。','什麼都不做的四十秒，不是浪費。','看著不會回你訊息的東西，是一種休息。'],
+smell:['味道存不起來，只能現在聞。','鼻子不會想事情，所以它很會待在當下。','聞一下，就是提醒自己：我在這裡。'],
+kind:['你會對別人說的那句好話，也可以對自己說。','不用等到變好，才對自己好。','一天裡有幾分鐘是留給自己的，就很好。']
+};
+function qList(k){var L=[];(QUOTES[k]||[]).forEach(function(q,i){L.push({id:k+i,t:q[0],s:q[1],g:q[2]})});(QOWN[k]||[]).forEach(function(t,i){L.push({id:k+'o'+i,t:t,s:'',g:''})});return L}
+function quoteFor(a){var k=fkey(a),L=qList(k);if(!L.length)return null;S.qc=S.qc||{};var m=Infinity,c=[];L.forEach(function(q){var n=S.qc[q.id]||0;if(n<m){m=n;c=[q]}else if(n===m)c.push(q)});var q=pick(c);S.qc[q.id]=(S.qc[q.id]||0)+1;save();return q}
+function quoteById(id){var m=/^([a-z]+?)(o?)(\d+)$/.exec(id);if(!m)return null;var L=qList(m[1]);for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i];return null}
 function quoteView(stage,a,cont){var q=(S.quote===false||NOQ)?null:quoteFor(a);if(!q){cont();return}
   stage.innerHTML='';hs.state={quote:q};var goneOnce=false,box=h('div',{class:'qbox'}),hb=h('button',{class:'qfav',type:'button'});
   function hsync(){var on=!!(S.qf&&S.qf[q.id]);hb.innerHTML=heart(on);hb.classList.toggle('on',on);hb.setAttribute('aria-label',on?'已收藏這句話，按一下取消':'收藏這句話');hb.setAttribute('aria-pressed',on?'true':'false')}
   function go(){if(goneOnce)return;goneOnce=true;cont()}
   hb.addEventListener('click',function(){S.qf=S.qf||{};if(S.qf[q.id])delete S.qf[q.id];else S.qf[q.id]=Date.now();save();hsync()});hsync();
-  box.appendChild(h('p',{class:'qt',text:q.t}));box.appendChild(h('p',{class:'qs',text:'——'+q.s}));box.appendChild(h('p',{class:'qg',text:q.g}));stage.appendChild(box);stage.appendChild(hb);
+  box.appendChild(h('p',{class:'qt'+(q.s?'':' own'),text:q.t}));box.appendChild(h('p',{class:'qs',text:q.s?'——'+q.s:'回神小語'}));if(q.g)box.appendChild(h('p',{class:'qg',text:q.g}));stage.appendChild(box);stage.appendChild(hb);
   stage.appendChild(h('button',{class:'btn q',type:'button',text:'繼續',onclick:go}));later(go,Math.min(14000,6000+q.t.length*140))}
 
 /* ---------- 看念頭：10 秒只做一件事，再回頭看有沒有念頭自己冒出來。有、沒有、不確定都對，沒有失敗 ---------- */
@@ -542,7 +567,7 @@ function closing(m,key){var c=$('#endc'),d=CLOSE[key]||CLOSE.other,i=(S.ci||0)%d
   if(NB&&NB.close)col.appendChild(h('button',{class:'btn',type:'button',text:'關掉回神',onclick:function(){try{NB.close()}catch(e){home()}}}));
   else col.appendChild(h('button',{class:'btn',type:'button',text:'好',onclick:home}));
   c.appendChild(col);if(NB&&NB.close)c.appendChild(h('button',{class:'link',type:'button',text:'回首頁',onclick:home}))}
-hs.S=S;hs.ST=ST;hs.CLOSE=CLOSE;hs.QUOTES=QUOTES;hs.quoteView=quoteView;hs.run=function(){return run};hs.vkey=vkey;hs.pool={HANDS:HANDS,EARS:EARS,EYES:EYES,TOUCHES:TOUCHES,COUNTS:COUNTS,BODIES:BODIES,RESTS:RESTS,WATCHES:WATCHES,CATS:CATS,DESCS:DESCS,CLENCHES:CLENCHES,WATERS:WATERS,NATURES:NATURES,KINDSAY:KINDSAY};hs.KINDS=KINDS;hs.BODY=BODY;hs.NAME=NAME;hs.META=META;hs.icon=icon;hs.ACT=ACT;hs.SND=SND;hs.bedGraph=bedGraph;
+hs.S=S;hs.ST=ST;hs.CLOSE=CLOSE;hs.QUOTES=QUOTES;hs.QOWN=QOWN;hs.qList=qList;hs.quoteView=quoteView;hs.run=function(){return run};hs.vkey=vkey;hs.pool={HANDS:HANDS,EARS:EARS,EYES:EYES,TOUCHES:TOUCHES,COUNTS:COUNTS,BODIES:BODIES,RESTS:RESTS,WATCHES:WATCHES,CATS:CATS,DESCS:DESCS,CLENCHES:CLENCHES,WATERS:WATERS,NATURES:NATURES,KINDSAY:KINDSAY};hs.KINDS=KINDS;hs.BODY=BODY;hs.NAME=NAME;hs.META=META;hs.icon=icon;hs.ACT=ACT;hs.SND=SND;hs.bedGraph=bedGraph;
 $('#go').addEventListener('click',function(){timed(S.min||5)});$('#quick').addEventListener('click',quick);
 [5,10,15,20].forEach(function(n){var b=h('button',{class:'dur',type:'button','data-min':n,text:n+' 分',onclick:function(){S.min=n;save();durSync()}});$('#durs').appendChild(b)});
 function durSync(){var m=S.min||5;[].forEach.call($('#durs').children,function(b){var on=+b.getAttribute('data-min')===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});$('#gomin').textContent=m+' 分鐘';var fg=$('#favgo');if(fg)fg.textContent='只做我的最愛・'+m+' 分鐘'}
@@ -556,7 +581,7 @@ function favHome(){var fl=favList(),box=$('#favchips');box.innerHTML='';$('#favc
 $('#fav').addEventListener('click',function(){favToggle(fkey(hs.cur));favSync()});$('#favgo').addEventListener('click',function(){timed(S.min||5,true)});
 var snd=$('#snd');snd.checked=!!S.sound;snd.addEventListener('change',function(){S.sound=snd.checked;save()});
 var qsw=$('#qsw');qsw.checked=S.quote!==false;qsw.addEventListener('change',function(){S.quote=qsw.checked;save()});
-function quotesHome(){var ids=Object.keys(S.qf||{}).sort(function(a,b){return S.qf[b]-S.qf[a]}),box=$('#qlist');box.innerHTML='';$('#qcard').hidden=!ids.length;ids.forEach(function(id){var q=quoteById(id);if(!q)return;var li=h('div',{class:'qrow'}),rm=h('button',{class:'qfav on',type:'button','aria-label':'取消收藏'});rm.innerHTML=heart(true);rm.addEventListener('click',function(){delete S.qf[id];save();quotesHome()});li.appendChild(h('div',null,h('p',{class:'qt s',text:q.t}),h('p',{class:'qs',text:'——'+q.s})));li.appendChild(rm);box.appendChild(li)})}
+function quotesHome(){var ids=Object.keys(S.qf||{}).sort(function(a,b){return S.qf[b]-S.qf[a]}),box=$('#qlist');box.innerHTML='';$('#qcard').hidden=!ids.length;ids.forEach(function(id){var q=quoteById(id);if(!q)return;var li=h('div',{class:'qrow'}),rm=h('button',{class:'qfav on',type:'button','aria-label':'取消收藏'});rm.innerHTML=heart(true);rm.addEventListener('click',function(){delete S.qf[id];save();quotesHome()});li.appendChild(h('div',null,h('p',{class:'qt s',text:q.t}),h('p',{class:'qs',text:q.s?'——'+q.s:'回神小語'})));li.appendChild(rm);box.appendChild(li)})}
 var vb=$('#vb');function vbSync(){vb.checked=!S.novib}vb.addEventListener('change',function(){S.novib=!vb.checked;save()});
 $('#ver').textContent=(NB?' 版本 ':' 試用版 ')+VER;
 document.addEventListener('visibilitychange',function(){if(document.hidden&&bed)stopBed(0.2)});
