@@ -1,7 +1,7 @@
-/* 回神 0.5.0 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
+/* 回神 0.6.0 — 最高原則（使用者 12/29）：工作空檔 5～20 分鐘，迅速回到當下、恢復平靜；不是破關，也不能老是同一兩個活動。不計分、不會失敗、不鎖關。 */
 (function(){
 'use strict';
-var VER='0.5.0';
+var VER='0.6.0';
 var Q=new URLSearchParams(location.search),TEST=Q.get('test')==='1',K=TEST?0.03:1;
 function $(s,r){return (r||document).querySelector(s)}
 function h(tag,a){var e=document.createElement(tag),k,i;if(a)for(k in a){if(k==='text')e.textContent=a[k];else if(k==='class')e.className=a[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k])}
@@ -24,10 +24,18 @@ var ICON={
  body:'<circle cx="12" cy="5" r="2.2"/><path d="M12 8v7M7.5 11h9M12 15l-3 5.5M12 15l3 5.5"/>',
  cup:'<path d="M6 9h10v5a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4z"/><path d="M16 10.5h1.5a2 2 0 0 1 0 4H16"/><path d="M9 4v2.5M12.5 4v2.5"/>',
  far:'<path d="M3 18.5l6-9 4 6 2.5-3.5 5.5 6.5z"/><circle cx="17" cy="6" r="1.8"/>',
+ grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+ lens:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+ fist:'<path d="M7 11V8.5a1.6 1.6 0 0 1 3.2 0V7.8a1.6 1.6 0 0 1 3.2 0v.7a1.6 1.6 0 0 1 3.2 0V15a5.5 5.5 0 0 1-5.5 5.5h-.6A5.5 5.5 0 0 1 5 15v-2.5A1.5 1.5 0 0 1 7 11z"/><path d="M7 11h6.5"/>',
+ tap:'<path d="M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+ leaf:'<path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z"/><path d="M5 19c3-5 6-8 10-10"/>',
+ flower:'<circle cx="12" cy="9" r="2"/><path d="M12 7V4.5M14 9h2.5M12 11v2.5M10 9H7.5"/><path d="M12 13.5V20M12 17c-2 0-3.5-1-4-2.5M12 18.5c2 0 3.5-1 4-2.5"/>',
+ heartline:'<path d="M12 19.5s-7-4.3-7-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.1c0 5.1-7 9.4-7 9.4z"/>',
  all:'<circle cx="12" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="12" cy="12" r="1.2"/>'
 };
 function icon(n,size){var e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 24 24');e.setAttribute('width',size||22);e.setAttribute('height',size||22);e.setAttribute('fill','none');e.setAttribute('stroke','currentColor');e.setAttribute('stroke-width','1.8');e.setAttribute('stroke-linecap','round');e.setAttribute('stroke-linejoin','round');e.setAttribute('aria-hidden','true');e.innerHTML=ICON[n]||ICON.all;return e}
-var META={wipe:{s:'hand',i:'hand',n:'擦霧'},ripple:{s:'hand',i:'drop',n:'漣漪'},trace:{s:'hand',i:'trace',n:'描線'},listen:{s:'ear',i:'ear',n:'聽聲音'},find:{s:'eye',i:'eye',n:'找東西'},touch:{s:'touch',i:'touch',n:'摸一摸'},pulse:{s:'hold',i:'hold',n:'握著手機'},count:{s:'eye',i:'count',n:'數一數'},body:{s:'body',i:'body',n:'感覺身體'},sip:{s:'taste',i:'cup',n:'喝一口'},rest:{s:'rest',i:'far',n:'看遠方'},watch:{s:'mind',i:'mind',n:'看念頭'},breath:{s:'breath',i:'breath',n:'跟著呼吸'}};
+var META={wipe:{s:'hand',i:'hand',n:'擦霧'},ripple:{s:'hand',i:'drop',n:'漣漪'},trace:{s:'hand',i:'trace',n:'描線'},listen:{s:'ear',i:'ear',n:'聽聲音'},find:{s:'eye',i:'eye',n:'找東西'},touch:{s:'touch',i:'touch',n:'摸一摸'},pulse:{s:'hold',i:'hold',n:'握著手機'},count:{s:'eye',i:'count',n:'數一數'},body:{s:'body',i:'body',n:'感覺身體'},sip:{s:'taste',i:'cup',n:'喝一口'},rest:{s:'rest',i:'far',n:'看遠方'},watch:{s:'mind',i:'mind',n:'看念頭'},breath:{s:'breath',i:'breath',n:'跟著呼吸'},cat:{s:'mind',i:'grid',n:'分類遊戲',w:1},describe:{s:'eye',i:'lens',n:'看仔細',w:1},clench:{s:'body',i:'fist',n:'握緊放鬆',w:1},water:{s:'touch',i:'tap',n:'沖沖手',w:1},nature:{s:'rest',i:'leaf',n:'看風景'},smell:{s:'taste',i:'flower',n:'聞一聞',w:1},kind:{s:'mind',i:'heartline',n:'一句好話',w:1}};
+['find','touch','pulse','count','body','sip','rest'].forEach(function(k){META[k].w=1});
 function ci(a,size){var m=META[a]||{s:'hand',i:'all'},e=h('span',{class:'ci','data-s':m.s});e.appendChild(icon(m.i,size));return e}
 function cssv(el,n){return getComputedStyle(el).getPropertyValue(n).trim()}
 
@@ -60,9 +68,14 @@ var SND={
   bell:function(c,o){tone(c,o,660,2.6,0.32);tone(c,o,1821,1.6,0.08);tone(c,o,3564,0.8,0.03)},
   bird:function(c,o){tone(c,o,2600,0.1,0.22,'sine',3600,0);tone(c,o,2800,0.1,0.22,'sine',3800,0.17);tone(c,o,3000,0.12,0.22,'sine',4000,0.34)},
   drip:function(c,o){tone(c,o,1400,0.14,0.32,'sine',480);tone(c,o,900,0.16,0.12,'sine',420,0.13)},
-  wood:function(c,o){tone(c,o,820,0.1,0.34,'triangle',600);tone(c,o,410,0.07,0.15,'sine',330)}
+  wood:function(c,o){tone(c,o,820,0.1,0.34,'triangle',600);tone(c,o,410,0.07,0.15,'sine',330)},
+  chime:function(c,o){tone(c,o,1568,1.8,0.2);tone(c,o,2093,1.5,0.14,'sine',0,0.14);tone(c,o,2637,1.2,0.1,'sine',0,0.33)},
+  cricket:function(c,o){for(var g=0;g<2;g++)for(var i=0;i<5;i++)tone(c,o,4300,0.035,0.16,'sine',4100,g*0.5+i*0.065)},
+  frog:function(c,o){for(var i=0;i<3;i++)tone(c,o,230,0.13,0.3,'triangle',150,i*0.19)},
+  owl:function(c,o){tone(c,o,340,0.32,0.3,'sine',310);tone(c,o,315,0.6,0.3,'sine',285,0.5)},
+  drum:function(c,o){tone(c,o,115,0.4,0.5,'sine',55);tone(c,o,230,0.09,0.14,'triangle',120)}
 };
-var NAME={bell:'鐘聲',bird:'鳥叫',drip:'水滴聲',wood:'敲木頭的聲音'};
+var NAME={bell:'鐘聲',bird:'鳥叫',drip:'水滴聲',wood:'敲木頭的聲音',chime:'風鈴聲',cricket:'蟋蟀叫',frog:'青蛙叫',owl:'貓頭鷹叫',drum:'鼓聲'};
 function play(s){if(audio())SND[s](AC,master)}
 
 var hs=window.__hs={cur:null,state:{},ver:VER,n:0,view:'home'};
@@ -74,7 +87,7 @@ function cleanup(){tok++;timers.forEach(clearTimeout);timers=[];stopBed();vibSto
 function start(steps,meta){audio();run={steps:steps,i:0,meta:meta||{}};run.meta.acts=steps.map(function(x){return x.a});show('play');next()}
 function elapsed(){return run&&run.timed?(now()-run.t0)/(TEST?K:1):0}
 function next(){cleanup();if(!run)return;
-  if(run.timed&&run.i>=run.steps.length){if(run.i>=3&&elapsed()>=run.target-20000){finish();return}run.steps.push(pickNext())}
+  if(run.timed&&run.i>=run.steps.length){if(run.i>=3&&elapsed()>=run.target-20000&&(run.fav||lastTwoWorld()||elapsed()>=run.target+120000)){finish();return}run.steps.push(pickNext())}
   if(run.i>=run.steps.length){finish();return}
   var st=run.steps[run.i++],pd=$('#pd'),stage=$('#stage'),vk=vkey(st);if(run.i>(run.maxi||0)){run.maxi=run.i;S.cnt[vk]=(S.cnt[vk]||0)+1;save()}pd.innerHTML='';$('#back').style.visibility=run.i>1?'visible':'hidden';
   if(run.timed){var bar=h('i',{class:'bar'}),fill=h('b');fill.style.width=Math.min(100,Math.round(elapsed()/run.target*100))+'%';bar.appendChild(fill);pd.appendChild(bar)}
@@ -114,13 +127,22 @@ function drawScene(x,W,H,th){
     hills(x,W,H,H*0.46,H*0.04,'#8FB8A6',0.8);x.fillStyle='#7DB56A';x.fillRect(0,H*0.52,W,H*0.48);
     x.strokeStyle='#5E9A4E';x.lineWidth=3;for(var r=0;r<9;r++){x.beginPath();x.moveTo(W*0.5+(r-4)*W*0.02,H*0.52);x.lineTo(W*0.5+(r-4)*W*0.2,H);x.stroke()}
     x.fillStyle='#fff';x.beginPath();x.ellipse(W*0.7,H*0.7,W*0.05,H*0.016,0,0,7);x.fill();x.fillRect(W*0.735,H*0.66,W*0.008,H*0.04);disc(x,W*0.742,H*0.655,W*0.012,'#fff');x.fillStyle='#444';x.fillRect(W*0.69,H*0.71,W*0.004,H*0.04);x.fillRect(W*0.71,H*0.71,W*0.004,H*0.04)}
+  else if(th==='竹'){sky(x,W,H,'#DDEFD9','#F4F6E4');for(var b=0;b<9;b++){var bx=W*(0.05+b*0.112+((b*31)%7)/100),bw=W*(0.022+(b%3)*0.006);x.fillStyle=b%2?'#5E9B62':'#7DB37A';x.fillRect(bx,0,bw,H);x.fillStyle='rgba(40,80,50,.35)';for(var s2=1;s2<6;s2++)x.fillRect(bx,H*(s2*0.17+(b%4)*0.03),bw,2)}
+    x.fillStyle='#4E8F58';for(var l=0;l<14;l++){x.beginPath();x.ellipse((l*73%100)/100*W,(l*41%60)/100*H,W*0.05,H*0.012,(l%5)*0.5-1,0,7);x.fill()}hills(x,W,H,H*0.93,H*0.015,'#C9D8B0',0.5)}
+  else if(th==='湖'){sky(x,W,H,'#BFD9EA','#F1EFE2');disc(x,W*0.3,H*0.17,W*0.07,'#FFF6DA');hills(x,W,H,H*0.36,H*0.06,'#8FAFBF',0.9);hills(x,W,H,H*0.43,H*0.04,'#6E94A6',2.4);x.fillStyle='#A9CBD9';x.fillRect(0,H*0.5,W,H*0.5);x.fillStyle='rgba(110,148,166,.35)';x.fillRect(0,H*0.5,W,H*0.09);
+    x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=2;for(var q=0;q<6;q++){var qy=H*(0.62+q*0.06),qs=W*(0.08+((q*43)%60)/100);x.beginPath();x.moveTo(qs,qy);x.lineTo(qs+W*0.18,qy);x.stroke()}tree(x,W*0.86,H*0.56,W*0.14,'#3E6F62')}
+  else if(th==='雪'){sky(x,W,H,'#C9DDF0','#F4F7FA');x.fillStyle='#8FA3BA';x.beginPath();x.moveTo(W*0.05,H*0.76);x.lineTo(W*0.4,H*0.22);x.lineTo(W*0.75,H*0.76);x.closePath();x.fill();x.fillStyle='#fff';x.beginPath();x.moveTo(W*0.4,H*0.22);x.lineTo(W*0.3,H*0.375);x.lineTo(W*0.38,H*0.35);x.lineTo(W*0.43,H*0.4);x.lineTo(W*0.5,H*0.375);x.closePath();x.fill();
+    x.fillStyle='#A5B6CA';x.beginPath();x.moveTo(W*0.45,H*0.78);x.lineTo(W*0.78,H*0.36);x.lineTo(W*1.08,H*0.78);x.closePath();x.fill();hills(x,W,H,H*0.76,H*0.03,'#EEF3F7',1.2);hills(x,W,H,H*0.88,H*0.02,'#fff',2.6);tree(x,W*0.2,H*0.9,W*0.13,'#3F6B5C')}
+  else if(th==='夕'){sky(x,W,H,'#F2A65A','#F9DDB0');disc(x,W*0.5,H*0.52,W*0.16,'#F6713B');hills(x,W,H,H*0.6,H*0.05,'#9B5A4A',0.3);hills(x,W,H,H*0.74,H*0.04,'#6B3D3A',1.9);hills(x,W,H,H*0.87,H*0.03,'#3F2630',3.3);tree(x,W*0.75,H*0.9,W*0.18,'#2E1C26')}
+  else if(th==='茶'){sky(x,W,H,'#CDE7E4','#F3F4E2');disc(x,W*0.78,H*0.14,W*0.06,'#fff');disc(x,W*0.7,H*0.15,W*0.045,'#fff');for(var t2=0;t2<7;t2++)hills(x,W,H,H*(0.34+t2*0.095),H*0.025,t2%2?'#5F9C63':'#7DB574',t2*1.3)}
+  else if(th==='沙'){sky(x,W,H,'#F6D9A8','#FBEFD6');disc(x,W*0.7,H*0.2,W*0.09,'#FFF3CF');hills(x,W,H,H*0.55,H*0.08,'#E3B877',0.6);hills(x,W,H,H*0.68,H*0.07,'#D39E5C',2.2);hills(x,W,H,H*0.83,H*0.05,'#BE8546',3.7)}
   else{sky(x,W,H,'#CFE6EE','#F6EAD6');disc(x,W*0.72,H*0.22,W*0.1,'#F4B66C');hills(x,W,H,H*0.5,H*0.07,'#9DBFAA',0.2);hills(x,W,H,H*0.63,H*0.06,'#6E9E86',1.7);hills(x,W,H,H*0.78,H*0.04,'#48796A',3.1);
     tree(x,W*0.22,H*0.86,W*0.2,'#2F5E50');tree(x,W*0.8,H*0.9,W*0.16,'#376B5A')}
 }
 function drawFog(x,W,H){var col=getComputedStyle(document.documentElement).getPropertyValue('--fog').trim()||'#E3E8E8';x.globalCompositeOperation='source-over';x.fillStyle=col;x.fillRect(0,0,W,H);
   for(var i=0;i<14;i++){x.fillStyle='rgba(255,255,255,0.06)';x.beginPath();x.arc((i*61%100)/100*W,(i*37%100)/100*H,W*(0.12+(i%4)*0.04),0,7);x.fill()}}
 var ACT={};
-var GOOD={count:'你剛剛一個一個地看過了。\n這就是回到當下。',body:'感覺到了。\n你的身體一直都在這裡。',sip:'喝到了。\n你剛剛真的嚐到了它。',rest:'回來了。\n你的眼睛剛剛休息了一下。',ripple:'水面平靜了。\n你剛剛一直看著它。',trace:'走完了。\n你的手指剛剛很慢、很穩。',wipe:'看見了。\n你剛剛靠手指的感覺，慢慢把它擦完了。',listen:'都聽見了。\n你的耳朵剛剛一直在這裡。',find:'你剛剛真的看見它了。\n這就是回到當下。',found:'都找到了。\n你的眼睛剛剛一直在這裡。',touch:'感覺到了。\n你的手剛剛一直在這裡。',pulse:'感覺到了。\n你的注意力剛剛就在手上。',hold:'你剛剛一直握著它、感覺它。\n這樣就是在當下。'};
+var GOOD={cat:'想到了。\n你的腦袋剛剛只在做這一件事。',describe:'看清楚了。\n你剛剛真的在看眼前這樣東西。',clench:'放開了。\n你剛剛清楚感覺到用力和放鬆的差別。',water:'感覺到了。\n水的溫度把你帶回到這裡。',nature:'看完了。\n你剛剛讓眼睛和腦袋都歇了一下。',smell:'聞到了。\n鼻子也能把你帶回這裡。',kind:'說了。\n你剛剛對自己好了一點。',count:'你剛剛一個一個地看過了。\n這就是回到當下。',body:'感覺到了。\n你的身體一直都在這裡。',sip:'喝到了。\n你剛剛真的嚐到了它。',rest:'回來了。\n你的眼睛剛剛休息了一下。',ripple:'水面平靜了。\n你剛剛一直看著它。',trace:'走完了。\n你的手指剛剛很慢、很穩。',wipe:'看見了。\n你剛剛靠手指的感覺，慢慢把它擦完了。',listen:'都聽見了。\n你的耳朵剛剛一直在這裡。',find:'你剛剛真的看見它了。\n這就是回到當下。',found:'都找到了。\n你的眼睛剛剛一直在這裡。',touch:'感覺到了。\n你的手剛剛一直在這裡。',pulse:'感覺到了。\n你的注意力剛剛就在手上。',hold:'你剛剛一直握著它、感覺它。\n這樣就是在當下。'};
 var READ=2800;
 ACT.wipe=function(root,p,done){
   var lim=p.strict?0.32:0.5,say=h('p',{class:'say',text:p.strict?'這一次，再慢一點點，把霧擦掉':'用一根手指，慢慢把霧擦掉'}),box=h('div',{class:'scene'}),c1=h('canvas'),c2=h('canvas',{class:'fog',role:'img','aria-label':'起霧的窗，用手指慢慢擦'}),hint=h('p',{class:'hint',text:' '});
@@ -146,13 +168,13 @@ ACT.wipe=function(root,p,done){
 /* ---------- 活動：漣漪（手＋眼）。點一下水面，等它平靜再點下一下 ---------- */
 function sizeCanvas(box,cs){var r=box.getBoundingClientRect(),W=Math.max(120,Math.round(r.width)),H=Math.max(150,Math.round(r.height)),d=Math.min(2,window.devicePixelRatio||1);cs.forEach(function(c){c.width=W*d;c.height=H*d});return {W:W,H:H,d:d}}
 ACT.ripple=function(root,p,done){
-  var need=p.need||5,count=0,rip=[],lastT=-1e9,WAIT=2600*(TEST?K:1),LIFE=3400*(TEST?K*3:1),fin=false,raf=0,night=!!p.night;
+  var need=p.need||5,count=0,rip=[],lastT=-1e9,WAIT=2600*(TEST?K:1),LIFE=3400*(TEST?K*3:1),fin=false,raf=0,night=!!p.night,PC={'日':['#8CC3D2','#4C8FA9','#5FA56B'],'夜':['#243B60','#14233F','#2E5B4A'],'晨':['#F1CFC4','#86B6C6','#6FAE7A'],'暮':['#7A78B0','#2F3C6C','#3F6B58']}[p.pal||(p.night?'夜':'日')];
   var say=h('p',{class:'say',text:'輕輕點一下水面，\n看漣漪散開。'}),box=h('div',{class:'scene'}),c=h('canvas',{class:'fog',role:'img','aria-label':'水面，點一下會有漣漪'}),dots=dotsEl();
   box.appendChild(c);root.appendChild(say);root.appendChild(box);root.appendChild(dots);dots.set(need,0);
   var z=sizeCanvas(box,[c]),W=z.W,H=z.H,x=c.getContext('2d');x.scale(z.d,z.d);
   function calm(){return now()-lastT>WAIT}
-  function pad(cx,cy,r,rot){x.save();x.translate(cx,cy);x.rotate(rot);x.fillStyle=night?'#2E5B4A':'#5FA56B';x.beginPath();x.moveTo(0,0);x.arc(0,0,r,0.35,Math.PI*2-0.1);x.closePath();x.fill();x.restore()}
-  function draw(){var t=now(),g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,night?'#243B60':'#8CC3D2');g.addColorStop(1,night?'#14233F':'#4C8FA9');x.fillStyle=g;x.fillRect(0,0,W,H);
+  function pad(cx,cy,r,rot){x.save();x.translate(cx,cy);x.rotate(rot);x.fillStyle=PC[2];x.beginPath();x.moveTo(0,0);x.arc(0,0,r,0.35,Math.PI*2-0.1);x.closePath();x.fill();x.restore()}
+  function draw(){var t=now(),g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,PC[0]);g.addColorStop(1,PC[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
     if(night){x.fillStyle='rgba(246,237,200,.85)';x.beginPath();x.arc(W*0.72,H*0.2,W*0.07,0,7);x.fill();x.fillStyle='rgba(246,237,200,.18)';x.fillRect(W*0.66,H*0.3,W*0.12,H*0.5)}
     pad(W*0.2,H*0.24,W*0.09,0.6);pad(W*0.8,H*0.62,W*0.11,2.4);pad(W*0.3,H*0.82,W*0.075,4.1);pad(W*0.66,H*0.12,W*0.05,1.2);
     rip=rip.filter(function(r){return t-r.t<r.life});
@@ -175,6 +197,12 @@ ACT.trace=function(root,p,done){
   var N=200,pts=[],i,u,a,r;for(i=0;i<=N;i++){u=i/N;
     if(shape==='wave')pts.push([W*(0.13+0.74*u),H*0.5+Math.sin(u*Math.PI*3)*H*0.24]);
     else if(shape==='spiral'){a=u*Math.PI*4.5-Math.PI/2;r=W*(0.05+0.31*u);pts.push([W/2+Math.cos(a)*r,H/2+Math.sin(a)*r])}
+    else if(shape==='eight'){a=u*Math.PI*2;pts.push([W/2+Math.sin(a)*W*0.36,H/2+Math.sin(a*2)*W*0.2])}
+    else if(shape==='heart'){a=Math.PI+u*Math.PI*2;r=W*0.021;pts.push([W/2+r*16*Math.pow(Math.sin(a),3),H/2-r*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))-r*2])}
+    else if(shape==='square'){a=u*Math.PI*2-Math.PI/2;var cx2=Math.cos(a),sy2=Math.sin(a);pts.push([W/2+(cx2<0?-1:1)*Math.sqrt(Math.abs(cx2))*W*0.33,H/2+(sy2<0?-1:1)*Math.sqrt(Math.abs(sy2))*W*0.33])}
+    else if(shape==='zig')pts.push([W*(0.12+0.76*u),H*0.5+Math.asin(Math.sin(u*Math.PI*5))*(2/Math.PI)*H*0.2]);
+    else if(shape==='leaf'){a=u*Math.PI*2;pts.push([W/2+Math.cos(a)*W*0.36,H/2+Math.sin(a)*Math.abs(Math.sin(a))*W*0.2])}
+    else if(shape==='loops')pts.push([W*(0.16+0.68*u)-Math.sin(u*Math.PI*6)*W*0.08,H/2+Math.cos(u*Math.PI*6)*W*0.16]);
     else{a=u*Math.PI*2-Math.PI/2;pts.push([W/2+Math.cos(a)*W*0.34,H/2+Math.sin(a)*W*0.34])}}
   var prog=0,last=null,fin=false,tol=W*0.14,lastHint=0,ac=cssv(box,'--ac')||'#2F7D74',sand=cssv(box,'--sand')||'#EADFC8',sand2=cssv(box,'--sand2')||'#C8B48E';
   function line(to,w,col,dash){x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.lineJoin='round';x.setLineDash(dash||[]);x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(var j=1;j<=to;j++)x.lineTo(pts[j][0],pts[j][1]);x.stroke();x.setLineDash([])}
@@ -249,7 +277,14 @@ var BODY={
  '肩膀':[['感覺一下你的肩膀。\n它們現在——',['鬆鬆的','有點緊','很緊']],'讓肩膀往下沉一點點，\n感覺那個重量。'],
  '手掌':[['把手掌打開，再握起來。\n手心現在——',['暖暖的','涼涼的','有點濕']],'再慢慢開合一次，\n感覺每一根手指。'],
  '背':[['感覺一下你的背。\n它現在——',['靠著椅背','挺直著','有點駝']],'感覺椅子或地板，\n正在托著你。'],
- '臉':[['感覺一下額頭和下巴。\n它們現在——',['放鬆的','有點用力','很緊']],'讓下巴鬆開一點點，\n牙齒不用咬著。']};
+ '臉':[['感覺一下額頭和下巴。\n它們現在——',['放鬆的','有點用力','很緊']],'讓下巴鬆開一點點，\n牙齒不用咬著。'],
+ '脖子':[['感覺一下你的脖子。\n它現在——',['鬆鬆的','有點僵','很僵']],'讓頭慢慢往一邊歪一點點，\n再回到中間。'],
+ '眼睛':[['感覺一下眼睛周圍。\n它們現在——',['放鬆的','有點酸','很累']],'閉上眼睛三秒，\n再慢慢張開。'],
+ '手指':[['把兩手的指尖輕輕碰在一起。\n指尖現在——',['暖暖的','涼涼的','麻麻的','沒什麼感覺']],'每一根手指輪流輕輕按一下，\n感覺它們。'],
+ '膝蓋':[['感覺一下你的膝蓋。\n它們現在——',['彎著','伸直著','交疊著']],'把注意力放在膝蓋後面，\n感覺那裡的衣服或空氣。'],
+ '大腿':[['感覺一下大腿和椅子碰到的地方。\n那裡現在——',['暖暖的','沒什麼感覺','有點麻']],'讓腿的重量，\n完全交給椅子。'],
+ '耳朵':[['用手輕輕摸一下耳垂。\n它是——',['涼涼的','暖暖的','差不多']],'輕輕捏一捏耳垂，\n感覺它的厚度。'],
+ '頭頂':[['把一隻手輕輕放在頭頂。\n手心感覺到——',['頭髮的觸感','一點溫度','一點重量']],'手放著不動，\n感覺頭頂上那一點重量。']};
 ACT.body=function(root,p,done){var b=BODY[p.part]||BODY['腳底'],say=h('p',{class:'say'});root.appendChild(say);
   ask(root,say,[b[0]],function(){say.textContent=b[1];var r=ringFor(root,5);later(function(){r.remove();say.textContent=GOOD.body;later(done,READ)},5200)})};
 ACT.sip=function(root,p,done){var say=h('p',{class:'say',text:'手邊有水或飲料嗎？'}),box=h('div',{class:'opts'});root.appendChild(say);root.appendChild(box);
@@ -258,6 +293,54 @@ ACT.sip=function(root,p,done){var say=h('p',{class:'say',text:'手邊有水或�
 ACT.rest=function(root,p,done){var fin=false,say=h('p',{class:'say',text:'把視線離開螢幕。\n'+(p.what||'看看離你最遠的地方')+'，20 秒。'});root.appendChild(say);var r=ringFor(root,20),b=h('button',{class:'btn q',type:'button',text:'好了'});root.appendChild(b);
   function end(bell){if(fin)return;fin=true;r.remove();b.remove();if(bell){play('bell');vib(60)}say.textContent=GOOD.rest;later(done,READ)}
   b.addEventListener('click',function(){end(false)});later(function(){end(true)},20000)};
+
+/* ---------- 0.6.0 新增七種：分類遊戲、看仔細、握緊放鬆、沖沖手、看風景、聞一聞、一句好話 ----------
+   臨床常見的「著地」清單分三類：身體感官、動腦、安撫自己。原本幾乎只有第一類，這裡把後兩類補上。全部沒有對錯、可以跳過。 */
+ACT.cat=function(root,p,done){var n=p.n||5,k=0,lastTap=-1e9,say=h('p',{class:'say',text:'在心裡想 '+n+' '+p.what+'。'}),z=zone('想到一個','grid'),dots=dotsEl(),hint=h('p',{class:'hint',text:'想到一個，點一下。沒有對錯'});
+  root.appendChild(say);root.appendChild(z);root.appendChild(dots);root.appendChild(hint);dots.set(n,0);
+  z.addEventListener('click',function(){var t=now();if(k>=n||t-lastTap<(TEST?0:500))return;lastTap=t;k++;z.ripple(true);vib(15);dots.set(n,k);if(k>=n)later(function(){z.remove();dots.remove();hint.remove();say.textContent=GOOD.cat;later(done,READ)},700)})};
+ACT.describe=function(root,p,done){var say=h('p',{class:'say',text:'拿起'+(p.obj||'手邊的一樣東西')+'，\n放在眼前。'}),b=h('button',{class:'btn',type:'button',text:'拿好了'});root.appendChild(say);root.appendChild(b);
+  b.addEventListener('click',function(){b.remove();vib(10);ask(root,say,[['先看它的顏色。\n它主要是——',['深色的','淺色的','好幾種顏色']],['看它的表面。\n它是——',['亮亮的','霧霧的','有花紋']],['掂掂它的重量。\n它——',['很輕','有點份量','比想像的重']],['找出它身上最小的一個細節。',['找到了','還在找']]],function(){
+    say.textContent='再看它三秒，\n像第一次看到它一樣。';var r=ringFor(root,3);later(function(){r.remove();say.textContent=GOOD.describe;later(done,READ)},3200)})})};
+var CLENCH={
+ '拳頭':['兩手慢慢握拳，\n用五分力就好。','慢慢鬆開，\n感覺手指一根一根放開。'],
+ '肩膀':['把肩膀往耳朵的方向聳起來，\n輕輕的就好。','讓肩膀掉下來，\n感覺它們變重。'],
+ '腳趾':['把腳趾往下捲起來，\n輕輕用力。','鬆開腳趾，\n感覺腳底貼著地面或鞋子。'],
+ '臉':['把眼睛閉緊、臉皺起來，\n像吃到很酸的東西。','鬆開，\n讓額頭和下巴都軟下來。'],
+ '手臂':['手肘彎起來，\n把手臂輕輕夾緊身體。','放開，\n讓手臂垂下來。'],
+ '手掌':['兩手手掌互相推，\n五分力就好。','放開，\n感覺手心的熱。'],
+ '膝蓋':['把兩邊膝蓋輕輕往中間夾緊。','放開，\n讓腿的重量交給椅子。'],
+ '全身':['雙手握拳、肩膀聳起、腳趾捲起，\n全部輕輕用力。','一次全部放開，\n感覺身體變重。']};
+ACT.clench=function(root,p,done){var c=CLENCH[p.part]||CLENCH['拳頭'],say=h('p',{class:'say',text:c[0]}),hint=h('p',{class:'hint',text:'照常呼吸，不用憋氣。不舒服就跳過'}),b=h('button',{class:'btn',type:'button',text:'開始'});root.appendChild(say);root.appendChild(hint);root.appendChild(b);
+  b.addEventListener('click',function(){b.remove();hint.textContent='維持 5 秒';vib(15);var r=ringFor(root,5);later(function(){r.remove();vib(30);say.textContent=c[1];hint.textContent=' ';var r2=ringFor(root,8);later(function(){r2.remove();hint.remove();say.textContent=GOOD.clench;later(done,READ)},8000)},5000)})};
+ACT.water=function(root,p,done){var say=h('p',{class:'say',text:'附近有水龍頭嗎？'}),box=h('div',{class:'opts'});root.appendChild(say);root.appendChild(box);
+  box.appendChild(h('button',{type:'button',text:'有',onclick:function(){box.remove();say.textContent='去'+(p.what||'沖一下手')+'，\n感覺水的溫度。\n好了再回來。';var b=h('button',{class:'btn',type:'button',text:'回來了'});root.appendChild(b);
+    b.addEventListener('click',function(){b.remove();ask(root,say,[['水是——',['涼的','溫的','冰的']],['水碰到皮膚的感覺——',['滑滑的','刺刺的','很舒服','說不上來']],['現在手上——',['還濕濕的','擦乾了','有點涼']]],function(){say.textContent=GOOD.water;later(done,READ)})})}}));
+  box.appendChild(h('button',{type:'button',text:'沒有',onclick:function(){root.innerHTML='';ACT.touch(root,{obj:'離你最近的一樣東西'},done)}}))};
+ACT.nature=function(root,p,done){var fin=false,raf=0,say=h('p',{class:'say',text:'看著這片風景 40 秒，\n什麼都不用做。'}),box=h('div',{class:'scene sm'}),c=h('canvas',{class:'fog',role:'img','aria-label':'一片風景，有光點慢慢飄過'}),b=h('button',{class:'btn q',type:'button',text:'好了'});
+  box.appendChild(c);root.appendChild(say);root.appendChild(box);root.appendChild(b);
+  var z=sizeCanvas(box,[c]),W=z.W,H=z.H,x=c.getContext('2d'),bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;var bx=bg.getContext('2d');bx.scale(z.d,z.d);drawScene(bx,W,H,p.theme||'山');
+  var dark=(p.theme==='夜'),ms=[],t0=now();for(var i=0;i<9;i++)ms.push({x:Math.random()*W,y:Math.random()*H*0.8,r:2+Math.random()*3,v:4+Math.random()*7,ph:Math.random()*7});
+  function frame(){if(fin)return;var t=(now()-t0)/1000;x.setTransform(1,0,0,1,0,0);x.drawImage(bg,0,0);x.setTransform(z.d,0,0,z.d,0,0);
+    ms.forEach(function(m){var mx=(m.x+t*m.v)%(W+20)-10,my=m.y+Math.sin(t*0.5+m.ph)*8;x.fillStyle=dark?'rgba(250,236,170,'+(0.45+0.35*Math.sin(t*1.3+m.ph)).toFixed(2)+')':'rgba(255,255,255,0.55)';x.beginPath();x.arc(mx,my,m.r,0,7);x.fill()});raf=requestAnimationFrame(frame)}
+  frame();hs.state={theme:p.theme};
+  function end(bell){if(fin)return;fin=true;cancelAnimationFrame(raf);b.remove();if(bell){play('bell');vib(60)}say.textContent=GOOD.nature;later(done,READ)}
+  b.addEventListener('click',function(){end(false)});later(function(){end(true)},40000);
+  return function(){fin=true;cancelAnimationFrame(raf)}};
+ACT.smell=function(root,p,done){var say=h('p',{class:'say',text:'手邊有沒有聞得到味道的東西？'}),box=h('div',{class:'opts'});root.appendChild(say);root.appendChild(box);
+  function go(obj){box.remove();ask(root,say,[['把'+obj+'拿近一點，\n輕輕聞一下。味道——',['很淡','剛剛好','很濃']],['它聞起來比較——',['甜甜的','清爽的','苦苦的','說不上來']]],function(){say.textContent='再聞一次。\n只是聞，不用想它是什麼。';var r=ringFor(root,4);later(function(){r.remove();say.textContent=GOOD.smell;later(done,READ)},4200)})}
+  [['咖啡或茶','那杯飲料'],['護手霜或肥皂','它'],['吃的東西','它'],['都沒有','自己的袖子或手背']].forEach(function(o){box.appendChild(h('button',{type:'button',text:o[0],onclick:function(){go(o[1])}}))})};
+var KSETS={A:['我可以慢慢來。','這一刻，只做這一件事就好。','有這種感覺是可以的。'],B:['我已經做了現在能做的。','不用現在就想清楚。','我在這裡。'],C:['先顧好眼前這一步。','累了，休息一下沒關係。','這個感覺會過去。'],D:['我不用一次做完全部。','現在這樣就可以了。','我可以對自己好一點。']};
+ACT.kind=function(root,p,done){var set=KSETS[p.what]||KSETS.A,say=h('p',{class:'say',text:'下面哪一句，\n比較像你現在想聽的？'}),box=h('div',{class:'opts one'});root.appendChild(say);root.appendChild(box);
+  set.concat(['都不太像']).forEach(function(t,i){box.appendChild(h('button',{type:'button',text:t,onclick:function(){box.remove();vib(10);
+    if(i>=set.length){say.textContent='沒關係，不用勉強。\n你剛剛停下來問了自己一句，這樣就夠了。';later(done,READ+600);return}
+    say.textContent='在心裡慢慢唸一次：\n「'+t+'」';var r=ringFor(root,6);later(function(){r.remove();say.textContent=GOOD.kind;later(done,READ)},6200)}}))})};
+var CATS=['種水果','種早餐店賣的東西','樣廚房裡的東西','種動物','種顏色','個台灣的地名','種交通工具','樣包包裡常有的東西','種樹或花','種飲料','樣圓形的東西','種會飛的東西','樣便利商店買得到的東西','種海裡的東西','樣紅色的東西','種樂器','種球類運動','樣浴室裡的東西','種蔬菜','樣夜市小吃'].map(function(w){return {a:'cat',p:{what:w}}});
+var DESCS=['手邊的一枝筆','你的鑰匙','手邊的杯子','你的手機，看它的背面','身上的一樣小東西，例如手錶或戒指','手邊的一張紙或一本書','一枚硬幣或一張卡片','離你最近的一樣小東西'].map(function(o){return {a:'describe',p:{obj:o}}});
+var CLENCHES=Object.keys(CLENCH).map(function(t){return {a:'clench',p:{part:t}}});
+var WATERS=['沖一下手','把手打濕，再甩一甩','用水拍一拍手腕'].map(function(w){return {a:'water',p:{what:w}}});
+var NATURES=['山','海','夜','田','竹','湖','雪','夕','茶','沙'].map(function(t){return {a:'nature',p:{theme:t}}});
+var KINDSAY=Object.keys(KSETS).map(function(k){return {a:'kind',p:{what:k}}});
 
 /* ---------- 看念頭：10 秒只做一件事，再回頭看有沒有念頭自己冒出來。有、沒有、不確定都對，沒有失敗 ---------- */
 ACT.watch=function(root,p,done){
@@ -272,7 +355,7 @@ ACT.watch=function(root,p,done){
       opt('沒有',function(){tell(['這 10 秒，你就在這裡。','念頭沒來的時候，\n你還是你。'],0)});
       opt('不確定',function(){tell(['沒關係。\n光是回頭看一眼，就是在當下了。'],0)})},10000)});
 };
-var WATCHES=['只看著這個圓點','只聽著身邊的聲音','只感覺你的腳底','心裡慢慢從 1 數到 10'].map(function(w){return {a:'watch',p:{what:w}}});
+var WATCHES=['只看著這個圓點','只聽著身邊的聲音','只感覺你的腳底','心裡慢慢從 1 數到 10','只看著自己的一隻手','只聽最遠的那個聲音','只感覺身體和椅子碰到的地方','心裡慢慢默念「現在」'].map(function(w){return {a:'watch',p:{what:w}}});
 
 /* ---------- 活動五：震動（不考試，只是感覺） ---------- */
 ACT.hold=function(root,p,done){
@@ -357,33 +440,40 @@ function pathView(){var g=$('#grid'),nx=nextStation();g.innerHTML='';$('#pathsum
   ST.forEach(function(s,i){var seen=S.seen.indexOf(i)>=0;g.appendChild(h('button',{class:'stn'+(seen?' done':'')+(i===nx?' next':''),type:'button','aria-label':'第 '+(i+1)+' 站 '+s.t+(seen?'，走過了':''),onclick:function(){goStation(i)}},stIcon(i,22),h('span',{text:(i+1)+'・'+s.t})))});show('path')}
 
 /* ---------- 回神一下：手 → 耳 → 眼 ---------- */
-var HANDS=[['山','海','夜','田'].map(function(t){return {a:'wipe',p:{theme:t}}}),[0,1].map(function(n){return {a:'ripple',p:{night:n}}}),['circle','wave','spiral'].map(function(t){return {a:'trace',p:{shape:t}}})];
-var EARS=['bell','bird','drip','wood'].map(function(t){return {a:'listen',p:{targets:[t]}}});
-var EYES=['藍色','紅色','綠色','黃色','白色','黑色'].map(function(k){return {a:'find',p:{kind:k}}}).concat([{a:'find',p:{label:'找 3 個圓圓的東西'}},{a:'find',p:{label:'找 3 個會反光、發亮的東西'}},{a:'find',p:{label:'找 3 個木頭做的東西'}},{a:'find',p:{label:'找 3 個軟軟的東西'}}]);
-var TOUCHES=['你的袖子或衣角','身邊的桌子或椅子','自己另一隻手的手背','離你最近的一樣東西','你坐著或站著的地方'].map(function(o){return {a:'touch',p:{obj:o}}});
-var COUNTS=['盞燈','張椅子','扇窗或門','個杯子或瓶子','樣有字的東西','種顏色'].map(function(w){return {a:'count',p:{what:w}}});
-var BODIES=['腳底','肩膀','手掌','背','臉'].map(function(t){return {a:'body',p:{part:t}}});
-var RESTS=['看看離你最遠的地方','看看窗外，或最遠的那面牆','看看天花板的一個角落'].map(function(w){return {a:'rest',p:{what:w}}});
+var HANDS=[['山','海','夜','田','竹','湖','雪','夕','茶','沙'].map(function(t){return {a:'wipe',p:{theme:t}}}),[0,1].map(function(n){return {a:'ripple',p:{night:n}}}).concat([{a:'ripple',p:{night:0,pal:'晨',what:'晨'}},{a:'ripple',p:{night:1,pal:'暮',what:'暮'}}]),['circle','wave','spiral','eight','heart','square','zig','leaf','loops'].map(function(t){return {a:'trace',p:{shape:t}}})];
+var EARS=['bell','bird','drip','wood','chime','cricket','frog','owl','drum'].map(function(t){return {a:'listen',p:{targets:[t]}}});
+var EYES=['藍色','紅色','綠色','黃色','白色','黑色'].map(function(k){return {a:'find',p:{kind:k}}}).concat([{a:'find',p:{label:'找 3 個圓圓的東西'}},{a:'find',p:{label:'找 3 個會反光、發亮的東西'}},{a:'find',p:{label:'找 3 個木頭做的東西'}},{a:'find',p:{label:'找 3 個軟軟的東西'}}]).concat(['找 3 個方方正正的東西','找 3 樣有字的東西','找 3 個有影子的地方','找 3 條直線','找 3 樣成對的東西','找 3 樣比手掌小的東西','找 3 種不一樣的材質','找 3 樣透明或半透明的東西'].map(function(l){return {a:'find',p:{label:l}}})).concat([{a:'find',p:{label:'找這裡最舊的 1 樣東西',n:1}},{a:'find',p:{label:'找這裡最亮的 1 個地方',n:1}}]);
+var TOUCHES=['你的袖子或衣角','身邊的桌子或椅子','自己另一隻手的手背','離你最近的一樣東西','你坐著或站著的地方','自己的頭髮','手機的背面','身上的褲子或裙子','離你最近的一面牆','手邊的一枝筆或一把鑰匙','自己的耳垂','桌上的一張紙'].map(function(o){return {a:'touch',p:{obj:o}}});
+var COUNTS=['盞燈','張椅子','扇窗或門','個杯子或瓶子','樣有字的東西','種顏色','個插座或開關','本書或本子','個把手','樣綠色的東西','雙鞋子','個圓形的東西'].map(function(w){return {a:'count',p:{what:w}}});
+var BODIES=['腳底','肩膀','手掌','背','臉','脖子','眼睛','手指','膝蓋','大腿','耳朵','頭頂'].map(function(t){return {a:'body',p:{part:t}}});
+var RESTS=['看看離你最遠的地方','看看窗外，或最遠的那面牆','看看天花板的一個角落','看看天空，或天花板上最亮的地方','看看離你最遠的一棵樹或一盆植物','看看最遠的一扇窗','看看遠處一樣不會動的東西','看看遠處一樣會動的東西'].map(function(w){return {a:'rest',p:{what:w}}});
 /* 只要一下：手 → 耳 → 眼。每一步都先給「做得最少」的那一種 */
 function quick(){var e=leastOf(EARS);e.p.need=2;e.p.real=2;start([typeLeast(HANDS),e,leastOf(EYES)],{kind:'quick'})}
 /* 選時間的回神（5～20 分鐘）：一個活動做完再抽下一個，時間到就結束。
-   抽法：十類活動輪流，這一輪做得最少的先出；不連續兩次同一類；每類裡面先給做得最少的內容。呼吸不放進來。 */
-var KINDS=[['hand',function(){return typeLeast(HANDS)}],['ear',function(){var e=leastOf(EARS);e.p.need=2;return e}],['eye',function(){return leastOf(EYES)}],['touch',function(){return leastOf(TOUCHES)}],['count',function(){return leastOf(COUNTS)}],['body',function(){return leastOf(BODIES)}],['rest',function(){return leastOf(RESTS)}],['mind',function(){return leastOf(WATCHES)}],['hold',function(){return {a:'pulse'}}],['sip',function(){return {a:'sip'}}]];
+   抽法：十七類活動輪流，這一輪做得最少的先出；不連續兩次同一類；每類裡面先給做得最少的內容。呼吸不放進來。 */
+var KINDS=[['hand',function(){return typeLeast(HANDS)}],['ear',function(){var e=leastOf(EARS);e.p.need=2;return e}],['eye',function(){return leastOf(EYES)}],['touch',function(){return leastOf(TOUCHES)}],['count',function(){return leastOf(COUNTS)}],['body',function(){return leastOf(BODIES)}],['rest',function(){return leastOf(RESTS)}],['mind',function(){return leastOf(WATCHES)}],['hold',function(){return {a:'pulse'}}],['sip',function(){return {a:'sip'}}],['cat',function(){return leastOf(CATS)}],['describe',function(){return leastOf(DESCS)}],['clench',function(){return leastOf(CLENCHES)}],['water',function(){return leastOf(WATERS)}],['nature',function(){return leastOf(NATURES)}],['smell',function(){return {a:'smell'}}],['kind',function(){return leastOf(KINDSAY)}]];
+/* 排列原則：每一次回神都是「從手機走到真實世界」的一條路。
+   ①第一個在手機上（接住注意力）②手機上的活動不連續：前半段每 1 個手機活動後面接 2 個真實世界的活動，後半段接 4 個
+   ③最後 75 秒只給真實世界的活動，而且最後兩個一定是真實世界的，才結束。 */
+var SCREENK={hand:1,ear:1,nature:1,mind:1};
+function lastTwoWorld(){var st=run.steps,n=st.length;return n>=2&&!!META[st[n-1].a].w&&!!META[st[n-2].a].w}
 function pickNext(){var used=run.used,last=run.last,m=Infinity,c=[];
   if(run.fav){var fl=favList();if(!fl.length)fl=SINGLE.slice(0,1);fl.forEach(function(f){var n=used[f[2]]||0;if(f[2]===last&&fl.length>1)return;if(n<m){m=n;c=[f]}else if(n===m)c.push(f)});var f=pick(c);run.last=f[2];used[f[2]]=(used[f[2]]||0)+1;return f[1]()[0]}
-  if(!run.steps.length){run.last='hand';used.hand=1;return typeLeast(HANDS)}
-  KINDS.forEach(function(k){var n=used[k[0]]||0;if(k[0]===last)return;if(k[0]==='sip'&&n>=1)return;if((k[0]==='hold'||k[0]==='mind')&&n>=2)return;if(n<m){m=n;c=[k]}else if(n===m)c.push(k)});
-  var k=pick(c);run.last=k[0];used[k[0]]=(used[k[0]]||0)+1;return k[1]()}
+  if(!run.steps.length){run.last='hand';used.hand=1;run.sinceS=0;return typeLeast(HANDS)}
+  var el=elapsed(),gap=el/run.target<0.5?2:4,wantScreen=el<run.target-75000&&(run.sinceS||0)>=gap;
+  function scan(screen){m=Infinity;c=[];KINDS.forEach(function(k){var n=used[k[0]]||0;if(!!SCREENK[k[0]]!==screen)return;if(k[0]===last)return;if((k[0]==='sip'||k[0]==='water'||k[0]==='smell'||k[0]==='kind')&&n>=1)return;if((k[0]==='hold'||k[0]==='mind')&&n>=2)return;if(n<m){m=n;c=[k]}else if(n===m)c.push(k)})}
+  scan(wantScreen);if(!c.length)scan(!wantScreen);
+  var k=pick(c);run.last=k[0];used[k[0]]=(used[k[0]]||0)+1;run.sinceS=SCREENK[k[0]]?0:(run.sinceS||0)+1;return k[1]()}
 function timed(min,fav){audio();S.min=min;save();run={steps:[],i:0,meta:{kind:'timed',fav:!!fav},timed:true,fav:!!fav,target:min*60000,t0:now(),used:{},last:null};show('play');next()}
 var SINGLE=[['擦霧',function(){return [leastOf(HANDS[0])]},'wipe'],['漣漪',function(){return [leastOf(HANDS[1])]},'ripple'],['描線',function(){return [leastOf(HANDS[2])]},'trace'],['聽聲音',function(){return [leastOf(EARS)]},'listen'],['找東西',function(){return [leastOf(EYES)]},'find'],
-  ['數一數',function(){return [leastOf(COUNTS)]},'count'],['摸一摸',function(){return [leastOf(TOUCHES)]},'touch'],['握著手機',function(){return [{a:'pulse'}]},'pulse'],['感覺身體',function(){return [leastOf(BODIES)]},'body'],['喝一口',function(){return [{a:'sip'}]},'sip'],['看遠方',function(){return [leastOf(RESTS)]},'rest'],['看念頭',function(){return [leastOf(WATCHES)]},'watch'],['跟著呼吸',function(){return [{a:'breath'}]},'breath']];
+  ['數一數',function(){return [leastOf(COUNTS)]},'count'],['摸一摸',function(){return [leastOf(TOUCHES)]},'touch'],['握著手機',function(){return [{a:'pulse'}]},'pulse'],['感覺身體',function(){return [leastOf(BODIES)]},'body'],['喝一口',function(){return [{a:'sip'}]},'sip'],['看遠方',function(){return [leastOf(RESTS)]},'rest'],['看念頭',function(){return [leastOf(WATCHES)]},'watch'],['分類遊戲',function(){return [leastOf(CATS)]},'cat'],['看仔細',function(){return [leastOf(DESCS)]},'describe'],['握緊放鬆',function(){return [leastOf(CLENCHES)]},'clench'],['沖沖手',function(){return [leastOf(WATERS)]},'water'],['看風景',function(){return [leastOf(NATURES)]},'nature'],['聞一聞',function(){return [{a:'smell'}]},'smell'],['一句好話',function(){return [leastOf(KINDSAY)]},'kind'],['跟著呼吸',function(){return [{a:'breath'}]},'breath']];
 
 /* ---------- 首頁與結束畫面 ---------- */
 function hero(){var c=$('#heroc'),r=c.getBoundingClientRect();if(!r.width)return;var d=Math.min(2,window.devicePixelRatio||1),hr=new Date().getHours(),th=hr<5?'夜':hr<11?'山':hr<17?'田':hr<19?'海':'夜';c.width=r.width*d;c.height=r.height*d;var x=c.getContext('2d');x.scale(d,d);drawScene(x,r.width,r.height,th);
   $('#greet').textContent=(hr<5?'夜深了。':hr<11?'早安。':hr<17?'午安。':hr<19?'傍晚了。':'晚安。')+'幾分鐘，回到這裡';hs.hero=th}
 function home(){vbSync();durSync();favHome();var pdo=$('#pdots');pdo.innerHTML='';ST.forEach(function(s,i){pdo.appendChild(h('i',{class:S.seen.indexOf(i)>=0?'on':'','data-s':s.all?'hand':META[s.s[0].a].s}))});var t=S.days[today()]||0;$('#stat').textContent=S.total?('今天回來 '+t+' 次・總共 '+S.total+' 次'):'覺得心飄走的時候，按一下';
   var nx=nextStation();$('#pathp').textContent=S.seen.length?('走過 '+S.seen.length+' 站'):'一站一個小活動';$('#pathgo').textContent=nx<0?'隨便走一站':(S.seen.length?'走下一站':'走第一站');show('home');hero()}
-var SENSE={watch:'自己的注意力',count:'眼睛',body:'身體的感覺',sip:'嘴巴的感覺',rest:'眼睛',ripple:'手指的感覺',trace:'手指的感覺',wipe:'手指的感覺',listen:'耳朵',find:'眼睛',touch:'手的觸感',pulse:'手的感覺',breath:'自己的呼吸'};
+var SENSE={cat:'腦袋',describe:'眼睛',clench:'身體的感覺',water:'手的觸感',nature:'眼睛',smell:'鼻子',kind:'對自己說的話',watch:'自己的注意力',count:'眼睛',body:'身體的感覺',sip:'嘴巴的感覺',rest:'眼睛',ripple:'手指的感覺',trace:'手指的感覺',wipe:'手指的感覺',listen:'耳朵',find:'眼睛',touch:'手的觸感',pulse:'手的感覺',breath:'自己的呼吸'};
 var CHEER=['其實你已經做到了：\n透過感官的感受，\n把注意力拉回當下。','就是這樣。\n去感覺，注意力就回到這裡了。','心飄走沒關係。\n你剛剛已經把它帶回來了。','剛剛那一段時間，你是在這裡的。\n這就是專注當下。','你做得到，而且剛剛做到了。\n這個方法你隨時都帶在身上。'];
 function cheer(m){var acts=m.acts||[],names=[];acts.forEach(function(a){var n=SENSE[a];if(n&&names.indexOf(n)<0)names.push(n)});
   var first=names.length>3?'你剛剛靠自己的感官，\n把注意力拉回了當下。':names.length?('你剛剛靠'+(names.length>2?names.slice(0,-1).join('、')+'和'+names[names.length-1]:names.join('和'))+'，\n把注意力拉回了當下。'):'';
@@ -396,6 +486,10 @@ function endView(m){var c=$('#endc'),ch=cheer(m);c.innerHTML='';
   else c.appendChild(h('p',{class:'big',text:'做到了。'}));
   if(ch.a)c.appendChild(h('p',{class:'endp strong',text:ch.a}));c.appendChild(h('p',{class:'endp',text:ch.b}));
   c.appendChild(h('p',{class:'endp small',text:m.kind==='station'&&S.seen.length>=ST.length?'小路都走過了。\n想回神的時候，它一直都在。':(m.kind==='timed'?'這次大約 '+m.mins+' 分鐘。\n':'')+'看看四周，手機可以放下了。'}));
+  if(m.kind==='timed'||m.kind==='quick'){c.lastChild.textContent=m.kind==='timed'?'這次大約 '+m.mins+' 分鐘。':'';if(!c.lastChild.textContent)c.lastChild.remove();
+    c.appendChild(h('p',{class:'endp q',text:'接下來，你要——'}));var ob=h('div',{class:'opts tri'});
+    [['繼續工作','work'],['去休息','rest'],['做別的事','other']].forEach(function(o){ob.appendChild(h('button',{type:'button',text:o[0],onclick:function(){closing(m,o[1])}}))});c.appendChild(ob);
+    c.appendChild(h('button',{class:'link',type:'button',text:'再做一次',onclick:function(){m.kind==='quick'?quick():timed(S.min||5,m.fav)}}));show('end');return}
   if(m.kind==='single'&&acts.length===1){var fk=fkey(acts[0]),fb=h('button',{class:'favb',type:'button'});var fs=function(){var on=!!(S.fav&&S.fav[fk]);fb.innerHTML=heart(on)+'<span>'+(on?'已在我的最愛':'這個有幫助，加到我的最愛')+'</span>';fb.classList.toggle('on',on)};fb.addEventListener('click',function(){favToggle(fk);fs()});fs();c.appendChild(fb)}
   var col=h('div',{class:'col'});
   if(m.kind==='station'){if(nx>=0)col.appendChild(h('button',{class:'btn q',type:'button',text:'再走一站',onclick:function(){goStation(nx)}}))}
@@ -403,7 +497,17 @@ function endView(m){var c=$('#endc'),ch=cheer(m);c.innerHTML='';
   col.appendChild(h('button',{class:'btn',type:'button',text:'回首頁',onclick:home}));c.appendChild(col);
   show('end')}
 
-hs.S=S;hs.ST=ST;hs.run=function(){return run};hs.vkey=vkey;hs.pool={HANDS:HANDS,EARS:EARS,EYES:EYES,TOUCHES:TOUCHES};hs.META=META;hs.icon=icon;hs.ACT=ACT;hs.SND=SND;hs.bedGraph=bedGraph;
+/* 收尾第二頁：一句自己對自己說的話、一件帶著走的小事（不用手機），然後請他放下手機。App 裡可以直接關掉回神。 */
+var CLOSE={work:['我可以繼續工作了。',['坐下來之前，先感覺一下椅子托住你的重量。','回去的第一分鐘，只做一件最小的事。','等一下伸手拿杯子的時候，感覺一下它的重量。','下一次站起來的時候，感覺腳踩到地面的那一下。']],
+ rest:['我可以好好休息了。',['躺下之後，感覺一下枕頭和床托住你的地方。','關燈的時候，聽一聽房間裡最小的聲音。','洗臉或刷牙的時候，只感覺水的溫度。','喝水的時候喝慢一點，感覺它往下走。']],
+ other:['我可以去做下一件事了。',['走過去的路上，數一數經過幾扇門。','下一次洗手的時候，感覺水流過手指。','等一下開門的時候，感覺門把是涼的還是暖的。','走路的時候，感覺腳跟先著地的那一下。']]};
+function closing(m,key){var c=$('#endc'),d=CLOSE[key]||CLOSE.other,i=(S.ci||0)%d[1].length;S.ci=(S.ci||0)+1;S.lastClose=key;save();c.innerHTML='';hs.state={closing:key,task:d[1][i]};
+  c.appendChild(h('p',{class:'big say1',text:d[0]}));c.appendChild(h('p',{class:'endp',text:'帶著走的一件小事：\n'+d[1][i]}));c.appendChild(h('p',{class:'endp strong',text:'現在，把手機放下。'}));
+  var col=h('div',{class:'col'});
+  if(NB&&NB.close)col.appendChild(h('button',{class:'btn',type:'button',text:'關掉回神',onclick:function(){try{NB.close()}catch(e){home()}}}));
+  else col.appendChild(h('button',{class:'btn',type:'button',text:'好',onclick:home}));
+  c.appendChild(col);if(NB&&NB.close)c.appendChild(h('button',{class:'link',type:'button',text:'回首頁',onclick:home}))}
+hs.S=S;hs.ST=ST;hs.CLOSE=CLOSE;hs.run=function(){return run};hs.vkey=vkey;hs.pool={HANDS:HANDS,EARS:EARS,EYES:EYES,TOUCHES:TOUCHES,COUNTS:COUNTS,BODIES:BODIES,RESTS:RESTS,WATCHES:WATCHES,CATS:CATS,DESCS:DESCS,CLENCHES:CLENCHES,WATERS:WATERS,NATURES:NATURES,KINDSAY:KINDSAY};hs.KINDS=KINDS;hs.BODY=BODY;hs.NAME=NAME;hs.META=META;hs.icon=icon;hs.ACT=ACT;hs.SND=SND;hs.bedGraph=bedGraph;
 $('#go').addEventListener('click',function(){timed(S.min||5)});$('#quick').addEventListener('click',quick);
 [5,10,15,20].forEach(function(n){var b=h('button',{class:'dur',type:'button','data-min':n,text:n+' 分',onclick:function(){S.min=n;save();durSync()}});$('#durs').appendChild(b)});
 function durSync(){var m=S.min||5;[].forEach.call($('#durs').children,function(b){var on=+b.getAttribute('data-min')===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});$('#gomin').textContent=m+' 分鐘';var fg=$('#favgo');if(fg)fg.textContent='只做我的最愛・'+m+' 分鐘'}
