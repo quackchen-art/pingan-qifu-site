@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VER='0.4.1',$=function(i){return document.getElementById(i)},NB=window.AndroidBridge,mem={};
+var VER='0.4.2',$=function(i){return document.getElementById(i)},NB=window.AndroidBridge,mem={};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
 function get(k,d){try{var v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch(e){return k in mem?mem[k]:d}}
 function put(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
@@ -10,7 +10,7 @@ function day(t){var d=new Date(t);return d.getFullYear()*10000+(d.getMonth()+1)*
 function dayGap(t){var a=new Date(t),b=new Date();a.setHours(12,0,0,0);b.setHours(12,0,0,0);return Math.round((b-a)/864e5)}
 function when(t){var g=dayGap(t);return g<=0?'今天':g===1?'昨天':g===2?'前天':(new Date(t).getMonth()+1)+' 月 '+new Date(t).getDate()+' 日'}
 function show(v){view=v;$('toast').hidden=true;document.querySelectorAll('main').forEach(function(m){m.hidden=m.id!==v});if(v!=='v-read'&&v!=='v-win')scrollTo(0,0);if(pen)penOff(1)}
-function toast(t){var x=$('toast');x.textContent=t;x.classList.toggle('up',view==='v-read'||view==='v-win'||view==='v-demo');x.hidden=false;clearTimeout(tt);tt=setTimeout(function(){x.hidden=true},2600)}
+function toast(t){var x=$('toast');x.textContent=t;x.classList.toggle('up',view==='v-read'||view==='v-win'||view==='v-demo'&&$('m-save').hidden);x.hidden=false;clearTimeout(tt);tt=setTimeout(function(){x.hidden=true},2600)}
 function dlg(h){$('dlg-b').innerHTML=h;$('dlg').hidden=false}
 function undlg(){$('dlg').hidden=true;$('dlg-b').textContent=''}
 function ask(q,p,yes,fn){dlg('<h2>'+esc(q)+'</h2>'+(p?'<p class="sub gap">'+esc(p)+'</p>':'')+'<div class="row gap2"><button class="btn alt" type="button" id="d-n">不要</button><button class="btn" type="button" id="d-y">'+esc(yes)+'</button></div>');$('d-n').onclick=undlg;$('d-y').onclick=function(){undlg();fn()}}
@@ -281,18 +281,22 @@ window.__resume=function(){pull();if(view==='v-home')home();if(asked&&NB&&NB.mas
 
 /* ── 練習：規則跟手機版一樣（Gap.java、Mask.java），兩邊要一起改 ── */
 var M={t:0,b:0,lo:0,hi:0,H:0,dim:0,x:null,sel:'',tip:0},DM=[100,90,75,60],MIN=48;
-function demo(){show('v-demo');M.x=null;M.sel='';$('d-pg').scrollTop=0;mk(0);foldm(0);mlim();var r=M.hi-M.lo;place(M.lo+r*.2,M.lo+r*.2+Math.max(120,r*.24));mdim(M.dim);M.tip=0;mtip()}
+function demo(){show('v-demo');M.x=null;M.kept=[];pick('');$('d-pg').scrollTop=0;mk(0);foldm(0);mlim();var r=M.hi-M.lo;place(M.lo+r*.2,M.lo+r*.2+Math.max(120,r*.24));mdim(M.dim);M.tip=0;mtip()}
 function mtip(){$('m-h').innerHTML=['中間那塊可以照常往上捲<br>拉白色的把手，決定露出多少','點一下這裡，往下移一塊<br>按住拖，可以整塊移動','看到重點，按「劃重點」'][M.tip]||''}
 function mlim(){var H=$('v-demo').clientHeight,o=M.hi-M.lo,a=(M.t-M.lo)/o,b=(M.b-M.lo)/o;M.H=H;M.lo=40+(parseFloat(getComputedStyle($('d-pg')).paddingTop)-18||0);M.hi=H-$('m-bar').offsetHeight-40;if(o>0)place(M.lo+a*(M.hi-M.lo),M.lo+b*(M.hi-M.lo))}
 function place(t,b){var h=Math.max(Math.min(MIN,M.hi-M.lo),Math.min(M.hi-M.lo,b-t));M.t=Math.max(M.lo,Math.min(M.hi-h,t));M.b=M.t+h;$('m-t').style.transform='translateY('+(M.t-M.H)+'px)';$('m-b').style.transform='translateY('+M.b+'px)'}
 function stepm(d){var h=M.b-M.t,k=Math.max(MIN/2,h-10)*d;place(M.t+k,M.b+k)}
 function mdim(i){M.dim=i%4;$('v-demo').querySelectorAll('.bd').forEach(function(b){b.style.background='rgba(0,0,0,'+DM[M.dim]/100+')'});$('m-h').hidden=M.dim>1;$('m-dim').textContent='暗 '+DM[M.dim]+'%';$('m-dim').setAttribute('aria-label','遮住的地方多暗，現在百分之 '+DM[M.dim]+'，點一下換')}
-function mk(on){$('v-demo').classList.toggle('mk',!!on);['m-fold','m-dim','m-pen','m-fin'].forEach(function(i){$(i).hidden=!!on});$('m-back').hidden=$('m-save').hidden=!on;var n=M.x?M.x.clips.length:0;$('m-pen').textContent=n?'重點 '+n:'劃重點';$('m-fin').textContent=n?'讀完了':'關掉'}
+function mk(on){$('v-demo').classList.toggle('mk',!!on);['m-fold','m-dim','m-pen','m-fin'].forEach(function(i){$(i).hidden=!!on});$('m-back').hidden=$('m-save').hidden=$('m-pk').hidden=!on;var n=M.x?M.x.clips.length:0;$('m-pen').textContent=n?'重點 '+n:'劃重點';$('m-fin').textContent=n?'讀完了':'關掉'}
 function foldm(on){['m-t','m-b','m-bar'].forEach(function(i){$(i).hidden=!!on});$('m-bub').hidden=!on}
 $('m-fold').onclick=function(){foldm(1)};$('m-bub').onclick=function(){foldm(0);mlim()};$('m-dim').onclick=function(){mdim(M.dim+1)};
-$('m-pen').onclick=function(){M.sel='';mk(1);toast('長按文字選好，再按「存起來」')};$('m-back').onclick=function(){mk(0)};
-document.addEventListener('selectionchange',function(){if(view!=='v-demo')return;var g=getSelection(),t=g?String(g).trim():'';if(t&&$('d-a').contains(g.anchorNode))M.sel=t});
-$('m-save').onclick=function(){if(!M.sel){toast('還沒選到字。長按文章裡的字，再拉兩邊的把手');return}if(!M.x){var n=Date.now();M.x=newSess(n.toString(36),n,'');M.x.t='為什麼公車總是一次來兩班？'}var c=M.x.clips,l=c[c.length-1];if(l&&l.t===M.sel)toast('這一段剛剛存過了');else{c.push({t:M.sel,at:Date.now(),f:''});save();toast('存好了，這是第 '+c.length+' 個重點')}M.sel='';try{getSelection().removeAllRanges()}catch(e){}mk(0);M.tip=3;mtip()};
+$('m-pen').onclick=function(){pick('');mk(1)};$('m-back').onclick=function(){unsel();pick('');mk(0)};
+/* 選好的字自己上色：手機的選單關掉，黃色還在。存過的也留著 */
+function paint(){if(!window.Highlight||!CSS.highlights)return;[['dj-now',M.rg?[M.rg]:[]],['dj-kept',M.kept||[]]].forEach(function(o){var h=new Highlight();o[1].forEach(function(r){h.add(r)});CSS.highlights.set(o[0],h)})}
+function pick(t,r){M.sel=t;M.rg=r||null;paint();$('m-pk').textContent=t?'選好了：'+(t.length>14?t.slice(0,8)+'…'+t.slice(-5):t).replace(/\s+/g,' '):'長按文章裡的字，拉兩邊的把手選好';$('m-save').style.opacity=t?1:.6}
+function unsel(){try{getSelection().removeAllRanges()}catch(e){}}
+document.addEventListener('selectionchange',function(){if(view!=='v-demo')return;var g=getSelection(),t=g?String(g).trim():'';if(t&&!$('m-save').hidden&&$('d-a').contains(g.anchorNode)&&$('d-a').contains(g.focusNode))pick(t,g.getRangeAt(0).cloneRange())});
+$('m-save').onclick=function(){if(!M.sel){toast('還沒選到字。長按文章裡的字，再拉兩邊的把手');return}if(!M.x){var n=Date.now();M.x=newSess(n.toString(36),n,'');M.x.t='為什麼公車總是一次來兩班？'}var c=M.x.clips,l=c[c.length-1];var had=l&&l.t===M.sel;if(!had){c.push({t:M.sel,at:Date.now(),f:''});if(M.rg)M.kept.push(M.rg);save()}unsel();pick('');mk(0);M.tip=3;mtip();toast(had?'這一段剛剛存過了':'存好了，這是第 '+c.length+' 個重點')};
 $('m-fin').onclick=function(){var x=M.x;M.x=null;if(!x){home();return}save();mtell(x)};
 [['m-t',1],['m-b',0]].forEach(function(o){var e=$(o[0]),up=o[1],y=null,t0,b0,md;
   e.addEventListener('pointerdown',function(v){if(y!=null)return;v.preventDefault();y=v.clientY;t0=M.t;b0=M.b;md=(up?M.t-y:y-M.b)<40?1:0;if(md)e.classList.add('on');try{e.setPointerCapture(v.pointerId)}catch(x){}});
