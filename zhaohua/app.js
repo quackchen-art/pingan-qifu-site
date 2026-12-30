@@ -1,5 +1,5 @@
 (function(){'use strict';
-var VER='0.2.0',$=function(q){return document.querySelector(q)},W=window.FLOW,DR=window.DRAW,O={},SZ=900,BL='#E5007D';$('#ver').textContent=VER;
+var VER='0.3.0',$=function(q){return document.querySelector(q)},W=window.FLOW,DR=window.DRAW,O={},SZ=900,BL='#E5007D';$('#ver').textContent=VER;
 function show(v){document.querySelectorAll('main').forEach(function(m){m.hidden=m.id!=='v-'+v});$('#go').hidden=v!=='go';scrollTo(0,0)}
 function push(){try{history.pushState({p:1},'')}catch(e){}}
 window.onpopstate=function(){stop();show('home')};
@@ -43,8 +43,9 @@ function ui(){var a=G.at,put=a==='put',done=a==='done',end=O.k===steps()-1,o=$('
  else if(done){t='畫好了！';s='看看你的作品'}
  else{t=O.d?O.d.s[O.k][0]:'照著線描就好';s=O.d?'第 '+(O.k+1)+' 步，共 '+steps()+' 步':''}
  $('#g-say').innerHTML='<span></span><small></small>';$('#g-say').firstChild.textContent=t;$('#g-say').lastChild.textContent=s;
+ $('#g-s').hidden=!(done&&!G.pad&&st);$('#shot').hidden=!G.shot;if(G.shot&&$('#s-im').src!==G.shot)$('#s-im').src=G.shot;$('#s-sh').hidden=!CAN;$('#s-msg').textContent=G.msg||'';
  $('#g-m').hidden=a!=='draw';$('#g-h').hidden=a!=='draw'||G.pad;$('#g-h').textContent=G.hide?'把圖拿回來':'把圖藏起來';
- $('#g-p').hidden=put||a==='draw'&&!O.k;$('#g-p').textContent=done?'再看一次圖':'上一步';$('#g-n').textContent=put?'放好了，開始畫':done?'畫別張':end?'畫好了':'下一步'}
+ $('#g-p').hidden=put||a==='draw'&&!O.k;$('#g-p').textContent=done?'再看一次圖':'上一步';$('#g-n').textContent=put?'放好了，開始畫':done?'畫別張':end?'畫好了':'下一步';$('#g-n').classList.toggle('go',!(done&&!$('#g-s').hidden))}
 $('#g-n').onclick=function(){if(G.at==='put')start();else if(G.at==='done')return leave();else if(O.k<steps()-1){O.k++;G.hide=false;again()}else{G.at='done';G.hide=false}ui();place()};
 $('#g-p').onclick=function(){if(G.at==='done')G.at='draw';else if(O.k)O.k--;G.hide=false;ui()};
 $('#g-h').onclick=function(){G.hide=!G.hide;ui()};
@@ -52,6 +53,14 @@ $('#g-m').onclick=function(){flat();G.at='put';ui();place()};
 $('#g-x').onclick=function(){if(G.at==='draw')$('#ask').hidden=false;else leave()};$('#q-n').onclick=function(){$('#ask').hidden=true};$('#q-y').onclick=leave;
 function leave(){$('#ask').hidden=true;if(history.state&&history.state.p)history.back();else{stop();show('home')}}
 $('#g-l').onclick=function(){var on=this.getAttribute('aria-pressed')!=='true',b=this;trk.applyConstraints({advanced:[{torch:on}]}).then(function(){b.setAttribute('aria-pressed',on);b.textContent=on?'關燈':'開燈'}).catch(function(){b.hidden=true})};
+/* ---- 畫好以後：把紙上的畫拍下來，存起來或傳出去 ---- */
+var CAN=false;try{CAN=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([''],'a.jpg',{type:'image/jpeg'})]}))}catch(e){}
+function snap(){var w=V.videoWidth,h=V.videoHeight;if(!w||!h)return;var k=Math.min(1,1280/Math.max(w,h)),a=Math.round(w*k),b=Math.round(h*k),f=Math.round(Math.min(a,b)*.11),c=document.createElement('canvas');c.width=a;c.height=b+f;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,a,b+f);x.drawImage(V,0,0,a,b);x.textBaseline='middle';x.fillStyle='#1C2233';x.font='700 '+Math.round(f*.4)+'px system-ui,"Noto Sans TC","PingFang TC",sans-serif';x.fillText(O.d?'我畫的'+O.d.n:'我照著畫的',Math.round(a*.04),b+f/2);x.textAlign='right';x.fillStyle='#545D73';x.font='500 '+Math.round(f*.3)+'px system-ui,"Noto Sans TC","PingFang TC",sans-serif';x.fillText('照著畫',a-Math.round(a*.04),b+f/2);return c.toDataURL('image/jpeg',.9)}
+function fname(){var d=new Date(),z=function(n){return(n<10?'0':'')+n};return '照著畫-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.jpg'}
+$('#g-s').onclick=function(){var u=snap();if(!u)return;G.shot=u;G.msg='';ui()};
+$('#s-x').onclick=function(){G.shot=null;G.msg='';ui()};
+$('#s-sv').onclick=function(){if(!G||!G.shot)return;if(window.AndroidBridge&&AndroidBridge.saveImage){G.msg=AndroidBridge.saveImage(G.shot,fname())?'存好了，在相簿裡。':'存不進去，再按一次試試。'}else{var a=document.createElement('a');a.href=G.shot;a.download=fname();document.body.appendChild(a);a.click();a.remove();G.msg='存好了，在「下載」裡。'}ui()};
+$('#s-sh').onclick=function(){if(!G||!G.shot)return;fetch(G.shot).then(function(r){return r.blob()}).then(function(b){return navigator.share({files:[new File([b],fname(),{type:'image/jpeg'})],text:'我用「照著畫」畫的'})}).catch(function(){})};
 $('#go').addEventListener('contextmenu',function(e){e.preventDefault()});
 
 /* 圖的位置。put：手指決定。draw：記成「在鏡頭畫面上的哪裡」（B），再乘上後來歪了多少（H）。 */

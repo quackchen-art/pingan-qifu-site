@@ -29,6 +29,8 @@ h1,h2,p{margin:0}main{max-width:640px;margin:0 auto;padding:calc(14px + env(safe
 .kr{display:flex;gap:8px}.kr .k{flex:1;min-width:0;padding:0 4px}
 #g-t span{display:flex;gap:8px}#g-b .k{min-height:52px}#go .go{background:var(--pri);color:#fff;font-size:20px;font-weight:800}#g-b>.k{width:100%}
 #ask{position:absolute;inset:0;background:rgba(10,14,26,.6);display:grid;place-items:center;padding:20px}#ask>div{background:#fff;border-radius:20px;padding:20px;width:100%;max-width:340px}#ask p{font-size:22px;font-weight:800;text-align:center;margin-bottom:14px}#ask .alt{margin-top:10px}
+#shot{position:absolute;inset:0;background:rgba(10,14,26,.72);display:grid;place-items:center;padding:16px;overflow:auto}#shot>div{background:#fff;border-radius:20px;padding:14px;width:100%;max-width:380px}#s-im{display:block;width:100%;max-height:46vh;object-fit:contain;border-radius:12px;background:#F0F2F5}#shot .btn{margin-top:10px}#s-msg{text-align:center;font-weight:700;margin-top:10px;min-height:1.5em}
+@media(orientation:landscape) and (max-height:520px){#shot>div{max-width:560px;display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}#s-im{grid-row:1/5;max-height:78vh}#shot .btn{margin-top:0;margin-bottom:8px;min-height:50px}}
 @media(orientation:landscape) and (max-height:520px){#g-b{left:auto;width:248px;padding-right:calc(10px + env(safe-area-inset-right))}#go .kr .k{flex:auto}#g-say{font-size:17px;padding:7px 10px}}
 </style>
 </head>
@@ -42,8 +44,9 @@ h1,h2,p{margin:0}main{max-width:640px;margin:0 auto;padding:calc(14px + env(safe
 <button class="btn gap2" id="w-c">打開鏡頭</button><button class="btn alt gap" id="w-p">不想架手機<small>把紙蓋在螢幕上，透著光描</small></button><p id="w-e" class="gap" role="alert"></p></main>
 <div id="go" hidden><video id="vid" playsinline muted></video><div id="ov"></div>
 <div id="g-t"><button class="k" id="g-x">離開</button><span><button class="k" id="g-l" aria-pressed="false" hidden>開燈</button><button class="k" id="g-m">移動圖</button></span></div>
-<div id="g-b"><div id="g-say" aria-live="polite"></div><button class="k" id="g-h">把圖藏起來</button><div class="kr"><button class="k" id="g-p">上一步</button><button class="k go" id="g-n">下一步</button></div></div>
+<div id="g-b"><div id="g-say" aria-live="polite"></div><button class="k go" id="g-s">拍下我的畫</button><button class="k" id="g-h">把圖藏起來</button><div class="kr"><button class="k" id="g-p">上一步</button><button class="k go" id="g-n">下一步</button></div></div>
+<div id="shot" hidden><div><img id="s-im" alt="你的畫"><button class="btn" id="s-sv">存到手機</button><button class="btn alt" id="s-sh">傳給家人看</button><button class="btn alt" id="s-x">關掉</button><p id="s-msg" class="sm" aria-live="polite"></p></div></div>
 <div id="ask" hidden><div><p>不畫了嗎？</p><button class="btn" id="q-n">繼續畫</button><button class="btn alt" id="q-y">離開</button></div></div></div>
-<script src="flow.js?v=2"></script><script src="draw.js?v=2"></script><script src="app.js?v=2"></script>
+<script src="flow.js?v=3"></script><script src="draw.js?v=3"></script><script src="app.js?v=3"></script>
 </body>
 </html>
