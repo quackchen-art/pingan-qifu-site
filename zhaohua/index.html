@@ -33,11 +33,13 @@ h2{font-size:21px;font-weight:800}.chips{display:flex;flex-wrap:wrap;gap:8px}.ch
 #ask{position:absolute;inset:0;background:rgba(10,14,26,.6);display:grid;place-items:center;padding:20px}#ask>div{background:#fff;border-radius:20px;padding:20px;width:100%;max-width:340px}#ask p{font-size:22px;font-weight:800;text-align:center;margin-bottom:14px}#ask .alt{margin-top:10px}
 #shot{position:absolute;inset:0;background:rgba(10,14,26,.72);display:grid;place-items:center;padding:16px;overflow:auto}#shot>div{background:#fff;border-radius:20px;padding:14px;width:100%;max-width:380px}#s-im{display:block;width:100%;max-height:46vh;object-fit:contain;border-radius:12px;background:#F0F2F5}#shot .btn{margin-top:10px}#s-msg{text-align:center;font-weight:700;margin-top:10px;min-height:1.5em}
 @media(orientation:landscape) and (max-height:520px){#shot>div{max-width:560px;display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}#s-im{grid-row:1/5;max-height:78vh}#shot .btn{margin-top:0;margin-bottom:8px;min-height:50px}}
+/* 外語的字比較長：可以折行，字小一點 */
+:root:not(:lang(zh)) #go .k{white-space:normal;line-height:1.15;font-size:16px;padding:4px 10px}:root:not(:lang(zh)) #go .go{font-size:18px}:root:not(:lang(zh)) .md button{font-size:16px;line-height:1.2}:root:not(:lang(zh)) .gr button{line-height:1.25}:root:not(:lang(zh)) h1{font-size:24px;line-height:1.2}
 @media(orientation:landscape) and (max-height:520px){#g-b{left:auto;width:248px;padding-right:calc(10px + env(safe-area-inset-right))}#go .kr .k{flex:auto}#g-say{font-size:17px;padding:7px 10px}}
 </style>
 </head>
 <body>
-<main id="v-home"><div class="top"><h1>照著畫</h1></div><p class="dim">圖浮在你的紙上，照著描。一步一步來，不會畫也畫得出來。</p><button class="btn gap" id="h-my">用我自己的圖或照片</button><h2 class="gap2">選一張來畫</h2><div class="chips gap" id="h-c"></div><div class="gr gap" id="h-g"></div><p class="trial gap2">網頁試玩版 <span id="ver"></span>。照片和鏡頭畫面都留在手機裡，不會傳出去。</p></main>
+<main id="v-home"><div class="top"><h1>照著畫</h1></div><p class="dim">圖浮在你的紙上，照著描。一步一步來，不會畫也畫得出來。</p><button class="btn gap" id="h-my">用我自己的圖或照片</button><h2 class="gap2">選一張來畫</h2><div class="chips gap" id="h-c"></div><div class="gr gap" id="h-g"></div><p class="trial gap2"><span>網頁試玩版</span> <span id="ver" data-raw></span><br>照片和鏡頭畫面都留在手機裡，不會傳出去。</p><div class="chips gap2" id="lgs"></div></main>
 <input type="file" id="fi" accept="image/*" hidden>
 <main id="v-pic" hidden><div class="top"><h1>要怎麼描？</h1><button class="lnk" data-back>換一張</button></div><img class="ph" id="p-im" alt="你的照片"><p class="gap sm dim">底下米色的地方是你的紙。</p><div class="md gap"><button id="p-l" aria-pressed="false">只留線條</button><button id="p-b" aria-pressed="false">去掉背景</button><button id="p-p" aria-pressed="false">整張照片</button></div><p id="p-n" class="gap sm" role="status"></p><button class="btn gap" id="p-go">下一步</button></main>
 <main id="v-how" hidden><div class="top"><h1 id="w-t"></h1><button class="lnk" data-back>換一張</button></div>
@@ -49,6 +51,7 @@ h2{font-size:21px;font-weight:800}.chips{display:flex;flex-wrap:wrap;gap:8px}.ch
 <div id="g-b"><div id="g-say" aria-live="polite"></div><button class="k go" id="g-s">拍下我的畫</button><button class="k" id="g-h">把圖藏起來</button><div class="kr"><button class="k" id="g-p">上一步</button><button class="k go" id="g-n">下一步</button></div></div>
 <div id="shot" hidden><div><img id="s-im" alt="你的畫"><button class="btn" id="s-sv">存到手機</button><button class="btn alt" id="s-sh">傳給家人看</button><button class="btn alt" id="s-x">關掉</button><p id="s-msg" class="sm" aria-live="polite"></p></div></div>
 <div id="ask" hidden><div><p>不畫了嗎？</p><button class="btn" id="q-n">繼續畫</button><button class="btn alt" id="q-y">離開</button></div></div></div>
-<script src="flow.js?v=4"></script><script src="draw.js?v=4"></script><script src="draw2.js?v=4"></script><script src="app.js?v=4"></script>
+<script src="lang.js?v=5"></script><script src="i18n.js?v=5"></script>
+<script src="flow.js?v=5"></script><script src="draw.js?v=5"></script><script src="draw2.js?v=5"></script><script src="app.js?v=5"></script>
 </body>
 </html>

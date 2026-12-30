@@ -1,5 +1,5 @@
 (function(){'use strict';
-var VER='0.4.0',$=function(q){return document.querySelector(q)},W=window.FLOW,DR=window.DRAW,O={},SZ=900,BL='#E5007D';$('#ver').textContent=VER;
+var VER='0.5.0',$=function(q){return document.querySelector(q)},W=window.FLOW,DR=window.DRAW,O={},SZ=900,BL='#E5007D';$('#ver').textContent=VER;
 function show(v){document.querySelectorAll('main').forEach(function(m){m.hidden=m.id!=='v-'+v});$('#go').hidden=v!=='go';scrollTo(0,0)}
 function push(){try{history.pushState({p:1},'')}catch(e){}}
 window.onpopstate=function(){stop();show('home')};
@@ -12,7 +12,7 @@ var CT=window.CATS||[],cat=CT.length?CT[0][0]:'';
 function home(){$('#h-c').innerHTML=CT.map(function(c){return '<button data-c="'+c[0]+'" aria-pressed="'+(c[0]===cat)+'">'+c[1]+'</button>'}).join('');$('#h-g').innerHTML=DR.map(function(d,i){return !cat||d.c===cat?'<button data-i="'+i+'">'+paths(d,-1)+d.n+'</button>':''}).join('');
  $('#h-c').querySelectorAll('button').forEach(function(b){b.onclick=function(){cat=b.dataset.c;home()}});
  $('#h-g').querySelectorAll('button').forEach(function(b){b.onclick=function(){O={d:DR[b.dataset.i],k:0};how(O.d.n)}})}
-home();
+home();if(window.L10)L10.picker($('#lgs'));
 function how(t){$('#w-t').textContent=t;$('#w-e').textContent='';push();show('how')}
 
 /* ---- 自己的照片：變成線條 ---- */
@@ -72,7 +72,7 @@ function fname(){var d=new Date(),z=function(n){return(n<10?'0':'')+n};return '�
 $('#g-s').onclick=function(){var u=snap();if(!u)return;G.shot=u;G.msg='';ui()};
 $('#s-x').onclick=function(){G.shot=null;G.msg='';ui()};
 $('#s-sv').onclick=function(){if(!G||!G.shot)return;if(window.AndroidBridge&&AndroidBridge.saveImage){G.msg=AndroidBridge.saveImage(G.shot,fname())?'存好了，在相簿裡。':'存不進去，再按一次試試。'}else{var a=document.createElement('a');a.href=G.shot;a.download=fname();document.body.appendChild(a);a.click();a.remove();G.msg='存好了，在「下載」裡。'}ui()};
-$('#s-sh').onclick=function(){if(!G||!G.shot)return;fetch(G.shot).then(function(r){return r.blob()}).then(function(b){return navigator.share({files:[new File([b],fname(),{type:'image/jpeg'})],text:'我用「照著畫」畫的'})}).catch(function(){})};
+$('#s-sh').onclick=function(){if(!G||!G.shot)return;fetch(G.shot).then(function(r){return r.blob()}).then(function(b){return navigator.share({files:[new File([b],fname(),{type:'image/jpeg'})],text:window.L10?L10.t('我用「照著畫」畫的'):'我用「照著畫」畫的'})}).catch(function(){})};
 $('#go').addEventListener('contextmenu',function(e){e.preventDefault()});
 
 /* 圖的位置。put：手指決定。draw：記成「在鏡頭畫面上的哪裡」（B），再乘上後來歪了多少（H）。 */
