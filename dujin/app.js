@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VER='0.6.0',$=function(i){return document.getElementById(i)},NB=window.AndroidBridge,mem={};
+var VER='0.6.1',$=function(i){return document.getElementById(i)},NB=window.AndroidBridge,mem={};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
 function get(k,d){try{var v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch(e){return k in mem?mem[k]:d}}
 function put(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
@@ -187,7 +187,7 @@ function poster(){var W=1080,c=document.createElement('canvas'),F='"Noto Sans TC
 /* ── 重點拿去用：全部集中、搜尋、存成檔案 ── */
 function pts(x){return x.clips}
 $('h-all').onclick=function(){$('al-q').value='';allp()};
-function allp(){show('v-all');cur=null;var q=$('al-q').value.trim().toLowerCase(),n=0,b=$('al-l'),h='';L.slice().sort(function(a,c){return c.at-a.at}).forEach(function(x){pts(x).forEach(function(c){if(q&&(c.t+' '+x.t+' '+(c.f||'')).toLowerCase().indexOf(q)<0)return;n++;h+='<div class="clip">'+(c.t?'<p><span class="hl">'+esc(c.t)+'</span></p>':pimg(c,1))+'<div class="ft"><span class="sub">'+esc(when(c.at))+'</span><button class="lnk" type="button" data-id="'+esc(x.id)+'" style="overflow:hidden;text-overflow:ellipsis">'+esc(x.t.length>12?x.t.slice(0,12)+'…':x.t)+' ›</button></div></div>'})});
+function allp(){show('v-all');cur=null;var q=$('al-q').value.trim().toLowerCase(),n=0,b=$('al-l'),h='';L.slice().sort(function(a,c){return c.at-a.at}).forEach(function(x){pts(x).forEach(function(c){if(q&&(c.t+' '+x.t+' '+(c.f||'')).toLowerCase().indexOf(q)<0)return;n++;h+='<div class="clip">'+(c.t?'<p><span class="hl">'+esc(c.t)+'</span></p>':pimg(c,1))+'<div class="ft"><span class="sub" style="flex:none;white-space:nowrap">'+esc(when(c.at))+'</span><button class="lnk" type="button" data-id="'+esc(x.id)+'" style="min-width:0;overflow:hidden;text-overflow:ellipsis">'+esc(x.t.length>12?x.t.slice(0,12)+'…':x.t)+' ›</button></div></div>'})});
   $('al-n').textContent=q?(n?'找到 '+n+' 個':'沒有找到「'+$('al-q').value.trim()+'」'):'共 '+n+' 個，新的在前面。';b.innerHTML=h;b.hidden=!n;b.querySelectorAll('[data-id]').forEach(function(e){e.onclick=function(){var x=L.filter(function(y){return y.id===e.dataset.id})[0];if(!x)return;x.done?mnote(x):mtell(x)}})}
 $('al-q').oninput=allp;
 function md(t){return t.split('\n').map(function(l){return l.replace(/^《([\s\S]*)》讀後筆記$/,'# $1').replace(/^【(.*)】$/,'## $1').replace(/^・/,'- ').replace(/^　＋/,'  - ').replace(/^　/,'  ')}).join('\n').replace(/(^#+ .*)\n(?=\S)/gm,'$1\n\n')}
