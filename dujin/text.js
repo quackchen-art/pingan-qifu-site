@@ -24,5 +24,7 @@ function range(G,a,b){var i=Math.min(a,b),j=Math.max(a,b),w=function(p,q){return
 function join(G,o){var s='';o.forEach(function(n,i){var c=G[n];if(i){var p=G[o[i-1]],sp=SP.test(p.t)&&SB.test(c.t);if(p.b!==c.b)s+='\n';else if(p.l!==c.l){if(sp){if(p.t==='-'&&/[a-z]/.test(c.t))s=s.slice(0,-1);else s+=' '}}else if(c.s&&sp)s+=' '}s+=c.t});return s.trim()}
 /* 每一行一塊顏色 */
 function rects(G,o){var R=[],q=null;o.forEach(function(n,i){var c=G[n];if(q&&c.l===q.l&&n===o[i-1]+1){q.x1=Math.max(q.x1,c.x+c.w);q.x=Math.min(q.x,c.x);q.y=Math.min(q.y,c.y);q.y1=Math.max(q.y1,c.y+c.h)}else R.push(q={l:c.l,x:c.x,y:c.y,x1:c.x+c.w,y1:c.y+c.h})});return R}
-window.TX={touches:function(a,b){return touches(a,pairs(b))},flat:flat,hit:hit,range:range,join:join,rects:rects};
+/* 新的一筆併進原來的：碰到的接成一筆，沒碰到的照順序排 */
+function merge(K,o){o=o.slice();var keep=[];K.forEach(function(q){if(q.some(function(n){return o.indexOf(n)>=0}))q.forEach(function(n){if(o.indexOf(n)<0)o.push(n)});else keep.push(q)});o.sort(function(x,y){return x-y});keep.push(o);return keep.sort(function(x,y){return x[0]-y[0]})}
+window.TX={touches:function(a,b){return touches(a,pairs(b))},flat:flat,hit:hit,range:range,join:join,rects:rects,merge:merge};
 })();
