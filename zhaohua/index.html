@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#F0F2F5">
+<title>照著畫</title>
+<style>
+:root{--bg:#F0F2F5;--card:#fff;--ink:#1C2233;--dim:#545D73;--line:#CDD3DE;--pri:#0A4FD6;--pri2:#083FAB;--soft:#E1EAFD}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;min-height:48px;touch-action:manipulation}:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+h1,h2,p{margin:0}main{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;margin-bottom:6px}h1{font-size:26px;font-weight:800}.lnk{font-weight:700;color:var(--pri);padding:0 8px;margin:0 -8px;white-space:nowrap}
+.dim{color:var(--dim)}.gap{margin-top:14px}.gap2{margin-top:26px}.sm{font-size:16px}
+.btn{display:block;width:100%;min-height:58px;border-radius:16px;background:var(--pri);color:#fff;font-weight:800;font-size:20px;padding:8px 14px}.btn:active{background:var(--pri2)}.alt{background:var(--card);color:var(--pri);border:2px solid var(--pri)}.alt:active{background:var(--soft)}.btn small{display:block;font-size:16px;font-weight:500;line-height:1.3}
+.gr{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.gr button{background:var(--card);border-radius:18px;padding:10px 6px 12px;font-weight:700;border:2px solid transparent}.gr button:active{border-color:var(--pri)}.gr svg{display:block;width:100%;height:128px}@media(min-width:560px){.gr{grid-template-columns:repeat(3,1fr)}}
+.trial{background:#FFEFC4;color:#6E4700;border-radius:12px;padding:8px 12px;font-size:16px}
+#how{display:block;width:100%;background:var(--card);border-radius:18px}
+.ph{display:block;width:100%;max-height:44vh;object-fit:contain;background:#fff;border-radius:18px}
+/* 畫的時候：整個畫面 */
+#go{position:fixed;inset:0;background:#000;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#go.pad{background:#fff}
+#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#ov{position:absolute;left:0;top:0;width:900px;height:900px;transform-origin:0 0;pointer-events:none;will-change:transform}#ov svg,#ov img{display:block;width:900px;height:900px;object-fit:contain}
+.dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:4px solid #17B26A;pointer-events:none}
+#g-t{position:absolute;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top)) 10px 0;display:flex;gap:8px;justify-content:space-between;pointer-events:none}#g-t>*{pointer-events:auto}
+#go .k{background:rgba(16,22,38,.86);color:#fff;border-radius:14px;padding:0 14px;font-weight:700;font-size:17px;white-space:nowrap}#go .k[aria-pressed=true]{background:#FFD54A;color:#1C2233}#go .k:disabled{opacity:.35}
+#g-b{position:absolute;left:0;right:0;bottom:0;padding:8px 10px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+#g-say{background:rgba(255,255,255,.95);color:#1C2233;border-radius:14px;padding:9px 14px;font-weight:700;line-height:1.4;text-align:center}#g-say small{display:block;font-weight:500;font-size:16px;color:#545D73}
+.kr{display:flex;gap:8px}.kr .k{flex:1;min-width:0;padding:0 4px}
+#g-a{display:flex;align-items:center;gap:10px;background:rgba(16,22,38,.86);color:#fff;border-radius:14px;padding:0 14px;min-height:48px;font-weight:700;font-size:16px;white-space:nowrap}#g-a input{flex:1;min-width:0;height:48px;accent-color:#FFD54A;margin:0}
+#go.lock #g-a,#go.lock .un{display:none}
+@media(orientation:landscape) and (max-height:520px){#g-b{left:auto;width:248px;padding-right:calc(10px + env(safe-area-inset-right))}#go .kr .k{flex:auto;font-size:16px}#g-say{font-size:17px;padding:7px 10px}#g-say small{font-size:15px}#g-a{padding:0 10px}}
+#ring{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:rgba(16,22,38,.9);color:#fff;border-radius:18px;padding:14px 22px;font-weight:800;font-size:20px;text-align:center;pointer-events:none;max-width:86vw}
+</style>
+</head>
+<body>
+<main id="v-home"><div class="top"><h1>照著畫</h1></div><p class="dim">圖浮在你的紙上，照著描。一步一步來，不會畫也畫得出來。</p><div class="gr gap" id="h-g"></div><button class="btn alt gap2" id="h-my">用我自己的照片</button><p class="trial gap2">網頁試玩版 <span id="ver"></span>。照片和鏡頭畫面都留在手機裡，不會傳出去。</p></main>
+<input type="file" id="fi" accept="image/*" hidden>
+<main id="v-pic" hidden><div class="top"><h1>要怎麼描？</h1><button class="lnk" data-back>換一張</button></div><img class="ph" id="p-im" alt="你的照片"><div class="gr gap" style="grid-template-columns:1fr 1fr"><button id="p-l" aria-pressed="true">只看線條</button><button id="p-p" aria-pressed="false">看整張照片</button></div><button class="btn gap" id="p-go">下一步</button></main>
+<main id="v-how" hidden><div class="top"><h1 id="w-t"></h1><button class="lnk" data-back>換一張</button></div>
+<svg id="how" viewBox="0 0 320 140" role="img" aria-label="手機平放在兩疊書上，鏡頭朝下看紙，紙的四個角各畫一個黑點"><g transform="translate(-2 -12) scale(.66 .82)"><rect x="14" y="150" width="292" height="8" rx="4" fill="#CDB594"/><g fill="#E2725B"><rect x="26" y="122" width="62" height="13" rx="2"/><rect x="232" y="122" width="62" height="13" rx="2"/></g><g fill="#3D6FB6"><rect x="30" y="109" width="58" height="13" rx="2"/><rect x="232" y="109" width="58" height="13" rx="2"/></g><g fill="#E9B949"><rect x="26" y="96" width="62" height="13" rx="2"/><rect x="232" y="96" width="62" height="13" rx="2"/></g><g fill="#5A9E78"><rect x="28" y="83" width="58" height="13" rx="2"/><rect x="234" y="83" width="58" height="13" rx="2"/><rect x="26" y="135" width="62" height="15" rx="2"/><rect x="232" y="135" width="62" height="15" rx="2"/></g><rect x="70" y="72" width="180" height="11" rx="5" fill="#1C2233"/><circle cx="160" cy="84" r="4" fill="#1C2233"/><path d="M158 88L112 146H208L162 88Z" fill="#0A4FD6" opacity=".13"/><rect x="104" y="145" width="112" height="5" fill="#fff" stroke="#8892A6"/></g><g transform="translate(214 26)"><rect width="96" height="68" rx="3" fill="#fff" stroke="#8892A6" stroke-width="2"/><g fill="#1C2233"><circle cx="11" cy="11" r="4.6"/><circle cx="85" cy="11" r="4.6"/><circle cx="11" cy="57" r="4.6"/><circle cx="85" cy="57" r="4.6"/></g><text x="48" y="92" font-size="15" text-anchor="middle" fill="#545D73" font-family="system-ui,sans-serif">紙角塗黑點</text></g><text x="102" y="24" font-size="15" text-anchor="middle" fill="#545D73" font-family="system-ui,sans-serif">手機架高</text></svg>
+<ol class="gap" style="padding-left:1.3em;margin-bottom:0"><li>手機平放在兩疊書或兩個杯子上，鏡頭露出來，朝下對著紙。</li><li>紙的四個角，各塗一個黑點，像小指甲那麼大。</li><li>塗好黑點，圖會自己黏在紙上，手機碰歪也會對回來。</li></ol>
+<button class="btn gap" id="w-c">打開鏡頭，開始畫</button><button class="btn alt gap" id="w-p">沒地方架手機<small>紙蓋在螢幕上，透著光描</small></button><p id="w-e" class="gap" role="alert"></p></main>
+<div id="go" hidden><video id="vid" playsinline muted></video><div id="ov"></div><div id="dots"></div><div id="ring" hidden></div>
+<div id="g-t"><button class="k" id="g-x">不畫了</button><span style="display:flex;gap:8px"><button class="k" id="g-l" aria-pressed="false" hidden>開燈</button><button class="k" id="g-k" aria-pressed="false">鎖住</button></span></div>
+<div id="g-b"><div id="g-say" aria-live="polite"></div><label id="g-a">圖的濃淡<input type="range" id="g-o" min="15" max="100" value="75"></label><div class="kr"><button class="k un" id="g-g">黏在紙上</button><button class="k" id="g-h">按著看紙</button></div><div class="kr" id="g-s"><button class="k" id="g-p">上一步</button><button class="k" id="g-n">畫好了，下一步</button></div></div></div>
+<script src="track.js?v=1"></script><script src="draw.js?v=1"></script><script src="app.js?v=1"></script>
+</body>
+</html>
