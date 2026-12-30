@@ -30,7 +30,7 @@ main{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top))
 textarea,input[type=text]{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;resize:none;display:block}
 textarea::placeholder,input::placeholder{color:var(--dim);opacity:.85}
 .btn{display:block;width:100%;min-height:56px;border-radius:14px;background:var(--sheet);color:var(--on);font-weight:700;font-size:20px;padding:10px 16px}
-.btn:active{background:var(--sheet2)}.btn:disabled{opacity:.4}
+.btn small{display:block;font-size:15px;font-weight:500;opacity:.85;line-height:1.3}.btn:active{background:var(--sheet2)}.btn:disabled{opacity:.4}
 .alt{background:none;border:2px solid var(--sheet);color:var(--sheet)}
 :root[data-t=dark] .alt{border-color:#7F92E6;color:#C3CDFB}
 .alt:active{background:var(--sel)}
@@ -65,6 +65,23 @@ textarea::placeholder,input::placeholder{color:var(--dim);opacity:.85}
 .sheet .bar button{flex:1;min-width:0;border:1.5px solid rgba(255,255,255,.5);border-radius:12px;color:var(--on);font-weight:600;font-size:16px;padding:6px 3px;white-space:nowrap}
 .sheet .bar button[aria-pressed=true]{background:#fff;color:#223064;border-color:#fff}
 #toast.up{bottom:auto;top:calc(8px + env(safe-area-inset-top))}
+#mk{overflow:hidden}#mk svg{display:block;width:100%;height:auto}
+/* 練習：假的網頁，上面蓋著跟手機版一樣的罩子 */
+#v-demo{position:fixed;inset:0;padding:0;max-width:none;overflow:hidden;overflow:clip;background:#fff;color:#22262E;--nv:20,27,58}
+#d-pg{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:calc(18px + env(safe-area-inset-top)) 20px 60vh;-webkit-user-select:text;user-select:text}
+#d-a{max-width:640px;margin:0 auto;font-size:18px;line-height:1.75}#d-a h1{font-size:27px;line-height:1.35;margin:10px 0 6px}#d-a h2{font-size:22px;margin:22px 0 6px}#d-a p{margin:0 0 .9em}#d-a svg{display:block;width:100%;height:auto;margin:6px 0 18px}
+#d-a .d-site{font-size:15px;color:#5B6275;border-bottom:1px solid #DDE0E6;padding-bottom:8px}#d-a .d-by{font-size:15px;color:#5B6275}
+#d-a table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5;margin:4px 0 20px}#d-a th,#d-a td{border:1px solid #CBD0D9;padding:7px 8px;text-align:left;vertical-align:top}#d-a th{background:#F0F2F6}
+#d-a ::selection{background:#FFD84D}
+.bd{position:absolute;left:0;right:0;height:100%;top:0;background:rgba(var(--nv),.9);touch-action:none;cursor:pointer;will-change:transform;-webkit-user-select:none;user-select:none}
+.bd i{position:absolute;left:50%;width:76px;height:8px;margin-left:-38px;border-radius:4px;background:rgba(255,255,255,.9);cursor:ns-resize}#m-t i{bottom:12px}#m-b i{top:12px}.bd.on i{background:#FFE27A;transform:scaleX(1.3)}
+.bd:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+#m-h{position:absolute;top:36px;left:24px;right:24px;text-align:center;color:#D5DBF4;font-size:16px}
+#v-demo.mk .bd{opacity:.45;pointer-events:none}#v-demo.mk .bd>*{display:none}
+#m-bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:4px 12px calc(10px + env(safe-area-inset-bottom));max-width:680px;margin:0 auto}
+#m-bar button{flex:1;min-width:0;min-height:50px;border-radius:12px;background:#33448C;color:#fff;font-weight:700;font-size:16px;white-space:nowrap}#m-bar .w{background:#fff;color:#223064}
+#m-bub{position:absolute;right:8px;top:60%;width:56px;height:56px;border-radius:28px;background:#2B3A78;border:2px solid #fff;color:#fff;font-weight:800;font-size:22px;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+.clip{padding:14px 16px;border-top:1px solid var(--line)}.clip:first-child{border-top:0}.clip p{white-space:pre-wrap}.clip .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;margin-bottom:-10px}
 .hl,.c.tmp{background:var(--hl);border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .c{border-radius:0!important}.c.tmp{box-shadow:0 3px 0 #C98A1B}
 .pen{touch-action:none;user-select:none;-webkit-user-select:none}#q-p.pen{overflow:hidden}
@@ -86,10 +103,10 @@ textarea::placeholder,input::placeholder{color:var(--dim);opacity:.85}
 #q-hint{font-size:16px;color:var(--on2);text-align:center}
 .sheet .bar button:disabled{opacity:.35}
 /* 蓋起來：整張板子蓋住原文，直接在上面寫 */
-#v-tell,#v-three,#v-again{min-height:100vh;min-height:100dvh;max-width:none;background:var(--sheet);color:var(--on);padding-left:0;padding-right:0;animation:up .28s ease-out}
-#v-tell>div,#v-three>div,#v-again>div{max-width:640px;margin:0 auto;padding:0 20px}
-#v-tell .lnk,#v-three .lnk,#v-again .lnk{color:var(--on)}
-#v-tell h2,#v-three h2,#v-again h2{font-size:28px;line-height:1.35;font-weight:800}
+#v-tell,#v-three,#v-again,#v-mtell{min-height:100vh;min-height:100dvh;max-width:none;background:var(--sheet);color:var(--on);padding-left:0;padding-right:0;animation:up .28s ease-out}
+#v-tell>div,#v-three>div,#v-again>div,#v-mtell>div{max-width:640px;margin:0 auto;padding:0 20px}
+#v-tell .lnk,#v-three .lnk,#v-again .lnk,#v-mtell .lnk{color:var(--on)}
+#v-tell h2,#v-three h2,#v-again h2,#v-mtell h2{font-size:28px;line-height:1.35;font-weight:800}
 .on2{color:var(--on2)}
 .dark textarea,.dark input[type=text]{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45);color:var(--on)}
 .dark textarea::placeholder,.dark input::placeholder{color:var(--on2)}
@@ -125,11 +142,18 @@ details summary{min-height:48px;display:flex;align-items:center;color:var(--shee
 <main id="v-home">
   <div class="top"><h1>讀進去</h1><button class="lnk" id="h-set" type="button">設定</button></div>
   <div class="due" id="due" hidden><p class="sub" id="due-w"></p><p style="font-weight:800;font-size:22px;line-height:1.4" id="due-t"></p><p>不看原文，還記得什麼？</p><div class="row gap"><button class="btn" id="due-go" type="button">想想看</button><button class="btn alt" id="due-no" type="button">不用了</button></div></div>
-  <textarea id="in" rows="6" placeholder="把要讀的文章、信件、公告貼在這裡" aria-label="要讀的文章"></textarea>
+  <section class="box" id="mk">
+    <svg viewBox="0 0 320 104" aria-hidden="true"><rect width="320" height="104" fill="var(--sheet)"/><g fill="#fff" opacity=".2"><rect x="24" y="13" width="196" height="8" rx="4"/><rect x="24" y="76" width="236" height="8" rx="4"/><rect x="24" y="91" width="150" height="8" rx="4"/></g><rect y="33" width="320" height="32" fill="var(--bg)"/><rect x="24" y="45" width="250" height="9" rx="4" fill="var(--ink)"/><rect x="92" y="41" width="86" height="17" rx="3" fill="var(--hl)"/><rect x="97" y="45" width="76" height="9" rx="4" fill="var(--ink)"/><g fill="#fff"><rect x="145" y="25" width="30" height="4" rx="2"/><rect x="145" y="69" width="30" height="4" rx="2"/></g></svg>
+    <div style="padding:14px 16px 16px"><h2 style="font-size:22px;line-height:1.35">罩住畫面，只看一塊</h2><p class="sub" id="mk-s">看網頁、PDF、任何 App 都能用。其他地方先遮住，只露出正在讀的那幾行，看到重點就劃下來。</p>
+    <button class="btn gap" id="mk-go" type="button">罩住畫面</button>
+    <div class="row" style="flex-wrap:wrap;gap:0 18px"><button class="lnk" id="mk-try" type="button" style="flex:none">先練習一次</button><button class="lnk" id="mk-tile" type="button" style="flex:none" hidden>放進下拉選單</button></div></div>
+  </section>
+  <p class="lb gap2">或者，把文字貼進來讀</p>
+  <textarea id="in" rows="4" placeholder="把要讀的文章、信件、公告貼在這裡" aria-label="要讀的文章"></textarea>
   <div class="row gap"><button class="btn alt" id="paste" type="button">貼上</button><button class="btn" id="go" type="button">開始讀</button></div>
   <button class="lnk" id="file" type="button">打開文字檔（.txt）</button><input type="file" id="f" accept=".txt,.md,text/plain" hidden>
-  <div id="h-how" class="gap2"><p class="lb">怎麼讀進去</p><p class="sub">一次只出現一句，你按了才有下一句。讀完一小段就停下來，用自己的話說一遍，再對照原文，看漏了什麼。最後不看原文，把整篇說一遍。</p></div>
-  <div class="gap2"><p class="lb" id="h-lt">手邊沒有文章？用這些試試</p><div class="box" id="list"></div></div>
+  <div id="h-how" class="gap2"><p class="lb">怎麼讀進去</p><p class="sub">先遮住，一次只看一小塊，眼睛不會跑到後面去。看到重點就劃下來。讀完不看原文，用自己的話說一遍，再看漏了什麼。</p></div>
+  <div class="gap2"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><p class="lb" id="h-lt" style="margin:0">手邊沒有文章？用這些試試</p><button class="lnk" id="h-all" type="button" hidden></button></div><div class="box" id="list"></div></div>
   <div class="gap2" id="h-smp" hidden><button class="lnk" id="smp-b" type="button">看練習用的文章</button><div class="box" id="smp" hidden></div></div>
 </main>
 
@@ -233,7 +257,8 @@ details summary{min-height:48px;display:flex;align-items:center;color:var(--shee
   <h2 id="n-t" style="font-size:26px;line-height:1.35"></h2>
   <p class="sub" id="n-d"></p>
   <div id="n-b" class="gap"></div>
-  <button class="btn gap2" id="n-sh" type="button">分享筆記</button>
+  <button class="btn gap2" id="n-f" type="button">存成檔案<small>手機裡，或 Google 雲端硬碟</small></button>
+  <button class="btn alt gap" id="n-sh" type="button">分享筆記<small>傳到 LINE、Email…</small></button>
   <button class="btn alt gap" id="n-cp" type="button">複製筆記</button>
   <button class="btn alt gap" id="n-re" type="button">從頭再讀一次</button>
 </main>
@@ -255,14 +280,63 @@ details summary{min-height:48px;display:flex;align-items:center;color:var(--shee
   <div class="set"><p class="lb">幾句停一次</p><div class="seg" data-k="per" data-o="3:約 3 句,4:約 4 句,6:約 6 句"></div></div>
   <div class="set"><p class="lb">隔天問我還記得什麼</p><div class="seg" data-k="again" data-o="1:要,0:不要"></div></div>
   <div class="set"><p class="lb">顏色</p><div class="seg" data-k="th" data-o="a:跟手機,l:亮,d:暗"></div></div>
-  <div class="set"><p class="lb">你的文章</p><p class="sub">文章和筆記只存在這支手機裡，不會上傳，也不用註冊。</p><button class="btn alt gap" id="s-clr" type="button">刪除全部文章和筆記</button></div>
+  <div class="set"><p class="lb">你的文章</p><p class="sub">文章、重點和筆記只存在這支手機裡，不會上傳，也不用註冊。移除這個 App 就會一起不見，重要的請存成檔案。</p><button class="btn alt gap" id="s-f" type="button">全部存成檔案</button><button class="btn alt gap" id="s-clr" type="button">刪除全部文章和筆記</button></div>
   <p class="sub gap2" id="s-v"></p>
+</main>
+
+<main id="v-demo" hidden>
+  <div id="d-pg"><article id="d-a">
+    <p class="d-site">練習用的網頁</p>
+    <h1>為什麼公車總是一次來兩班？</h1>
+    <p class="d-by">生活小知識・讀完約 2 分鐘</p>
+    <p>等了二十分鐘，一班都沒有。好不容易來了，後面卻緊跟著另一班同路線的車。很多人以為是司機約好的，其實不是。</p>
+    <p>假設公車每 10 分鐘發一班。第一班在某一站多等了一位慢慢上車的乘客，晚了 1 分鐘。這 1 分鐘裡，下一站又多了幾個人在等，所以它在下一站要停更久，就更晚了。</p>
+    <svg viewBox="0 0 320 168" role="img" aria-label="示意圖：第一班車人越載越多、越開越慢，第二班車越來越空，最後追上第一班"><rect width="320" height="168" rx="10" fill="#E9EDF2"/><g stroke="#8A93A3" stroke-width="2" stroke-dasharray="7 6"><path d="M12 60H308M12 134H308"/></g><g font-size="13" fill="#3C4454" font-family="sans-serif"><text x="14" y="22">剛發車：隔 10 分鐘</text><text x="14" y="96">半小時後：黏在一起</text></g><g><rect x="196" y="34" width="66" height="25" rx="5" fill="#D5603F"/><rect x="38" y="34" width="66" height="25" rx="5" fill="#3E7CB1"/><rect x="222" y="108" width="66" height="25" rx="5" fill="#D5603F"/><rect x="148" y="108" width="66" height="25" rx="5" fill="#3E7CB1"/></g><g fill="#fff"><path d="M202 39h9v8h-9zM214 39h9v8h-9zM226 39h9v8h-9zM238 39h9v8h-9zM44 39h9v8h-9zM56 39h9v8h-9zM68 39h9v8h-9zM80 39h9v8h-9zM228 113h9v8h-9zM240 113h9v8h-9zM252 113h9v8h-9zM264 113h9v8h-9zM154 113h9v8h-9zM166 113h9v8h-9zM178 113h9v8h-9zM190 113h9v8h-9z"/></g><g fill="#2B313D"><circle cx="209" cy="60" r="5"/><circle cx="249" cy="60" r="5"/><circle cx="51" cy="60" r="5"/><circle cx="91" cy="60" r="5"/><circle cx="235" cy="134" r="5"/><circle cx="275" cy="134" r="5"/><circle cx="161" cy="134" r="5"/><circle cx="201" cy="134" r="5"/></g></svg>
+    <p>第二班剛好相反。前一班把人都載走了，它每一站只要接一兩個人，停得很短，越開越快。過不了多久，它就追上第一班。這個現象叫做「公車扎堆」。</p>
+    <h2>怎麼解決？</h2>
+    <p>最常見的辦法，是在幾個大站設定「最早離站時間」。車子就算提早到，也不能先開走，要等時間到了才能離站。</p>
+    <table><tr><th>做法</th><th>好處</th><th>代價</th></tr><tr><td>大站等時間</td><td>班距整齊</td><td>車上的人會多等</td></tr><tr><td>前後門都能上車</td><td>停站變短</td><td>比較難確認有沒有付錢</td></tr><tr><td>公車專用道</td><td>不受塞車影響</td><td>要犧牲一條車道</td></tr></table>
+    <p>所以下次看到兩班一起來，不要急著擠第一班。除非你趕時間，不然搭第二班通常比較空，而且只會晚一點點到。</p>
+    <p class="d-by">（練習文章到這裡結束，按「讀完了」）</p>
+  </article></div>
+  <div class="bd" id="m-t" role="slider" tabindex="0" aria-label="上面的罩子，點一下往上移"><i></i></div>
+  <div class="bd" id="m-b" role="slider" tabindex="0" aria-label="下面的罩子，點一下往下移"><i></i><p id="m-h"></p></div>
+  <div id="m-bar"><button type="button" id="m-fold">收起</button><button type="button" id="m-dim">濃淡</button><button type="button" id="m-pen">劃重點</button><button type="button" id="m-fin" class="w">讀完了</button><button type="button" id="m-back" hidden>罩回去</button><button type="button" id="m-save" class="w" hidden>存起來</button></div>
+  <button type="button" id="m-bub" aria-label="把罩子放回來" hidden>讀</button>
+</main>
+
+<main id="v-all" hidden>
+  <div class="top"><button class="lnk" data-home type="button">‹ 首頁</button></div>
+  <h2 style="font-size:26px;line-height:1.35">所有重點</h2>
+  <input type="text" id="al-q" class="gap" maxlength="40" placeholder="找一個字，例如：公車" aria-label="搜尋重點">
+  <p class="sub gap" id="al-n"></p>
+  <div class="box gap" id="al-l"></div>
+  <button class="btn gap2" id="al-f" type="button">全部存成檔案</button>
+</main>
+
+<main id="v-mtell" class="dark" hidden><div>
+  <div class="top"><button class="lnk" data-home type="button">‹ 首頁</button></div>
+  <p class="on2">讀完了</p><h2>不看原文，<br>用自己的話說一遍</h2>
+  <p class="on2 gap">兩三句就夠：這篇在說什麼？跟你有什麼關係？</p>
+  <textarea id="mt-in" class="gap" rows="6" maxlength="1000" placeholder="打字，或按鍵盤上的🎤用說的" aria-label="用自己的話說一遍"></textarea>
+  <button class="btn gap" id="mt-ok" type="button">看我劃的重點</button>
+  <button class="btn alt gap" id="mt-no" type="button">這次不說</button>
+</div></main>
+
+<main id="v-mnote" hidden>
+  <div class="top"><button class="lnk" data-home type="button">‹ 首頁</button><button class="lnk" id="mn-del" type="button">刪除</button></div>
+  <input type="text" id="mn-t" maxlength="40" aria-label="標題">
+  <p class="sub gap" id="mn-d"></p>
+  <div id="mn-b"></div>
+  <button class="btn gap2" id="mn-f" type="button">存成檔案<small>手機裡，或 Google 雲端硬碟</small></button>
+  <button class="btn alt gap" id="mn-sh" type="button">分享筆記<small>傳到 LINE、Email…</small></button>
+  <button class="btn alt gap" id="mn-cp" type="button">複製筆記</button>
 </main>
 
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" hidden><div id="dlg-b"></div></div>
 <div id="toast" role="status" hidden></div>
 
-<script src="text.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="text.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
