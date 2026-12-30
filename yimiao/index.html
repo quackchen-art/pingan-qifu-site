@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#F0F2F5">
+<title>每天一秒</title>
+<style>
+:root{--bg:#F0F2F5;--card:#fff;--ink:#1C2233;--dim:#545D73;--line:#CDD3DE;--pri:#0A4FD6;--pri2:#083FAB;--soft:#E1EAFD;--bad:#B3261E}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;min-height:48px;touch-action:manipulation}:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+h1,h2,p{margin:0}main{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;margin-bottom:6px}h1{font-size:26px;font-weight:800}h2{font-size:21px;font-weight:800}
+.lnk{font-weight:700;color:var(--pri);padding:0 8px;margin:0 -8px;white-space:nowrap}
+.dim{color:var(--dim)}.gap{margin-top:14px}.gap2{margin-top:26px}.sm{font-size:16px}
+.btn{display:block;width:100%;min-height:58px;border-radius:16px;background:var(--pri);color:#fff;font-weight:800;font-size:20px;padding:8px 14px;line-height:1.25}.btn:active{background:var(--pri2)}
+.alt{background:var(--card);color:var(--pri);border:2px solid var(--pri)}.alt:active{background:var(--soft)}.red{background:var(--card);color:var(--bad);border:2px solid var(--bad)}
+.trial{background:#FFEFC4;color:#6E4700;border-radius:12px;padding:8px 12px;font-size:16px}
+.card{background:var(--card);border-radius:18px;padding:14px}
+/* 月曆 */
+.mo{display:flex;align-items:center;justify-content:space-between}.mo button{width:52px;font-size:30px;font-weight:800;color:var(--pri);border-radius:14px}.mo button:disabled{color:var(--line)}
+.wk,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.wk{font-size:15px;color:var(--dim);text-align:center;margin:6px 0 4px}
+.cal button{position:relative;min-height:52px;aspect-ratio:1;border-radius:12px;background:var(--card);font-weight:700;font-size:17px;overflow:hidden;background-size:cover;background-position:center}
+.cal button.has{color:#fff;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.7)}.cal button.has::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,0) 55%)}.cal button span{position:relative;z-index:1}
+.cal button.now{outline:3px solid var(--pri);outline-offset:-3px}.cal button:disabled{background:none;color:var(--line);cursor:default}.cal i{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:0 16px;font-weight:700;min-height:48px}.chips button[aria-pressed=true],.chips button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.box{display:block;width:100%;max-height:52vh;aspect-ratio:3/4;object-fit:contain;background:#10141F;border-radius:18px}
+input[type=text]{display:block;width:100%;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--card)}input[type=range]{display:block;width:100%;height:48px;accent-color:#FFD54A}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+/* 整個畫面：鏡頭、看一次、選一段、播放 */
+.full{position:fixed;inset:0;background:#000;color:#fff;overflow:hidden;-webkit-user-select:none;user-select:none}
+.full video,.full img.fit,.full canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#cv{object-fit:cover}
+.ft{position:absolute;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top)) 10px 0;display:flex;gap:8px;justify-content:space-between;z-index:2}
+.fb{position:absolute;left:0;right:0;bottom:0;padding:8px 12px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;z-index:2}
+.k{background:rgba(16,22,38,.86);color:#fff;border-radius:14px;padding:0 14px;font-weight:700;font-size:17px}
+.say{box-shadow:0 1px 6px rgba(0,0,0,.22);background:rgba(255,255,255,.95);color:#1C2233;border-radius:14px;padding:9px 14px;font-weight:700;line-height:1.4;text-align:center}.say small{display:block;font-weight:500;font-size:16px;color:#545D73}
+#c-go{align-self:center;width:88px;height:88px;border-radius:50%;background:#E5322B;border:6px solid #fff;color:#fff;font-weight:800;font-size:22px}#c-go:disabled{background:#8d1d19}
+.bar{position:absolute;left:0;top:0;height:6px;background:#FFD54A;width:0;z-index:3}
+.full .btn.alt{background:rgba(255,255,255,.96)}
+#p-mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;pointer-events:none}#p-mid span{background:rgba(16,22,38,.86);border-radius:16px;padding:12px 20px;font-weight:800;font-size:20px}
+.panel{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);color:var(--ink);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;z-index:4}
+#busy{position:fixed;inset:0;background:rgba(10,14,24,.94);color:#fff;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;font-weight:700}#busy video{width:min(70vw,300px);aspect-ratio:3/4;object-fit:contain;background:#000;border-radius:16px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));background:#1C2233;color:#fff;border-radius:14px;padding:12px 16px;text-align:center;font-weight:700;z-index:10;pointer-events:none}
+:root:not(:lang(zh)) .btn{font-size:18px}:root:not(:lang(zh)) .k{font-size:15px;padding:0 10px}:root:not(:lang(zh)) #c-go{font-size:17px}
+</style>
+</head>
+<body>
+<main id="v-home" data-v>
+  <div class="top"><h1>每天一秒</h1><button class="lnk" id="h-set">設定</button></div>
+  <div class="card" id="h-first" hidden><p>每天拍一兩秒，月底、年底就有一支自己的影片。</p><button class="btn alt gap" id="h-imp">從相簿挑幾段，馬上看看</button></div>
+  <div class="mo gap"><button id="m-p" aria-label="上個月">‹</button><h2 id="m-t" data-raw></h2><button id="m-n" aria-label="下個月">›</button></div>
+  <div class="wk" id="m-w" data-raw></div>
+  <div class="cal" id="m-g"></div>
+  <p class="dim sm gap" id="m-s"></p>
+  <button class="btn gap" id="h-go">拍今天</button>
+  <button class="btn alt gap" id="h-mo">看這個月</button>
+  <button class="btn alt gap" id="h-yr">看今年</button>
+  <p class="trial gap2"><span>網頁試玩版</span> <span id="ver" data-raw></span><br>影片只存在這台手機的瀏覽器裡，不會傳出去。</p>
+</main>
+
+<main id="v-day" data-v hidden>
+  <div class="top"><h1 id="d-t" data-raw></h1><button class="lnk" id="d-ok">好了</button></div>
+  <video class="box" id="d-v" playsinline loop muted hidden></video><img class="box" id="d-i" alt="" hidden>
+  <div id="d-has">
+    <input type="text" id="d-n" class="gap" maxlength="20" placeholder="這一天寫一行字（可以不寫）" aria-label="這一天寫一行字" data-rawvalue>
+    <button class="btn gap" id="d-re">重拍</button>
+    <button class="btn alt gap" id="d-ch">從相簿換一段</button>
+    <button class="btn red gap" id="d-del">刪掉這一天</button>
+    <div class="row gap" id="d-sure" hidden><button class="btn red" id="d-yes">真的刪掉</button><button class="btn alt" id="d-no">先不要</button></div>
+  </div>
+  <div id="d-non">
+    <p class="dim gap">這一天還沒有影片。</p>
+    <button class="btn gap" id="d-go">拍今天</button>
+    <button class="btn alt gap" id="d-pk">從相簿補</button>
+  </div>
+</main>
+
+<main id="v-set" data-v hidden>
+  <div class="top"><h1>設定</h1><button class="lnk" id="s-ok">好了</button></div>
+  <h2 class="gap">每段拍幾秒</h2><div class="chips gap" id="s-len"></div>
+  <h2 class="gap2">影片上顯示日期</h2><div class="chips gap" id="s-date"><button data-v1="1">顯示</button><button data-v1="0">不顯示</button></div>
+  <h2 class="gap2">影片方向</h2><div class="chips gap" id="s-land"><button data-v1="0">直的</button><button data-v1="1">橫的</button></div>
+  <h2 class="gap2">語言</h2><div class="chips gap" id="lgs"></div>
+  <p class="dim gap2" id="s-use"></p>
+  <button class="btn red gap" id="s-del">全部刪掉</button>
+  <div class="row gap" id="s-sure" hidden><button class="btn red" id="s-yes">真的全部刪掉</button><button class="btn alt" id="s-no">先不要</button></div>
+</main>
+
+<div class="full" id="v-cam" data-v hidden>
+  <video id="cv" playsinline muted></video><div class="bar" id="c-bar"></div>
+  <div class="ft"><button class="k" id="c-x">不拍了</button><button class="k" id="c-flip">換鏡頭</button></div>
+  <div class="fb"><div class="say" id="c-say"></div><button id="c-go">拍</button>
+    <div id="c-err" hidden><button class="btn" id="c-pk">從相簿選</button><button class="btn alt gap" id="c-try">再試一次</button></div></div>
+</div>
+
+<div class="full" id="v-rev" data-v hidden>
+  <video id="r-v" playsinline loop></video><img class="fit" id="r-i" alt="" hidden>
+  <div class="fb"><div class="say" id="r-say"></div><button class="btn" id="r-ok">留下來</button><button class="btn alt" id="r-no">重拍</button></div>
+</div>
+
+<div class="full" id="v-trim" data-v hidden>
+  <video id="t-v" playsinline></video>
+  <div class="ft"><button class="k" id="t-x">取消</button><span></span></div>
+  <div class="fb"><div class="say">拉一拉，選從哪裡開始<small id="t-s"></small></div><input type="range" id="t-r" min="0" step="0.1" value="0" aria-label="從哪裡開始"><button class="btn" id="t-ok">用這一段</button></div>
+</div>
+
+<div class="full" id="v-play" data-v hidden>
+  <canvas id="pc" width="720" height="1280"></canvas><div class="bar" id="p-bar"></div>
+  <div id="p-mid" hidden><span>按一下繼續</span></div>
+  <div class="ft"><button class="k" id="p-x">關掉</button><span></span></div>
+  <div class="panel" id="p-end" hidden><button class="btn" id="p-again">再看一次</button><button class="btn alt" id="p-save">存成影片</button><button class="btn alt" id="p-close">關掉</button></div>
+  <div class="panel" id="p-exp" hidden><p id="p-es" style="font-weight:700;text-align:center"></p><p class="dim sm" style="text-align:center">試玩版要等跟影片一樣久，請讓畫面開著。</p><button class="btn alt" id="p-ec">不存了</button></div>
+  <div class="panel" id="p-done" hidden><p style="font-weight:800;text-align:center">影片做好了</p><button class="btn" id="p-dl">存到手機</button><button class="btn alt" id="p-sh">分享</button><button class="btn alt" id="p-dc">關掉</button></div>
+</div>
+
+<div id="busy" hidden><video id="w-v" playsinline></video><p id="busy-t"></p></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="fi" accept="video/*,image/*" hidden>
+<script>window.__ft=CanvasRenderingContext2D.prototype.fillText;window.__mt=CanvasRenderingContext2D.prototype.measureText;</script>
+<script src="lang.js?v=1"></script><script src="i18n.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
