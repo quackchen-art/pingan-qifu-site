@@ -43,27 +43,6 @@ textarea::placeholder,input::placeholder{color:var(--dim);opacity:.85}
 .item .g{flex:1;min-width:0}
 .del{color:var(--dim);min-width:48px;font-size:16px;white-space:nowrap}
 .due{background:var(--sel);border-radius:14px;padding:16px;margin-bottom:18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid var(--line);background:var(--card);border-radius:24px;padding:6px 16px;min-height:48px;text-align:left}
-.chip[aria-pressed=true]{background:var(--sheet);border-color:var(--sheet);color:var(--on)}
-/* 讀的畫面：上面是紙，下面是遮著的板子 */
-#v-read{padding:0;display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:none}
-#page{flex:1;overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) 22px 26px;overscroll-behavior:contain}
-#page>div,.sheet>div{max-width:640px;margin:0 auto}
-#prog{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin:2px 0 16px}#prog i{display:block;height:100%;width:0;background:var(--sheet);transition:width .25s}
-:root[data-t=dark] #prog i{background:#8496E8}
-.hd{font-weight:800;color:var(--dim);margin-bottom:8px}
-.st{font-size:var(--s);line-height:1.7;font-weight:500;margin:0 0 .55em;transition:color .25s}
-.st.old{color:var(--dim);font-size:calc(var(--s)*.8);opacity:.72}
-.sheet{background:var(--sheet);color:var(--on);border-radius:22px 22px 0 0;padding:14px 20px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(10,16,40,.16)}
-#cover{min-height:34vh;display:flex;flex-direction:column}
-#cover>div{flex:1;width:100%;display:flex;flex-direction:column}
-#next{flex:1;width:100%;min-height:96px;font-size:24px;font-weight:800;color:var(--on);border-radius:16px}
-#next:active{background:var(--sheet2)}
-#next small{display:block;font-size:16px;font-weight:500;color:var(--on2)}
-.sheet .bar{display:flex;gap:8px}
-.sheet .bar button{flex:1;min-width:0;border:1.5px solid rgba(255,255,255,.5);border-radius:12px;color:var(--on);font-weight:600;font-size:16px;padding:6px 3px;white-space:nowrap}
-.sheet .bar button[aria-pressed=true]{background:#fff;color:#223064;border-color:#fff}
 #toast.up{bottom:auto;top:calc(8px + env(safe-area-inset-top))}
 #mk{overflow:hidden}#mk svg{display:block;width:100%;height:auto}
 /* 練習：假的網頁，上面蓋著跟手機版一樣的罩子 */
@@ -83,26 +62,7 @@ textarea::placeholder,input::placeholder{color:var(--dim);opacity:.85}
 #v-demo.mk #m-bar{top:0;bottom:auto;flex-wrap:wrap;max-width:none;background:#141B3A;padding:calc(8px + env(safe-area-inset-top)) 12px 10px}#m-pk{flex:1 0 100%;margin:0;color:#fff;font-size:16px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #m-bub{position:absolute;right:8px;top:60%;width:56px;height:56px;border-radius:28px;background:#2B3A78;border:2px solid #fff;color:#fff;font-weight:800;font-size:22px;box-shadow:0 3px 12px rgba(0,0,0,.35)}
 .clip{padding:14px 16px;border-top:1px solid var(--line)}.clip:first-child{border-top:0}.clip p{white-space:pre-wrap}.clip .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;margin-bottom:-10px}
-.hl,.c.tmp{background:var(--hl);border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.c{border-radius:0!important}.c.tmp{box-shadow:0 3px 0 #C98A1B}
-.pen{touch-action:none;user-select:none;-webkit-user-select:none}#q-p.pen{overflow:hidden}
-.pn{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px}.pn p{font-size:18px;text-align:center}.pn .row button{background:#fff;color:#223064;font-weight:700;border-radius:12px;font-size:18px}.pn .row .pw{background:none;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
-.sheet.pen #next,.sheet.pen .bar,.sheet.pen #q-next,.sheet.pen #q-hint{display:none}
-/* 窗：上下兩塊板子蓋住整篇，只露出中間 */
-#v-win{padding:0;display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:none;overflow:hidden;background:var(--sheet)}
-#q-t{flex:none;background:var(--sheet);color:var(--on);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-#q-h{padding:calc(6px + env(safe-area-inset-top)) 20px 0;width:100%;max-width:680px;margin:0 auto}#q-h .top{margin:0}#q-h .lnk{color:#fff}#q-h .on2{white-space:nowrap}
-#q-h .pr{height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}#q-i{display:block;height:100%;width:0;background:#fff;transition:width .25s}
-#q-p{flex:none;overflow-y:auto;background:var(--bg);overscroll-behavior:contain;scrollbar-width:none}#q-p::-webkit-scrollbar{display:none}
-#q-x{max-width:640px;margin:0 auto;padding:0 22px;font-size:var(--s);line-height:var(--lh);font-weight:500}
-#q-x p{margin:0 0 var(--lh)}#q-x p.hd{margin:0;color:var(--dim);font-weight:800}#q-x p:last-child{margin:0}#q-x .st{font-size:inherit;line-height:inherit;margin:0}
-.grip{height:48px;min-height:48px;width:100%;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:ns-resize;flex:none}
-.grip i{width:72px;height:8px;border-radius:4px;background:rgba(255,255,255,.75)}.grip.on i{background:#FFE27A;width:96px}
-.grip:focus-visible{outline:3px solid #fff;outline-offset:-4px}
-#q-b{flex:1;min-height:0;border-radius:0;box-shadow:none;padding-top:0;display:flex;flex-direction:column}#q-b .in{flex:1;width:100%;display:flex;flex-direction:column}
-#q-next{flex:1;width:100%;min-height:72px;font-size:24px;font-weight:800;color:var(--on);border-radius:16px}#q-next:active{background:var(--sheet2)}
-#q-hint{font-size:16px;color:var(--on2);text-align:center}
-.sheet .bar button:disabled{opacity:.35}
+.hl{background:var(--hl);border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 /* 蓋起來：整張板子蓋住原文，直接在上面寫 */
 #v-tell,#v-three,#v-again,#v-mtell{min-height:100vh;min-height:100dvh;max-width:none;background:var(--sheet);color:var(--on);padding-left:0;padding-right:0;animation:up .28s ease-out}
 #v-tell>div,#v-three>div,#v-again>div,#v-mtell>div{max-width:640px;margin:0 auto;padding:0 20px}
@@ -117,13 +77,9 @@ textarea::placeholder,input::placeholder{color:var(--dim);opacity:.85}
 @keyframes up{from{transform:translateY(24vh)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .said{padding:14px 16px;white-space:pre-wrap}
-.org{padding:14px 16px;font-size:20px;line-height:1.75}.org p+p{margin-top:.4em}
-mark{color:inherit;border-radius:5px;padding:1px 3px;font-weight:700}
-.k-num{background:var(--numb);color:var(--num)}.k-if{background:var(--ifb);color:var(--if)}.k-no{background:var(--nob);color:var(--no)}.k-but{background:var(--butb);color:var(--but)}
 .fix{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px;min-height:56px}
 .fix .g{flex:1;min-width:0}.fix .a{color:var(--dim);font-size:16px;font-weight:700;white-space:nowrap}
 .fix[aria-pressed=true]{border-color:var(--sheet);background:var(--sel)}.fix[aria-pressed=true] .a{color:var(--ink)}
-.tag{font-size:15px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap;display:inline-block}
 .sec{padding:14px 16px;border-top:1px solid var(--line)}.sec:first-child{border-top:0}
 .sec ul{margin:6px 0 0;padding-left:1.2em}
 details summary{min-height:48px;display:flex;align-items:center;color:var(--sheet);font-weight:700;cursor:pointer}
@@ -136,6 +92,18 @@ details summary{min-height:48px;display:flex;align-items:center;color:var(--shee
 .dlg>div{width:100%;max-width:640px;margin:0 auto;background:var(--bg);border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto}
 .dlg h2{font-size:22px;font-weight:800}
 #toast{position:fixed;left:20px;right:20px;bottom:calc(24px + env(safe-area-inset-bottom));margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;text-align:center;z-index:12;pointer-events:none}
+/* 圖片劃重點 */
+#v-pic{position:fixed;inset:0;padding:0;max-width:none;display:flex;flex-direction:column;background:#141B3A;color:#fff}
+#p-top{flex:none;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;text-align:center;line-height:1.45}#p-top small{display:block;font-size:15px;color:#D5DBF4}
+#p-wr{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#0B0F22}
+#p-im{position:relative;max-width:640px;margin:0 auto;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#p-im img{display:block;width:100%;height:auto;pointer-events:none}
+#p-im i{position:absolute;background:rgba(255,205,40,.34);border-bottom:2px solid #E09A00;pointer-events:none}#p-im i.t{background:rgba(255,205,40,.5)}
+#p-wait{padding:30vh 24px;text-align:center;font-size:20px}
+#p-bar{flex:none;display:flex;gap:6px;width:100%;max-width:680px;margin:0 auto;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+#p-bar button{flex:1;min-width:0;min-height:52px;border-radius:12px;background:#33448C;color:#fff;font-weight:700;font-size:16px;white-space:nowrap}#p-bar .w{background:#fff;color:#223064}#p-bar button:disabled{opacity:.5}
+.cp{display:block;max-width:100%;max-height:46vh;border:1px solid var(--line);border-radius:8px;margin:0 auto 10px;background:#fff}
+.pr{font-size:30px;font-weight:800;line-height:1.3}.yes{margin:14px 0 0;padding:0;list-style:none}.yes li{padding:10px 0;border-top:1px solid var(--line);font-weight:700}.yes li small{display:block;font-weight:400;color:var(--dim);font-size:16px}
 </style>
 </head>
 <body>
@@ -149,119 +117,10 @@ details summary{min-height:48px;display:flex;align-items:center;color:var(--shee
     <button class="btn gap" id="mk-go" type="button">罩住畫面</button>
     <div class="row" style="flex-wrap:wrap;gap:0 18px"><button class="lnk" id="mk-try" type="button" style="flex:none">先練習一次</button><button class="lnk" id="mk-tile" type="button" style="flex:none" hidden>放進下拉選單</button></div></div>
   </section>
-  <p class="lb gap2">或者，把文字貼進來讀</p>
-  <textarea id="in" rows="4" placeholder="把要讀的文章、信件、公告貼在這裡" aria-label="要讀的文章"></textarea>
-  <div class="row gap"><button class="btn alt" id="paste" type="button">貼上</button><button class="btn" id="go" type="button">開始讀</button></div>
-  <button class="lnk" id="file" type="button">打開文字檔（.txt）</button><input type="file" id="f" accept=".txt,.md,text/plain" hidden>
+  <section class="box gap2" id="pc" style="margin-top:16px;padding:14px 16px 16px"><h2 style="font-size:22px;line-height:1.35">圖片裡的字，也能劃</h2><p class="sub" id="pc-s">不能複製的字，先截圖，按「分享」，選「讀進去」。手指劃過去，就變成文字。</p>
+    <button class="btn alt gap" id="pc-go" type="button">挑一張圖</button></section>
   <div id="h-how" class="gap2"><p class="lb">怎麼讀進去</p><p class="sub">先遮住，一次只看一小塊，眼睛不會跑到後面去。看到重點就劃下來。讀完不看原文，用自己的話說一遍，再看漏了什麼。</p></div>
-  <div class="gap2"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><p class="lb" id="h-lt" style="margin:0">手邊沒有文章？用這些試試</p><button class="lnk" id="h-all" type="button" hidden></button></div><div class="box" id="list"></div></div>
-  <div class="gap2" id="h-smp" hidden><button class="lnk" id="smp-b" type="button">看練習用的文章</button><div class="box" id="smp" hidden></div></div>
-</main>
-
-<main id="v-prep" hidden>
-  <div class="top"><button class="lnk" data-home type="button">‹ 返回</button></div>
-  <p class="lb">標題</p><input type="text" id="p-t" maxlength="40" aria-label="標題">
-  <p class="sub gap" id="p-n"></p>
-  <div id="p-x" hidden></div>
-  <p class="lb gap2">你想從這篇找到什麼？</p>
-  <div class="chips" id="p-c"></div>
-  <input type="text" id="p-q" class="gap" maxlength="40" placeholder="或自己寫，也可以不填" aria-label="想找到什麼">
-  <div class="gap2"><p class="lb">怎麼讀？</p><div class="seg" id="p-v"><button type="button" data-v="one">一次一句</button><button type="button" data-v="win">自己拉窗</button></div><p class="sub gap" id="p-vn"></p></div>
-  <div id="p-m" class="gap2"><p class="lb">什麼時候停下來說？</p><div class="seg"><button type="button" data-m="sec">每一小段</button><button type="button" data-m="end">讀完再說</button></div><p class="sub gap" id="p-mn"></p></div>
-  <button class="btn gap2" id="p-go" type="button">開始</button>
-  <p class="sub gap">不計時。中途離開也沒關係，下次從同一句接著讀。</p>
-</main>
-
-<main id="v-read" hidden>
-  <div id="page"><div>
-    <div class="top" style="margin-bottom:0"><button class="lnk" data-home type="button">‹ 先讀到這</button><span style="white-space:nowrap"><button class="lnk" id="r-v" type="button" style="margin:0 4px 0 0">改用窗</button><span class="sub" id="r-n"></span></span></div>
-    <div id="prog"><i></i></div>
-    <p class="sub" id="r-q" style="margin-bottom:14px" hidden></p>
-    <div id="r-b" aria-live="polite"></div>
-  </div></div>
-  <div class="sheet" id="cover"><div>
-    <button id="next" type="button"></button>
-    <div class="bar gap"><button id="prev" type="button">‹ 上一句</button><button id="star" type="button">🖍️ 螢光筆</button><button id="idea" type="button">💭 我想到</button></div>
-    <div class="pn" hidden><p>用手指在字上劃過去。<br>點一下劃好的，就擦掉。</p><div class="row"><button class="pw" id="pw" type="button">整句</button><button class="pd" type="button">劃好了</button></div></div>
-  </div></div>
-</main>
-
-<main id="v-win" hidden>
-  <div id="q-t">
-    <div id="q-h"><div class="top"><button class="lnk" data-home type="button">‹ 先讀到這</button><span style="white-space:nowrap"><button class="lnk" id="q-v" type="button" style="margin:0 4px 0 0">一次一句</button><span class="on2" id="q-n"></span></span></div><div class="pr"><i id="q-i"></i></div><p class="on2" id="q-q" style="margin-top:6px" hidden></p></div>
-    <div class="grip" id="q-g1" role="slider" tabindex="0" aria-label="窗的上緣"><i></i></div>
-  </div>
-  <div id="q-p"><div id="q-x"></div></div>
-  <div class="sheet" id="q-b">
-    <div class="grip" id="q-g2" role="slider" tabindex="0" aria-label="窗的下緣"><i></i></div>
-    <div class="in"><p id="q-hint" hidden>拉上下兩條邊，決定一次看多少</p>
-    <button id="q-next" type="button"></button>
-    <div class="bar gap"><button id="q-prev" type="button">‹ 往回</button><button id="q-pen" type="button">🖍️ 螢光筆</button><button id="q-idea" type="button">💭 我想到</button></div>
-    <div class="pn" hidden><p>用手指在字上劃過去。<br>點一下劃好的，就擦掉。</p><div class="row"><button class="pw" type="button" hidden>整句</button><button class="pd" type="button">劃好了</button></div></div></div>
-  </div>
-</main>
-
-<main id="v-tell" class="dark" hidden><div>
-  <div class="top"><button class="lnk" data-home type="button">‹ 先讀到這</button><span class="on2" id="t-n"></span></div>
-  <h2>剛剛這段說了什麼？</h2>
-  <p class="on2 gap">用自己的話，一兩句就好。<br>誰？做什麼？什麼時候？有沒有條件？</p>
-  <textarea id="t-in" class="gap" rows="5" placeholder="打字，或按鍵盤上的🎤用說的" aria-label="這段說了什麼"></textarea>
-  <button class="btn gap" id="t-ok" type="button">對照原文</button>
-  <div class="row gap"><button class="btn alt" id="t-say" type="button">我用說的</button><button class="btn alt" id="t-re" type="button">想不起來</button></div>
-</div></main>
-
-<main id="v-cmp" hidden>
-  <div class="top"><button class="lnk" data-home type="button">‹ 先讀到這</button><span class="sub" id="c-n"></span></div>
-  <p class="lb">你說的</p><div class="box said" id="c-m"></div>
-  <p class="lb gap2">原文</p><div class="box org" id="c-o"></div>
-  <div id="c-fx" class="gap2"></div>
-  <button class="btn gap2" id="c-ok" type="button"></button>
-</main>
-
-<main id="v-three" class="dark" hidden><div>
-  <div class="top"><button class="lnk" data-home type="button">‹ 先讀到這</button></div>
-  <p class="on2">全部讀完了</p><h2>憑記憶，把整篇說一遍</h2>
-  <p class="on2 gap">三句話就夠：這篇在說什麼？要做什麼？要注意什麼？想不起來的空著就好。</p>
-  <p class="on2 gap" id="e-q" hidden></p>
-  <textarea id="e-in" class="gap" rows="6" maxlength="1000" placeholder="打字，或按鍵盤上的🎤用說的" aria-label="把整篇說一遍"></textarea>
-  <button class="btn gap" id="e-ok" type="button">看看漏了什麼</button>
-  <div class="row gap"><button class="btn alt" id="e-say" type="button">我用說的</button><button class="btn alt" id="e-no" type="button">這次不說</button></div>
-</div></main>
-
-<main id="v-wcmp" hidden>
-  <div class="top"><button class="lnk" id="w-back" type="button">‹ 返回</button></div>
-  <p class="lb">你說的整篇</p><div class="box said" id="w-m"></div>
-  <div id="w-st" class="gap2" hidden><p class="lb">你劃起來的字</p><div class="box" id="w-sl"></div></div>
-  <div id="w-fx" class="gap2"></div>
-  <details id="w-d" class="gap"><summary>看整篇原文</summary><div class="box org" id="w-o"></div></details>
-  <button class="btn gap2" id="w-ok" type="button"></button>
-</main>
-
-<main id="v-back" hidden>
-  <div class="top"><button class="lnk" data-home type="button">‹ 首頁</button></div>
-  <p class="sub" id="b-w"></p>
-  <h2 id="b-t" style="font-size:26px;line-height:1.35"></h2>
-  <div id="b-b"></div>
-  <button class="btn gap2" id="b-ok" type="button">接著讀</button>
-</main>
-
-<main id="v-idea" hidden>
-  <div class="top"><button class="lnk" id="i-back" type="button">‹ 返回</button></div>
-  <h2 style="font-size:26px;line-height:1.35">讀的時候，你想到這些</h2>
-  <p class="sub gap">現在讀完了，原文到底有沒有說？</p>
-  <div id="i-l" class="gap"></div>
-  <button class="btn gap2" id="i-ok" type="button">看整理好的筆記</button>
-</main>
-
-<main id="v-note" hidden>
-  <div class="top"><button class="lnk" data-home type="button">‹ 首頁</button><button class="lnk" id="n-del" type="button">刪除</button></div>
-  <h2 id="n-t" style="font-size:26px;line-height:1.35"></h2>
-  <p class="sub" id="n-d"></p>
-  <div id="n-b" class="gap"></div>
-  <button class="btn gap2" id="n-f" type="button">存成檔案<small>手機裡，或 Google 雲端硬碟</small></button>
-  <button class="btn alt gap" id="n-sh" type="button">分享筆記<small>傳到 LINE、Email…</small></button>
-  <button class="btn alt gap" id="n-cp" type="button">複製筆記</button>
-  <button class="btn alt gap" id="n-re" type="button">從頭再讀一次</button>
+  <div class="gap2" id="h-my"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><p class="lb" style="margin:0">你的筆記</p><button class="lnk" id="h-all" type="button">所有重點</button></div><div class="box" id="list" style="margin-top:8px"></div></div>
 </main>
 
 <main id="v-again" class="dark" hidden><div>
@@ -276,13 +135,17 @@ details summary{min-height:48px;display:flex;align-items:center;color:var(--shee
 <main id="v-set" hidden>
   <div class="top"><button class="lnk" data-home type="button">‹ 返回</button></div>
   <h2 style="font-size:26px">設定</h2>
-  <div class="set"><p class="lb">字的大小</p><div class="seg" data-k="fs" data-o="s:小,m:中,l:大,x:特大"></div></div>
-  <div class="set"><p class="lb">一次出現多長</p><div class="seg" data-k="len" data-o="n:一整句,s:短一點"></div><p class="sub gap">很長的句子會在逗號的地方分開。新加進來的文章才會套用。</p></div>
-  <div class="set"><p class="lb">幾句停一次</p><div class="seg" data-k="per" data-o="3:約 3 句,4:約 4 句,6:約 6 句"></div></div>
+  <div class="set" id="s-pro" hidden><p class="lb">完整版</p><p class="sub" id="s-pw"></p><button class="btn alt gap" id="s-pb" type="button">看看有什麼</button></div>
   <div class="set"><p class="lb">隔天問我還記得什麼</p><div class="seg" data-k="again" data-o="1:要,0:不要"></div></div>
   <div class="set"><p class="lb">顏色</p><div class="seg" data-k="th" data-o="a:跟手機,l:亮,d:暗"></div></div>
-  <div class="set"><p class="lb">你的文章</p><p class="sub">文章、重點和筆記只存在這支手機裡，不會上傳，也不用註冊。移除這個 App 就會一起不見，重要的請存成檔案。</p><button class="btn alt gap" id="s-f" type="button">全部存成檔案</button><button class="btn alt gap" id="s-clr" type="button">刪除全部文章和筆記</button></div>
+  <div class="set"><p class="lb">你的筆記</p><p class="sub">重點、圖片和筆記只存在這支手機裡，不會上傳，也不用註冊。移除這個 App 就會一起不見，重要的請存成檔案，或分享出去。</p><button class="btn alt gap" id="s-f" type="button" data-pro>全部存成檔案</button><button class="btn alt gap" id="s-clr" type="button">全部刪除</button></div>
   <p class="sub gap2" id="s-v"></p>
+</main>
+
+<main id="v-pic" hidden>
+  <div id="p-top"><b id="p-h"></b><small id="p-s" hidden></small></div>
+  <div id="p-wr"><p id="p-wait">正在認圖片裡的字…</p><div id="p-im" hidden></div></div>
+  <div id="p-bar"><button type="button" id="p-no">取消</button><button type="button" id="p-all">整張存成圖</button><button type="button" id="p-ok" class="w">存起來</button></div>
 </main>
 
 <main id="v-demo" hidden>
@@ -312,7 +175,7 @@ details summary{min-height:48px;display:flex;align-items:center;color:var(--shee
   <input type="text" id="al-q" class="gap" maxlength="40" placeholder="找一個字，例如：公車" aria-label="搜尋重點">
   <p class="sub gap" id="al-n"></p>
   <div class="box gap" id="al-l"></div>
-  <button class="btn gap2" id="al-f" type="button">全部存成檔案</button>
+  <button class="btn gap2" id="al-f" type="button" data-pro>全部存成檔案</button>
 </main>
 
 <main id="v-mtell" class="dark" hidden><div>
@@ -329,7 +192,7 @@ details summary{min-height:48px;display:flex;align-items:center;color:var(--shee
   <input type="text" id="mn-t" maxlength="40" aria-label="標題">
   <p class="sub gap" id="mn-d"></p>
   <div id="mn-b"></div>
-  <button class="btn gap2" id="mn-f" type="button">存成檔案<small>手機裡，或 Google 雲端硬碟</small></button>
+  <button class="btn gap2" id="mn-f" type="button" data-pro>存成檔案<small>手機裡，或 Google 雲端硬碟</small></button>
   <button class="btn alt gap" id="mn-sh" type="button">分享筆記<small>傳到 LINE、Email…</small></button>
   <button class="btn alt gap" id="mn-cp" type="button">複製筆記</button>
 </main>
@@ -337,7 +200,7 @@ details summary{min-height:48px;display:flex;align-items:center;color:var(--shee
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" hidden><div id="dlg-b"></div></div>
 <div id="toast" role="status" hidden></div>
 
-<script src="text.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="text.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
