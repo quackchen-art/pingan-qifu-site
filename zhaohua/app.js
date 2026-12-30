@@ -1,5 +1,5 @@
 (function(){'use strict';
-var VER='0.3.0',$=function(q){return document.querySelector(q)},W=window.FLOW,DR=window.DRAW,O={},SZ=900,BL='#E5007D';$('#ver').textContent=VER;
+var VER='0.4.0',$=function(q){return document.querySelector(q)},W=window.FLOW,DR=window.DRAW,O={},SZ=900,BL='#E5007D';$('#ver').textContent=VER;
 function show(v){document.querySelectorAll('main').forEach(function(m){m.hidden=m.id!=='v-'+v});$('#go').hidden=v!=='go';scrollTo(0,0)}
 function push(){try{history.pushState({p:1},'')}catch(e){}}
 window.onpopstate=function(){stop();show('home')};
@@ -7,16 +7,28 @@ document.querySelectorAll('[data-back]').forEach(function(b){b.onclick=function(
 function paths(d,k){var h='';d.s.forEach(function(s,i){if(k<0?s[1]:i>k)return;var now=k<0||i===k;h+='<path d="'+s[2]+'" fill="none" stroke="'+(k<0?'#1C2233':now?BL:'#F08CC0')+'" stroke-width="'+(now?4:3)+'" stroke-linecap="round" stroke-linejoin="round"'+(s[1]?' stroke-dasharray="1 9"':'')+'/>'});return '<svg viewBox="'+(d.v||'0 0 300 300')+'">'+h+'</svg>'}
 /* 每張圖裁到剛好，黏在紙上才夠大；四步都用同一個框，才對得起來 */
 DR.forEach(function(d){var t=document.createElement('div');t.style.cssText='position:absolute;visibility:hidden;width:300px';t.innerHTML='<svg viewBox="0 0 300 300" width="300" height="300"><g>'+d.s.map(function(s){return '<path d="'+s[2]+'"/>'}).join('')+'</g></svg>';document.body.appendChild(t);var b=t.querySelector('g').getBBox(),m=Math.max(b.width,b.height)+12;d.v=[b.x+b.width/2-m/2,b.y+b.height/2-m/2,m,m].map(function(x){return Math.round(x*10)/10}).join(' ');t.remove()});
-$('#h-g').innerHTML=DR.map(function(d,i){return '<button data-i="'+i+'">'+paths(d,-1)+d.n+'</button>'}).join('');
-$('#h-g').querySelectorAll('button').forEach(function(b){b.onclick=function(){O={d:DR[b.dataset.i],k:0};how(O.d.n)}});
+/* 首頁：先選分類，再選圖 */
+var CT=window.CATS||[],cat=CT.length?CT[0][0]:'';
+function home(){$('#h-c').innerHTML=CT.map(function(c){return '<button data-c="'+c[0]+'" aria-pressed="'+(c[0]===cat)+'">'+c[1]+'</button>'}).join('');$('#h-g').innerHTML=DR.map(function(d,i){return !cat||d.c===cat?'<button data-i="'+i+'">'+paths(d,-1)+d.n+'</button>':''}).join('');
+ $('#h-c').querySelectorAll('button').forEach(function(b){b.onclick=function(){cat=b.dataset.c;home()}});
+ $('#h-g').querySelectorAll('button').forEach(function(b){b.onclick=function(){O={d:DR[b.dataset.i],k:0};how(O.d.n)}})}
+home();
 function how(t){$('#w-t').textContent=t;$('#w-e').textContent='';push();show('how')}
 
 /* ---- 自己的照片：變成線條 ---- */
 $('#h-my').onclick=function(){$('#fi').value='';$('#fi').click()};
-$('#fi').onchange=function(){var f=this.files[0];if(!f)return;var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var k=Math.min(1,900/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(8,Math.round(im.naturalWidth*k));c.height=Math.max(8,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);O={ph:c.toDataURL('image/jpeg',.9),ln:lines(c),use:'ln',w:c.width,h:c.height};mode('ln');push();show('pic')};im.onerror=function(){URL.revokeObjectURL(u);alertHome('這張照片打不開，換一張試試。')};im.src=u};
+$('#fi').onchange=function(){var f=this.files[0];if(!f)return;var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var k=Math.min(1,900/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(8,Math.round(im.naturalWidth*k));c.height=Math.max(8,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);var t=cut(c);O={ph:c.toDataURL('image/jpeg',.9),ln:lines(c),bg:t.u,busy:t.busy,w:c.width,h:c.height};mode(t.busy?'ln':'bg');push();show('pic')};im.onerror=function(){URL.revokeObjectURL(u);alertHome('這張照片打不開，換一張試試。')};im.src=u};
 function alertHome(t){var p=$('#v-home .dim');p.textContent=t}
-function mode(m){O.use=m;$('#p-im').src=O[m];$('#p-l').setAttribute('aria-pressed',m==='ln');$('#p-p').setAttribute('aria-pressed',m==='ph');[$('#p-l'),$('#p-p')].forEach(function(b){b.style.borderColor=b.getAttribute('aria-pressed')==='true'?'var(--pri)':'transparent'})}
-$('#p-l').onclick=function(){mode('ln')};$('#p-p').onclick=function(){mode('ph')};
+function mode(m){O.use=m;$('#p-im').src=O[m];[['ln','#p-l'],['bg','#p-b'],['ph','#p-p']].forEach(function(q){$(q[1]).setAttribute('aria-pressed',q[0]===m)});$('#p-n').textContent=m==='bg'&&O.busy?'這張的背景比較雜，去不乾淨。按「只留線條」比較好描。':''}
+$('#p-l').onclick=function(){mode('ln')};$('#p-b').onclick=function(){mode('bg')};$('#p-p').onclick=function(){mode('ph')};
+/* 去掉背景：看四個邊最常見的顏色，和它接近的地方變透明。本來就透明的圖不動。 */
+function cut(c){var w=c.width,h=c.height,I=c.getContext('2d').getImageData(0,0,w,h),d=I.data,S=[],i,k,st=Math.max(1,Math.round((w+h)/240));
+ function ad(x,y){S.push((y*w+x)*4)}for(i=0;i<w;i+=st){ad(i,0);ad(i,h-1);ad(i,Math.min(h-1,2));ad(i,Math.max(0,h-3))}for(i=0;i<h;i+=st){ad(0,i);ad(w-1,i);ad(Math.min(w-1,2),i);ad(Math.max(0,w-3),i)}
+ var cl=S.filter(function(k){return d[k+3]<16}).length;if(cl>S.length*.6)return{u:c.toDataURL('image/png'),busy:false};
+ function med(o){var a=S.map(function(k){return d[k+o]}).sort(function(p,q){return p-q});return a[a.length>>1]}
+ var r=med(0),g=med(1),b=med(2),near=0;function far(k){return Math.max(Math.abs(d[k]-r),Math.abs(d[k+1]-g),Math.abs(d[k+2]-b))}
+ S.forEach(function(k){if(far(k)<34)near++});for(i=0;i<w*h;i++){k=i*4;d[k+3]=Math.round(d[k+3]*Math.max(0,Math.min(1,(far(k)-20)/36)))}
+ var o=document.createElement('canvas');o.width=w;o.height=h;o.getContext('2d').putImageData(I,0,0);return{u:o.toDataURL('image/png'),busy:near<S.length*.7}}
 $('#p-go').onclick=function(){$('#w-t').textContent='我的照片';$('#w-e').textContent='';show('how')};
 /* 亮度除以模糊後的亮度：平的地方變透明，邊緣留下深色線 */
 function lines(c){var w=c.width,h=c.height,x=c.getContext('2d'),I=x.getImageData(0,0,w,h),d=I.data,g=new Float32Array(w*h),i;for(i=0;i<w*h;i++)g[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;g=blur(blur(g,w,h,1),w,h,1);var b=blur(blur(g,w,h,Math.max(3,Math.round(Math.max(w,h)/90))),w,h,Math.max(3,Math.round(Math.max(w,h)/90)));
@@ -38,7 +50,7 @@ function steps(){return O.d?O.d.s.length:1}
 /* 畫面上有什麼，全部由這裡決定：只看現在在哪一段，不留舊狀態 */
 function ui(){var a=G.at,put=a==='put',done=a==='done',end=O.k===steps()-1,o=$('#ov'),t,s='';
  /* 移圖時看整張，才知道會多大 */if(O.d)o.innerHTML=paths(O.d,put?-1:O.k);else if(!o.firstChild){o.innerHTML='<img alt="">';o.firstChild.src=O[O.use]}
- o.style.opacity=O.d||O.use==='ln'?.92:G.pad?1:.6;o.style.visibility=done||G.hide&&!put?'hidden':'';
+ o.style.opacity=O.d||O.use==='ln'?.92:G.pad?1:O.use==='bg'?.8:.6;o.style.visibility=done||G.hide&&!put?'hidden':'';
  if(put){t='用手指把圖移到紙上';s='兩指可以放大、縮小';if(G.pad){t='用兩指把圖放大到剛好';s='好了再把紙蓋上來'}}
  else if(done){t='畫好了！';s='看看你的作品'}
  else{t=O.d?O.d.s[O.k][0]:'照著線描就好';s=O.d?'第 '+(O.k+1)+' 步，共 '+steps()+' 步':''}
