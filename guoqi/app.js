@@ -1,5 +1,5 @@
 (function(){'use strict';
-var VER='0.1.1',$=function(q){return document.querySelector(q)},D=window.DATES,L=window.LABEL,F=window.FOODS,KEY='gq1',S={it:[],al:[],h:'16:30',log:[]},A=null,cur='home',toastT=0;
+var VER='0.1.2',$=function(q){return document.querySelector(q)},D=window.DATES,L=window.LABEL,F=window.FOODS,KEY='gq1',S={it:[],al:[],h:'16:30',log:[]},A=null,cur='home',toastT=0;
 try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.it)for(var k in o)S[k]=o[k]}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -90,7 +90,7 @@ function item(id){var i=get(id);if(!i)return;var f=F.by[i.k]||F.by.other,n=left(
  function mv(k){var q=i.z?'z':i.o&&i.o<i.d?'o':'d';i[q]=D.plus(i[q],k);save();item(id)}$('#i-m').onclick=function(){mv(-1)};$('#i-p').onclick=function(){mv(1)}}
 /* 提早多久講：放得久的早點講，才來得及用掉 */
 function ahead(i){var n=D.diff(due(i),i.t);return i.k==='med'||i.k==='cos'?[30,7,0]:n>120?[30,7,1,0]:n>30?[7,2,0]:n>7?[3,1,0]:[1,0]}
-function plan(i){var a=ahead(i).filter(function(d){return D.diff(due(i),today())>=d}).map(function(d){return d===0?'當天':d===30?'一個月前':d===7?'一週前':d+' 天前'});return a.length?'會在'+a.join('、')+'提醒你。':''}
+function plan(i){var a=ahead(i).filter(function(d){return D.diff(due(i),today())>=d}).map(function(d){return d===0?'當天':d===30?'一個月前':d===7?'一週前':d===1?'前一天':'前 '+d+' 天'});return a.length?'會在'+a.join('、')+'提醒你。':''}
 
 /* ---- 提醒 ---- */
 function note(){var a=sorted().filter(function(i){var n=left(i);return n>=0&&ahead(i).indexOf(n)>=0});if(!a.length)a=sorted().filter(function(i){return left(i)>=0}).slice(0,1);return a}
