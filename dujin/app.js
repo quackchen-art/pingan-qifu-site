@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var VER='0.4.0',$=function(i){return document.getElementById(i)},NB=window.AndroidBridge,mem={};
+var VER='0.4.1',$=function(i){return document.getElementById(i)},NB=window.AndroidBridge,mem={};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
 function get(k,d){try{var v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch(e){return k in mem?mem[k]:d}}
 function put(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
@@ -272,7 +272,7 @@ $('mn-cp').onclick=function(){copy(text(cur))};$('mn-sh').onclick=function(){sha
 function mtext(x){var o=['《'+x.t+'》讀後筆記'];if(x.mine)o.push('','【用自己的話】',x.mine);if(x.clips.length)o.push('','【劃起來的重點】',x.clips.map(function(c){return '・'+c.t.replace(/\n+/g,'\n　')+(c.f?'（'+c.f+'）':'')}).join('\n'));return o.join('\n')}
 
 /* 首頁的按鈕：手機版先看有沒有權限；網頁版只能練習 */
-function mkbtn(){var on=NB&&NB.maskGo;$('mk-go').textContent=on?(NB.maskOn()?'罩子還開著，回去讀':'罩住畫面'):'試試看（練習用的網頁）';$('mk-try').hidden=!on;$('mk-tile').hidden=!(on&&NB.canTile&&NB.canTile());if(!on)$('mk-s').textContent='其他地方先遮住，只露出正在讀的那幾行，看到重點就劃下來。手機 App 版做好以後，可以罩在任何 App 上面。'}
+function mkbtn(){var on=NB&&NB.maskGo;$('mk-go').textContent=on?(NB.maskOn()?'罩子還開著，回去讀':'罩住畫面'):'試試看（練習用的網頁）';$('mk-try').hidden=!on;$('mk-tile').hidden=!(on&&NB.canTile&&NB.canTile());if(!on)$('mk-s').textContent='其他地方全黑，只露出正在讀的那幾行。框框可以移，文章也可以捲。手機 App 版做好以後，可以罩在任何 App 上面。'}
 $('mk-go').onclick=function(){if(!NB||!NB.maskGo){demo();return}if(!NB.maskOk()){window.__ask();return}NB.maskGo()};
 $('mk-try').onclick=function(){demo()};$('mk-tile').onclick=function(){NB.addTile()};
 var asked=0;
@@ -280,20 +280,20 @@ window.__ask=function(){home();dlg('<h2>要先開一個權限</h2><p class="sub 
 window.__resume=function(){pull();if(view==='v-home')home();if(asked&&NB&&NB.maskOk&&NB.maskOk()){asked=0;dlg('<h2>好了，可以用了</h2><p class="sub gap">按「罩住畫面」以後，去打開你要看的文章。中間露出來的地方可以照常捲動、點連結。</p>'+(NB.canTile&&NB.canTile()?'<p class="sub gap">放進下拉選單會更方便：不管正在看什麼，從螢幕上面往下拉，點一下就罩住。</p><button class="btn gap2" type="button" id="d-t">放進下拉選單</button>':'')+'<button class="btn '+(NB.canTile&&NB.canTile()?'alt gap':'gap2')+'" type="button" id="d-y">知道了</button>');$('d-y').onclick=undlg;if($('d-t'))$('d-t').onclick=function(){undlg();NB.addTile()}}};
 
 /* ── 練習：規則跟手機版一樣（Gap.java、Mask.java），兩邊要一起改 ── */
-var M={t:0,b:0,lo:0,hi:0,H:0,dim:2,x:null,sel:'',tip:0},DM=[.6,.76,.9,1],MIN=48;
+var M={t:0,b:0,lo:0,hi:0,H:0,dim:0,x:null,sel:'',tip:0},DM=[100,90,75,60],MIN=48;
 function demo(){show('v-demo');M.x=null;M.sel='';$('d-pg').scrollTop=0;mk(0);foldm(0);mlim();var r=M.hi-M.lo;place(M.lo+r*.2,M.lo+r*.2+Math.max(120,r*.24));mdim(M.dim);M.tip=0;mtip()}
 function mtip(){$('m-h').innerHTML=['中間那塊可以照常往上捲<br>拉白色的把手，決定露出多少','點一下這裡，往下移一塊<br>按住拖，可以整塊移動','看到重點，按「劃重點」'][M.tip]||''}
 function mlim(){var H=$('v-demo').clientHeight,o=M.hi-M.lo,a=(M.t-M.lo)/o,b=(M.b-M.lo)/o;M.H=H;M.lo=40+(parseFloat(getComputedStyle($('d-pg')).paddingTop)-18||0);M.hi=H-$('m-bar').offsetHeight-40;if(o>0)place(M.lo+a*(M.hi-M.lo),M.lo+b*(M.hi-M.lo))}
 function place(t,b){var h=Math.max(Math.min(MIN,M.hi-M.lo),Math.min(M.hi-M.lo,b-t));M.t=Math.max(M.lo,Math.min(M.hi-h,t));M.b=M.t+h;$('m-t').style.transform='translateY('+(M.t-M.H)+'px)';$('m-b').style.transform='translateY('+M.b+'px)'}
 function stepm(d){var h=M.b-M.t,k=Math.max(MIN/2,h-10)*d;place(M.t+k,M.b+k)}
-function mdim(i){M.dim=i%4;$('v-demo').querySelectorAll('.bd').forEach(function(b){b.style.background='rgba(var(--nv),'+DM[M.dim]+')'})}
-function mk(on){$('v-demo').classList.toggle('mk',!!on);['m-fold','m-dim','m-pen','m-fin'].forEach(function(i){$(i).hidden=!!on});$('m-back').hidden=$('m-save').hidden=!on;var n=M.x?M.x.clips.length:0;$('m-pen').textContent=n?'重點 '+n:'劃重點'}
+function mdim(i){M.dim=i%4;$('v-demo').querySelectorAll('.bd').forEach(function(b){b.style.background='rgba(0,0,0,'+DM[M.dim]/100+')'});$('m-h').hidden=M.dim>1;$('m-dim').textContent='暗 '+DM[M.dim]+'%';$('m-dim').setAttribute('aria-label','遮住的地方多暗，現在百分之 '+DM[M.dim]+'，點一下換')}
+function mk(on){$('v-demo').classList.toggle('mk',!!on);['m-fold','m-dim','m-pen','m-fin'].forEach(function(i){$(i).hidden=!!on});$('m-back').hidden=$('m-save').hidden=!on;var n=M.x?M.x.clips.length:0;$('m-pen').textContent=n?'重點 '+n:'劃重點';$('m-fin').textContent=n?'讀完了':'關掉'}
 function foldm(on){['m-t','m-b','m-bar'].forEach(function(i){$(i).hidden=!!on});$('m-bub').hidden=!on}
 $('m-fold').onclick=function(){foldm(1)};$('m-bub').onclick=function(){foldm(0);mlim()};$('m-dim').onclick=function(){mdim(M.dim+1)};
 $('m-pen').onclick=function(){M.sel='';mk(1);toast('長按文字選好，再按「存起來」')};$('m-back').onclick=function(){mk(0)};
 document.addEventListener('selectionchange',function(){if(view!=='v-demo')return;var g=getSelection(),t=g?String(g).trim():'';if(t&&$('d-a').contains(g.anchorNode))M.sel=t});
 $('m-save').onclick=function(){if(!M.sel){toast('還沒選到字。長按文章裡的字，再拉兩邊的把手');return}if(!M.x){var n=Date.now();M.x=newSess(n.toString(36),n,'');M.x.t='為什麼公車總是一次來兩班？'}var c=M.x.clips,l=c[c.length-1];if(l&&l.t===M.sel)toast('這一段剛剛存過了');else{c.push({t:M.sel,at:Date.now(),f:''});save();toast('存好了，這是第 '+c.length+' 個重點')}M.sel='';try{getSelection().removeAllRanges()}catch(e){}mk(0);M.tip=3;mtip()};
-$('m-fin').onclick=function(){var x=M.x;if(!x){var n=Date.now();x=newSess(n.toString(36),n,'');x.t='為什麼公車總是一次來兩班？'}M.x=null;save();mtell(x)};
+$('m-fin').onclick=function(){var x=M.x;M.x=null;if(!x){home();return}save();mtell(x)};
 [['m-t',1],['m-b',0]].forEach(function(o){var e=$(o[0]),up=o[1],y=null,t0,b0,md;
   e.addEventListener('pointerdown',function(v){if(y!=null)return;v.preventDefault();y=v.clientY;t0=M.t;b0=M.b;md=(up?M.t-y:y-M.b)<40?1:0;if(md)e.classList.add('on');try{e.setPointerCapture(v.pointerId)}catch(x){}});
   e.addEventListener('pointermove',function(v){if(y==null)return;var d=v.clientY-y;if(!md){if(Math.abs(d)<9)return;md=2;y=v.clientY;d=0}if(md===1){if(up)place(Math.min(M.b-MIN,Math.max(M.lo,t0+d)),M.b);else place(M.t,Math.max(M.t+MIN,Math.min(M.hi,b0+d)))}else place(t0+d,b0+d)});
