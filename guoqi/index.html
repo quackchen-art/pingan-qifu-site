@@ -53,6 +53,9 @@ textarea{min-height:130px;resize:vertical}::placeholder{color:var(--dim);opacity
 .nt{background:#24302E;color:#fff;border-radius:20px;padding:14px 16px}.nt b{display:block;font-size:19px}.nt small{font-size:15px;color:#C5D3D0}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(178px + env(safe-area-inset-bottom));max-width:588px;margin:0 auto;background:#12302C;color:#fff;border-radius:14px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 22px rgba(0,0,0,.28);z-index:5}#toast span{flex:1}#toast button{color:#FFE08A;font-weight:800;padding:0 12px;white-space:nowrap}
 body:not(.home) #toast{bottom:calc(16px + env(safe-area-inset-bottom))}
+#bar .btn small{display:block;font-size:15px;font-weight:500;line-height:1.3}
+.wait{text-align:center;padding:26px 0}.wait b{font-size:22px;display:block}.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:16px 0 8px}.bar i{display:block;height:100%;width:0;background:var(--pri);transition:width .25s}
+details{margin-top:18px}summary{min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--pri);cursor:pointer}details pre{white-space:pre-wrap;font:16px/1.6 inherit;font-family:inherit;margin:0;background:var(--card);border-radius:12px;padding:12px}
 .trial{background:var(--yb);color:var(--y);border-radius:12px;padding:8px 12px;font-size:16px}
 a{color:var(--pri);font-weight:700}li{margin:6px 0}ul{margin:0;padding-left:1.2em}
 </style>
@@ -62,15 +65,14 @@ a{color:var(--pri);font-weight:700}li{margin:6px 0}ul{margin:0;padding-left:1.2e
  <div class="top"><h1>快過期了</h1><button class="lnk" id="h-set">提醒</button></div>
  <div id="h-b"></div>
 </main>
-<div id="bar"><div><button class="btn" id="b-pic">拍日期，記起來</button><div class="row"><button class="btn alt" id="b-raw">沒印日期的菜</button><button class="btn alt" id="b-lab">看懂成分表</button></div></div></div>
+<div id="bar"><div><button class="btn" id="b-pic">拍包裝</button><div class="row"><button class="btn alt" id="b-raw">沒印日期的菜</button><button class="btn alt" id="b-lab">看懂成分表</button></div></div></div>
 <input type="file" id="cam" accept="image/*" capture="environment" hidden>
-<input type="file" id="qr" accept="image/*" capture="environment" hidden>
 <main id="v-add" hidden></main>
 <main id="v-raw" hidden></main>
 <main id="v-item" hidden></main>
 <main id="v-lab" hidden></main>
 <main id="v-set" hidden></main>
 <div id="toast" role="status" hidden></div>
-<script src="date.js?v=2"></script><script src="label.js?v=2"></script><script src="foods.js?v=2"></script><script src="app.js?v=2"></script>
+<script src="date.js?v=3"></script><script src="label.js?v=3"></script><script src="foods.js?v=3"></script><script src="layout.js?v=3"></script><script src="eye.js?v=3"></script><script src="app.js?v=3"></script>
 </body>
 </html>

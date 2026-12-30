@@ -1,0 +1,11 @@
+/* 另一條線跑認字和認條碼，畫面才不會卡住。照片只在這裡面處理，不傳出去。 */
+importScripts('ort.wasm.min.js','read.js','zxing.js');
+ort.env.wasm.wasmPaths=self.location.href.replace(/[^\/]*$/,'');ort.env.wasm.numThreads=self.crossOriginIsolated?Math.min(4,Math.max(1,(navigator.hardwareConcurrency||2)-1)):1;ort.env.logLevel='error';
+ZXingWASM.setZXingModuleOverrides({locateFile:function(p){return new URL(p,self.location.href).href}});
+var eng=null;
+async function get(u,tell){var r=await fetch(u);if(!r.ok)throw new Error(u);var n=+r.headers.get('content-length')||0,rd=r.body.getReader(),a=[],g=0;for(;;){var x=await rd.read();if(x.done)break;a.push(x.value);g+=x.value.length;tell(g,n)}var o=new Uint8Array(g),p=0;a.forEach(function(c){o.set(c,p);p+=c.length});return o}
+function load(){if(eng)return eng;var S=[0,0],T=15.7e6;function say(){postMessage({load:Math.min(.99,(S[0]+S[1])/T)})}
+ eng=(async function(){var a=await Promise.all([get('det.onnx',function(g){S[0]=g;say()}),get('rec.onnx',function(g){S[1]=g;say()}),fetch('chars.json').then(function(r){return r.json()})]);var o={graphOptimizationLevel:'all',executionProviders:['wasm']},d=await ort.InferenceSession.create(a[0],o),r=await ort.InferenceSession.create(a[1],o);postMessage({load:1});return new EYE(ort,d,r,a[2])})();eng.catch(function(){eng=null});return eng}
+async function codes(im){try{var r=await ZXingWASM.readBarcodes(new ImageData(im.d,im.w,im.h),{formats:['EAN13','EAN8','UPCA','UPCE','QRCode','DataMatrix','Code128','ITF14'],tryHarder:true,tryRotate:true,tryInvert:false,maxNumberOfSymbols:6});return r.filter(function(c){return c.isValid!==false&&c.text}).map(function(c){return{f:c.format,t:c.text}})}catch(e){return[]}}
+onmessage=async function(e){var m=e.data;if(m.warm){load().catch(function(x){postMessage({err:'load'})});return}
+ try{var im={d:new Uint8ClampedArray(m.d),w:m.w,h:m.h},c=await codes(im);postMessage({id:m.id,codes:c});var E;try{E=await load()}catch(x){postMessage({id:m.id,err:'load',codes:c});return}var t=Date.now(),r=await E.read(im,m.side||1280,function(i,n){postMessage({id:m.id,at:i/n})});postMessage({id:m.id,done:1,codes:c,lines:r.lines,w:r.w,h:r.h,ms:Date.now()-t,th:ort.env.wasm.numThreads})}catch(x){postMessage({id:m.id,err:'read',codes:c||[],why:String(x&&x.message||x)})}};

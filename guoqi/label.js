@@ -49,6 +49,10 @@ var A=[
 ];
 /* 過敏原：台灣規定要標的 11 項 */
 var G=[['蝦蟹',/蝦|蟹|甲殼/],['芒果',/芒果/],['花生',/花生/],['奶',/(?:牛|羊|鮮|全脂|脫脂|生|煉)[奶乳]|奶(?:粉|油|酪|蛋白|素)|乳(?:粉|清|酪|糖(?!醇)|脂|蛋白|製品)|起司|乾酪|優格|優酪/],['蛋',/蛋(?!白)|(?:^|[^豆清物麥膠酪原解性米])蛋白(?!質)/m],['堅果',/堅果|杏仁|核桃|腰果|榛果|夏威夷豆|開心果|胡桃/],['芝麻',/芝麻|麻油/],['小麥（麩質）',/小麥|麵粉|大麥|燕麥|裸麥|黑麥|麩質|麵筋|麩皮/],['大豆',/大豆|黃豆|黑豆|豆腐|豆漿|豆乳|醬油|毛豆/],['魚',/魚|鮭|鱈|鮪|鰹|柴魚/],['亞硫酸鹽',/亞硫酸|二氧化硫/]];
+var NAMES='亞硝酸鈉,亞硝酸鉀,硝酸鉀,硝酸鈉,去水醋酸鈉,己二烯酸鉀,己二烯酸鈉,己二烯酸鈣,苯甲酸鈉,苯甲酸鉀,丙酸鈣,丙酸鈉,對羥苯甲酸丁酯,對羥苯甲酸乙酯,乳酸鏈球菌素,亞硫酸鈉,亞硫酸氫鈉,偏亞硫酸氫鈉,偏亞硫酸氫鉀,低亞硫酸鈉,二氧化硫,阿斯巴甜,醋磺內酯鉀,蔗糖素,甜菊醣苷,山梨糖醇,木糖醇,麥芽糖醇,赤藻糖醇,甘露糖醇,乳糖醇,食用黃色四號,食用黃色五號,食用紅色六號,食用紅色七號,食用紅色四十號,食用藍色一號,食用藍色二號,焦糖色素,二氧化鈦,麩酸鈉,多磷酸鈉,偏磷酸鈉,焦磷酸鈉,酸性焦磷酸鈉,三聚磷酸鈉,六偏磷酸鈉,磷酸二氫鈉,磷酸氫二鈉,磷酸三鈉,硫酸鋁鉀,硫酸鋁銨,碳酸氫鈉,碳酸氫銨,碳酸鈉,碳酸鉀,丁基羥基甲氧苯,二丁基羥基甲苯,第三丁基氫醌,抗壞血酸鈉,異抗壞血酸鈉,抗壞血酸,檸檬酸鈉,蘋果酸,酒石酸,鹿角菜膠,關華豆膠,三仙膠,玉米糖膠,刺槐豆膠,海藻酸鈉,羧甲基纖維素鈉,阿拉伯膠,羥丙基磷酸二澱粉,乙醯化磷酸二澱粉,乙醯化己二酸二澱粉,醋酸澱粉,羥丙基澱粉,氧化澱粉,脂肪酸甘油酯,脂肪酸蔗糖酯,脂肪酸丙二醇酯,硬脂醯乳酸鈉,大豆卵磷脂,葡萄糖酸內酯,硫酸鈣,氯化鎂,氯化鈣,高果糖糖漿,高果糖玉米糖漿'.split(',');
+function far(a,b){if(Math.abs(a.length-b.length)>1)return 9;var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var l=p[0];p[0]=i;for(j=1;j<=b.length;j++){var t=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,l+(a[i-1]===b[j-1]?0:1));l=t}}return p[b.length]}
+/* 照片認字會錯一兩個字：四個字以上差一個字、七個字以上差兩個字就算是它 */
+function mend(t){return t.replace(/[\u4e00-\u9fff]{4,14}/g,function(w){if(NAMES.indexOf(w)>=0)return w;var b='',d=9,two=0;NAMES.forEach(function(n){if(n.length<4)return;var x=far(w,n);if(x<d){d=x;b=n;two=0}else if(x===d)two=1});/* 有兩個一樣像（例如四號、五號）就不要猜 */return !two&&d<=(b.length>=7?2:1)?b:w})}
 function num(s){return parseFloat(String(s).replace(/,/g,''))}
 /* 營養標示：每份、每 100 公克（毫升）兩欄；順序看標題，沒標題就當「每份、每100」 */
 function nut(t){var r={},m;
@@ -64,11 +68,12 @@ function nut(t){var r={},m;
  return r}
 var CUT={sugar:[5,15,2.5,7.5],na:[120,500,120,250],sat:[1.5,4.5,.75,2.25]};
 function lamp(k,v,ml){var c=CUT[k],lo=c[ml?2:0],hi=c[ml?3:1];return v<lo?0:v>hi?2:1}
-function read(text){var t=window.DATES.norm(text),adds=[],ing=t.replace(/\s*\n\s*/g,'\n'),nu=nut(t);
+function read(text,also){var t=mend(window.DATES.norm(text)),adds=[],ing=t.replace(/\s*\n\s*/g,'\n'),nu=nut(t);
  var body=ing.split(/營養標示/)[0],rest=body;
  A.forEach(function(a){var g=new RegExp(a[0].source,(a[0].flags||'').replace('g','')+'g'),hit=rest.match(g);if(!hit)return;rest=rest.replace(g,'＿');adds.push({n:a[1],u:a[2],w:a[3],raw:hit[0],food:!!a[4]})});
  adds.sort(function(a,b){return (b.w?1:0)-(a.w?1:0)});
- var al=G.filter(function(g){return g[1].test(body)}).map(function(g){return g[0]});
+ /* 看起來像添加物、但我還沒有說明的：老實列出來 */var no=[];rest.replace(/^\s*成[分份][^:]{0,3}:/,'').split(/[、,;；。:()（）\[\]{}\n\/]+/).forEach(function(w){w=w.trim();if(w&&w.indexOf('＿')<0&&w.length<16&&/(酸|酯|膠|劑|鈉|鉀|鈣$|鎂$|酶|酵素|醇|糊精|色素|澱粉|胜肽|\d號|[一二三四五六七]號)/.test(w)&&!/^(抗氧化劑|膨脹劑|乳化劑|甜味劑|防腐劑|保色劑|漂白劑|調味劑|著色劑|增稠劑|黏稠劑|粘稠劑|結著劑|凝固劑|品質改良劑|酸度調節劑|食鹽|海鹽|酸菜|酸梅|乳酸菌|澱粉|玉米澱粉|馬鈴薯澱粉|樹薯澱粉|地瓜澱粉|小麥澱粉|梅酸|膠原蛋白)$/.test(w)&&no.indexOf(w)<0)no.push(w)});
+ var al=G.filter(function(g){return g[1].test(body)||also&&g[1].test(also)}).map(function(g){return g[0]});
  var first=/(?:成分|成份|原料|內容物)[^:\n]{0,4}:?\s*([^、,，;；(（\n]{1,14})/.exec(body);
- return{adds:adds,al:al,nu:nu,first:first?first[1].trim():'',any:adds.length||al.length||!!(nu.na||nu.sugar||nu.sat)}}
+ return{no:no,adds:adds,al:al,nu:nu,first:first?first[1].trim():'',any:adds.length||al.length||!!(nu.na||nu.sugar||nu.sat)}}
 return{read:read,lamp:lamp,AL:G.map(function(g){return g[0]}),A:A}})();

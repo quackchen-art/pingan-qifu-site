@@ -1,0 +1,20 @@
+/* 認出來的一塊一塊字 → 排回一列一列，分出「有日期的字」「成分」「營養標示」。 */
+window.LAYOUT=(function(){
+var S='钠鈉钾鉀钙鈣铝鋁镁鎂锌鋅铁鐵盐鹽装裝胶膠营營养養热熱饱飽质質号號红紅黄黃蓝藍绿綠维維坏壞麦麥鸡雞酱醬鱼魚虾蝦类類剂劑产產过過无無湾灣敏敏标標称稱净淨储儲贮貯温溫厂廠电電话話国國进進种種压壓浓濃缩縮麸麩谷穀奶奶酵酵调調发發蛋蛋芦蘆葡葡萝蘿卜蔔凤鳳猪豬乌烏龙龍叶葉姜薑蒜蒜椒椒干乾湿濕亚亞偏偏磷磷酯酯麴麴烯烯异異坚堅开開关關',M={};for(var i=0;i<S.length;i+=2)M[S[i]]=S[i+1];
+function fix(t){t=window.DATES.norm(t).replace(/[\u3400-\u9fff]/g,function(c){return M[c]||c}).replace(/亳克/g,'毫克').replace(/公[兄児完]/g,'公克').replace(/(^|[^0-9A-Za-z])[Oo](?=\s*(?:公克|毫克|大卡))/g,'$10').replace(/每\s*[1lI][0Oo]{2}/g,'每100').replace(/納(?!豆|稅)/g,'鈉').replace(/碳酸氯/g,'碳酸氫').replace(/氯醌/g,'氫醌').replace(/已二/g,'己二').replace(/面粉/g,'麵粉').replace(/，/g,'、').replace(/(\d{4}[.\/-]\d{1,2}[.\/-]\d{2})(\d{1,2}:\d{2})/g,'$1 $2');return t}
+/* 同一列：右邊最近的一塊，沿著自己的斜度看過去高度差不多 */
+function chains(L,gap){var used={},next={},prev={};L.forEach(function(a,i){var best=-1,bd=1e9;L.forEach(function(b,j){if(i===j)return;var dx=b.x-b.w/2-(a.x+a.w/2),h=Math.min(a.h,b.h);if(b.x<=a.x||dx<-h*.8||dx>gap*h||Math.max(a.h,b.h)>h*2.1)return;var s=(a.v/a.u+b.v/b.u)/2,dy=Math.abs(b.y-(a.y+(b.x-a.x)*s));if(dy>h*.5)return;var d=dx+dy*3;if(d<bd){bd=d;best=j}});if(best>=0&&(prev[best]===undefined||bd<prev[best][1])){if(prev[best]!==undefined)delete next[prev[best][0]];next[i]=best;prev[best]=[i,bd]}});
+ var rows=[];L.forEach(function(a,i){if(prev[i]!==undefined)return;var r=[],k=i,n=0;while(k!==undefined&&!used[k]&&n++<30){used[k]=1;r.push(L[k]);k=next[k]}if(r.length)rows.push(r)});rows.sort(function(a,b){return a[0].y-b[0].y});return rows}
+var STOP=/^(過敏|營養|淨重|總重|內容量|容量|保存|有效|到期|製造|生產|廠商|負責|地址|電話|產地|原產|注意|警語|食用|使用方法|調理|品名|客服|消費|每一?份|本包裝|重量|投保|本產品|進口|委製|委託|出品|條碼|食品業者|服務|http|www)/i,ING=/(成[分份]|原料|原材料|內容物|食材|配料)/,NUT=/(熱量|蛋白質|脂肪|碳水|糖|鈉|每份|每\s*100|份量|包裝(?:共|含)|[本每].{0,4}含.{0,3}份)/;
+function read(o){var L=o.lines.map(function(l){var q={};for(var k in l)q[k]=l[k];q.t=fix(l.t);return q});/* 表格裡上下兩個字黏成一條直的，拆回兩塊 */L=L.reduce(function(a,l){var n=l.t.length;if(n>1&&n<5&&l.h>l.w*1.5&&/^[\u4e00-\u9fff]+$/.test(l.t))for(var i=0;i<n;i++){var q={};for(var k in l)q[k]=l[k];q.t=l.t[i];q.h=l.h/n;q.y=l.y+(i-(n-1)/2)*q.h;a.push(q)}else a.push(l);return a},[]).filter(function(l){return l.u>.5});
+ /* 照片拍歪：用長的那幾行算出歪幾度，先轉正再排 */var A=L.filter(function(l){return l.w>l.h*4}).map(function(l){return[Math.atan2(l.v,l.u),l.w]}).sort(function(a,b){return a[0]-b[0]}),tw=0,g=0,ang=0;A.forEach(function(a){tw+=a[1]});for(var n=0;n<A.length;n++){g+=A[n][1];if(g>=tw/2){ang=A[n][0];break}}var C=Math.cos(ang),Z=Math.sin(ang);
+ L.forEach(function(l){var x=l.x*C+l.y*Z,y=-l.x*Z+l.y*C,a=l.w>l.h*4?Math.atan2(l.v,l.u)-ang:0;l.x=x;l.y=y;l.u=Math.cos(a);l.v=Math.sin(a)});
+ var row=chains(L,14).map(function(r){return r.map(function(l){return l.t}).join(' ')}),par=chains(L,1.6).map(function(r){return{t:r.map(function(l){return l.t}).join(''),x0:r[0].x-r[0].w/2,x1:r[r.length-1].x+r[r.length-1].w/2,y:r[0].y,h:r[0].h}});
+ var ing='',at=-1;par.forEach(function(p,i){if(at<0&&ING.test(p.t)&&!/營養成[分份]/.test(p.t)&&p.t.search(ING)<8)at=i});
+ if(at>=0){var s=par[at],y=s.y,h=s.h;ing=s.t.slice(s.t.search(ING)).replace(/^[^:：]{0,8}[:：]\s*|^(成[分份]|原材料|原料|內容物|食材|配料)\s*/,'');for(var i=at+1;i<par.length;i++){var p=par[i],ov=Math.min(p.x1,s.x1)-Math.max(p.x0,s.x0);if(ov<Math.min(p.x1-p.x0,s.x1-s.x0)*.3)continue;if(STOP.test(p.t)||p.y-y>h*3||p.h>h*1.9||p.h<h*.5)break;ing+=p.t;y=p.y;s={x0:Math.min(s.x0,p.x0),x1:Math.max(s.x1,p.x1)}}}
+ /* 沒寫「成分」兩個字，但一整段都是用頓號隔開的東西 */
+ if(!ing){var b=par.filter(function(p){return(p.t.match(/、/g)||[]).length>=2&&!STOP.test(p.t)});if(b.length)ing=b.map(function(p){return p.t}).join('')}
+ var nut=row.filter(function(t){return NUT.test(t)&&/\d/.test(t)&&t.length<46||/^(每份|每\s*100)/.test(t)}),alg=par.filter(function(p){return/過敏|含有|製品|產線|同.{0,4}工廠/.test(p.t)&&!ING.test(p.t.slice(0,4))}).map(function(p){return p.t});
+ var has=ing||nut.filter(function(t){return/鈉|糖|脂肪|熱量/.test(t)}).length>=2;
+ return{dates:row.join('\n'),all:row.join('\n'),label:has?(ing?'成分:'+ing:'')+'\n營養標示\n'+nut.join('\n'):'',ing:ing,alg:alg.join('\n')}}
+return{read:read,fix:fix}})();
