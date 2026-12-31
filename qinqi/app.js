@@ -2,7 +2,7 @@
 var $=function(s,r){return(r||document).querySelector(s);},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s));};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';';});};
 var B=window.AndroidBridge||null,APP=!!B;
-var SHARE='https://quackchen-art.github.io/pingan-qifu-site/qinqi/?openExternalBrowser=1',VER='12270653';
+var SHARE='https://quackchen-art.github.io/pingan-qifu-site/qinqi/?openExternalBrowser=1',VER='12311554';
 var SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
 function T(id){return TERMS[id]||['','',''];}
 /* ── 存檔：kin=[{id,p人,f跟著誰叫,d說明,n名字,c自己家的叫法,r排行,img照片,rec錄音,x今年不會見到,ok叫過了}] ── */
@@ -743,13 +743,13 @@ function next(){
 /* ── 設定 ── */
 function settings(){var s=load().set;function ch(k,o){return'<div class="chips">'+o.map(function(x){return'<button data-set="'+k+'" data-val="'+x[0]+'" aria-pressed="'+(String(s[k])==x[0])+'" style="background-color:'+(String(s[k])==x[0]?'':'var(--mint)')+'">'+x[1]+'</button>';}).join('')+'</div>';}
   dlg('<div id="setbox"><h2>設定</h2><div class="f">字的大小</div>'+ch('fs',[['1','大'],['1.15','特大'],['1.3','超大']])+'<div class="f">怎麼標讀音</div>'+ch('py',[['both','注音和台羅'],['zy','只要注音'],['tl','只要台羅']])+'<p class="hint">注音只是接近的讀法，ⁿ 是帶鼻音，聽發音最準。</p><div class="f">先念哪一種、放大哪一種</div>'+ch('lg',[['tw','台語'],['zh','國語']])+'<p class="hint">兩種都會列出來，都可以按來聽。</p><div class="f">您是</div>'+ch('sex',[['m','男生'],['f','女生']])+'<p class="hint">用來告訴您「他怎麼叫您」。</p>'
-   +'<div class="f">關於</div><p class="hint">照片、名字、錄音、全家關係只存在這支手機，不會傳出去，我們也看不到。'+(APP?'這個 App 沒有上網的權限。':'')+'</p><p class="hint">國語發音是 AI 合成語音，使用聯發科 BreezyVoice 模型（Apache-2.0）。台語發音是 AI 合成語音，使用「台灣媠聲」語料（王秀容女士錄音，CC BY-SA 4.0）訓練的模型，本 App 的音檔同樣以 CC BY-SA 4.0 釋出。用字和讀音參考教育部《臺灣台語常用詞辭典》。親等依民法。</p><p class="hint">各地腔調和叫法不太一樣，以您家長輩的叫法為準。</p>'
+   +'<div class="f">關於</div><p class="hint">照片、名字、錄音、全家關係只存在這支手機，不會傳出去，我們也看不到。'+(APP?'這個 App 沒有上網的權限。':'')+'</p><p class="hint">國語發音是 AI 合成語音，使用聯發科 BreezyVoice 模型（Apache-2.0）。台語發音是 AI 合成語音，使用 OpenFormosa 藍鵲 BlueMagpie-TTS V2 模型（Apache-2.0）。用字和讀音參考教育部《臺灣台語常用詞辭典》。親等依民法。</p><p class="hint">各地腔調和叫法不太一樣，以您家長輩的叫法為準。</p>'
    +(APP?'<div class="row"><button class="btn alt" data-share="1">把網頁版傳給沒裝的家人</button></div>':'')+'<div class="row"><button class="btn" data-x="1">好了</button></div></div>');}
 function setOpt(k,v){var s=load().set;s[k]=k=='fs'?+v:v;save();fs();var y=$('.dlg').scrollTop;settings();$('.dlg').scrollTop=y;var w=view;if(w=='find')drawFind();if(w=='home')drawHome();if(w=='sheet')drawSheet();if(w=='wish')drawWish();if(w=='quiz'&&!Q&&!PT&&!RG&&!GA)drawQuizHome();}
 function fs(){document.documentElement.style.setProperty('--f',load().set.fs||1);}
 /* ── 開始 ── */
 load();fs();
-$('#foot').innerHTML=APP?'':'<p>各地腔調和叫法不太一樣，<b>以您家長輩的叫法為準</b>。發現哪裡不對，歡迎<a href="../index.html">跟我們聯絡</a>。</p><p>照片和名字只存在您這支手機，不會傳出去，我們也看不到。</p><p>國語發音是 AI 合成語音，使用聯發科 BreezyVoice 模型。台語發音是 AI 合成語音，使用「台灣媠聲」語料（王秀容女士錄音）訓練的模型；本頁台語音檔以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a> 釋出。用字和讀音參考教育部《臺灣台語常用詞辭典》。</p><p>平安祈福工作室製作，免費、沒有廣告。<a href="../join.html">我們還有給長輩和家人的手機 App，歡迎幫忙試用</a></p>';
+$('#foot').innerHTML=APP?'':'<p>各地腔調和叫法不太一樣，<b>以您家長輩的叫法為準</b>。發現哪裡不對，歡迎<a href="../index.html">跟我們聯絡</a>。</p><p>照片和名字只存在您這支手機，不會傳出去，我們也看不到。</p><p>國語發音是 AI 合成語音，使用聯發科 BreezyVoice 模型。台語發音是 AI 合成語音，使用 OpenFormosa 藍鵲 BlueMagpie-TTS V2 模型（Apache-2.0）。用字和讀音參考教育部《臺灣台語常用詞辭典》。</p><p>平安祈福工作室製作，免費、沒有廣告。<a href="../join.html">我們還有給長輩和家人的手機 App，歡迎幫忙試用</a></p>';
 var ua=navigator.userAgent;if(!APP&&/\bLine\/|FBAN|FBAV|Instagram/i.test(ua)){var w=$('#inapp');w.hidden=false;w.innerHTML='您是從 LINE 或臉書打開的。聽發音沒問題；想存「我家的人」，請先改用手機的瀏覽器打開，存的人才不會不見。'+(/\bLine\//i.test(ua)?'<br><a href="'+SHARE+'" style="color:var(--green);font-weight:700;display:inline-block;padding:10px 0">用瀏覽器打開</a>':'');}
 go('find');
 if(APP){

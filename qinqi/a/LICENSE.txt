@@ -1,4 +1,4 @@
-台語音檔授權：CC BY-SA 4.0（https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant）
-這些是 AI 合成語音，由 ga642381/OmniVoice-Taigi-SuiSiann 模型產生；模型以「台灣媠聲」語料（王秀容女士錄音，CC BY-SA 4.0）訓練。
+台語音檔是 AI 合成語音，由 OpenFormosa 的 BlueMagpie-TTS V2（藍鵲）模型產生；模型的程式碼與權重依 Apache License 2.0 釋出（https://github.com/OpenFormosa/BlueMagpie-TTS-v2）。聲音由模型依文字描述合成，不是任何真人的聲音；音檔帶有該模型的 AI 合成浮水印。
+國語音檔是 AI 合成語音，由聯發科 BreezyVoice 模型產生（Apache-2.0）。
 修改：調整音量、頭尾加短暫空白、轉成 MP3。平安祈福工作室製作，2026 年 12 月。
 字型 k.woff2：Noto Serif CJK TC 子集，SIL Open Font License 1.1。
