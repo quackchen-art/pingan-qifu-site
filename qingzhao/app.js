@@ -5,7 +5,7 @@
    畫面只由 show() 決定。大圖只開「現在這張＋後面兩張」，其他的網址馬上還回去。 */
 (function(){
 'use strict';
-var VER='0.1.0',$=function(s){return document.querySelector(s)},L=window.L10,DAY=86400000,KEY='qz.dec';
+var VER='0.2.0',$=function(s){return document.querySelector(s)},L=window.L10,DAY=86400000,KEY='qz.dec';
 var F=function(s){var a=arguments;return L?L.f.apply(L,a):s.replace(/\{(\d)\}/g,function(_,i){return a[+i+1]})};
 var LOC=(L&&L.locale)||'zh-TW';
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
@@ -46,7 +46,24 @@ function load(files){var seen={},skip=0,list=[],i,f,k,key;
   return{n:B.length,skip:skip}}
 function freeBatch(){clearCards();THS.splice(0).forEach(function(u){URL.revokeObjectURL(u)});TQ.length=0;SW.q=[];SW.i=0;REV=[]}
 var fi=$('#fi');
-function pick(){try{fi.value=''}catch(e){}fi.click()}
+function pick(){MODE='pick';try{fi.value=''}catch(e){}fi.click()}
+/* 一次讀整個資料夾（Android 的 Chrome 有）。檔名裡有日期，先用檔名排出最新的 CAP 個再打開，資料夾再大也不會卡住。 */
+var MODE='pick',DIR=typeof window.showDirectoryPicker==='function',CAP=600,busy=false;
+function when(n){var m=/(20\d\d)[-_.]?(\d\d)[-_.]?(\d\d)(?:[-_. ]*(\d{6}))?/.exec(n);return m?m[1]+m[2]+m[3]+(m[4]||'000000'):''}
+async function walk(d,o,deep){var it=d.values(),r;while(!(r=await it.next()).done&&o.length<30000){var h=r.value;if(h.name[0]==='.')continue;
+    if(h.kind==='directory'){if(deep<3)await walk(h,o,deep+1)}else if(IMG.test(h.name)||VID.test(h.name)){o.push(h);if(o.length%200===0)say(F('正在找照片…已經找到 {0} 張',o.length))}}}
+async function pickDir(){if(busy)return;var d;MODE='dir';
+  try{d=await window.showDirectoryPicker({id:'qz',mode:'read'})}catch(e){if(e&&e.name==='AbortError'){if(!B.length)say('沒有選到資料夾。')}else say('這個資料夾打不開，請選別的資料夾，或用下面的按鈕選照片。');return}
+  busy=true;dirBtn();var hs=[],fs=[],bad=0;say('正在讀資料夾…');
+  try{await walk(d,hs,0);
+    hs.sort(function(a,b){var x=when(a.name),y=when(b.name);return x===y?(a.name<b.name?1:-1):x<y?1:-1});var all=hs.length;hs=hs.slice(0,CAP);
+    for(var i=0;i<hs.length;i+=20){say(F('正在讀照片…{0}／{1}',i,hs.length));(await Promise.all(hs.slice(i,i+20).map(function(h){return h.getFile().catch(function(){return null})}))).forEach(function(f){f?fs.push(f):bad++})}
+    if(!all)say('這個資料夾裡沒有照片，請再選一次。');
+    else{var r=load(fs);if(r.n&&all>CAP)say(F('資料夾裡有 {0} 張，先讀最新的 {1} 張。',all,CAP));else if(r.n&&bad)say(F('有 {0} 個檔案打不開，跳過了。',bad+r.skip))}
+  }catch(e){say('這個資料夾打不開，請選別的資料夾，或用下面的按鈕選照片。')}
+  busy=false;dirBtn()}
+function dirBtn(){$('#h-dir').disabled=$('#h-dir2').disabled=$('#h-pick').disabled=$('#h-re').disabled=busy}
+function again(){MODE==='dir'?pickDir():pick()}
 fi.addEventListener('change',function(){load([].slice.call(fi.files||[]))});
 fi.addEventListener('cancel',function(){if(!B.length)say('沒有選到照片。')});
 
@@ -62,7 +79,7 @@ function say(m){var e=$('#h-msg');e.textContent=m||'';e.hidden=!m}
 
 /* ---------- 首頁 ---------- */
 function ent(id,list,none,done,left){var b=$('#'+id),n=todo(list).length;b.disabled=!n;$('#'+id+'-s').textContent=!list.length?none:!n?done:left(n);return n}
-function home(){var has=B.length>0,n,at=has?$('#h-left'):$('#h-pick'),mg=$('#h-msg');if(at.nextSibling!==mg)at.parentNode.insertBefore(mg,at.nextSibling);$('#h-empty').hidden=has;$('#h-has').hidden=!has;
+function home(){var has=B.length>0,n,at=has?$('#h-left'):$('#h-pick'),mg=$('#h-msg');if(at.nextSibling!==mg)at.parentNode.insertBefore(mg,at.nextSibling);$('#h-empty').hidden=has;$('#h-has').hidden=!has;$('#h-dir2').hidden=!(DIR&&MODE==='pick');
   if(!has){n=memN();$('#h-mem').hidden=!n;if(n)$('#h-mem').textContent=F('上次看過 {0} 張，再選同一批會接著清。',n);return}
   var p=0,v=0;B.forEach(function(x){x.k==='p'?p++:v++});
   $('#h-sum').textContent=!v?F('這一批有 {0} 張照片',p):!p?F('這一批有 {0} 支影片',v):F('這一批：照片 {0} 張、影片 {1} 支',p,v);
@@ -74,7 +91,8 @@ function home(){var has=B.length>0,n,at=has?$('#h-left'):$('#h-pick'),mg=$('#h-m
   /* 第一個還能按的入口用實心，讓人知道從哪裡開始 */
   var go=a?'e-rec':b?'e-mon':c?'e-shot':'';['e-rec','e-mon','e-shot'].forEach(function(id){$('#'+id).className='ent'+(id===go?' go':'')});
   $('#h-re').className='btn gap2'+(n?' alt':'')}
-$('#h-pick').onclick=$('#h-re').onclick=pick;
+$('#h-pick').onclick=pick;$('#h-re').onclick=again;$('#h-dir').onclick=$('#h-dir2').onclick=pickDir;
+$('#h-dirbox').hidden=!DIR;if(DIR){$('#h-pick').className='btn alt gap2';$('#h-pick').textContent='只選幾張試試'}
 $('#h-set').onclick=function(){setOpen()};
 $('#h-rev').onclick=function(){revOpen('home')};
 $('#e-rec').onclick=function(){swOpen(recent())};
@@ -192,7 +210,7 @@ $('#r-go').onclick=function(){var l=pend(),n=l.length,z=sum(l);if(!n)return;l.fo
 var doneA=null;
 function doneOpen(n,z){show('done');$('#d-n').textContent=F('丟了 {0} 張',n);$('#d-z').textContent=F('清出 {0}',size(z));var left=todo(B).length;
   $('#d-a').textContent=left?F('繼續清這一批（還有 {0} 張）',left):'再清一批';$('#d-b').textContent=left?'再清一批':'回首頁';
-  doneA=left?function(){show('home')}:pick;$('#d-b').onclick=left?pick:function(){show('home')}}
+  doneA=left?function(){show('home')}:again;$('#d-b').onclick=left?again:function(){show('home')}}
 $('#d-a').onclick=function(){if(doneA)doneA()};
 
 /* ---------- 設定 ---------- */
@@ -203,7 +221,7 @@ $('#s-re').onclick=function(){$('#s-sure').hidden=false;$('#s-re').hidden=true};
 $('#s-yes').onclick=function(){DEC={};B.forEach(function(x){x.st=''});dirty=true;flush();try{localStorage.removeItem(KEY)}catch(e){}REV=[];show('home');toast('全部重來了')};
 
 $('#ver').textContent=$('#ver2').textContent=VER;if(L)L.picker($('#lgs'));
-window.__qz={load:load,show:show,home:home,view:function(){return view},batch:function(){return B},dec:function(){return DEC},sw:SW,live:function(){return LIVE},thumbs:function(){return THS.length},
+window.__qz={load:load,when:when,mode:function(){return MODE},show:show,home:home,view:function(){return view},batch:function(){return B},dec:function(){return DEC},sw:SW,live:function(){return LIVE},thumbs:function(){return THS.length},
   swOpen:swOpen,monOpen:monOpen,revOpen:revOpen,setOpen:setOpen,recent:recent,shots:shots,months:months,pend:pend,flush:flush,size:size};
 home();
 })();
