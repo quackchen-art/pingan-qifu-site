@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#F3EEE6">
+<title>我的衣櫃</title>
+<style>
+:root{--bg:#F3EEE6;--card:#FFFDFA;--tile:#E2D9CC;--ink:#2B211B;--dim:#63564B;--line:#CFC3B4;--pri:#2F2620;--pri2:#4A3B31;--acc:#A33F1F;--soft:#F4DFD5;--bad:#B3261E}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;min-height:48px;touch-action:manipulation}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,p{margin:0}main{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}main.tabbed{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;margin-bottom:8px}h1{font-size:26px;font-weight:800;line-height:1.25}h2{font-size:20px;font-weight:800;line-height:1.3}
+.lnk{font-weight:800;color:var(--acc);padding:0 10px;margin:0 -10px;white-space:nowrap;flex:none}
+.dim{color:var(--dim)}.gap1{margin-top:8px}.gap{margin-top:14px}.gap2{margin-top:26px}.sm{font-size:16px}.ctr{text-align:center}
+.btn{display:block;width:100%;min-height:58px;border-radius:16px;background:var(--pri);color:#fff;font-weight:800;font-size:20px;padding:8px 12px;line-height:1.25}.btn:active{background:var(--pri2)}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--ink)}.btn.alt:active{background:var(--tile)}.btn.red{background:var(--card);color:var(--bad);border:2px solid var(--bad)}.btn:disabled{opacity:.4}
+.btn.lo{min-height:52px;font-size:18px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.card{background:var(--card);border-radius:18px;padding:14px 16px}.card p+p{margin-top:6px}
+.trial{background:#F0DFBD;color:#553B08;border-radius:14px;padding:10px 14px;font-size:16px}
+.warn{background:#FBE3E0;color:#7A1610;border-radius:14px;padding:10px 14px;font-weight:700;margin-bottom:12px}
+.note{background:#F0DFBD;color:#553B08;border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.45;margin-top:8px}
+/* 小按鈕（篩選、選項） */
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:0 15px;font-weight:700;min-height:48px;line-height:1.2}
+.chips button[aria-pressed=true],.chips button.on{background:var(--acc);border-color:var(--acc);color:#fff}.chips small{font-size:15px;font-weight:600;opacity:.8}
+.dot{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(43,33,27,.45);flex:none;display:inline-block}
+.seg{display:flex;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--card)}.seg button{flex:1;min-width:0;font-weight:800;font-size:17px;padding:4px 6px;line-height:1.2}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* 衣服的格子 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cell{position:relative;aspect-ratio:1;background:var(--tile);border-radius:14px;overflow:hidden;display:block;width:100%}
+.cell img,.thumb img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;filter:drop-shadow(0 1px 2px rgba(50,35,20,.35))}
+.cell.raw img,.thumb.raw img{inset:0;width:100%;height:100%;object-fit:cover;filter:none}
+.cell.on{outline:4px solid var(--acc);outline-offset:-4px}.cell.on::after{content:"✓";position:absolute;right:6px;top:6px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:18px;line-height:28px;text-align:center}
+/* 一件衣服的大圖 */
+.stage{position:relative;background:var(--tile);border-radius:18px;height:300px;overflow:hidden}
+.stage canvas,.stage img{position:absolute;left:10px;top:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;filter:drop-shadow(0 2px 4px rgba(50,35,20,.35))}
+.stage.raw canvas,.stage.raw img{left:0;top:0;width:100%;height:100%;filter:none}
+.stage .wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--tile);font-weight:700;color:var(--dim)}
+.pill{position:absolute;left:8px;bottom:8px;background:rgba(255,253,250,.94);border-radius:20px;padding:3px 11px 3px 8px;font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+#v-item .stage{height:clamp(200px,42vh,330px)}
+#v-add:not([hidden]){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#a-work:not([hidden]){flex:1;display:flex;flex-direction:column;min-height:0}#a-stage{flex:1 1 150px;height:auto;min-height:150px;max-height:400px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.cats button{min-height:54px;border-radius:14px;background:var(--pri);color:#fff;font-weight:800;font-size:19px;padding:4px 4px;line-height:1.15}.cats button:active{background:var(--pri2)}
+.cats button.skip{background:none;color:var(--dim);border:2px dashed #9C8E7F;font-size:17px}
+/* 清單 */
+.list{display:flex;flex-direction:column;gap:8px}.it{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:8px;width:100%;text-align:left;min-height:76px}
+.thumb{position:relative;width:60px;height:60px;border-radius:12px;background:var(--tile);flex:none;overflow:hidden}.it .tx{flex:1;min-width:0;line-height:1.35}.it .tx b{display:block}.it .tx span{display:block;font-size:16px;color:var(--dim)}
+.it .rm{flex:none;font-weight:800;color:var(--bad);padding:0 10px;border:2px solid var(--bad);border-radius:12px;background:var(--card)}
+.ol{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.oc{position:relative;background:var(--card);border-radius:16px;padding:8px;text-align:center;display:block;width:100%}.oc img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--tile);border-radius:12px}
+.oc b{display:block;margin-top:6px;line-height:1.3;font-size:17px}.oc span{display:block;font-size:16px;color:var(--dim)}.oc.on{outline:4px solid var(--acc);outline-offset:-4px}
+/* 穿搭板 */
+.board{position:relative;isolation:isolate;aspect-ratio:3/4;height:max(240px,min(calc((100vw - 32px)*4/3),calc(100vh - 300px),640px));margin:0 auto;background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.board.still{touch-action:auto;height:max(240px,min(calc((100vw - 32px)*4/3),52vh,640px))}
+.pc{position:absolute;transform:translate(-50%,-50%);touch-action:none;cursor:grab}.pc img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 1px 3px rgba(50,35,20,.3))}
+.pc.sel{outline:3px dashed var(--acc);outline-offset:3px;border-radius:6px}.board.still .pc{cursor:default}
+.board .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--dim)}
+.ctl{display:flex;gap:8px;margin-top:10px}.ctl button{min-height:52px;border-radius:14px;background:var(--card);border:2px solid var(--ink);font-weight:800;font-size:17px;line-height:1.15;padding:2px 6px}.ctl .pm{flex:none;width:56px;font-size:28px;line-height:1}.ctl .w{flex:1;min-width:0}.ctl button:disabled{opacity:.35}
+/* 月曆 */
+.mo{display:flex;align-items:center;justify-content:space-between}.mo button{width:52px;font-size:30px;font-weight:800;color:var(--acc);border-radius:14px}.mo button:disabled{color:var(--line)}
+.wk,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.wk{font-size:15px;color:var(--dim);text-align:center;margin:6px 0 4px}
+.cal button{position:relative;min-height:58px;aspect-ratio:1/1.12;border-radius:12px;background:var(--card);font-weight:700;font-size:16px;overflow:hidden;display:flex;align-items:flex-start;justify-content:flex-start;padding:2px 0 0 5px;line-height:1.2}
+.cal button img{position:absolute;left:3px;right:3px;bottom:3px;top:21px;width:calc(100% - 6px);height:calc(100% - 24px);object-fit:contain}
+.cal button.has{background:var(--tile)}.cal button.now{outline:3px solid var(--acc);outline-offset:-3px}.cal button:disabled{background:none;color:#B5A898;cursor:default}.cal i{display:block}
+input[type=text]{display:block;width:100%;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--card)}input[type=text]:focus{border-color:var(--ink);outline:none}
+ul{margin:8px 0 0;padding-left:22px}li+li{margin-top:4px}
+/* 下面的三個分頁 */
+#tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+#tabs button{flex:1;max-width:187px;min-height:64px;font-weight:800;font-size:18px;color:var(--dim);border-top:4px solid transparent;margin-top:-2px;line-height:1.15;padding:0 2px}#tabs button[aria-current=page]{color:var(--acc);border-top-color:var(--acc)}
+#busy{position:fixed;inset:0;background:rgba(43,33,27,.82);color:#fff;z-index:9;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;font-weight:700}
+#toast.low{bottom:calc(18px + env(safe-area-inset-bottom))}#toast.up{bottom:auto;top:calc(66px + env(safe-area-inset-top))}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));background:#2B211B;color:#fff;border-radius:14px;padding:12px 16px;text-align:center;font-weight:700;z-index:10;pointer-events:none;line-height:1.4}
+:root:not(:lang(zh)) .btn{font-size:18px}:root:not(:lang(zh)) .cats button{font-size:16px}:root:not(:lang(zh)) #tabs button{font-size:16px}:root:not(:lang(zh)) .seg button{font-size:16px}:root:not(:lang(zh)) .ctl button{font-size:16px}:root:not(:lang(zh)) h1{font-size:24px}
+@media(max-height:620px){.cats button{min-height:48px}#a-work h2{margin-top:8px}}
+:lang(ko){word-break:keep-all}
+@media(max-width:340px){.ctl .pm{width:50px}.ctl button{padding:2px 3px}h1{font-size:24px}.btn{font-size:18px}.cats button{font-size:17px}.chips button{padding:0 12px}:root:not(:lang(zh)) .cats button{font-size:15px}:root:not(:lang(zh)) h1{font-size:22px}}
+</style>
+</head>
+<body>
+<!-- 衣櫃 -->
+<main id="v-closet" data-v class="tabbed">
+  <div class="top"><h1>我的衣櫃</h1><button class="lnk" id="c-set">設定</button></div>
+  <p class="warn" id="c-nodb" hidden>這個瀏覽器現在不能存東西（可能是無痕視窗，或手機空間滿了）。請換一般的視窗再開一次。</p>
+  <div class="row"><button class="btn" id="c-cam">拍衣服</button><button class="btn alt" id="c-gal">從相簿選</button></div>
+  <p class="dim sm gap1">從相簿可以一次選很多張。</p>
+  <div class="card gap" id="c-empty" hidden><p><b>衣櫃還是空的。</b></p><p>先拍一件衣服，或從相簿選幾張。</p><p class="dim sm">把衣服平放在單色的床單或地板上拍，背景去得最乾淨。</p></div>
+  <div id="c-has" hidden>
+    <div class="chips gap" id="c-cats"></div>
+    <div class="chips gap1"><button id="c-more" aria-expanded="false">用顏色、季節找</button></div>
+    <div id="c-fil" hidden><div class="chips gap1" id="c-cols"></div><div class="chips gap1" id="c-seas"></div></div>
+    <p class="dim sm gap" id="c-n"></p>
+    <div class="grid gap1" id="c-grid"></div>
+    <p class="gap" id="c-none" hidden>沒有符合的衣服。</p>
+    <button class="btn alt gap" id="c-all" hidden>看全部的衣服</button>
+    <button class="btn alt gap2" id="c-idle">看很久沒穿的衣服</button>
+  </div>
+  <p class="trial gap2"><b>網頁試玩版</b> <span id="ver" data-raw></span><br>照片只存在這台手機的瀏覽器裡，不會傳出去。清掉瀏覽器資料，照片就沒了。</p>
+</main>
+
+<!-- 加衣服：一張一張來 -->
+<main id="v-add" data-v hidden>
+  <div class="top"><h1 id="a-n"></h1><button class="lnk" id="a-x">不加了</button></div>
+  <div id="a-work">
+    <div class="stage" id="a-stage"><canvas id="a-cv" width="8" height="8"></canvas><span class="pill" id="a-col" hidden><i class="dot"></i><span></span></span><div class="wait" id="a-wait">正在去背…</div></div>
+    <p class="note" id="a-note" role="status" hidden></p>
+    <div class="seg gap1" id="a-mode"><button data-m="cut">去掉背景</button><button data-m="orig">保留原圖</button></div>
+    <div class="row gap1" id="a-adj"><button class="btn alt lo" id="a-less">去少一點</button><button class="btn alt lo" id="a-more">去多一點</button></div>
+    <h2 class="gap">這是什麼？點一下就存</h2>
+    <div class="cats" id="a-cats"></div>
+  </div>
+  <div id="a-end" hidden>
+    <div class="card"><p><b id="a-sum"></b></p><p id="a-bad" hidden></p></div>
+    <button class="btn gap" id="a-cam">再拍一件</button>
+    <button class="btn alt gap" id="a-gal">再從相簿選</button>
+    <button class="btn alt gap" id="a-done">看衣櫃</button>
+  </div>
+</main>
+
+<!-- 一件衣服 -->
+<main id="v-item" data-v hidden>
+  <div class="top"><h1 id="i-t"></h1><button class="lnk" id="i-ok">好了</button></div>
+  <div class="stage" id="i-stage"><img id="i-img" alt=""></div>
+  <p class="gap" id="i-st"></p>
+  <button class="btn gap" id="i-wear">今天穿這件</button>
+  <div id="i-worn" hidden><p class="gap"><b>今天記過這件了。</b></p><button class="btn alt gap1" id="i-today">看今天的紀錄</button></div>
+  <h2 class="gap2">類別</h2><div class="chips gap1" id="i-cats"></div>
+  <h2 class="gap2">顏色</h2><div class="chips gap1" id="i-cols"></div>
+  <h2 class="gap2">季節（可以不選）</h2><div class="chips gap1" id="i-seas"></div>
+  <h2 class="gap2">名稱或備註</h2>
+  <input type="text" id="i-name" class="gap1" maxlength="30" placeholder="可以不寫" aria-label="名稱或備註" data-rawvalue>
+  <button class="btn red gap2" id="i-del">刪掉這件</button>
+  <div id="i-sure" hidden><p class="gap2">刪掉以後，這件衣服的穿著紀錄和穿搭裡的它也會一起拿掉。</p><div class="row gap1"><button class="btn red" id="i-yes">真的刪掉</button><button class="btn alt" id="i-no">先不要</button></div></div>
+</main>
+
+<!-- 穿搭 -->
+<main id="v-outfits" data-v class="tabbed" hidden>
+  <div class="top"><h1>穿搭</h1></div>
+  <div class="card" id="o-need" hidden><p><b>衣櫃裡還沒有衣服。</b></p><p>先到「衣櫃」放幾件衣服，再回來配。</p></div>
+  <div id="o-can">
+    <button class="btn" id="o-new">自己配一套</button>
+    <button class="btn alt gap" id="o-rand">隨機配一套</button>
+    <p class="dim gap" id="o-empty" hidden>還沒有存過穿搭。按「自己配一套」，挑幾件衣服擺在一起。</p>
+    <p class="dim sm gap2" id="o-n"></p>
+    <div class="ol gap1" id="o-list"></div>
+  </div>
+</main>
+
+<!-- 配一套：穿搭板 -->
+<main id="v-board" data-v hidden>
+  <div class="top"><h1>自己配一套</h1><button class="lnk" id="b-x">不存了</button></div>
+  <div class="board" id="b-board"></div>
+  <p class="dim sm ctr gap1" id="b-hint"></p>
+  <div class="ctl"><button class="pm" id="b-minus" aria-label="縮小">－</button><button class="pm" id="b-plus" aria-label="放大">＋</button><button class="w" id="b-rm">拿掉</button><button class="w" id="b-add">加衣服</button></div>
+  <button class="btn gap" id="b-save">存起來</button>
+</main>
+
+<!-- 存好的一套 -->
+<main id="v-outfit" data-v hidden>
+  <div class="top"><h1>這一套</h1><button class="lnk" id="f-ok">好了</button></div>
+  <div class="board still" id="f-board"></div>
+  <p class="gap" id="f-st"></p>
+  <button class="btn gap" id="f-wear">今天穿這套</button>
+  <div id="f-worn" hidden><p class="gap"><b>今天記過這套了。</b></p><button class="btn alt gap1" id="f-today">看今天的紀錄</button></div>
+  <h2 class="gap2">這一套的名字</h2>
+  <input type="text" id="f-name" class="gap1" maxlength="20" placeholder="可以不寫" aria-label="這一套的名字" data-rawvalue>
+  <button class="btn alt gap2" id="f-edit">改這一套</button>
+  <button class="btn red gap" id="f-del">刪掉這套</button>
+  <div class="row gap" id="f-sure" hidden><button class="btn red" id="f-yes">真的刪掉</button><button class="btn alt" id="f-no">先不要</button></div>
+</main>
+
+<!-- 選衣服 -->
+<main id="v-pick" data-v hidden>
+  <div class="top"><h1 id="p-t">選衣服</h1><button class="lnk" id="p-ok">好了</button></div>
+  <p class="dim sm" id="p-hint">點一下選起來，再點一下就取消。</p>
+  <div class="chips gap" id="p-cats"></div>
+  <div class="grid gap" id="p-grid"></div>
+  <div class="ol gap" id="p-ofs" hidden></div>
+  <p class="dim gap" id="p-none" hidden>這裡還沒有東西。</p>
+  <button class="btn gap2" id="p-ok2">選好了</button>
+</main>
+
+<!-- 月曆 -->
+<main id="v-cal" data-v class="tabbed" hidden>
+  <div class="top"><h1>哪天穿什麼</h1></div>
+  <div class="mo"><button id="m-p" aria-label="上個月">‹</button><h2 id="m-t" data-raw></h2><button id="m-n" aria-label="下個月">›</button></div>
+  <div class="wk" id="m-w" data-raw></div>
+  <div class="cal" id="m-g"></div>
+  <p class="dim sm gap" id="m-s"></p>
+  <button class="btn gap" id="m-today">記今天穿什麼</button>
+  <p class="dim sm gap">以前的日子也可以補記，點那一天就好。</p>
+</main>
+
+<!-- 某一天 -->
+<main id="v-day" data-v hidden>
+  <div class="top"><h1 id="d-t" data-raw></h1><button class="lnk" id="d-ok">好了</button></div>
+  <p class="dim" id="d-none" hidden>這一天還沒有記穿什麼。</p>
+  <div class="list" id="d-list"></div>
+  <button class="btn gap" id="d-add">加衣服或穿搭</button>
+  <button class="btn red gap2" id="d-clr">這一天全部清掉</button>
+  <div class="row gap2" id="d-sure" hidden><button class="btn red" id="d-yes">真的清掉</button><button class="btn alt" id="d-no">先不要</button></div>
+</main>
+
+<!-- 很久沒穿 -->
+<main id="v-idle" data-v hidden>
+  <div class="top"><h1>很久沒穿</h1><button class="lnk" id="l-ok">好了</button></div>
+  <p class="dim sm" id="l-how">最久沒穿的排在最上面。點一件可以看它。</p>
+  <div class="list gap" id="l-list"></div>
+</main>
+
+<!-- 隨機配一套 -->
+<main id="v-rand" data-v hidden>
+  <div class="top"><h1>隨機配一套</h1><button class="lnk" id="r-ok">好了</button></div>
+  <p>選幾個類別，每個類別隨機抽一件。</p><p class="dim sm">這是隨機抽的，不是建議。</p>
+  <div class="chips gap" id="r-cats"></div>
+  <button class="btn gap" id="r-go">隨機抽一套</button>
+  <div id="r-out" hidden>
+    <div class="board still gap" id="r-board"></div>
+    <button class="btn alt gap" id="r-use">拿去自己調整</button>
+  </div>
+</main>
+
+<!-- 設定 -->
+<main id="v-set" data-v hidden>
+  <div class="top"><h1>設定</h1><button class="lnk" id="s-ok">好了</button></div>
+  <h2>語言</h2><div class="chips gap1" id="lgs"></div>
+  <h2 class="gap2">用了多少空間</h2><p class="gap1" id="s-use"></p>
+  <button class="btn red gap" id="s-del">全部刪掉</button>
+  <div id="s-sure" hidden><p class="gap">衣服、穿搭和月曆上的紀錄都會刪掉，救不回來。</p><div class="row gap1"><button class="btn red" id="s-yes">真的全部刪掉</button><button class="btn alt" id="s-no">先不要</button></div></div>
+  <h2 class="gap2">這是網頁試玩版</h2>
+  <p class="trial gap1">照片只存在這台手機的瀏覽器裡，不會傳出去，也不用帳號。清掉瀏覽器資料，照片就沒了。</p>
+  <p class="gap">去背只對單色的背景有效。背景比較雜的照片，會直接放原圖。</p>
+  <h2 class="gap2">手機版打算再加的</h2>
+  <ul><li>背景比較雜的照片也能去背</li><li>照片另外存一份在手機裡，可以備份、換手機帶著走</li></ul>
+  <p class="dim sm gap2">我的衣櫃 <span data-raw id="ver2"></span></p>
+</main>
+
+<nav id="tabs"><button data-t="closet">衣櫃</button><button data-t="outfits">穿搭</button><button data-t="cal">月曆</button></nav>
+<div id="busy" hidden><p id="busy-t"></p></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="f-cam" accept="image/*" capture="environment" hidden>
+<input type="file" id="f-gal" accept="image/*" multiple hidden>
+<script src="lang.js"></script><script src="i18n.js"></script>
+<script src="cut.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
