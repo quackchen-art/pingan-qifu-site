@@ -4,7 +4,7 @@
    畫圖：格子大小一律是整數像素。看全圖時畫在一張底圖上（貼一顆只改一格）；放大以後只畫看得到的格子（超過 700 格就把底圖拉大）。 */
 (function(){
 'use strict';
-var VER='0.1.0',$=function(s){return document.querySelector(s)},L=window.L10;
+var VER='0.2.0',$=function(s){return document.querySelector(s)},L=window.L10;
 var F=function(s){var a=arguments;return L?L.f.apply(L,a):s.replace(/\{(\d)\}/g,function(_,i){return a[+i+1]})};
 var FT=window.__ft||CanvasRenderingContext2D.prototype.fillText,RM=false;
 try{RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
@@ -69,6 +69,7 @@ function show(v){if(view==='play'&&v!=='play')leavePlay();$('#ask').hidden=true;
   document.querySelectorAll('[data-v]').forEach(function(e){e.hidden=e.id!=='v-'+v});
   if(v!=='home'&&view==='home'){try{history.pushState({v:1},'')}catch(e){}}view=v;document.body.className=v==='play'?'play':'';if(v==='home')home();window.scrollTo(0,0)}
 window.addEventListener('popstate',function(){if(view!=='home')show('home')});
+window.onBack=function(){if(!$('#see').hidden){$('#see-x').onclick();return true}if(!$('#ask').hidden){$('#ask-n').onclick();return true}if(view!=='home'){show('home');return true}return false};
 function toast(m){var t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},2600)}
 var askFn=null;
 function ask(msg,yes,fn){$('#toast').hidden=true;$('#ask-t').textContent=msg;$('#ask-y').textContent=yes;askFn=fn;$('#ask').hidden=false}
@@ -202,7 +203,8 @@ function picture(){var n=P.w,cs=Math.floor(1200/n),m=Math.round(cs*1.4),c=docume
   x.fillStyle='#1C1433';x.fillRect(0,0,c.width,c.height);x.fillStyle='#FFC53D';x.fillRect(m-8,m-8,B+16,B+16);x.fillStyle='#130D25';x.fillRect(m-3,m-3,B+6,B+6);
   for(var q=0;q<P.n2;q++)x.drawImage(at.c,P.cells[q]*cs,0,cs,cs,m+(q%n)*cs,m+(q/n|0)*cs,cs,cs);return c}
 function fname(){return'zuanshi_'+P.id+'.png'}
-function canShare(){try{return!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'a.png',{type:'image/png'})]}))}catch(e){return false}}
+function nat(){try{return!!(window.AndroidBridge&&AndroidBridge.shareImage)}catch(e){return false}}
+function canShare(){if(nat())return true;try{return!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'a.png',{type:'image/png'})]}))}catch(e){return false}}
 function prepOut(){OUT=null;var p=P;try{var c=picture();if(c.toBlob)c.toBlob(function(b){if(b&&P===p)OUT={b:b,c:c}},'image/png')}catch(e){}}
 function see(c){$('#toast').hidden=true;try{$('#see-i').src=(c||picture()).toDataURL('image/png');$('#see').hidden=false}catch(e){toast('沒有存成功，再試一次')}}
 $('#see-x').onclick=function(){$('#see').hidden=true;$('#see-i').removeAttribute('src')};
@@ -210,7 +212,7 @@ function download(b){var a=document.createElement('a'),u=URL.createObjectURL(b);
 $('#d-save').onclick=function(){if(!P)return;
   try{if(window.AndroidBridge&&AndroidBridge.saveImage){toast(AndroidBridge.saveImage(picture().toDataURL('image/png'),fname())?'存到手機的相簿裡了':'沒有存成功，再試一次');return}}catch(e){}
   try{if(!('download' in document.createElement('a')))return see(OUT&&OUT.c);if(OUT)return download(OUT.b);var c=picture();if(!c.toBlob)return see(c);c.toBlob(function(b){if(b)download(b);else see(c)},'image/png')}catch(e){see()}};
-$('#d-share').onclick=function(){if(!P)return;var send=function(b){try{navigator.share({files:[new File([b],fname(),{type:'image/png'})]}).catch(function(e){if(!e||e.name!=='AbortError')toast('沒辦法分享，請改按「存成圖片」')})}catch(e){toast('沒辦法分享，請改按「存成圖片」')}};
+$('#d-share').onclick=function(){if(!P)return;if(nat()){try{if(!AndroidBridge.shareImage(picture().toDataURL('image/png'),fname()))toast('沒辦法分享，請改按「存成圖片」')}catch(e){toast('沒辦法分享，請改按「存成圖片」')}return}var send=function(b){try{navigator.share({files:[new File([b],fname(),{type:'image/png'})]}).catch(function(e){if(!e||e.name!=='AbortError')toast('沒辦法分享，請改按「存成圖片」')})}catch(e){toast('沒辦法分享，請改按「存成圖片」')}};
   if(OUT)send(OUT.b);else try{picture().toBlob(function(b){if(b)send(b)},'image/png')}catch(e){toast('沒辦法分享，請改按「存成圖片」')}};
 
 /* ---------- 聲音（預設關；自己合成，沒有聲音檔） ---------- */
@@ -262,6 +264,7 @@ function setOpen(){show('set');chips($('#s-snd'),S.snd?1:0,function(v){S.snd=v==
 $('#s-ok').onclick=function(){show('home')};
 $('#s-del').onclick=function(){ask('所有的圖都要重來嗎？貼好的鑽石會全部清掉，自己做的圖會留著。','真的全部重來',function(){PICS.concat(OWN).forEach(function(p){sdel('zs.p.'+p.id)});PR={};show('home');toast('全部重來了')})};
 
+if(window.AndroidBridge)[].forEach.call(document.querySelectorAll('.trial'),function(p,i){p.innerHTML='<b>版本</b> <span id="ver'+(i?'2':'')+'" data-raw></span><br>進度只存在這台手機裡，不會傳出去。'});
 $('#ver').textContent=VER;$('#ver2').textContent=VER;if(L)L.picker($('#lgs'));
 /* 測試用 */
 window.__zs={ver:VER,S:S,pics:PICS,own:OWN,view:function(){return view},home:home,show:show,open:function(id){var p=byId(id);if(p)open(p);return!!p},ownOpen:ownOpen,ownFile:ownFile,makePic:makePic,setOpen:setOpen,
