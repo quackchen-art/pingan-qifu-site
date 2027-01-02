@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>家人安心</title>
@@ -30,6 +29,8 @@ p{margin:.3em 0 .6em}
 .btn.soft{background:var(--g3);color:var(--g)}
 .btn:disabled{opacity:.45}
 .row{display:flex;gap:10px}.row>*{flex:1}
+/* 傳給家人那一頁：360 寬、特大字時不剩一個字掉到下一行 */
+#c-share,#c-save{padding-inline:4px;font-size:min(1.1em,6.2vw)}#c-line{font-size:min(1.3em,9vw)}
 .hello{font-size:1.25em;font-weight:800;margin:4px 0}
 .date{color:var(--mo);font-size:.9em}
 .steps{display:flex;align-items:center;gap:12px;background:var(--g);color:#fff;border-radius:18px;padding:14px 16px;margin:12px 0}
@@ -124,6 +125,17 @@ textarea,input[type=text]{width:100%;font:inherit;font-size:1em;border:2px solid
 .offck{opacity:.5}
 .chip.hid{background:#f1efe8;color:#9a988f;text-decoration:line-through;border-style:dashed}
 .chip.mine{border-color:var(--g)}
+/* 家人版 */
+.bknav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px}.bknav b{font-size:1.2em;color:var(--g)}.bknav .mini{min-width:60px;min-height:52px;font-size:1em}.bknav .mini:disabled{opacity:.3}
+.bkd{font-weight:900;color:var(--g);margin:16px 0 6px}.bkg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bkg button{border:0;padding:0;background:none;font:inherit;border-radius:16px;overflow:hidden;line-height:0}.bkg img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--line)}
+.bkw{background:#fff;border-radius:16px;padding:12px 14px;margin:8px 0;font-weight:700}.bkv{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--g);background:#fff;color:var(--g);border-radius:16px;padding:12px 14px;margin:8px 0;font:inherit;font-weight:800;min-height:60px}
+.bkrow{display:flex;gap:8px;align-items:stretch}.bkrow>:first-child{flex:1}.bkrow .x{align-self:center}
+#bk-view{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;background:#17201C;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:16px;gap:8px}#bk-view img{max-width:100%;max-height:70vh;object-fit:contain;border-radius:12px;margin:0 auto}#bk-view p{text-align:center;margin:4px 0;font-weight:700}
+.vor{background:#fff;border-radius:18px;padding:14px;margin:10px 0}.vor b{display:block;font-size:1.1em}.vor .row{margin-top:8px;flex-wrap:wrap}.vor .row>*{flex:1 1 40%}.vor .btn{margin:0;min-height:54px;font-size:1em;padding:10px 8px}
+.msph{display:flex;align-items:center;gap:12px;margin:10px 0}.msph img{width:120px;height:90px;object-fit:cover;border-radius:12px}
+.msr{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;margin:8px 0}.msr img{width:60px;height:60px;border-radius:12px;object-fit:cover;flex:none}.msr span{flex:1;font-weight:700}.msr small{display:block;color:var(--mo);font-weight:600}
+.bdrow{display:flex;gap:10px}.bdrow select{flex:1;min-width:0;font:inherit;border:2px solid var(--line);border-radius:14px;padding:12px;background:#fff;color:var(--ink)}
+#h-fam{background:#FFF1C9;border-radius:18px;padding:14px 16px;margin:12px 0}#h-fam img{width:100%;max-height:300px;object-fit:cover;border-radius:14px;display:block;margin-bottom:10px}#h-fam b{display:block;font-size:1.25em;line-height:1.4}#h-fam small{display:block;text-align:right;font-weight:700;color:#7A5400}
 .foodx{margin-top:14px}
 .foodx p{margin:0 0 6px}
 .chip.sm{font-size:.66em;min-height:36px;padding:4px 9px;border-width:2px}
@@ -278,6 +290,7 @@ table.wk th{background:var(--g3);color:var(--g)}
   <div class="streak" id="h-streak" hidden></div>
   <div class="steps" id="h-steps" hidden><span class="s-ic">🚶</span><div><div class="note" style="color:#DDEFE6">今天走了</div><b id="h-steps-n">—</b> 步</div><button id="h-steps-btn" type="button" hidden>開啟計步</button></div>
   <button class="btn big quick" id="h-quick">👍 我現在很好</button>
+  <div id="h-fam" hidden></div>
   <div id="h-alert"></div>
   <h3 style="margin-top:14px" id="h-tl-h">今天要回報的事</h3>
   <div class="tl" id="h-tl"></div>
@@ -286,6 +299,7 @@ table.wk th{background:var(--g3);color:var(--g)}
   <div id="h-flags"></div>
   <button class="btn alt" id="h-sum">📮 把今天的總報告傳給家人</button>
   <button class="btn alt" id="h-week">看這週、這個月的情況</button>
+  <button class="btn alt" id="h-book" hidden>📖 看回憶冊</button>
   <div class="sosbar"><button id="h-sos" type="button">🆘 緊急求助</button></div>
 </main>
 
@@ -368,6 +382,79 @@ table.wk th{background:var(--g3);color:var(--g)}
   <button class="btn" id="fd-ok">完成</button>
 </main>
 
+<!-- 裝好之後：放進家人的心意 -->
+<main id="v-gift" hidden>
+  <h2>裝好了！再放一點家人的心意？</h2>
+  <p>趁您還在旁邊，現在弄最方便。以後也可以在「設定」裡改。</p>
+  <div class="opts" id="gf-list"></div>
+  <p class="note" id="gf-note"></p>
+  <button class="btn big" id="gf-done">開始使用</button>
+</main>
+
+<!-- 回憶冊 -->
+<main id="v-book" hidden>
+  <div class="top"><button class="lnk" id="bk-back">‹ 返回</button><span></span></div>
+  <h2 id="bk-h">回憶冊</h2>
+  <div class="bknav"><button class="mini" id="bk-prev" type="button" aria-label="上個月">◀</button><b id="bk-m"></b><button class="mini" id="bk-next" type="button" aria-label="下個月">▶</button></div>
+  <div id="bk-fam" hidden>
+    <button class="btn" id="bk-mm">把這個月做成一本</button>
+    <button class="btn alt" id="bk-yy">把這一年做成一本</button>
+    <button class="btn alt" id="bk-au" hidden></button>
+    <p class="tip" id="bk-tip" role="status" hidden></p>
+  </div>
+  <div class="card" id="bk-done" hidden><h3>做好了！</h3><img class="pic" id="bk-cov" alt="封面"><p class="note" id="bk-info"></p>
+    <button class="btn" id="bk-share">傳給家人</button><button class="btn alt" id="bk-save">存到手機</button></div>
+  <div id="bk-list"></div>
+  <p class="note" id="bk-note" hidden></p>
+  <button class="btn alt" id="bk-home" type="button">🏠 回首頁</button>
+</main>
+<div id="bk-view" hidden><img id="bk-img" alt=""><p id="bk-cap"></p><div class="row"><button class="btn alt" id="bk-del" type="button">刪掉這張</button><button class="btn" id="bk-close" type="button">關閉</button></div></div>
+
+<!-- 家人的聲音 -->
+<main id="v-vo" hidden>
+  <div class="top"><button class="lnk" id="vo-back">‹ 返回</button><span></span></div>
+  <h2 data-pro>用家人的聲音提醒</h2>
+  <p>時間到了，手機會放您錄的這段話。例如：「阿嬤，吃飯了沒？吃完按一下喔！」</p>
+  <p class="note">錄 10 秒以內最剛好。孫子、孫女來錄，長輩最開心。</p>
+  <div id="vo-list"></div>
+  <p class="tip" id="vo-tip" role="status" hidden></p>
+  <p class="note">聲音大小跟手機的通知音量一樣。手機開靜音或勿擾時，不會放出來。</p>
+  <button class="btn" id="vo-ok">完成</button>
+</main>
+
+<!-- 家人的話 -->
+<main id="v-msg" hidden>
+  <div class="top"><button class="lnk" id="ms-back">‹ 返回</button><span></span></div>
+  <h2 data-pro>家人的話</h2>
+  <p>先寫好幾句，長輩每天回報完，首頁就會出現一句。每天換一句，輪完再從頭開始。</p>
+  <div class="card"><h3 id="ms-eh">加一句</h3>
+    <textarea id="ms-t" rows="2" maxlength="60" placeholder="例如：媽，你今天也很棒！"></textarea>
+    <p class="note" style="margin:10px 0 4px">誰說的（可以不填）</p><input type="text" id="ms-w" maxlength="10" placeholder="例如：小明">
+    <div class="msph" id="ms-ph" hidden><img alt="這一句的照片"><button class="mini del" type="button">拿掉照片</button></div>
+    <div class="row"><button class="btn alt" id="ms-pic" type="button">🖼️ 配照片</button><button class="btn" id="ms-add" type="button">加進去</button></div>
+    <p class="note" style="margin:6px 0">不知道寫什麼？點一句就加進去：</p><div class="chips" id="ms-ex" style="justify-content:flex-start"></div></div>
+  <h3 id="ms-n"></h3>
+  <div id="ms-list"></div>
+  <button class="btn" id="ms-ok">完成</button>
+</main>
+
+<!-- 卡片的樣子 -->
+<main id="v-look" hidden>
+  <div class="top"><button class="lnk" id="lk-back">‹ 返回</button><span></span></div>
+  <h2 data-pro>卡片的樣子</h2>
+  <p>每天傳到家族群組的那張卡，可以換成你們家的樣子。</p>
+  <div class="card"><h3>全家福照片</h3>
+    <div class="msph" id="lk-ph" hidden><img alt="全家福"><button class="mini del" type="button">拿掉照片</button></div>
+    <button class="btn alt" id="lk-pic" type="button">🖼️ 從相簿選一張</button></div>
+  <div class="card"><label class="sw" style="padding:0;margin:0 0 10px"><input type="checkbox" id="lk-fest"> 過年、母親節、父親節、生日，自動換樣子</label>
+    <p class="note" style="margin:6px 0">這位長輩是</p><div class="chips" id="lk-who" style="justify-content:flex-start"><button class="chip" data-w="m" type="button">媽媽、阿嬤</button><button class="chip" data-w="f" type="button">爸爸、阿公</button></div>
+    <p class="note" style="margin:12px 0 4px">生日</p><div class="bdrow"><select id="lk-mo" aria-label="月"></select><select id="lk-da" aria-label="日"></select></div></div>
+  <h3>看看樣子</h3>
+  <div class="chips" id="lk-tabs" style="justify-content:flex-start;margin-bottom:10px"></div>
+  <img class="pic" id="lk-img" alt="卡片預覽">
+  <button class="btn" id="lk-ok">完成</button>
+</main>
+
 <main id="v-set" hidden>
   <div class="top"><button class="lnk" id="st-back">‹ 返回</button><span></span></div>
   <h2>設定</h2>
@@ -383,6 +470,12 @@ table.wk th{background:var(--g3);color:var(--g)}
     <button class="btn soft" id="st-food">🍚 吃飯的選單（加上我家常吃的）</button>
     <button class="btn soft" id="st-rules">🔔 哪些狀況要通知家人</button>
     <p class="note" style="margin-top:6px">在「要回報哪些事」裡，每一項都可以點「📨 回報完立刻傳給家人」：長輩回報完那一項，就直接跳到 LINE 傳出去，不用等晚上的總報告。</p></div>
+  <div class="card" id="st-pro"><h3 data-pro>❤️ 放進家人的心意</h3>
+    <button class="btn soft" id="st-book">📖 回憶冊</button>
+    <button class="btn soft" id="st-vo">🔊 用家人的聲音提醒</button>
+    <button class="btn soft" id="st-msg">💌 家人的話</button>
+    <button class="btn soft" id="st-look">🎀 卡片的樣子</button>
+    <button class="btn soft" id="st-mon">📊 看這個月的情況</button></div>
   <div class="card"><h3>🆘 緊急聯絡人</h3><p class="note">長輩按「緊急求助」時，可以一鍵打給這些人。</p><div id="st-sos"></div></div>
   <div class="card"><h3>多久傳一次給家人</h3>
     <div class="opts" id="st-share">
@@ -394,28 +487,32 @@ table.wk th{background:var(--g3);color:var(--g)}
   <div class="card"><h3>字的大小</h3><div class="chips" id="st-fs"><button class="chip" data-fs="" type="button">標準</button><button class="chip" data-fs="fs-l" type="button">大</button><button class="chip" data-fs="fs-xl" type="button">特大</button></div></div>
   <div class="card"><h3>語言</h3><div class="chips" id="s-lang" style="justify-content:flex-start"></div></div>
   <div class="card"><h3>計步</h3><p class="note" id="st-steps-note"></p><button class="mini" id="st-steps" type="button">開啟計步</button></div>
-  <div class="card"><h3>資料與隱私</h3><p class="note">紀錄只存在這支手機，不上傳、不需要帳號。只有按「傳到 LINE」時，才會把那張卡交給 LINE。刪除 APP 會一併刪除所有紀錄。</p>
+  <div class="card"><h3>資料與隱私</h3><p class="note">紀錄、照片和錄音只存在這支手機，不上傳、不需要帳號。只有按「傳到 LINE」時，才會把那張卡交給 LINE。刪除 APP 會一併刪除所有紀錄。</p>
     <button class="mini del" id="st-clear" type="button">清除所有紀錄</button></div>
   <button class="btn" id="st-save">儲存</button>
   <p class="note center" id="st-ver"></p>
 </main>
 
-<!-- money:start（由 shared/sync.js 產生，不要直接改） -->
 <script src="lang.js"></script>
 <script src="i18n.js"></script>
+<!-- money:start（由 shared/sync.js 產生，不要直接改） -->
 <script>
 /* 加購＋廣告共用模組（factory 共用，改這裡再跑 node shared/sync.js）。
    原生沒有放進收費元件時（PayBridge 不存在）＝全部免費，只標示「加購功能・現在免費」。
    收費打開後：沒買的人進不去加購功能，但已經存的資料一律還看得到、刪得掉。 */
 (function(){
-  var PB=window.PayBridge||null,AB=window.AdsBridge||null,C=null,S={on:false,owned:false,pending:false,price:'',ready:false},T=0;
+  var PB=window.PayBridge||null,AB=window.AdsBridge||null,C=null,S={on:false,owned:false,noads:false,pending:false,price:'',price2:'',ready:false},T=0;
   var CSS='.mny-chip{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#FFF1C9;color:#6B4A00;font-size:15px;font-weight:800;line-height:1.5;vertical-align:middle;white-space:nowrap}'+
-    '#mny{position:fixed;inset:0;z-index:40;overflow:auto;background:#FFFDF8;color:#2B2A26}#mny .in{max-width:600px;margin:0 auto;padding:12px 16px 40px}'+
+    '#mny{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;overflow:auto;background:#FFFDF8;color:#2B2A26}#mny .in{max-width:600px;margin:0 auto;padding:12px 16px 40px}'+
     '#mny ul{list-style:none;margin:12px 0;padding:0}#mny li{padding:12px 0;border-bottom:1px solid #EFE7D6;font-weight:700}#mny li:before{content:"✔ ";color:#1E6E4E;font-weight:900}'+
     '#mny .pr{font-size:1.5em;font-weight:900;margin:10px 0 2px}#mny .fr{background:#E9F5EE;color:#14513A;border-radius:14px;padding:12px 14px;font-weight:800;margin:12px 0}';
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-  function read(){if(!PB)return;try{var o=JSON.parse(PB.state());['on','owned','pending','ready'].forEach(function(k){S[k]=!!o[k];});S.price=o.price||'';}catch(e){}}
+  function read(){if(!PB)return;try{var o=JSON.parse(PB.state());['on','owned','noads','pending','ready'].forEach(function(k){S[k]=!!o[k];});S.price=o.price||'';S.price2=o.price2||'';}catch(e){}}
   function can(){return !S.on||S.owned;}
+  /* 沒廣告：買了完整的，或只買了「去廣告」（C.lite，第二個商品） */
+  function quiet(){return S.owned||S.noads;}
+  /* 還沒問到 Google Play 的價格時：中文寫台幣參考價，外語不寫（各國幣別不同） */
+  function cost(p,f){return p||(/^zh/i.test(document.documentElement.lang||'zh')?f:'');}
   function chip(){var s=el('span','mny-chip');s.dataset.mnyChip='1';return s;}
   function paint(s){var h=S.owned||(!S.on&&s.parentNode&&s.parentNode.dataset.pro==='lock'),t=S.on?'🔒 '+C.name:C.name+'・現在免費';if(s.hidden!==h)s.hidden=h;if(s.textContent!==t)s.textContent=t;}
   /* 在有 data-pro 的元素後面加標示；重畫過的畫面也會補上 */
@@ -431,31 +528,42 @@ table.wk th{background:var(--g3);color:var(--g)}
     i.appendChild(el('p','',S.owned?'包含：':C.name+'有這些：'));
     var u=el('ul');C.feats.concat(C.ads?['沒有廣告']:[]).forEach(function(f){u.appendChild(el('li','',f));});i.appendChild(u);
     if(S.on&&!S.owned){
-      i.appendChild(el('div','pr',S.price||C.price));i.appendChild(el('p','note','付一次，永久使用，沒有月費。由 Google Play 收款。'));
+      var pz=cost(S.price,C.price);if(pz)i.appendChild(el('div','pr',pz));i.appendChild(el('p','note','付一次，永久使用，沒有月費。由 Google Play 收款。'));
       if(S.pending)i.appendChild(el('div','fr','付款還在處理中，完成後會自動打開，不用再買一次。'));
       var y=el('button','btn','購買'+C.name);y.type='button';y.disabled=S.pending;y.onclick=function(){msg('正在打開 Google Play…');try{PB.buy();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};i.appendChild(y);
       var r=el('button','btn alt','以前買過，恢復購買');r.type='button';r.onclick=function(){msg('正在檢查…');try{PB.restore();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};i.appendChild(r);
+      if(C.lite){var lb=el('div','lite');lb.appendChild(el('h3','',C.lite.title));
+        if(S.noads)lb.appendChild(el('div','fr','你已經買了'+C.lite.name+'，不會再出現廣告。'));
+        else{lb.appendChild(el('p','note',C.lite.note));var p2=cost(S.price2,C.lite.price);if(p2)lb.appendChild(el('div','pr',p2));
+          var y2=el('button','btn alt','只買'+C.lite.name);y2.type='button';y2.id='mny-lite';y2.disabled=S.pending;y2.onclick=function(){msg('正在打開 Google Play…');try{PB.buyLite();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};lb.appendChild(y2);}
+        i.appendChild(lb);}
       i.appendChild(el('p','note','不買也沒關係，其他功能照常免費使用。'));
     }
     var g=el('p','note');g.id='mny-msg';g.hidden=true;g.setAttribute('role','status');i.appendChild(g);document.body.appendChild(m);b.focus();
   }
   var MSG={ok:'',cancel:'沒有購買，沒有扣款。',pending:'付款還在處理中，完成後會自動打開。',none:'這個 Google 帳號沒有買過。請確認手機登入的是當時購買的帳號。',offline:'現在連不上 Google Play，請檢查網路後再試。',error:'沒有完成，沒有扣款。請稍後再試。'};
-  window.__money=function(ev){var was=S.owned;read();deco();ads(true);var o=document.getElementById('mny');
-    if(o){if(S.owned!==was||ev==='pending')page();msg(ev==='ok'&&S.owned?'完成了，謝謝你！':MSG[ev]||'');}
+  window.__money=function(ev){var was=S.owned+'|'+S.noads;read();deco();ads(true);var o=document.getElementById('mny');
+    if(o){if(S.owned+'|'+S.noads!==was||ev==='pending')page();msg(ev==='ok'&&quiet()?'完成了，謝謝你！':MSG[ev]||'');}
     if(C.changed)try{C.changed();}catch(e){}};
   var bn=null;
-  function ads(force){if(!AB||!C)return;var v=[].find.call(document.querySelectorAll('main'),function(x){return !x.hidden;}),w=!!(C.ads&&!S.owned&&v&&C.ads.indexOf(v.id)>=0&&!document.getElementById('mny'));
+  function ads(force){if(!AB||!C)return;var v=[].find.call(document.querySelectorAll('main'),function(x){return !x.hidden;}),w=!!(C.ads&&!quiet()&&v&&C.ads.indexOf(v.id)>=0&&!document.getElementById('mny'));
     if(w===bn&&!force)return;bn=w;try{AB.banner(w);}catch(e){}}
+  /* 自己選擇看一支短片換東西：看完才回 true。沒有短片、中途關掉都回 false（why：none 沒有短片｜skip 沒看完） */
+  var rw=null;
+  window.__reward=function(r){var f=rw;rw=null;if(f)f(r==='ok',r);};
   window.Money={
-    init:function(c){C=c;read();var s=el('style');s.textContent=CSS;document.head.appendChild(s);
-      if(c.card){var h=document.getElementById(c.card),k=el('div','card'),b=el('button','btn alt');b.type='button';b.id='mny-open';b.style.margin='0';
+    init:function(c){C=c;read();var s=el('style');s.textContent=CSS+(c.css||'');document.head.appendChild(s);
+      if(c.card){var h=document.getElementById(c.card),k=el('div','card mny-card'),b=el('button','btn alt');b.type='button';b.id='mny-open';b.style.margin='0';
         var t=function(){b.textContent='⭐ '+c.name+(S.owned?'（已購買）':S.on?'':'（現在全部免費）');};t();b.onclick=page;k.appendChild(b);h.parentNode.insertBefore(k,h);var oc=c.changed;c.changed=function(){t();if(oc)oc();};}
-      var bk=window.__back;window.__back=function(){if(close()){ads();return true;}return bk?bk():false;};
+      var bn2=c.bk||'__back',bk=window[bn2];window[bn2]=function(){if(close()){ads();return true;}return bk?bk():false;};
       new MutationObserver(function(){clearTimeout(T);T=setTimeout(function(){deco();ads();},30);}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
       deco();ads();},
     can:can,page:page,
     gate:function(fn){if(can())fn();else page();},
-    roundEnd:function(){if(AB&&!S.owned)try{AB.roundEnd();}catch(e){}},
+    rewardOn:function(){if(!AB||!AB.rewardOn)return false;try{return !!AB.rewardOn();}catch(e){return false;}},
+    canReward:function(){if(!AB||!AB.rewardReady)return false;try{return !!AB.rewardReady();}catch(e){return false;}},
+    reward:function(fn){rw=fn;try{AB.reward();}catch(e){window.__reward('none');}},
+    roundEnd:function(){if(AB&&!quiet())try{AB.roundEnd();}catch(e){}},
     get state(){return S;}
   };
 })();
@@ -466,7 +574,7 @@ table.wk th{background:var(--g3);color:var(--g)}
 'use strict';
 const $=id=>document.getElementById(id);
 const NB=window.AndroidBridge||null;
-const VER='1.4.0';
+const VER='1.5.0';
 const mem={};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch(e){return k in mem?mem[k]:d}},
   set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -535,6 +643,7 @@ id:{
 "NA1":"😄 Baik","NA2":"🙂 Biasa","NA3":"😟 Kurang baik","NOK":"Sudah dicatat. Buka aplikasi untuk menambah detail.","NAG":"Belum lapor: {t}","記好了！":"Tersimpan!","晚上會一起把今天的情況傳給家人。":"Malam nanti semua laporan hari ini dikirim sekaligus ke keluarga.","回首頁":"Beranda","這一則現在就傳":"Kirim laporan ini sekarang","有狀況，建議現在就傳給家人":"Ada yang perlu diperhatikan — sebaiknya kirim sekarang","🔥 已經連續回報 {d} 天":"🔥 Sudah {d} hari berturut-turut melapor",
 '早安！今天回報 {n} 的情況':'Selamat pagi! Laporan hari ini untuk {n}','午安！今天回報 {n} 的情況':'Selamat siang! Laporan hari ini untuk {n}','晚安！今天回報 {n} 的情況':'Selamat malam! Laporan hari ini untuk {n}',
 '👍 {n}今天很好':'👍 {n} baik-baik saja hari ini','👍 {n}現在很好':'👍 {n} baik-baik saja sekarang','隨時都可以按，告訴家人現在平安':'Bisa ditekan kapan saja untuk kabari keluarga','說說今天的情況':'Ceritakan kondisi hari ini','今天的回報':'Laporan hari ini','已回報':'Sudah lapor','該回報了':'Waktunya lapor','還沒到':'Belum waktunya','（可拍照）':' (bisa foto)',
+"看這週的情況":"Lihat ringkasan minggu ini","📖 看回憶冊":"📖 Lihat buku kenangan","💌 回報完，家人有話說":"💌 Setelah lapor, ada pesan dari keluarga","{n}的回憶冊":"Buku kenangan {n}","還沒有照片和說的話。回報的時候拍一張，就會收進這裡。":"Belum ada foto atau pesan. Foto saat lapor akan masuk ke sini.","聽 {s} 秒":"dengar {s} detik","⏹ 停":"⏹ Berhenti","關閉":"Tutup",
 '📮 把今天的總報告傳給家人':'📮 Kirim laporan harian ke keluarga','看這週、這個月的情況':'Lihat ringkasan minggu & bulan ini',
 '昨晚睡眠':'Tidur semalam','心情':'Suasana hati','早餐':'Sarapan','午餐':'Makan siang','晚餐':'Makan malam','吃藥':'Minum obat','身體感覺':'Kondisi badan','今天做了什麼':'Kegiatan hari ini','心裡在想什麼':'Isi pikiran','想跟家人說':'Pesan untuk keluarga',
 '‹ 先不回報':'‹ Nanti saja','上一步':'Kembali','好了，下一步':'Lanjut','完成':'Selesai',
@@ -578,6 +687,7 @@ vi:{
 "NA1":"😄 Tốt","NA2":"🙂 Bình thường","NA3":"😟 Không tốt","NOK":"Đã ghi lại. Mở ứng dụng để thêm chi tiết.","NAG":"Chưa báo: {t}","記好了！":"Đã lưu!","晚上會一起把今天的情況傳給家人。":"Buổi tối sẽ gửi chung tình hình cả ngày cho gia đình.","回首頁":"Trang chủ","這一則現在就傳":"Gửi báo cáo này ngay","有狀況，建議現在就傳給家人":"Có điều cần chú ý — nên gửi cho gia đình ngay","🔥 已經連續回報 {d} 天":"🔥 Đã báo cáo liên tục {d} ngày",
 '早安！今天回報 {n} 的情況':'Chào buổi sáng! Báo cáo hôm nay về {n}','午安！今天回報 {n} 的情況':'Chào buổi chiều! Báo cáo hôm nay về {n}','晚安！今天回報 {n} 的情況':'Chào buổi tối! Báo cáo hôm nay về {n}',
 '👍 {n}今天很好':'👍 Hôm nay {n} khỏe','👍 {n}現在很好':'👍 {n} đang khỏe','隨時都可以按，告訴家人現在平安':'Bấm lúc nào cũng được để báo gia đình','說說今天的情況':'Báo tình hình hôm nay','今天的回報':'Báo cáo hôm nay','已回報':'Đã báo','該回報了':'Đến giờ báo','還沒到':'Chưa đến giờ','（可拍照）':' (có thể chụp ảnh)',
+"看這週的情況":"Xem tình hình tuần này","📖 看回憶冊":"📖 Xem sổ kỷ niệm","💌 回報完，家人有話說":"💌 Báo xong sẽ có lời nhắn từ gia đình","{n}的回憶冊":"Sổ kỷ niệm của {n}","還沒有照片和說的話。回報的時候拍一張，就會收進這裡。":"Chưa có ảnh hay lời nhắn. Ảnh chụp khi báo sẽ nằm ở đây.","聽 {s} 秒":"nghe {s} giây","⏹ 停":"⏹ Dừng","關閉":"Đóng",
 '📮 把今天的總報告傳給家人':'📮 Gửi báo cáo cả ngày cho gia đình','看這週、這個月的情況':'Xem tình hình tuần này, tháng này',
 '昨晚睡眠':'Giấc ngủ đêm qua','心情':'Tâm trạng','早餐':'Bữa sáng','午餐':'Bữa trưa','晚餐':'Bữa tối','吃藥':'Uống thuốc','身體感覺':'Sức khỏe','今天做了什麼':'Hôm nay làm gì','心裡在想什麼':'Đang nghĩ gì','想跟家人說':'Lời nhắn cho gia đình',
 '‹ 先不回報':'‹ Để sau','上一步':'Quay lại','好了，下一步':'Tiếp theo','完成':'Xong',
@@ -621,6 +731,7 @@ en:{
 "NA1":"😄 Good","NA2":"🙂 Okay","NA3":"😟 Not good","NOK":"Saved. Open the app to add more.","NAG":"Not reported yet: {t}","記好了！":"Saved!","晚上會一起把今天的情況傳給家人。":"Tonight everything from today will be sent to the family together.","回首頁":"Home","這一則現在就傳":"Send this one now","有狀況，建議現在就傳給家人":"Something to note — best to send it to the family now","🔥 已經連續回報 {d} 天":"🔥 {d}-day reporting streak",
 '早安！今天回報 {n} 的情況':"Good morning! Today's report for {n}",'午安！今天回報 {n} 的情況':"Good afternoon! Today's report for {n}",'晚安！今天回報 {n} 的情況':"Good evening! Today's report for {n}",
 '👍 {n}今天很好':'👍 {n} is fine today','👍 {n}現在很好':'👍 {n} is fine now','隨時都可以按，告訴家人現在平安':'Tap anytime to let the family know','說說今天的情況':"Report today's details",'今天的回報':"Today's reports",'已回報':'Reported','該回報了':'Time to report','還沒到':'Not yet','（可拍照）':' (photo optional)',
+"看這週的情況":"See this week","📖 看回憶冊":"📖 Open the memory book","💌 回報完，家人有話說":"💌 Report to see a note from the family","{n}的回憶冊":"{n}'s memory book","還沒有照片和說的話。回報的時候拍一張，就會收進這裡。":"No photos or words yet. Photos from reports are kept here.","聽 {s} 秒":"Listen ({s} sec)","⏹ 停":"⏹ Stop","關閉":"Close",
 '📮 把今天的總報告傳給家人':"📮 Send today's summary to family",'看這週、這個月的情況':'View this week & month',
 '昨晚睡眠':"Last night's sleep",'心情':'Mood','早餐':'Breakfast','午餐':'Lunch','晚餐':'Dinner','吃藥':'Medicine','身體感覺':'How the body feels','今天做了什麼':"Today's activities",'心裡在想什麼':"What's on their mind",'想跟家人說':'Message to family',
 '‹ 先不回報':'‹ Not now','上一步':'Back','好了，下一步':'Next','完成':'Done',
@@ -792,7 +903,7 @@ function pushSchedule(){const c=cfg();if(!NB||!NB.setSchedule||!c)return;
   const zh=LANG()==='zh',D=I18N[LANG()]||{};
   const acts=zh?['😄 很好','🙂 普通','😟 不太好']:[D.NA1,D.NA2,D.NA3],ok=zh?'記下來了，晚上會一起告訴家人。打開 App 可以多說一些。':D.NOK;
   const list=c.checks.filter(x=>x.on).map(x=>({id:x.id,min:x.min,title:zh?x.title+'時間到了':D.RM_T.replace('{t}',tr(x.title)),body:zh?remindBody(x):D.RM_B.replace('{n}',c.name),
-    acts:x.qs.includes('mood')?acts:null,ok,items:x.qs.filter(q=>q!=='photo'),againTitle:zh?'還沒回報喔：'+x.title:D.NAG.replace('{t}',tr(x.title))}));
+    vo:((c.vo||{})[x.slot]||{}).id||'',acts:x.qs.includes('mood')?acts:null,ok,items:x.qs.filter(q=>q!=='photo'),againTitle:zh?'還沒回報喔：'+x.title:D.NAG.replace('{t}',tr(x.title))}));
   /* 藥：同一時間的藥合成一則 */
   const byT={};(c.meds||[]).forEach(m=>(m.times||[]).forEach(t=>(byT[t]=byT[t]||[]).push(m)));
   Object.keys(byT).map(Number).sort((a,b)=>a-b).forEach(t=>{const ms=byT[t];
@@ -841,7 +952,7 @@ const pmNotify=()=>{if(!pmAsked)return;const ok=!NB||!NB.notifyOk||NB.notifyOk()
 $('pm-notify').onclick=()=>{setCfg(st.draft);if(pmAsked&&NB&&NB.notifyOk&&!NB.notifyOk()&&NB.openNotify){NB.openNotify();return;}pmAsked=true;setTimeout(pmNotify,300);};
 $('pm-steps').onclick=()=>{if(NB&&NB.refreshSteps){st.stepsWait=true;NB.refreshSteps();}else{$('pm-steps-r').hidden=false;$('pm-steps-r').textContent='這個畫面沒有計步功能（手機 APP 裡才有）。';}};
 $('pm-sosperm').onclick=()=>{if(NB&&NB.prepareSos)NB.prepareSos();$('pm-sosperm').textContent='已設定 ✓';};
-$('pm-done').onclick=()=>{st.setup=false;buildChecks(st.draft);if(NB&&NB.prepareSos&&sosList(st.draft).length)NB.prepareSos();setCfg(st.draft);store.set('bp.setup',true);goHome();};
+$('pm-done').onclick=()=>{st.setup=false;buildChecks(st.draft);if(NB&&NB.prepareSos&&sosList(st.draft).length)NB.prepareSos();setCfg(st.draft);store.set('bp.setup',true);if(st.self)goHome();else openGift();};
 
 function newCheck(list){let n=1;while(list.some(x=>x.id==='c'+n))n++;return {id:'c'+n,on:true,title:'報平安',min:600,qs:['mood','note']};}
 function validWalk(c){const w=c.walk;if(!w||!w.on)return true;const ws=walkWins(w);
@@ -1073,13 +1184,14 @@ function goHome(){const c=cfg();if(!c||!store.get('bp.setup',false)){show('v-wel
    ['🤒',tr('我不舒服'),()=>startAsk({id:'free',title:tr('我不舒服'),qs:['body']},true)],
    ['💬',tr('想跟家人說'),()=>startAsk({id:'free',title:tr('想跟家人說'),qs:['note']},true)]].forEach(([ic,t,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=ic+' '+t;b.onclick=fn;ex.append(b);});
   $('h-ex-h').textContent=tr('隨時可以回報');$('h-tl-h').textContent=tr('今天要回報的事');
+  prune();famCard(c,recs);$('h-week').textContent=tr(Money.can()?'看這週、這個月的情況':'看這週的情況');$('h-book').hidden=!book().length;$('h-book').textContent=tr('📖 看回憶冊');
   renderAlert();
   renderFlags($('h-flags'),findFlags(),true);
   show('v-home');}
 if($('h-now'))$('h-now').onclick=()=>{const c=cfg(),recs=dayRecs(dkey(new Date()));
   const due=c.checks.filter(x=>x.on&&checkStatus(x,recs).s==='due');
   startAsk(due.length?due[due.length-1]:{id:'free',title:'隨時報平安',qs:['mood','body','note']});};
-$('h-week').onclick=()=>openWeek(7);
+$('h-week').onclick=()=>{WKF='';openWeek(7);};
 $('h-quick').onclick=()=>{markDone('quick');const rec={t:Date.now(),cid:'quick',title:'報平安',qs:['ok'],ans:{ok:1}};if(stepsNow>=0&&carry())rec.steps=stepsNow;addRec(rec);afterRecord(rec,[]);};
 $('h-sum').onclick=()=>openSummary();
 $('h-set').onclick=openSet;
@@ -1122,7 +1234,7 @@ window.__photo=(kind,url)=>{if(!url)return;if(kind==='med'&&st.medPhoto){shrink(
   if(st.view==='v-card'&&CUR){CUR.photos=(CUR.photos||[]).filter(x=>x.kind!=='selfie').concat([ph]).slice(-3);CUR.rec.photoN=CUR.photos.length;patchRec(CUR.rec);savePhotos(CUR.rec.t,[ph]);drawCard();}};
 /* 照片縮圖只留最近 7 天，給總報告用 */
 function savePhotos(t,list){if(!list||!list.length)return;Promise.all(list.map(p=>shrink(p.url,360).then(u=>({kind:p.kind,url:u,t:p.t})))).then(sm=>{
-  const P=store.get('bp.photos',{}),k=dkey(new Date(t));(P[k]=P[k]||[]).push(...sm);const keys=Object.keys(P).sort();while(keys.length>7)delete P[keys.shift()];store.set('bp.photos',P);});}
+  const P=store.get('bp.photos',{}),k=dkey(new Date(t));(P[k]=P[k]||[]).push(...sm);const keys=Object.keys(P).sort();while(keys.length>7)delete P[keys.shift()];store.set('bp.photos',P);});keepPhotos(t,list);}
 function doneToday(q){return dayRecs(dkey(new Date())).some(r=>(r.qs||[]).includes(q)&&r.cid!=='sum');}
 function startAsk(ck,all){let qs=ck.qs.slice();if(!all&&ck.slot){qs=qs.filter(q=>q==='photo'||!doneToday(q));if(!qs.filter(q=>q!=='photo').length){goHome();return;}if(qs[0]==='photo')qs=[];}
   if(ck.id&&ck.id[0]==='m'&&!ck.qs.length)qs=['meds'];ck=Object.assign({},ck,{qs});A={ck,steps:stepsFor(qs),i:0,ans:{},photo:null};$('a-title').textContent=ck.title;renderAsk();show('v-ask');}
@@ -1236,7 +1348,7 @@ function afterRecord(rec,photos){const c=cfg();markDone(rec.cid);(rec.qs||[]).fo
 $('d-sum').onclick=()=>openSummary();$('d-home').onclick=goHome;$('d-now').onclick=()=>{const [r,p]=st.doneRec;openCard(r,false,p);};
 function finishAsk(){Object.keys(A.ans).forEach(k=>{if(/^foodx_/.test(k)){const fk='food_'+k.slice(6),v=(A.ans[k]||'').trim(),a=A.ans[fk];if(v&&Array.isArray(a)&&a.includes('其他'))a[a.indexOf('其他')]=v;delete A.ans[k];}});const rec={t:Date.now(),cid:A.ck.id,title:A.ck.title,qs:A.ck.qs.filter(q=>q!=='photo'),ans:A.ans};rec.qs.filter(isC).forEach(q=>{if(QT[q])(rec.cq=rec.cq||{})[q]=QT[q].name;});if(A.ck.min!=null&&A.ck.id[0]==='m')rec.min=A.ck.min;if(A.ans.voiceMs)rec.audio=1;
   if(stepsNow>=0&&carry())rec.steps=stepsNow;const ph=A.photo?[Object.assign({tag:photoKind(A.ck.qs).tag},A.photo)]:[];rec.photoN=ph.length;
-  addRec(rec);savePhotos(rec.t,ph);afterRecord(rec,ph);}
+  addRec(rec);savePhotos(rec.t,ph);keepWords(rec);afterRecord(rec,ph);}
 function openCard(rec,sum,photos){CUR={rec,loc:null,sum:!!sum,photos:photos||[]};{const au=!!(rec.audio||(rec.ans&&rec.ans.voiceMs))&&!sum&&rec.cid!=='sos';CUR.au=au;$('c-audio').hidden=true;$('c-audio-t').hidden=!au;$('c-audio').textContent=tr('🔊 錄音沒傳到？按這裡再傳一次');$('c-audio-t').textContent=tr('🎤 剛剛說的話會跟報告一起傳給家人');const h=$('c-home2');h.textContent=tr('🏠 回首頁');h.className='btn alt';}$('c-loc').checked=false;$('c-loc-r').hidden=true;$('c-tip').hidden=true;
   $('c-line').textContent=tr(NB&&NB.hasLine&&!NB.hasLine()?'傳給家人':'傳到 LINE 家族群組');
   $('c-h').textContent=tr(sum?'今天的總報告':rec.cid==='quick'?'收到！跟家人說一聲吧':'記好了！傳給家人吧');
@@ -1305,24 +1417,29 @@ function wrapText(c,t,w){const out=[];String(t).split('\n').forEach(par=>{
 const FONT=ZH?'"Noto Sans CJK TC","Noto Sans TC",sans-serif':LG==='ja'?'"Noto Sans CJK JP","Noto Sans JP",sans-serif':LG==='ko'?'"Noto Sans CJK KR","Noto Sans KR",sans-serif':'Roboto,"Noto Sans",sans-serif';
 const EMO='"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
 const loadImg=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u;});
-async function drawCard(){const c0=cfg(),rec=CUR.rec,L=lines(rec),fl=c0.flag===false||rec.cid==='sos'||rec.cid==='alert'?[]:rec.cid==='sum'?insights(rec).slice(0,5):findFlags().filter(f=>f.lv==='red').slice(0,2);
+async function cardCv(CUR){const c0=cfg(),rec=CUR.rec,LK=lookOf(rec,CUR.force),FS=LK.f?FEST[LK.f]:null,FM=LK.fam?await loadImg(kUrl(LK.fam)):null,HH=FM?470:230,L=lines(rec),fl=CUR.demo?[]:c0.flag===false||rec.cid==='sos'||rec.cid==='alert'?[]:rec.cid==='sum'?insights(rec).slice(0,5):findFlags().filter(f=>f.lv==='red').slice(0,2);
   const RED=rec.cid==='sos'||rec.cid==='alert';const PH=(await Promise.all((CUR.photos||[]).map(p=>loadImg(p.url).then(im=>im&&{im,p})))).filter(Boolean);
   const phH=!PH.length?0:PH.length===1?Math.min(760,Math.round(960*PH[0].im.height/PH[0].im.width)):PH.length===2?560:420;
-  $('c-selfie').textContent=tr((CUR.photos||[]).some(p=>p.kind==='selfie')?'🤳 重拍自拍':'🤳 加一張自拍');
+  if(!CUR.demo)$('c-selfie').textContent=tr((CUR.photos||[]).some(p=>p.kind==='selfie')?'🤳 重拍自拍':'🤳 加一張自拍');
   const W=1080,cv=document.createElement('canvas'),c=cv.getContext('2d');
   /* 先量高度 */
   c.font='700 44px '+FONT;const lay=L.map(r=>({r,w:wrapText(c,r[2],700)}));
   c.font='600 38px '+FONT;const flw=fl.map(f=>wrapText(c,L10.ts(f.t),880));
   const locLines=CUR.loc&&CUR.loc.ok?wrapText(c,'📍 '+(CUR.loc.addr||L10.t('我在這裡')),880):[];
-  let H=300+(phH?phH+40:0)+lay.reduce((s,x)=>s+Math.max(1,x.w.length)*58+44,0)+(flw.length?100+flw.reduce((s,x)=>s+x.length*52+14,0):0)+(locLines.length?locLines.length*52+30:0)+120;
-  H=Math.max(H,RED?620:900);cv.width=W;cv.height=H;
+  let H=HH+70+(phH?phH+40:0)+lay.reduce((s,x)=>s+Math.max(1,x.w.length)*58+44,0)+(flw.length?100+flw.reduce((s,x)=>s+x.length*52+14,0):0)+(locLines.length?locLines.length*52+30:0)+120;
+  H=Math.max(H,RED?620:CUR.demo?HH+420:900);cv.width=W;cv.height=H;
   c.fillStyle='#F6F2E6';c.fillRect(0,0,W,H);
-  c.fillStyle=RED?'#B3261E':'#1E5B47';c.fillRect(0,0,W,230);c.fillStyle=RED?'#FFD54F':'#E2B44B';c.fillRect(0,230,W,8);
+  const MAIN=RED?'#B3261E':FS?FS.a:'#1E5B47';c.fillStyle=MAIN;if(FS){const g=c.createLinearGradient(0,0,W,HH);g.addColorStop(0,FS.a);g.addColorStop(1,FS.b);c.fillStyle=g;}c.fillRect(0,0,W,HH);
+  if(FM){cover(c,FM,0,0,W,HH,0);const g=c.createLinearGradient(0,HH-250,0,HH);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.78)');c.fillStyle=g;c.fillRect(0,HH-250,W,250);}
+  if(FS&&!FM)festArt(c,LK.f,880,112);
+  c.fillStyle=RED?'#FFD54F':FS?FS.g:'#E2B44B';c.fillRect(0,HH,W,8);
   const d=new Date(rec.t);c.textAlign='left';c.textBaseline='middle';
-  c.fillStyle='#FFE9A6';c.font='700 40px '+FONT;c.fillText((ZH?(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WEEK[d.getDay()]:dateL(d))+'　'+pad(d.getHours())+':'+pad(d.getMinutes()),60,70);
-  c.fillStyle='#FFFFFF';c.font='900 76px '+FONT;c.fillText(rec.cid==='alert'?'⚠️ '+c0.name+' 需要關心':RED?'🆘 '+c0.name+' 需要幫忙':c0.name+(ZH?'　':LG==='ja'?'　':' · ')+L10.t(rec.cid==='sum'?(rec.n?'今日平安':'今日回報'):rec.title),60,160,960);
-  let y=300;
-  if(PH.length){const top=268,gap=16,n=PH.length,w=(960-gap*(n-1))/n;
+  if(FS&&FM){const t=L10.t(FS.t);c.font='900 40px '+FONT;const w=c.measureText(t).width+56;c.fillStyle=FS.a;roundRect(c,W-w-36,36,w,70,35);c.fill();c.fillStyle=FS.g;c.fillText(t,W-w-8,72);}
+  const TY=HH-160,NW=FS&&!FM?690:960;
+  c.fillStyle='#FFE9A6';c.font='700 40px '+FONT;c.fillText((FS&&!FM?L10.t(FS.t)+'　':'')+((ZH?(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WEEK[d.getDay()]:dateL(d))+'　'+pad(d.getHours())+':'+pad(d.getMinutes())),60,TY,NW);
+  c.fillStyle='#FFFFFF';c.font='900 76px '+FONT;c.fillText(rec.cid==='alert'?'⚠️ '+c0.name+' 需要關心':RED?'🆘 '+c0.name+' 需要幫忙':c0.name+(ZH?'　':LG==='ja'?'　':' · ')+L10.t(rec.cid==='sum'?(rec.n?'今日平安':'今日回報'):rec.title),60,TY+90,NW);
+  let y=HH+70;
+  if(PH.length){const top=HH+38,gap=16,n=PH.length,w=(960-gap*(n-1))/n;
     PH.forEach(({im,p},i)=>{const x=60+i*(w+gap),h=phH,sc=Math.max(w/im.width,h/im.height),sw=w/sc,sh=h/sc;
       c.save();roundRect(c,x,top,w,h,24);c.clip();c.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,top,w,h);
       const d2=new Date(p.t||rec.t),lab=L10.t(p.tag||'')+'　'+pad(d2.getHours())+':'+pad(d2.getMinutes())+(ZH?' 拍攝':'');c.font='700 30px '+FONT;const lw=c.measureText(lab).width+28;
@@ -1336,8 +1453,12 @@ async function drawCard(){const c0=cfg(),rec=CUR.rec,L=lines(rec),fl=c0.flag===f
   if(flw.length){y+=10;const h=flw.reduce((s,x)=>s+x.length*52+14,0)+60;c.fillStyle='#FFF1C9';roundRect(c,40,y-30,W-80,h,24);c.fill();
     c.fillStyle='#7A5400';c.font='800 36px '+FONT;c.fillText(rec.cid==='sum'?'💡 觀察與建議':'💛 給家人的小提醒',70,y+4);y+=56;c.font='600 38px '+FONT;
     flw.forEach(ls=>{ls.forEach(t=>{c.fillText(t,70,y);y+=52;});y+=14;});}
-  c.fillStyle=RED?'#B3261E':'#1E5B47';c.fillRect(0,H-90,W,90);c.fillStyle='#FFE9A6';c.font='700 34px '+FONT;c.textAlign='center';c.fillText(rec.cid==='alert'?'家人安心　請打個電話關心':RED?'家人安心　緊急求助':other()?'由 '+c0.reporter+' 回報　家人安心':'家人安心　收到請回一句喔',540,H-45,1000);
-  return await new Promise(r=>cv.toBlob(b=>{CUR.blob=b;if(CUR.url)URL.revokeObjectURL(CUR.url);CUR.url=URL.createObjectURL(b);$('c-img').src=CUR.url;r();},'image/png'));}
+  c.fillStyle=MAIN;c.fillRect(0,H-90,W,90);c.fillStyle='#FFE9A6';c.font='700 34px '+FONT;c.textAlign='center';c.fillText(CUR.demo?'家人安心　收到請回一句喔':rec.cid==='alert'?'家人安心　請打個電話關心':RED?'家人安心　緊急求助':other()?'由 '+c0.reporter+' 回報　家人安心':'家人安心　收到請回一句喔',540,H-45,1000);
+  return cv;}
+async function drawCard(){const me=CUR,cv=await cardCv(CUR);if(CUR!==me)return;
+  CUR.blob=nowBlob(cv);if(CUR.url)URL.revokeObjectURL(CUR.url);CUR.url=URL.createObjectURL(CUR.blob);$('c-img').src=CUR.url;}
+/* 馬上把畫好的圖變成檔案。canvas.toBlob 會等手機有空才做，畫面靜止時按了沒反應、滑一下才好（平安祈福同樣的修法） */
+const nowBlob=cv=>{const b=atob(cv.toDataURL('image/png').split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:'image/png'});};
 function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function shareText(){const c0=cfg(),rec=CUR.rec,d=new Date(rec.t);
   let s='【'+c0.name+' '+L10.t(rec.title)+'】'+(d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes())+'\n'+((rec.cid==='sum'&&!rec.n)||rec.cid==='alert'?'':(other()?c0.name+'今天平安😊（由 '+c0.reporter+' 回報）\n':'我今天平安😊\n'));
@@ -1398,7 +1519,7 @@ function openSos(){const c=cfg();SOS={reason:'',loc:null,recMs:0,sent:false,t:Da
 function recUI(on){$('s-rec').textContent=tr(on?'⏹ 說完了，按這裡停':'🗣️ 按這裡，直接對家人說話');$('s-rec').classList.toggle('rec-on',on);$('s-play').hidden=$('s-del').hidden=on||!SOS||!SOS.recMs;$('s-audio').hidden=!SOS||!SOS.sent||!SOS.recMs;}
 let recOn=false;
 $('s-rec').onclick=()=>{if(!NB||!NB.recStart){$('s-rec-r').textContent='（錄音只有在手機 App 裡能用）';return;}if(recOn)NB.recStop();else NB.recStart();};
-window.__rec=(st2,ms)=>{if(st.view==='v-ask'&&A){recOn=st2==='start';if(st2==='stop')A.ans.voiceMs=ms;if(st2==='denied')A.ans.voiceMs=0;A.micNo=st2==='denied';renderAsk();return;}if(!SOS)return;if(st2==='start'){recOn=true;$('s-rec-r').textContent=tr('錄音中…再按一次停止');recUI(true);return;}
+window.__rec=(st2,ms)=>{if(st.view==='v-vo'){voRec(st2,ms);return;}if(st.view==='v-ask'&&A){recOn=st2==='start';if(st2==='stop')A.ans.voiceMs=ms;if(st2==='denied')A.ans.voiceMs=0;A.micNo=st2==='denied';renderAsk();return;}if(!SOS)return;if(st2==='start'){recOn=true;$('s-rec-r').textContent=tr('錄音中…再按一次停止');recUI(true);return;}
   recOn=false;if(st2==='stop'){SOS.recMs=ms;$('s-rec-r').textContent=ms?tr('錄好了（{s} 秒）').replace('{s}',Math.round(ms/1000)):'';}
   else if(st2==='denied'){$('s-rec-r').textContent=tr('沒有允許錄音。');$('s-rec-r').append(micBtn());}recUI(false);};
 /* 拒絕過麥克風後，手機不會再跳出詢問，要帶他去手機設定打開 */
@@ -1498,7 +1619,7 @@ function insights(rec){const out=[],c=cfg()||{};let fl=findFlags().filter(f=>f.k
 function renderFlags(box,fl,home){box.textContent='';fl=fl.filter(x=>!home||x.lv!=='red');if(!fl.length)return;const d=document.createElement('div');d.className='flag';
   d.innerHTML='<b>💛 '+(home?'最近要多留意':'給家人的小提醒')+'</b>';const ul=document.createElement('div');fl.forEach(x=>{const p=document.createElement('div');p.textContent='・'+x.t;ul.append(p);});d.append(ul);box.append(d);}
 let WKN=7;
-function openWeek(n){WKN=n||7;const W7=lastDays(WKN),P7=lastDays(WKN,WKN);
+function openWeek(n){WKN=n||7;$('wk-t30').parentNode.hidden=!Money.can();const W7=lastDays(WKN),P7=lastDays(WKN,WKN);
   $('wk-h').toggleAttribute('data-pro',WKN===30);$('wk-h').textContent=WKN===7?'這週的情況':'這個月的情況';$('wk-cmp-h').textContent=WKN===7?'跟上週比':'跟上個月比';
   $('wk-tbl-h').textContent='最近 '+WKN+' 天';$('wk-t7').classList.toggle('on',WKN===7);$('wk-t30').classList.toggle('on',WKN===30);
   {const fl=findFlags(),box=$('wk-flags');box.textContent='';const red=fl.filter(f=>f.lv==='red'),ye=fl.filter(f=>f.lv!=='red');
@@ -1530,7 +1651,7 @@ function openWeek(n){WKN=n||7;const W7=lastDays(WKN),P7=lastDays(WKN,WKN);
     cells.forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td);});tb.append(tr);});
   show('v-week');}
 const moodFace=v=>v>=4.5?'😄':v>=3.5?'🙂':v>=2.5?'😐':v>=1.5?'😟':'😢';
-$('wk-back').onclick=goHome;$('wk-t7').onclick=()=>openWeek(7);$('wk-t30').onclick=()=>Money.gate(()=>openWeek(30));
+$('wk-back').onclick=()=>WKF==='set'?openSet():goHome();$('wk-t7').onclick=()=>openWeek(7);$('wk-t30').onclick=()=>Money.gate(()=>openWeek(30));
 $('wk-line').onclick=async()=>{const c0=cfg(),W7=lastDays(WKN),P7=lastDays(WKN,WKN),m=(a,f)=>avg(a.map(f)),P=WKN===7?'上週':'上個月';
   const fmt=(v,d)=>v==null?'—':v.toFixed(d);let t='【'+c0.name+' '+(WKN===7?'這週':'這個月')+'情況】\n';
   t+='有回報的天數：'+W7.filter(x=>x.n>0).length+' / '+WKN+' 天\n';
@@ -1586,13 +1707,214 @@ function renderFood(){const box=$('fd-list');box.textContent='';
 $('st-food').onclick=openFood;
 $('fd-back').onclick=()=>show('v-set');
 $('fd-ok').onclick=()=>{st.edit.food=FD;const c=cfg();c.food=FD;setCfg(c);show('v-set');};
-$('st-clear').onclick=()=>{if(confirm('確定要清除所有回報紀錄嗎？清除後無法復原。')){store.set('bp.logs',{});store.set('bp.steps',{});goHome();}};
+$('st-clear').onclick=()=>{if(confirm('確定要清除所有回報紀錄和回憶冊嗎？清除後無法復原。')){store.set('bp.logs',{});store.set('bp.steps',{});store.set('bp.photos',{});{const B=book().filter(x=>x.k!=='w').map(bFile);for(let i=0;i<B.length;i+=200)kDel(B.slice(i,i+200));}store.set('bp.book',[]);goHome();}};
+
+/* ════════ 家人版：回憶冊、家人的聲音、家人的話、卡片的樣子 ════════
+   照片和錄音放在手機 App 自己的資料夾（NB.keep…），這裡只記「哪一天、哪一張」。網頁試玩沒有資料夾，改放少量在瀏覽器裡。 */
+const KEEP=!!(NB&&NB.keepPhoto),webK=()=>store.get('bp.keepweb',{});
+const kUrl=n=>KEEP?'keep/'+n:webK()[n]||'';
+function kPut(n,url){if(KEEP)return NB.keepPhoto(n,String(url).split(',')[1]||'');const w=webK();w[n]=url;const ks=Object.keys(w);while(ks.length>24)delete w[ks.shift()];store.set('bp.keepweb',w);return true;}
+function kDel(ns){if(!ns.length)return;if(KEEP)NB.keepDelete(ns.join(','));else{const w=webK();ns.forEach(n=>delete w[n]);store.set('bp.keepweb',w);}}
+const book=()=>store.get('bp.book',[]);
+const bFile=x=>x.id+(x.k==='v'?'.m4a':'.jpg');
+function bAdd(x){const B=book();B.push(x);store.set('bp.book',B);}
+/* 改設定：現在用的、設定頁正在編輯的那一份都要改，才不會按「儲存」又變回去 */
+function upd(fn){const c=cfg();fn(c);setCfg(c);if(st.edit)fn(st.edit);}
+/* 回報的照片收進回憶冊；重拍自拍時，同一則回報的舊自拍換掉 */
+function keepPhotos(t,list){(list||[]).forEach((p,i)=>{const id='p'+(p.t||t)+(i||'');shrink(p.url,1280).then(u=>{if(!u||!kPut(id+'.jpg',u))return;
+  if(p.kind==='selfie'){const old=book().filter(x=>x.r===t&&x.g==='selfie');if(old.length){kDel(old.map(bFile));store.set('bp.book',book().filter(x=>!old.some(o=>o.id===x.id)));}}
+  bAdd({id,k:'p',t:p.t||t,g:p.kind,m:p.tag||'',r:t});});});}
+/* 說的話：點選的句子、打的字、錄音 */
+function keepWords(rec){const a=rec.ans||{},say=[].concat(a.say||[]).filter(x=>typeof x==='string'&&x!=='沒有'&&x!=='其他'),tx=(a.sayText||'').trim();
+  if(say.length||tx)bAdd({id:'w'+rec.t,k:'w',t:rec.t,s:say,x:tx});
+  if(a.voiceMs>0&&NB&&NB.keepAudio){const id='v'+rec.t;let ok=false;try{ok=NB.keepAudio(id+'.m4a');}catch(e){}if(ok)bAdd({id,k:'v',t:rec.t,ms:a.voiceMs});}}
+/* 免費版留最近 30 天；買過家人版的人，永遠不自動刪（就算之後退款也不刪掉回憶） */
+function prune(){if(Money.state.owned)store.set('bp.owned',true);if(Money.can()||store.get('bp.owned',false))return;
+  const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-29);const B=book(),old=B.filter(x=>x.t<d.getTime());if(!old.length)return;
+  kDel(old.filter(x=>x.k!=='w').map(bFile));store.set('bp.book',B.filter(x=>x.t>=d.getTime()));}
+const mKey=t=>{const d=new Date(t);return d.getFullYear()*12+d.getMonth();};
+const mName=k=>{const y=Math.floor(k/12),m=k%12;return ZH?y+' 年 '+(m+1)+' 月':new Date(y,m,1).toLocaleDateString(L10.locale,{year:'numeric',month:'long'});};
+const dShort=t=>{const d=new Date(t);return ZH?(d.getMonth()+1)+' 月 '+d.getDate()+' 日':d.toLocaleDateString(L10.locale,{month:'short',day:'numeric'});};
+const secs=ms=>Math.max(1,Math.round(ms/1000));
+const wText=x=>x.s.map(y=>L10.t(y)).concat(x.x?[x.x]:[]).join(LG==='en'||LG==='ko'?' ':'　');
+let BKM=null,BKF='home',KPN='';
+function openBook(from){BKF=from||'home';prune();const B=book();BKM=B.length?Math.max(...B.map(x=>mKey(x.t))):mKey(Date.now());$('bk-done').hidden=true;$('bk-tip').hidden=true;renderBook();show('v-book');}
+function renderBook(){const B=book().sort((a,b)=>a.t-b.t),ks=[...new Set(B.map(x=>mKey(x.t)))].sort((a,b)=>a-b),M=B.filter(x=>mKey(x.t)===BKM),box=$('bk-list');box.textContent='';
+  $('bk-h').textContent=tn(tr('{n}的回憶冊'));$('bk-back').textContent=tr('‹ 返回');$('bk-home').textContent=tr('🏠 回首頁');$('bk-m').textContent=mName(BKM);$('bk-prev').disabled=!ks.some(k=>k<BKM);$('bk-next').disabled=!ks.some(k=>k>BKM);
+  $('bk-prev').onclick=()=>{BKM=Math.max(...ks.filter(k=>k<BKM));$('bk-done').hidden=true;renderBook();window.scrollTo(0,0);};$('bk-next').onclick=()=>{BKM=Math.min(...ks.filter(k=>k>BKM));$('bk-done').hidden=true;renderBook();window.scrollTo(0,0);};
+  if(!M.length){const p=document.createElement('p');p.className='bkw';p.textContent=tr('還沒有照片和說的話。回報的時候拍一張，就會收進這裡。');box.append(p);}
+  const days={};M.forEach(x=>(days[dkey(new Date(x.t))]=days[dkey(new Date(x.t))]||[]).push(x));
+  Object.keys(days).sort().reverse().forEach(k=>{const D=days[k],h=document.createElement('div');h.className='bkd';h.textContent=dShort(D[0].t);box.append(h);
+    const P=D.filter(x=>x.k==='p');if(P.length){const g=document.createElement('div');g.className='bkg';P.forEach(x=>{const b=document.createElement('button');b.type='button';const i=document.createElement('img');i.loading='lazy';i.alt=dShort(x.t)+' '+L10.t(x.m||'照片');i.src=kUrl(bFile(x));b.append(i);b.onclick=()=>viewPic(x);g.append(b);});box.append(g);}
+    D.filter(x=>x.k!=='p').forEach(x=>{const r=document.createElement('div');r.className='bkrow';
+      if(x.k==='w'){const w=document.createElement('div');w.className='bkw';w.textContent='💬 '+wText(x);r.append(w);}
+      else{const b=document.createElement('button');b.type='button';b.className='bkv';const on=KPN===x.id;b.textContent=on?tr('⏹ 停'):'▶ '+L10.f(tr('聽 {s} 秒').replace('{s}','{0}'),secs(x.ms));b.onclick=()=>playK(x.id,renderBook);r.append(b);}
+      if(BKF==='set'){const d=document.createElement('button');d.type='button';d.className='mini del x';d.textContent='刪掉';d.onclick=()=>{if(d.dataset.arm!=='1'){d.dataset.arm='1';d.textContent='確定刪掉';return;}rmItem(x);renderBook();};r.append(d);}
+      box.append(r);});});
+  const fam=BKF==='set';$('bk-fam').hidden=!fam||!B.length;$('bk-home').hidden=fam;
+  if(fam){const y=Math.floor(BKM/12),n=M.length,yn=B.filter(x=>Math.floor(mKey(x.t)/12)===y).length,V=M.filter(x=>x.k==='v').length;
+    $('bk-mm').hidden=!n;$('bk-mm').textContent=L10.f('把 {0} 做成一本',mName(BKM));$('bk-yy').hidden=!yn;$('bk-yy').textContent=L10.f('把 {0} 年做成一本',y);$('bk-au').hidden=!V||!(NB&&NB.audioSave);$('bk-au').textContent=L10.f('🎤 把這個月的 {0} 段錄音存到手機',V);}
+  const nt=$('bk-note');nt.hidden=!fam;if(fam)nt.textContent=Money.can()?'照片和錄音會一直留在這支手機的 App 裡，不會上傳。換手機或刪掉 App 之前，記得先做成一本存起來。':'免費版留最近 30 天。家人版會全部留著，還可以做成一本。';}
+function rmItem(x){if(x.k!=='w')kDel([bFile(x)]);store.set('bp.book',book().filter(y=>y.id!==x.id));}
+function viewPic(x){$('bk-img').src=kUrl(bFile(x));$('bk-cap').textContent=dShort(x.t)+'　'+L10.t(x.m||'照片');const d=$('bk-del');d.hidden=BKF!=='set';d.textContent='刪掉這張';d.dataset.arm='';$('bk-close').textContent=tr('關閉');
+  d.onclick=()=>{if(d.dataset.arm!=='1'){d.dataset.arm='1';d.textContent='再按一次就刪掉';return;}rmItem(x);$('bk-view').hidden=true;renderBook();};$('bk-view').hidden=false;}
+$('bk-close').onclick=()=>$('bk-view').hidden=true;
+let KPF=null;
+function playK(id,redrawFn){if(!NB||!NB.keepPlay)return;if(KPN===id){NB.keepStop();return;}KPN=id;KPF=redrawFn;NB.keepPlay(id+'.m4a');redrawFn();}
+window.__kp=()=>{KPN='';const f=KPF;KPF=null;if(f)f();};
+function stopK(){if(KPN&&NB&&NB.keepStop){KPF=null;KPN='';NB.keepStop();}}
+/* ── 做成一本 ── */
+const BW=1080,BH=1528;
+function pageCv(){const cv=document.createElement('canvas');cv.width=BW;cv.height=BH;const c=cv.getContext('2d');c.fillStyle='#FBF7EA';c.fillRect(0,0,BW,BH);c.textBaseline='middle';return [cv,c];}
+function cover(c,im,x,y,w,h,r){const s=Math.max(w/im.width,h/im.height),sw=w/s,sh=h/s;c.save();roundRect(c,x,y,w,h,r||0);c.clip();c.drawImage(im,(im.width-sw)/2,Math.max(0,(im.height-sh)/2*.8),sw,sh,x,y,w,h);c.restore();}
+function fit(c,t,w,z,wt){do{c.font=(wt||900)+' '+z+'px '+FONT;z-=4;}while(c.measureText(t).width>w&&z>24);}
+function foot(c,n){c.fillStyle='#9A8F72';c.font='600 26px '+FONT;c.textAlign='center';c.fillText(n?String(n):L10.t('家人安心'),BW/2,BH-44);}
+async function coverPage(name,title,items,fam){const [cv,c]=pageCv(),P=items.filter(x=>x.k==='p'),W=items.filter(x=>x.k==='w').length,V=items.filter(x=>x.k==='v').length;
+  let im=fam?await loadImg(kUrl(fam)):null;const pick=P.filter(x=>x.g==='selfie').pop()||P[P.length-1];if(!im&&pick)im=await loadImg(kUrl(bFile(pick)));
+  c.fillStyle='#1E5B47';c.fillRect(0,0,BW,BH);c.fillStyle='#FBF7EA';roundRect(c,50,50,BW-100,BH-100,36);c.fill();
+  if(im)cover(c,im,90,90,BW-180,820,24);else{c.fillStyle='#E4EFE8';roundRect(c,90,90,BW-180,820,24);c.fill();c.font='280px '+EMO;c.textAlign='center';c.fillText('📖',BW/2,500);}
+  c.textAlign='center';c.fillStyle='#1E5B47';const t1=L10.f('{0}的回憶冊',name);fit(c,t1,BW-220,88);c.fillText(t1,BW/2,1030);c.fillStyle='#B5872A';fit(c,title,BW-220,68,800);c.fillText(title,BW/2,1140);
+  c.fillStyle='#E2B44B';c.fillRect(BW/2-90,1206,180,6);
+  const s=[P.length&&L10.f('照片 {0} 張',P.length),W&&L10.f('說的話 {0} 句',W),V&&L10.f('錄音 {0} 段',V)].filter(Boolean).join('　');c.fillStyle='#5E6B65';fit(c,s,BW-220,40,600);c.fillText(s,BW/2,1276);
+  c.fillStyle='#9A8F72';c.font='600 28px '+FONT;c.fillText(L10.t('家人安心'),BW/2,1390);return cv;}
+/* 一頁最多四張：一張放滿、兩張上下、三張一大兩小、四張田字 */
+const LAYS={1:[[0,0,1,1]],2:[[0,0,1,.5],[0,.5,1,.5]],3:[[0,0,1,.56],[0,.56,.5,.44],[.5,.56,.5,.44]],4:[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]]};
+async function photoPage(ps,head,no){const [cv,c]=pageCv(),X=60,Y=130,W=BW-120,H=BH-240,G=18;c.textAlign='left';c.fillStyle='#1E5B47';c.font='900 46px '+FONT;c.fillText(head,X,76);
+  const L=LAYS[ps.length];for(let i=0;i<ps.length;i++){const [a,b,w,h]=L[i],x=X+a*W+(a?G/2:0),y=Y+b*H+(b?G/2:0),ww=w*W-(w<1?G/2:0),hh=h*H-(h<1?G/2:0),im=await loadImg(kUrl(bFile(ps[i])));
+    if(im)cover(c,im,x,y,ww,hh-62,18);else{c.fillStyle='#E9E3D0';roundRect(c,x,y,ww,hh-62,18);c.fill();}
+    c.fillStyle='#4A4231';const t=dShort(ps[i].t)+'　'+L10.t(ps[i].m||'照片');fit(c,t,ww-10,32,700);c.textAlign='left';c.fillText(t,x+6,y+hh-30);}
+  foot(c,no);return cv;}
+function wordPages(ws,head,no){const out=[];let cv,c,y=BH;const open=()=>{[cv,c]=pageCv();c.textAlign='left';c.fillStyle='#1E5B47';c.font='900 46px '+FONT;c.fillText(head,60,76);foot(c,no+out.length);c.textAlign='left';out.push(cv);y=150;};
+  ws.forEach(x=>{const t=x.k==='w'?'「'+wText(x)+'」':'🎤 '+L10.f('說了一段話，{0} 秒',secs(x.ms));if(!c)open();c.font='700 42px '+FONT;const ls=wrapText(c,t,BW-180),h=ls.length*58+92;if(y+h>BH-90)open();
+    c.fillStyle='#FFFFFF';roundRect(c,60,y,BW-120,h-18,22);c.fill();c.fillStyle='#B5872A';c.font='700 30px '+FONT;c.fillText(dShort(x.t),90,y+34);c.fillStyle='#2B2A26';c.font='700 42px '+FONT;ls.forEach((l,i)=>c.fillText(l,90,y+88+i*58));y+=h;});
+  return out;}
+const thin=(a,n)=>a.length<=n?a:Array.from({length:n},(_,i)=>a[Math.floor(i*a.length/n)]);
+let MAKING=false;
+async function makeBook(items,title,per,each){const c0=cfg(),name=c0.name;let no=1,n=0;const put=async cv=>{n++;await each(cv,n);};
+  await put(await coverPage(name,title,items,c0.look&&c0.look.fam));
+  const ms=[...new Set(items.map(x=>mKey(x.t)))].sort((a,b)=>a-b);
+  for(const m of ms){const M=items.filter(x=>mKey(x.t)===m),P=thin(M.filter(x=>x.k==='p'),per),W=M.filter(x=>x.k!=='p'),head=mName(m);
+    for(let i=0;i<P.length;){const left=P.length-i,k=left===5?3:Math.min(4,left);await put(await photoPage(P.slice(i,i+k),head,no++));i+=k;}
+    if(W.length){const ps=wordPages(W,head+'　'+L10.t('說的話'),no);no+=ps.length;for(const p of ps)await put(p);}}
+  return n;}
+async function startBook(year){if(MAKING)return;if(!Money.can()){Money.page();return;}
+  const y=Math.floor(BKM/12),items=book().filter(x=>year?Math.floor(mKey(x.t)/12)===y:mKey(x.t)===BKM).sort((a,b)=>a.t-b.t);if(!items.length)return;
+  const title=year?(ZH?y+' 年':LG==='ja'?y+'年':LG==='ko'?y+'년':String(y)):mName(BKM),tp=$('bk-tip');MAKING=true;tp.hidden=false;tp.textContent='正在做，請等一下…';$('bk-done').hidden=true;
+  try{if(NB&&NB.pdfStart&&!NB.pdfStart(cfg().name+'-'+L10.t('回憶冊')+'-'+title.replace(/\s/g,'')))throw 0;let first='';
+    const n=await makeBook(items,title,year?12:80,async(cv,k)=>{const u=cv.toDataURL('image/jpeg',.86);if(k===1)first=u;tp.textContent=L10.f('正在做第 {0} 頁…',k);if(NB&&NB.pdfPage&&!NB.pdfPage(u.split(',')[1]))throw 0;await new Promise(r=>setTimeout(r,0));});
+    if(NB&&NB.pdfEnd&&!NB.pdfEnd())throw 0;
+    $('bk-cov').src=first;$('bk-info').textContent=L10.f('{0}，一共 {1} 頁。',title,n);tp.hidden=true;$('bk-done').hidden=false;$('bk-share').hidden=$('bk-save').hidden=!(NB&&NB.pdfShare);setTimeout(()=>{try{$('bk-done').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}},60);}
+  catch(e){if(NB&&NB.pdfAbort)NB.pdfAbort();tp.hidden=false;tp.textContent='沒有做成。可能是手機空間不夠，清一點空間再試一次。';}
+  MAKING=false;}
+$('bk-mm').onclick=()=>startBook(false);$('bk-yy').onclick=()=>startBook(true);
+$('bk-share').onclick=()=>{if(!NB.pdfShare()){$('bk-tip').hidden=false;$('bk-tip').textContent='請再做一次。';}};
+$('bk-save').onclick=()=>{$('bk-save').textContent=NB.pdfSave()?'已存到手機的「下載」✓':'存不起來，請改按「傳給家人」';setTimeout(()=>$('bk-save').textContent='存到手機',4000);};
+$('bk-au').onclick=()=>{if(!Money.can()){Money.page();return;}const V=book().filter(x=>x.k==='v'&&mKey(x.t)===BKM).sort((a,b)=>a.t-b.t),n=NB.audioSave(V.map(x=>{const d=new Date(x.t);return bFile(x)+'|'+cfg().name+' '+dkey(d)+' '+pad(d.getHours())+pad(d.getMinutes());}).join('\n'),L10.t('家人安心'));
+  $('bk-tip').hidden=false;$('bk-tip').textContent=n?L10.f('存好了 {0} 段，在手機的「音樂」資料夾裡。',n):'存不起來，請再試一次。';};
+$('bk-back').onclick=()=>{stopK();if(BKF==='set')show('v-set');else goHome();};$('bk-home').onclick=()=>{stopK();goHome();};
+$('h-book').onclick=()=>openBook('home');
+
+/* ── 家人的聲音 ── */
+let VOS=null,VOB='v-set',VOR=false;
+const VOEX={am:'早安！睡得好嗎？記得跟我們說一聲喔。',noon:'吃午餐了嗎？吃完按一下喔！',aft:'下午好！今天出去走走了嗎？',pm:'今天過得好嗎？跟我們說說吧。'};
+function openVo(back){VOB=back;VOR=false;VOS=null;$('vo-tip').hidden=true;renderVo();show('v-vo');}
+function renderVo(){const c=cfg(),box=$('vo-list');box.textContent='';const on=c.checks.filter(x=>x.on);
+  on.forEach(x=>{const k=x.slot,v=(c.vo||{})[k],d=document.createElement('div');d.className='vor';const b=document.createElement('b');b.textContent=hmText(x.min)+'　'+L10.t(x.title);const n=document.createElement('span');n.className='note';const rec=VOR&&VOS===k;
+    n.textContent=rec?'錄音中…說完按「停」':v?L10.f('錄好了（{0} 秒）',secs(v.ms)):L10.f('可以這樣說：「{0}」',L10.t(VOEX[k]));d.append(b,n);
+    const r=document.createElement('div');r.className='row';const B=(t,cl,f)=>{const e=document.createElement('button');e.type='button';e.className='btn '+cl;e.textContent=t;e.onclick=f;r.append(e);};
+    if(rec)B('⏹ 停','sos-red',()=>NB&&NB.recStop&&NB.recStop());
+    else{B(v?'🎙️ 重錄':'🎙️ 開始錄',v?'alt':'',()=>{if(!Money.can()){Money.page();return;}if(!NB||!NB.keepAudio){voTip('手機 App 裡才能錄音。');return;}if(VOR)return;stopK();VOS=k;NB.recStart();});
+      if(v){B(KPN===v.id?'⏹ 停':'▶ 聽','alt',()=>playK(v.id,renderVo));B('🔔 試一次','alt',()=>{if(NB&&NB.tryReminder){NB.tryReminder(x.id);voTip('提醒跳出來了。沒有聲音的話，請把手機的通知音量調大。');}});
+        B('刪掉','alt',()=>{stopK();kDel([v.id+'.m4a']);upd(z=>{z.vo=z.vo||{};delete z.vo[k];});renderVo();});}}
+    d.append(r);box.append(d);});
+  if(!on.length){const p=document.createElement('p');p.className='bkw';p.textContent='還沒有設定提醒時間。';box.append(p);}}
+const voTip=t=>{$('vo-tip').hidden=!t;$('vo-tip').textContent=t||'';};
+function voRec(s,ms){if(s==='start'){VOR=true;voTip('');renderVo();return;}VOR=false;const k=VOS;VOS=null;
+  if(s==='stop'&&ms>0&&k){const id='r-'+k+'-'+Date.now();if(NB.keepAudio(id+'.m4a')){const o=(cfg().vo||{})[k];if(o)kDel([o.id+'.m4a']);upd(z=>{z.vo=z.vo||{};z.vo[k]={id,ms};});voTip('錄好了。按「試一次」聽聽看。');}}
+  else if(s==='denied'){voTip('沒有允許錄音。');$('vo-tip').append(micBtn());}else voTip('太短了，再錄一次。');renderVo();}
+const voLeave=()=>{if(VOR&&NB&&NB.recStop)NB.recStop();stopK();VOB==='v-gift'?openGift():show(VOB);};
+$('vo-back').onclick=voLeave;$('vo-ok').onclick=voLeave;
+
+/* ── 家人的話 ── */
+const MSEX=L10.pick(['你今天也很棒！','謝謝你把自己照顧好','我們很快就回去看你','有你在，家就在','今天也要開心喔','天氣變冷，多穿一件','我最喜歡吃你煮的菜','辛苦了，早點休息'],
+  ['You did great today!','Thank you for taking care of yourself','We will come and see you soon','Home is where you are','Have a happy day','Put on something warm today','I love your cooking the most','Rest well tonight'],
+  ['きょうもえらい！','体を大事にしてくれてありがとう','もうすぐ会いに行くね','いてくれるだけで安心です','きょうも笑顔でね','寒いから、あたたかくしてね','ごはんの味、いちばん好き','おつかれさま。ゆっくり休んでね'],
+  ['오늘도 최고예요!','건강 챙겨 주셔서 고마워요','곧 뵈러 갈게요','계셔 주셔서 든든해요','오늘도 웃는 하루 보내세요','날이 추우니 따뜻하게 입으세요','해 주신 밥이 제일 맛있어요','수고하셨어요. 푹 쉬세요']);
+let MSB='v-set',MSP='',MSW='';
+function openMsg(back){MSB=back;MSP='';$('ms-t').value='';$('ms-w').value=MSW;renderMsg();show('v-msg');}
+function renderMsg(){const L=(cfg().msgs||[]),box=$('ms-list');box.textContent='';$('ms-n').textContent=L.length?L10.f('寫好的 {0} 句',L.length):'還沒有寫';$('ms-ph').hidden=!MSP;if(MSP)$('ms-ph').querySelector('img').src=MSP;$('ms-pic').textContent=MSP?'🖼️ 換照片':'🖼️ 配照片';
+  const ex=$('ms-ex');ex.textContent='';MSEX.filter(t=>!L.some(x=>x.t===t)).slice(0,5).forEach(t=>{const b=document.createElement('button');b.type='button';b.className='chip sm';b.dataset.raw='';b.textContent=t;b.onclick=()=>addMsg(t,$('ms-w').value.trim(),'');ex.append(b);});
+  L.forEach(x=>{const r=document.createElement('div');r.className='msr';if(x.p){const i=document.createElement('img');i.alt='';i.src=kUrl(x.p);r.append(i);}const s=document.createElement('span');s.dataset.raw='';s.textContent=x.t;if(x.w){const m=document.createElement('small');m.textContent='— '+x.w;s.append(m);}
+    const d=document.createElement('button');d.type='button';d.className='mini del';d.textContent='刪掉';d.onclick=()=>{if(d.dataset.arm!=='1'){d.dataset.arm='1';d.textContent='確定';return;}if(x.p)kDel([x.p]);upd(z=>z.msgs=(z.msgs||[]).filter(y=>y.id!==x.id));renderMsg();};r.append(s,d);box.append(r);});}
+function addMsg(t,w,pic){if(!Money.can()){Money.page();return false;}const L=cfg().msgs||[];if(L.length>=100){alert('最多 100 句，刪掉一些再加。');return false;}
+  const id=Date.now(),p=pic?'m'+id+'.jpg':'';if(p&&!kPut(p,pic)){alert('照片存不起來，請再試一次。');return false;}MSW=w;upd(z=>{z.msgs=(z.msgs||[]).filter(y=>y.id!==id).concat([{id,t,w,p}]);});renderMsg();return true;}
+$('ms-add').onclick=()=>{const t=$('ms-t').value.trim();if(!t){$('ms-t').focus();return;}if(addMsg(t,$('ms-w').value.trim(),MSP)){$('ms-t').value='';MSP='';renderMsg();}};
+$('ms-pic').onclick=()=>pickPic(u=>{MSP=u;renderMsg();});$('ms-ph').querySelector('button').onclick=()=>{MSP='';renderMsg();};
+const msLeave=()=>{MSB==='v-gift'?openGift():show(MSB);};$('ms-back').onclick=msLeave;
+$('ms-ok').onclick=()=>{const t=$('ms-t').value.trim();if(t&&!addMsg(t,$('ms-w').value.trim(),MSP))return;msLeave();};
+/* 首頁：今天回報過就出現一句，每天換下一句 */
+function famCard(c,recs){const L=c.msgs||[],box=$('h-fam');box.textContent='';box.hidden=!L.length;if(!L.length)return;
+  if(!recs.some(r=>r.cid!=='sum'&&r.cid!=='alert')){const b=document.createElement('b');b.textContent=tr('💌 回報完，家人有話說');box.append(b);return;}
+  let d=store.get('bp.msgd',null);const k=dkey(new Date());if(!d||d.k!==k){d={k,i:d?(d.i+1)%L.length:0};store.set('bp.msgd',d);}const m=L[d.i%L.length];
+  if(m.p){const i=document.createElement('img');i.alt='';i.src=kUrl(m.p);box.append(i);}const b=document.createElement('b');b.dataset.raw='';b.textContent='💌 '+m.t;box.append(b);if(m.w){const s=document.createElement('small');s.dataset.raw='';s.textContent='— '+m.w;box.append(s);}}
+/* 從相簿挑一張 */
+let PKF=null;
+function pickPic(fn){if(!Money.can()){Money.page();return;}PKF=fn;if(NB&&NB.pickPhoto){NB.pickPhoto();return;}const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>shrink(r.result,1280).then(window.__pick);r.readAsDataURL(f);};i.click();}
+window.__pick=u=>{const f=PKF;PKF=null;if(f&&u)f(u);};
+
+/* ── 卡片的樣子 ── */
+/* 農曆初一（過年：除夕到元宵） */
+const CNY=['2027-02-06','2028-01-26','2029-02-13','2030-02-03','2031-01-23','2032-02-11','2033-01-31','2034-02-19','2035-02-08','2036-01-28','2037-02-15','2038-02-04'];
+const nth=(y,m,n)=>{const f=new Date(y,m,1).getDay();return 1+(7-f)%7+(n-1)*7;};   /* 第 n 個星期日 */
+const FEST={cny:{t:'新年快樂',a:'#A3161B',b:'#D9402E',g:'#FFD86B'},mom:{t:'母親節快樂',a:'#B33A66',b:'#E58AA4',g:'#FFE3EC'},dad:{t:'父親節快樂',a:'#1B4B7A',b:'#3F86BE',g:'#FFE08A'},par:{t:'父母節快樂',a:'#B33A66',b:'#E58AA4',g:'#FFE3EC'},bday:{t:'生日快樂',a:'#B8481B',b:'#F09A36',g:'#FFF1C9'}};
+function festOf(t,k){if(!k||!k.fest)return '';const d=new Date(t),y=d.getFullYear(),m=d.getMonth()+1,a=d.getDate();if(k.mo===m&&k.da===a)return 'bday';
+  if(m===1&&(LG==='ja'||LG==='en'?a<=3:a===1))return 'cny';
+  if(LG==='zh'||LG==='ko'){const x=Math.round((new Date(y,m-1,a)-new Date(CNY.find(z=>z.startsWith(y))+'T00:00:00'))/864e5);if(x>=-1&&x<=(LG==='zh'?14:2))return 'cny';}
+  if(LG==='ko')return m===5&&a===8?'par':'';
+  if(k.who!=='f'&&m===5&&a===nth(y,4,2))return 'mom';
+  if(k.who!=='m'&&(LG==='zh'?m===8&&a===8:m===6&&a===nth(y,5,3)))return 'dad';return '';}
+/* 節日的圖案：梅花和燈籠、康乃馨、太陽和領帶、蛋糕 */
+function festArt(c,k,x,y){const F=FEST[k],P=(f)=>{c.fillStyle=f;c.fill();},C=(a,b,r,f)=>{c.beginPath();c.arc(a,b,r,0,7);P(f);};c.save();c.translate(x,y);
+  if(k==='cny'){c.strokeStyle='#5C2A12';c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(150,-96);c.quadraticCurveTo(40,-70,-60,-20);c.moveTo(60,-72);c.quadraticCurveTo(20,-96,-14,-100);c.stroke();
+    [[-58,-22,20],[10,-58,24],[-12,-100,17],[82,-82,20]].forEach(([a,b,r])=>{for(let i=0;i<5;i++)C(a+Math.cos(i*1.257-1.57)*r*.75,b+Math.sin(i*1.257-1.57)*r*.75,r*.56,'#FFC2CE');C(a,b,r*.34,'#FFD86B');});
+    c.strokeStyle='#FFD86B';c.lineWidth=4;c.beginPath();c.moveTo(70,-70);c.lineTo(70,-34);c.stroke();c.beginPath();c.ellipse(70,14,52,42,0,0,7);P('#FF5A3C');c.strokeStyle='#FFD86B';c.lineWidth=3;[16,36].forEach(r=>{c.beginPath();c.ellipse(70,14,r,42,0,0,7);c.stroke();});c.fillStyle='#FFD86B';c.fillRect(46,-34,48,11);c.fillRect(46,51,48,11);c.beginPath();c.moveTo(70,62);c.lineTo(70,98);c.stroke();}
+  else if(k==='mom'||k==='par'){[[40,0,56],[-46,26,40],[104,54,36]].forEach(([a,b,R])=>{c.strokeStyle='#3F7D4E';c.lineWidth=7;c.beginPath();c.moveTo(a,b+R*.6);c.lineTo(a*.5+20,112);c.stroke();for(let q=3;q>=1;q--)for(let i=0;i<9;i++){const g=i/9*6.283+q*.35,r=R*.3*q*.72;C(a+Math.cos(g)*r,b+Math.sin(g)*r,R*.3,['#FFD3DE','#FF9DB6','#F4587E'][3-q]);}C(a,b,R*.2,'#D93262');});}
+  else if(k==='dad'){C(40,-6,58,'#FFD45C');c.strokeStyle='#FFD45C';c.lineWidth=9;c.lineCap='round';for(let i=0;i<12;i++){const g=i*.5236;c.beginPath();c.moveTo(40+Math.cos(g)*74,-6+Math.sin(g)*74);c.lineTo(40+Math.cos(g)*94,-6+Math.sin(g)*94);c.stroke();}
+    c.beginPath();c.moveTo(22,-34);c.lineTo(58,-34);c.lineTo(50,-12);c.lineTo(66,52);c.lineTo(40,78);c.lineTo(14,52);c.lineTo(30,-12);c.closePath();P('#C0392B');c.strokeStyle='#fff';c.lineWidth=5;[10,34].forEach(b=>{c.beginPath();c.moveTo(24,b+10);c.lineTo(56,b-10);c.stroke();});}
+  else{[[-64,-70,9,'#FFE27A'],[128,-76,11,'#8FD3F4'],[-84,10,10,'#F8A5C2'],[140,10,9,'#FFE27A'],[10,-104,9,'#F8A5C2']].forEach(z=>C(...z));c.fillStyle='#FFF6E0';roundRect(c,-30,0,140,84,14);P('#FFF6E0');c.fillStyle='#F7879F';c.beginPath();c.moveTo(-30,26);for(let i=0;i<5;i++)c.quadraticCurveTo(-16+i*28,58,-2+i*28,26);c.lineTo(110,8);c.quadraticCurveTo(110,0,100,0);c.lineTo(-20,0);c.quadraticCurveTo(-30,0,-30,12);c.closePath();P('#F7879F');
+    [0,40,80].forEach((a,i)=>{c.fillStyle=['#5BB5E0','#FFD45C','#7BC47F'][i];c.fillRect(a-5,-44,10,44);c.beginPath();c.ellipse(a,-56,7,12,0,0,7);P('#FF8A3D');});c.fillStyle='#E9D9B4';c.fillRect(-48,84,176,10);}
+  c.restore();}
+/* 這張卡要用什麼樣子：求助、需要關心一律紅色，不換 */
+const lookOf=(rec,force)=>{const k=(cfg()||{}).look||{};if(!Money.can()||rec.cid==='sos'||rec.cid==='alert')return {};return {fam:k.fam||'',f:force!=null?force:festOf(rec.t,k)};};
+let LKB='v-set',LKT='';
+function openLook(back){LKB=back;const k=cfg().look||{},t=new Date();LKT=k.fest?festOf(t,k):'';$('lk-fest').checked=!!k.fest;const mo=$('lk-mo'),da=$('lk-da');if(!mo.options.length){mo.add(new Option('幾月',''));for(let i=1;i<=12;i++)mo.add(new Option(ZH?i+' 月':new Date(2027,i-1,1).toLocaleDateString(L10.locale,{month:'short'}),i));da.add(new Option('幾日',''));for(let i=1;i<=31;i++)da.add(new Option(ZH?i+' 日':LG==='en'?i:i+L10.pick('','','日','일'),i));}
+  mo.value=k.mo||'';da.value=k.da||'';renderLook();show('v-look');}
+function setLook(f){if(!Money.can()){Money.page();return false;}upd(z=>{z.look=Object.assign({},z.look,f);});renderLook();return true;}
+function renderLook(){const k=cfg().look||{};$('lk-ph').hidden=!k.fam;if(k.fam)$('lk-ph').querySelector('img').src=kUrl(k.fam);$('lk-pic').textContent=k.fam?'🖼️ 換一張':'🖼️ 從相簿選一張';$('lk-who').querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.w===k.who));
+  const T=$('lk-tabs');T.textContent='';[['','平常'],['cny','過年']].concat(LG==='ko'?[['par','父母節']]:k.who==='f'?[['dad','父親節']]:k.who==='m'?[['mom','母親節']]:[['mom','母親節'],['dad','父親節']],[['bday','生日']]).forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.className='chip sm'+(LKT===v?' on':'');b.style.fontSize='.85em';b.textContent=t;b.onclick=()=>{LKT=v;renderLook();};T.append(b);});
+  const rec={t:Date.now(),cid:'sum',title:'今日總報告',n:1,qs:['meal:b','mood'],ans:{ate_b:2,mood:5,__cnt:{}},miss:[],done:[],sos:[],meds:[],visits:[]},want=LKT;
+  cardCv({rec,loc:null,sum:true,photos:[],force:LKT,demo:true}).then(cv=>{if(LKT===want)$('lk-img').src=cv.toDataURL('image/png');});}
+$('lk-fest').onchange=()=>{if(!setLook({fest:$('lk-fest').checked}))$('lk-fest').checked=false;};
+$('lk-who').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const k=cfg().look||{};if((b.dataset.w==='m'&&LKT==='dad')||(b.dataset.w==='f'&&LKT==='mom'))LKT='';setLook({who:k.who===b.dataset.w?'':b.dataset.w});});
+['lk-mo','lk-da'].forEach(i=>$(i).onchange=()=>{const m=+$('lk-mo').value||0,d=+$('lk-da').value||0;if(!setLook({mo:m,da:d})){$('lk-mo').value=$('lk-da').value='';return;}if(m&&d){if(!(cfg().look||{}).fest){$('lk-fest').checked=true;setLook({fest:true});}}});
+$('lk-pic').onclick=()=>pickPic(u=>{const n='f'+Date.now()+'.jpg',o=(cfg().look||{}).fam;if(!kPut(n,u)){alert('照片存不起來，請再試一次。');return;}if(o)kDel([o]);setLook({fam:n});});
+$('lk-ph').querySelector('button').onclick=()=>{const o=(cfg().look||{}).fam;if(o)kDel([o]);setLook({fam:''});};
+const lkLeave=()=>{LKB==='v-gift'?openGift():show(LKB);};$('lk-back').onclick=lkLeave;$('lk-ok').onclick=lkLeave;
+
+/* ── 裝好之後、設定頁的入口 ── */
+function openGift(){const c=cfg(),L=$('gf-list');L.textContent='';const nv=Object.keys(c.vo||{}).length,nm=(c.msgs||[]).length,lk=c.look||{};
+  [['🔊','用家人的聲音提醒',nv?L10.f('錄好 {0} 段 ✓',nv):'時間到了，聽到孫子叫他吃飯',()=>openVo('v-gift')],['💌','家人的話',nm?L10.f('寫好 {0} 句 ✓',nm):'回報完，就看到您寫給他的話',()=>openMsg('v-gift')],['🎀','卡片的樣子',lk.fam||lk.fest?'設定好了 ✓':'放全家福，過年、生日自動換樣子',()=>openLook('v-gift')]]
+    .forEach(([e,t,s,f])=>{const b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<span class="e"></span><span><b></b><small style="display:block;font-weight:600;font-size:.78em;color:var(--mo)"></small></span>';b.firstChild.textContent=e;b.querySelector('b').textContent=t;b.querySelector('small').textContent=s;b.onclick=f;L.append(b);});
+  $('gf-note').textContent=Money.state.on&&!Money.state.owned?'這些在「家人版」裡，付一次永久使用。不買也沒關係，報平安的功能都能用。':'平常回報拍的照片、說的話，會自動收進「回憶冊」。';show('v-gift');}
+$('gf-done').onclick=goHome;
+$('st-book').onclick=()=>openBook('set');$('st-vo').onclick=()=>openVo('v-set');$('st-msg').onclick=()=>openMsg('v-set');$('st-look').onclick=()=>openLook('v-set');$('st-mon').onclick=()=>Money.gate(()=>{WKF='set';openWeek(30);});
+let WKF='';
 
 /* Android 返回鍵 */
 window.__back=()=>{const v=st.view;if(v==='v-home'||v==='v-welcome')return false;if(v==='v-done'){goHome();return true;}if(v==='v-sos'){if(SOS&&SOS.sent)sosHome();else $('s-cancel').click();return true;}
   if(v==='v-ask'){if(A&&A.i>0&&A.steps.slice(0,A.i).some((_,i)=>visible(i))){prev();return true;}goHome();return true;}
   if(v==='v-name'){show('v-welcome');return true;}if(v==='v-pack'){show('v-name');return true;}if(v==='v-items'){$('it-back').click();return true;}if(v==='v-meds'){$('md-back').click();return true;}
-  if(v==='v-rules'||v==='v-food'){show('v-set');return true;}if(v==='v-perm'){show('v-meds');return true;}
+  if(v==='v-rules'||v==='v-food'){show('v-set');return true;}if(v==='v-book'){if(!$('bk-view').hidden)$('bk-view').hidden=true;else $('bk-back').click();return true;}if(v==='v-vo'){voLeave();return true;}if(v==='v-msg'){msLeave();return true;}if(v==='v-look'){lkLeave();return true;}if(v==='v-week'&&WKF==='set'){openSet();return true;}if(v==='v-perm'){show('v-meds');return true;}
   goHome();return true;};
 
 /* ════════ 通知沒打開 ════════
@@ -1614,12 +1936,13 @@ window.__notify=()=>{ntfUI();pmNotify();};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ntfUI();});
 setTimeout(ntfUI,400);
 
-applyFs();goHome();setTimeout(()=>window.__openCheck(),300);
+applyFs();
+Money.init({name:'家人版',price:'NT$150',feats:['回憶冊：照片和說的話全部留著，每個月、每年做成一本','用家人的聲音提醒','家人的話：回報完就看到','卡片放全家福，過年、母親節、父親節、生日自動換樣子','自己加每天要問的問題（最多 5 個）','看這個月的情況，跟上個月比','吃飯的選單，加上長輩平常吃的'],card:'st-pro',back:'lnk',changed(){prune();if(st.view==='v-gift')openGift();else if(st.view==='v-look')renderLook();else if(st.view==='v-book')renderBook();}});
+goHome();setTimeout(()=>window.__openCheck(),300);
 L10.picker($('s-lang'),'chip');
-Money.init({name:'家人版',price:'NT$90',feats:['自己加每天要問的問題（最多 5 個）','看這個月的情況，跟上個月比','吃飯的選單，加上長輩平常吃的'],card:'st-save',back:'lnk'});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&st.view==='v-home')goHome();});
 if(window.__SEED)window.__ev=x=>eval(x);
-if(location.protocol==='file:')window.__t={store,findFlags,addRec,dkey,lastDays,medStatus,medRate,insights,buildChecks,cfg,startAsk,foodList,get A(){return A;}}; /* 只在本機測試時使用 */
+if(location.protocol==='file:')window.__t={store,findFlags,addRec,book,prune,festOf,makeBook,cardCv,openBook,openGift,openVo,openMsg,openLook,openSet,goHome,openCard,dkey,lastDays,medStatus,medRate,insights,buildChecks,cfg,startAsk,foodList,get A(){return A;}}; /* 只在本機測試時使用 */
 })();
 </script>
 </body>
