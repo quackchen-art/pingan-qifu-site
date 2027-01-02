@@ -31,6 +31,6 @@ var F=[
 ['med','藥品','',0,0,R(8,17,32,15,7.5,'#fff')+P('M24 17h8.500a7.500 7.500 0 010 15H24z','#E2503F')+'<rect x="8" y="17" width="32" height="15" rx="7.500" fill="none" stroke="#8F2F2C" stroke-width="2"/>'],
 ['cos','保養品','',0,0,R(12,20,24,20,4,'#F6C9CF')+R(14,11,20,9,2,'#C06C7D')],
 ['other','其他','',5,0,P('M8 17l16-7 16 7v17l-16 7-16-7z','#D9B483','#8A6232')+P('M8 17l16 7 16-7M24 24v17','','#8A6232')]
-],by={};
+],by=Object.create(null);
 F=F.map(function(a){return by[a[0]]={k:a[0],n:a[1],s:a[2],f:a[3],z:a[4],svg:'<svg viewBox="0 0 48 48" aria-hidden="true">'+a[5]+'</svg>'}});
 return{all:F,by:by}})();

@@ -9,13 +9,15 @@ function ms(s){var p=s.split('-');return Date.UTC(+p[0],p[1]-1,+p[2])}
 function diff(a,b){return Math.round((ms(a)-ms(b))/D)}
 function plus(s,n){return new Date(ms(s)+n*D).toISOString().slice(0,10)}
 function plusM(s,n){var p=s.split('-'),t=+p[0]*12+(+p[1]-1)+n,y=Math.floor(t/12),m=t%12+1;return iso(y,m,Math.min(+p[2],last(y,m)))}
+/* 手機設成美國等地：03/15/27 是月日年 */
+function us(){return /-(US|PH|CA)\b/i.test(typeof navigator==='undefined'?'':navigator.language||'')}
 function year(t,today){var n=+t,Y=+today.slice(0,4);
  if(t.length===4)return n>=2000&&n<=2099?{y:n}:null;
  if(t.length===3)return n>=100&&n<=150?{y:n+1911,roc:n}:null;
  if(t.length===2)return 2000+n>=Y-4&&2000+n<=Y+12?{y:2000+n}:null;
  return null}
 function norm(s){return String(s||'').replace(/[０-９Ａ-Ｚａ-ｚ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[．。·•]/g,'.').replace(/／/g,'/').replace(/[－–—]/g,'-').replace(/：/g,':').replace(/　/g,' ')}
-var EXP=/有效|到期|賞味|消費期限|使用期限|效期|最佳|期限至|EXP|BEST|USE ?BY|\bBBE?\b/gi,MFG=/製造|生產|包裝日|出廠|屠宰|製成|\bMF[GD]\b|\bPROD|\bPKD\b|\bPACKED/gi;
+var EXP=/有效|到期|賞味|消費期限|使用期限|效期|最佳|期限至|소비기한|유통기한|까지|EXP|BEST|USE ?BY|\bBBE?\b/gi,MFG=/제조|製造|生產|包裝日|出廠|屠宰|製成|\bMF[GD]\b|\bPROD|\bPKD\b|\bPACKED/gi;
 function kindAt(s,i){var a=-1,b=-1,m;EXP.lastIndex=MFG.lastIndex=0;while((m=EXP.exec(s))&&m.index<i)a=m.index;while((m=MFG.exec(s))&&m.index<i)b=m.index;return a<0&&b<0?'':a>b?'exp':'mfg'}
 /* 一行字裡的日期。used 記住用過的位置，同一串數字不會認兩次。 */
 function inLine(s,today){var out=[],used=[];
@@ -23,7 +25,7 @@ function inLine(s,today){var out=[],used=[];
  function run(re,f){var m;re.lastIndex=0;while((m=re.exec(s))){var lead=m[1]||'',i=m.index+lead.length,t=m[0].slice(lead.length);if(!free(i,t.length))continue;var r=f(m);if(!r||!r.length)continue;used.push([i,i+t.length]);out.push({at:i,raw:t.trim(),opts:r})}}
  function mk(y,m,d,x){if(!y||!ok(y.y,m,d))return null;var o={iso:iso(y.y,m,d)};if(y.roc)o.roc=y.roc;for(var k in x)o[k]=x[k];return o}
  function clean(a){var seen={};/* 26.12.31：照年月日讀很合理、倒過來讀要好幾年後，就不用問 */if(a[0]&&a[1]&&!a[0].dm&&diff(a[0].iso,today)>-400&&diff(a[0].iso,today)<1100&&(diff(a[1].iso,today)>1100||diff(a[1].iso,today)<-400))a=[a[0]];return a.filter(function(o){if(!o||seen[o.iso])return false;return seen[o.iso]=1})}
- run(/(^|[^\d])(?:民國|西元)?\s*(\d{4}|1\d\d|\d{2})\s*[.\/\-年 ]\s*(\d{1,2})\s*[.\/\-月 ]\s*(\d{1,2})(?!\d)\s*日?/g,function(m){return clean([mk(year(m[2],today),+m[3],+m[4]),m[2].length===2&&+m[2]<=31&&m[4].length===2?mk(year(m[4],today),+m[3],+m[2]):null])});
+ run(/(^|[^\d])(?:民國|西元)?\s*(\d{4}|1\d\d|\d{2})\s*[.\/\-年년 ]\s*(\d{1,2})\s*[.\/\-月월 ]\s*(\d{1,2})(?!\d)\s*日?/g,function(m){return clean([mk(year(m[2],today),+m[3],+m[4]),m[2].length===2&&+m[2]<=31&&m[4].length===2?mk(year(m[4],today),+m[3],+m[2]):null,m[2].length===2&&m[4].length===2&&(us()||!mk(year(m[4],today),+m[3],+m[2])&&!mk(year(m[2],today),+m[3],+m[4]))?mk(year(m[4],today),+m[2],+m[3]):null])});
  run(/(^|[^\d])(\d{1,2})\s*[.\/\- ]\s*(\d{1,2})\s*[.\/\- ]\s*(20\d\d)(?!\d)/g,function(m){var y=year(m[4],today);return clean([mk(y,+m[3],+m[2],{dm:1}),mk(y,+m[2],+m[3],{dm:1})])});
  run(/(^|[^\dA-Za-z])(\d{1,2})\s*[.\/\- ]?\s*(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\.?\s*[.\/\- ,]?\s*(\d{4}|\d{2})(?!\d)/gi,function(m){return clean([mk(year(m[4],today),MON[m[3].toUpperCase()],+m[2])])});
  run(/(^|[^A-Za-z])(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\.?\s*(\d{1,2})\s*,?\s+(\d{4})(?!\d)/gi,function(m){return clean([mk(year(m[4],today),MON[m[2].toUpperCase()],+m[3])])});
@@ -60,8 +62,9 @@ function typed(s,today){s=norm(s).trim();var n=s.replace(/\D/g,''),y=+today.slic
  if(n.length===3)md(+n[0],+n.slice(1));
  else if(n.length===4)md(+n.slice(0,2),+n.slice(2));
  else if(n.length===5){var Y5=year(n.slice(0,3),today),m5=+n.slice(3);if(Y5&&m5>=1&&m5<=12)full(Y5,m5,last(Y5.y,m5),1)}
+ else if(n.length===6&&us()&&+n.slice(0,2)<=12&&+n.slice(4)>=24){full(year(n.slice(4),today),+n.slice(0,2),+n.slice(2,4))}
  else if(n.length===6){full(year(n.slice(0,2),today),+n.slice(2,4),+n.slice(4));if(!r){var Y6=year(n.slice(0,4),today),m6=+n.slice(4);if(Y6&&m6>=1&&m6<=12)full(Y6,m6,last(Y6.y,m6),1)}}
  else if(n.length===7)full(year(n.slice(0,3),today),+n.slice(3,5),+n.slice(5));
- else if(n.length===8)full(year(n.slice(0,4),today),+n.slice(4,6),+n.slice(6));
+ else if(n.length===8){full(year(n.slice(0,4),today),+n.slice(4,6),+n.slice(6));if(!r){var Y8=year(n.slice(4),today);full(Y8,+n.slice(us()?0:2,us()?2:4),+n.slice(us()?2:0,us()?4:2))}}
  return r}
 return{read:read,typed:typed,diff:diff,plus:plus,plusM:plusM,last:last,iso:iso,norm:norm}})();
