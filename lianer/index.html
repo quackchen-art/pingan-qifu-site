@@ -51,6 +51,13 @@ main{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top))
 .kb{display:block;width:100%;height:auto;touch-action:none}#ans .kb{max-width:400px;margin:6px auto 0}
 #sl{display:flex;justify-content:center;gap:8px;margin:12px 0 4px}#sl i{font:900 18px/46px var(--disp);font-style:normal;width:52px;height:50px;border-radius:8px;border:3px dashed #8A9099;text-align:center;background:#fff}#sl i.f{border-style:solid;border-color:var(--ink)}#sl i.y{background:var(--ok);border-color:var(--ok);color:#fff;border-style:solid}#sl i.n{background:#FBE4E7;border-color:var(--no);color:var(--no);border-style:solid}
 #kbd{margin:8px 0 0}#kbd .kb{height:170px}
+#sl.many{gap:3px}#sl.many i{width:auto;flex:1;max-width:46px;min-width:0;font-size:15px;height:44px;line-height:38px;border-width:2px}.kb .lit{fill:#FFB930}
+#see{display:block;margin:10px auto 0}#pad{display:flex;align-items:center;justify-content:center;width:min(230px,58vw);height:min(230px,58vw,34vh);border-radius:50%;margin:16px auto 4px;background:#E3E0D8;border:8px solid #C9C4B6;color:var(--dim);touch-action:none;font:900 26px/1.2 var(--disp);user-select:none}#pad.go{background:#FFF6DF;border-color:var(--c);color:var(--ink)}#pad.hit{animation:pad .16s ease-out}@keyframes pad{0%{transform:scale(.93);background:var(--amb)}100%{transform:none}}.an #pad{display:none!important}.an #see{display:none}
+#r-l{color:#FF6B7C;font-size:22px;letter-spacing:2px;white-space:nowrap}
+.sk{font:900 17px/1.3 var(--disp);color:var(--amb);margin:-4px 0 10px}.gm button{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;min-height:76px}.gm b{display:block;font:900 20px/1.3 var(--disp)}.gm span{display:block;font-size:15px;line-height:1.35;color:var(--dim)}.gm button:active{background:#FFF1D0}
+/* 兩人搶答 */
+.du{flex:1;min-height:0;display:flex;align-items:center;gap:10px;padding:12px;background:#D7E6F7}.du.up{transform:rotate(180deg);background:#FBDDE0}.du .sc{font:900 44px/1 var(--disp);width:52px;text-align:center;flex:none}.du .op{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;height:100%;max-height:250px}.du .op button{background:#fff;border:3px solid var(--ink);border-radius:12px;font:900 19px/1.25 var(--disp);text-align:center;padding:4px;overflow-wrap:anywhere;touch-action:none}.du .op button:nth-child(3):last-child{grid-column:1/-1}.du .op .y{background:var(--ok);border-color:var(--ok);color:#fff}.du .op .n{background:#FBE4E7;border-color:var(--no);color:var(--no)}.du.no .op button:not(.y){opacity:.42}.du.win{background:#CDEBD9}.du .big{grid-column:1/-1;align-self:center;text-align:center;font:900 28px/1.3 var(--disp)}
+#du-c{background:#14181D;color:#fff;display:flex;align-items:center;gap:8px;padding:8px 10px;min-height:64px}#du-c b{flex:1;min-width:0;text-align:center;font:900 18px/1.3 var(--disp);color:var(--amb)}#du-c .lnk{background:none;color:#fff;border-color:#6B7580;padding:0 11px}
 /* 到站 */
 #v-end{text-align:center}#e-st{width:220px;height:220px;margin:16px auto 6px}#e-st.hit{animation:hit .42s cubic-bezier(.2,1.5,.4,1)}@keyframes hit{0%{transform:scale(2.3) rotate(-14deg);opacity:0}55%{transform:scale(.94);opacity:1}100%{transform:none}}
 #e-n{font-size:54px;line-height:1.1;color:var(--c)}.wk{background:#fff;border-radius:12px;padding:12px;margin-top:14px;text-align:left}
@@ -72,7 +79,8 @@ main{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top))
 <body>
 <main id="v-home" data-v>
   <div class="top"><h1>練耳小站</h1><button class="lnk" id="h-bk">集章本</button><button class="lnk" id="h-set">設定</button></div>
-  <section id="board"><div class="k"><span>下一站</span><span id="b-d"></span></div><div class="flap" id="b-f"></div><p class="t" id="b-t"></p><button class="btn" id="b-go">出發</button><button class="rv" id="b-rv"></button></section>
+  <section id="board"><div class="k"><span>下一站</span><span id="b-d"></span></div><div class="flap" id="b-f"></div><p class="t" id="b-t"></p><p class="sk" id="b-s" hidden></p><button class="btn" id="b-go">出發</button><button class="rv" id="b-rv"></button></section>
+  <div class="row g gm"><button id="h-du"><b>兩人搶答</b><span>一支手機面對面玩</span></button><button id="h-ex"><b>直達車</b><span></span></button></div>
   <div id="map"></div>
   <button class="btn alt g2" id="h-own"><span data-pro>自己選要練什麼</span></button>
   <p class="try" id="tryit"><b>網頁試玩版</b> <span id="ver" data-raw></span>，進度只存在這台手機</p>
@@ -87,15 +95,28 @@ main{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top))
 </main>
 
 <main class="full" id="v-ride" data-v hidden>
-  <div id="led"><div class="in"><div class="top"><button class="lnk" id="r-x">下車</button><b id="r-n"></b><span style="width:52px"></span></div><div id="trk"></div></div></div>
-  <div id="qa"><div class="in"><h2 id="q-t"></h2><button id="ply" aria-label="再聽一次"></button><p id="ply-t">再聽一次</p><div id="sl" hidden></div><div class="ops" id="ops"></div><div id="kbd" hidden></div></div></div>
+  <div id="led"><div class="in"><div class="top"><button class="lnk" id="r-x">下車</button><b id="r-n"></b><span id="r-l" data-raw hidden></span><span style="width:8px"></span></div><div id="trk"></div></div></div>
+  <div id="qa"><div class="in"><h2 id="q-t"></h2><button id="ply" aria-label="再聽一次"></button><p id="ply-t">再聽一次</p><div id="sl" hidden></div><button id="pad" hidden><b id="pad-n"></b></button><div class="ops" id="ops"></div><div id="kbd" hidden></div><button class="lnk" id="see" hidden>看一次怎麼彈</button></div></div>
   <div id="ans" hidden><div class="in"><h2 id="a-h" role="status"></h2><p id="a-t"></p><div id="a-k"></div><div class="ch" id="a-c"></div><button class="btn" id="a-go">下一題</button></div></div>
 </main>
 
 <main id="v-end" data-v hidden>
   <div id="e-st"></div><p class="d" id="e-n" data-raw></p><h1 class="g" id="e-h"></h1><p class="g" id="e-t"></p>
   <div class="wk" id="e-w" hidden><h2>再多聽幾次就會的</h2><div id="e-l"></div></div>
-  <button class="btn g2" id="e-go"></button><div class="row g"><button class="btn alt" id="e-re">再坐一次</button><button class="btn alt" data-x>路線圖</button></div>
+  <button class="btn alt g2" id="e-pl" hidden>聽整首</button><button class="btn g" id="e-go"></button><div class="row g"><button class="btn alt" id="e-re">再坐一次</button><button class="btn alt" data-x>路線圖</button></div>
+</main>
+
+<main id="v-dset" data-v hidden>
+  <div class="top"><button class="lnk" data-x>‹ 路線圖</button></div><h1 class="g">兩人搶答</h1>
+  <p class="g">手機放在兩個人中間，一人坐一邊。聽到聲音，先點對的得 1 分。點錯了，這一題就不能再點。先拿 7 分的贏。</p>
+  <h2 class="g2">題目難不難</h2><div class="chips" id="d-lv"><button>簡單</button><button>普通</button><button>難</button></div>
+  <button class="btn g2" id="d-go">開始搶答</button>
+</main>
+
+<main class="full" id="v-duo" data-v hidden>
+  <div class="du up" id="du0"><b class="sc" data-raw></b><div class="op"></div></div>
+  <div id="du-c"><button class="lnk" id="du-x">離開</button><b id="du-m"></b><button class="lnk" id="du-pl">再聽</button><button class="lnk" id="du-re" hidden>再一場</button></div>
+  <div class="du" id="du1"><b class="sc" data-raw></b><div class="op"></div></div>
 </main>
 
 <main id="v-book" data-v hidden>
