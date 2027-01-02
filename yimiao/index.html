@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
 <meta name="robots" content="noindex">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#F0F2F5">
 <title>每天一秒</title>
@@ -22,13 +22,14 @@ h1,h2,p{margin:0}main{max-width:560px;margin:0 auto;padding:calc(14px + env(safe
 /* 月曆 */
 .mo{display:flex;align-items:center;justify-content:space-between}.mo button{width:52px;font-size:30px;font-weight:800;color:var(--pri);border-radius:14px}.mo button:disabled{color:var(--line)}
 .wk,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.wk{font-size:15px;color:var(--dim);text-align:center;margin:6px 0 4px}
-.cal button{position:relative;min-height:52px;aspect-ratio:1;border-radius:12px;background:var(--card);font-weight:700;font-size:17px;overflow:hidden;background-size:cover;background-position:center}
+.cal button{position:relative;width:100%;height:max(52px,calc((min(100vw,560px) - 56px)/7));border-radius:12px;background:var(--card);font-weight:700;font-size:17px;overflow:hidden;background-size:cover;background-position:center}
 .cal button.has{color:#fff;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.7)}.cal button.has::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,0) 55%)}.cal button span{position:relative;z-index:1}
 .cal button.now{outline:3px solid var(--pri);outline-offset:-3px}.cal button:disabled{background:none;color:var(--line);cursor:default}.cal i{display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:0 16px;font-weight:700;min-height:48px}.chips button[aria-pressed=true],.chips button.on{background:var(--pri);border-color:var(--pri);color:#fff}
 .box{display:block;width:100%;max-height:52vh;aspect-ratio:3/4;object-fit:contain;background:#10141F;border-radius:18px}
 input[type=text]{display:block;width:100%;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--card)}input[type=range]{display:block;width:100%;height:48px;accent-color:#FFD54A}
 .row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+@media(max-width:340px){.wk,.cal{gap:2px;margin-left:-4px;margin-right:-4px}}
 /* 整個畫面：鏡頭、看一次、選一段、播放 */
 .full{position:fixed;inset:0;background:#000;color:#fff;overflow:hidden;-webkit-user-select:none;user-select:none}
 .full video,.full img.fit,.full canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#cv{object-fit:cover}
@@ -43,21 +44,26 @@ input[type=text]{display:block;width:100%;min-height:54px;border:2px solid var(-
 .panel{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);color:var(--ink);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;z-index:4}
 #busy{position:fixed;inset:0;background:rgba(10,14,24,.94);color:#fff;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;font-weight:700}#busy video{width:min(70vw,300px);aspect-ratio:3/4;object-fit:contain;background:#000;border-radius:16px}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));background:#1C2233;color:#fff;border-radius:14px;padding:12px 16px;text-align:center;font-weight:700;z-index:10;pointer-events:none}
-:root:not(:lang(zh)) .btn{font-size:18px}:root:not(:lang(zh)) .k{font-size:15px;padding:0 10px}:root:not(:lang(zh)) #c-go{font-size:17px}
+:root:not(:lang(zh)) .btn{font-size:18px}:root:not(:lang(zh)) #v-home h1{font-size:21px}:root:not(:lang(zh)) .k{font-size:15px;padding:0 10px}:root:not(:lang(zh)) #c-go{font-size:17px}
+:root.see,:root.see body{background:transparent}:root.see #v-cam{background:transparent}
+#busy .btn{width:auto;min-width:200px}.mo2{display:block;background:var(--card);border-radius:16px;padding:10px 16px;margin-top:8px;text-decoration:none;color:var(--ink)}.mo2 b{display:block}.mo2 span{display:block;font-size:16px;color:var(--dim)}
+input[type=time]{display:block;width:100%;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--card);font-size:20px;font-weight:700;margin-top:10px}a.pv{display:inline-flex;align-items:center;min-height:48px;color:var(--pri);font-weight:700}.mny-card{margin-top:26px}#mny .btn{margin-top:10px}#mny .note{color:var(--dim)}
+.boot main{visibility:hidden}
 </style>
 </head>
-<body>
+<body class="boot">
 <main id="v-home" data-v>
   <div class="top"><h1>每天一秒</h1><button class="lnk" id="h-set">設定</button></div>
-  <div class="card" id="h-first" hidden><p>每天拍一兩秒，月底、年底就有一支自己的影片。</p><button class="btn alt gap" id="h-imp">從相簿挑幾段，馬上看看</button></div>
+  <div class="card" id="h-first" hidden><p>每天拍一兩秒，月底、年底就有一支自己的影片。</p><button class="btn alt gap" id="h-imp">從相簿挑幾段，馬上看看</button><button class="lnk" id="h-back" data-nat="1" style="margin:6px 0 -8px;padding:0;white-space:normal;text-align:left">以前拍過，從相簿找回來</button></div>
+  <button class="btn gap" id="h-go">拍今天</button>
   <div class="mo gap"><button id="m-p" aria-label="上個月">‹</button><h2 id="m-t" data-raw></h2><button id="m-n" aria-label="下個月">›</button></div>
   <div class="wk" id="m-w" data-raw></div>
   <div class="cal" id="m-g"></div>
   <p class="dim sm gap" id="m-s"></p>
-  <button class="btn gap" id="h-go">拍今天</button>
   <button class="btn alt gap" id="h-mo">看這個月</button>
   <button class="btn alt gap" id="h-yr">看今年</button>
-  <p class="trial gap2"><span>網頁試玩版</span> <span id="ver" data-raw></span><br>影片只存在這台手機的瀏覽器裡，不會傳出去。</p>
+  <p class="dim sm gap2" data-nat="1"><span>影片只存在這台手機裡，不會傳出去。</span> <span class="ver" data-raw></span></p>
+  <p class="trial gap2" data-nat="0"><span>網頁試玩版</span> <span class="ver" data-raw></span><br>影片只存在這台手機的瀏覽器裡，不會傳出去。</p>
 </main>
 
 <main id="v-day" data-v hidden>
@@ -80,19 +86,27 @@ input[type=text]{display:block;width:100%;min-height:54px;border:2px solid var(-
 <main id="v-set" data-v hidden>
   <div class="top"><h1>設定</h1><button class="lnk" id="s-ok">好了</button></div>
   <h2 class="gap">每段拍幾秒</h2><div class="chips gap" id="s-len"></div>
+  <h2 class="gap2" data-pro>拍久一點</h2><div class="chips gap" id="s-len2"></div>
   <h2 class="gap2">影片上顯示日期</h2><div class="chips gap" id="s-date"><button data-v1="1">顯示</button><button data-v1="0">不顯示</button></div>
   <h2 class="gap2">影片方向</h2><div class="chips gap" id="s-land"><button data-v1="0">直的</button><button data-v1="1">橫的</button></div>
-  <h2 class="gap2">語言</h2><div class="chips gap" id="lgs"></div>
-  <p class="dim gap2" id="s-use"></p>
+  <h2 class="gap2" data-pro>片頭標題</h2><div class="chips gap" id="s-title"><button data-v1="0">不加</button><button data-v1="1">加標題</button></div><input type="text" id="s-tt" class="gap" maxlength="20" placeholder="自己寫，不寫就放月份或年份" aria-label="片頭標題" data-rawvalue hidden>
+  <div data-nat="1"><h2 class="gap2">每天提醒我拍</h2><div class="chips gap" id="s-rem"><button data-v1="0">不提醒</button><button data-v1="1">提醒我</button></div><input type="time" id="s-time" aria-label="幾點提醒" hidden>
+    <div id="s-nno" hidden><p class="dim gap">手機還沒允許這個 App 發通知，提醒不會出現。</p><button class="btn alt gap" id="s-nset">打開通知設定</button></div>
+    <h2 class="gap2">在相簿也存一份</h2><p class="dim">每一段另外放進相簿的 DayByDay 資料夾。換手機、重裝 App 時可以找回來。</p><div class="chips gap" id="s-alb"><button data-v1="1">要</button><button data-v1="0">不要</button></div>
+    <button class="btn alt gap" id="s-back">從相簿找回來</button></div>
+  <h2 class="gap2" id="s-lgt">語言</h2><div class="chips gap" id="lgs"></div>
+  <div id="more" hidden><h2 class="gap2">我們的其他 App</h2><div id="more-l"></div></div>
+  <p class="gap2"><a class="pv" href="https://quackchen-art.github.io/pingan-qifu-site/yimiao-privacy.html">隱私權政策</a></p>
+  <p class="dim gap" id="s-use"></p>
   <button class="btn red gap" id="s-del">全部刪掉</button>
-  <div class="row gap" id="s-sure" hidden><button class="btn red" id="s-yes">真的全部刪掉</button><button class="btn alt" id="s-no">先不要</button></div>
+  <div id="s-sure" hidden><p class="dim gap" data-nat="1">App 裡的會全部刪掉。另外存在相簿的那一份不會刪。</p><div class="row gap"><button class="btn red" id="s-yes">真的全部刪掉</button><button class="btn alt" id="s-no">先不要</button></div></div>
 </main>
 
 <div class="full" id="v-cam" data-v hidden>
   <video id="cv" playsinline muted></video><div class="bar" id="c-bar"></div>
   <div class="ft"><button class="k" id="c-x">不拍了</button><button class="k" id="c-flip">換鏡頭</button></div>
   <div class="fb"><div class="say" id="c-say"></div><button id="c-go">拍</button>
-    <div id="c-err" hidden><button class="btn" id="c-pk">從相簿選</button><button class="btn alt gap" id="c-try">再試一次</button></div></div>
+    <div id="c-err" hidden><button class="btn" id="c-pk">從相簿選</button><button class="btn alt gap" id="c-try">再試一次</button><button class="btn alt gap" id="c-set" hidden>打開手機設定</button></div></div>
 </div>
 
 <div class="full" id="v-rev" data-v hidden>
@@ -101,7 +115,7 @@ input[type=text]{display:block;width:100%;min-height:54px;border:2px solid var(-
 </div>
 
 <div class="full" id="v-trim" data-v hidden>
-  <video id="t-v" playsinline></video>
+  <video id="t-v" playsinline></video><img class="fit" id="t-i" alt="" hidden>
   <div class="ft"><button class="k" id="t-x">取消</button><span></span></div>
   <div class="fb"><div class="say">拉一拉，選從哪裡開始<small id="t-s"></small></div><input type="range" id="t-r" min="0" step="0.1" value="0" aria-label="從哪裡開始"><button class="btn" id="t-ok">用這一段</button></div>
 </div>
@@ -111,15 +125,89 @@ input[type=text]{display:block;width:100%;min-height:54px;border:2px solid var(-
   <div id="p-mid" hidden><span>按一下繼續</span></div>
   <div class="ft"><button class="k" id="p-x">關掉</button><span></span></div>
   <div class="panel" id="p-end" hidden><button class="btn" id="p-again">再看一次</button><button class="btn alt" id="p-save">存成影片</button><button class="btn alt" id="p-close">關掉</button></div>
-  <div class="panel" id="p-exp" hidden><p id="p-es" style="font-weight:700;text-align:center"></p><p class="dim sm" style="text-align:center">試玩版要等跟影片一樣久，請讓畫面開著。</p><button class="btn alt" id="p-ec">不存了</button></div>
-  <div class="panel" id="p-done" hidden><p style="font-weight:800;text-align:center">影片做好了</p><button class="btn" id="p-dl">存到手機</button><button class="btn alt" id="p-sh">分享</button><button class="btn alt" id="p-dc">關掉</button></div>
+  <div class="panel" id="p-exp" hidden><p id="p-es" style="font-weight:700;text-align:center"></p><p class="dim sm" style="text-align:center" data-nat="0">試玩版要等跟影片一樣久，請讓畫面開著。</p><p class="dim sm" style="text-align:center" data-nat="1">請讓畫面開著。中途停掉也沒關係，做好的部分會留著，下次接著做。</p><button class="btn alt" id="p-ec">不存了</button></div>
+  <div class="panel" id="p-done" hidden><p style="font-weight:800;text-align:center" id="p-dt">影片做好了</p><p class="dim sm" style="text-align:center" id="p-bad" hidden></p><button class="btn" id="p-dl">存到手機</button><button class="btn alt" id="p-sh">分享</button><button class="btn alt" id="p-dc">關掉</button></div>
 </div>
 
-<div id="busy" hidden><video id="w-v" playsinline></video><p id="busy-t"></p></div>
+<div id="busy" hidden><video id="w-v" playsinline></video><p id="busy-t"></p><button class="btn alt" id="busy-x" hidden>先到這裡就好</button></div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <input type="file" id="fi" accept="video/*,image/*" hidden>
 <script>window.__ft=CanvasRenderingContext2D.prototype.fillText;window.__mt=CanvasRenderingContext2D.prototype.measureText;</script>
-<script src="lang.js?v=1"></script><script src="i18n.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="lang.js"></script><script src="i18n.js"></script>
+<!-- money:start（由 shared/sync.js 產生，不要直接改） -->
+<script>
+/* 加購＋廣告共用模組（factory 共用，改這裡再跑 node shared/sync.js）。
+   原生沒有放進收費元件時（PayBridge 不存在）＝全部免費，只標示「加購功能・現在免費」。
+   收費打開後：沒買的人進不去加購功能，但已經存的資料一律還看得到、刪得掉。 */
+(function(){
+  var PB=window.PayBridge||null,AB=window.AdsBridge||null,C=null,S={on:false,owned:false,noads:false,pending:false,price:'',price2:'',ready:false},T=0;
+  var CSS='.mny-chip{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#FFF1C9;color:#6B4A00;font-size:15px;font-weight:800;line-height:1.5;vertical-align:middle;white-space:nowrap}'+
+    '#mny{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;overflow:auto;background:#FFFDF8;color:#2B2A26}#mny .in{max-width:600px;margin:0 auto;padding:12px 16px 40px}'+
+    '#mny ul{list-style:none;margin:12px 0;padding:0}#mny li{padding:12px 0;border-bottom:1px solid #EFE7D6;font-weight:700}#mny li:before{content:"✔ ";color:#1E6E4E;font-weight:900}'+
+    '#mny .pr{font-size:1.5em;font-weight:900;margin:10px 0 2px}#mny .fr{background:#E9F5EE;color:#14513A;border-radius:14px;padding:12px 14px;font-weight:800;margin:12px 0}';
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function read(){if(!PB)return;try{var o=JSON.parse(PB.state());['on','owned','noads','pending','ready'].forEach(function(k){S[k]=!!o[k];});S.price=o.price||'';S.price2=o.price2||'';}catch(e){}}
+  function can(){return !S.on||S.owned;}
+  /* 沒廣告：買了完整的，或只買了「去廣告」（C.lite，第二個商品） */
+  function quiet(){return S.owned||S.noads;}
+  /* 還沒問到 Google Play 的價格時：中文寫台幣參考價，外語不寫（各國幣別不同） */
+  function cost(p,f){return p||(/^zh/i.test(document.documentElement.lang||'zh')?f:'');}
+  function chip(){var s=el('span','mny-chip');s.dataset.mnyChip='1';return s;}
+  function paint(s){var h=S.owned||(!S.on&&s.parentNode&&s.parentNode.dataset.pro==='lock'),t=S.on?'🔒 '+C.name:C.name+'・現在免費';if(s.hidden!==h)s.hidden=h;if(s.textContent!==t)s.textContent=t;}
+  /* 在有 data-pro 的元素後面加標示；重畫過的畫面也會補上 */
+  function deco(){if(!C)return;document.querySelectorAll('[data-pro]').forEach(function(e){if(!e.querySelector('[data-mny-chip]'))e.appendChild(chip());});
+    document.querySelectorAll('[data-mny-chip]').forEach(paint);}
+  function close(){var m=document.getElementById('mny');if(!m)return false;m.remove();clearTimeout(T);return true;}
+  function msg(t){var p=document.getElementById('mny-msg');if(p){p.textContent=t;p.hidden=!t;}}
+  function page(){
+    close();read();var m=el('div');m.id='mny';m.setAttribute('role','dialog');m.setAttribute('aria-label',C.name);var i=el('div','in');m.appendChild(i);
+    var b=el('button',C.back||'back','‹ 返回');b.type='button';b.onclick=close;i.appendChild(b);i.appendChild(el('h2','','⭐ '+C.name));
+    var st=S.owned?'你已經買了'+C.name+'，謝謝你！全部都可以用。':!S.on?'現在全部免費，直接用就好。以後如果要收費，會先在這裡告訴你；你已經存的資料都會留著。':'';
+    if(st)i.appendChild(el('div','fr',st));
+    i.appendChild(el('p','',S.owned?'包含：':C.name+'有這些：'));
+    var u=el('ul');C.feats.concat(C.ads?['沒有廣告']:[]).forEach(function(f){u.appendChild(el('li','',f));});i.appendChild(u);
+    if(S.on&&!S.owned){
+      var pz=cost(S.price,C.price);if(pz)i.appendChild(el('div','pr',pz));i.appendChild(el('p','note','付一次，永久使用，沒有月費。由 Google Play 收款。'));
+      if(S.pending)i.appendChild(el('div','fr','付款還在處理中，完成後會自動打開，不用再買一次。'));
+      var y=el('button','btn','購買'+C.name);y.type='button';y.disabled=S.pending;y.onclick=function(){msg('正在打開 Google Play…');try{PB.buy();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};i.appendChild(y);
+      var r=el('button','btn alt','以前買過，恢復購買');r.type='button';r.onclick=function(){msg('正在檢查…');try{PB.restore();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};i.appendChild(r);
+      if(C.lite){var lb=el('div','lite');lb.appendChild(el('h3','',C.lite.title));
+        if(S.noads)lb.appendChild(el('div','fr','你已經買了'+C.lite.name+'，不會再出現廣告。'));
+        else{lb.appendChild(el('p','note',C.lite.note));var p2=cost(S.price2,C.lite.price);if(p2)lb.appendChild(el('div','pr',p2));
+          var y2=el('button','btn alt','只買'+C.lite.name);y2.type='button';y2.id='mny-lite';y2.disabled=S.pending;y2.onclick=function(){msg('正在打開 Google Play…');try{PB.buyLite();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};lb.appendChild(y2);}
+        i.appendChild(lb);}
+      i.appendChild(el('p','note','不買也沒關係，其他功能照常免費使用。'));
+    }
+    var g=el('p','note');g.id='mny-msg';g.hidden=true;g.setAttribute('role','status');i.appendChild(g);document.body.appendChild(m);b.focus();
+  }
+  var MSG={ok:'',cancel:'沒有購買，沒有扣款。',pending:'付款還在處理中，完成後會自動打開。',none:'這個 Google 帳號沒有買過。請確認手機登入的是當時購買的帳號。',offline:'現在連不上 Google Play，請檢查網路後再試。',error:'沒有完成，沒有扣款。請稍後再試。'};
+  window.__money=function(ev){var was=S.owned+'|'+S.noads;read();deco();ads(true);var o=document.getElementById('mny');
+    if(o){if(S.owned+'|'+S.noads!==was||ev==='pending')page();msg(ev==='ok'&&quiet()?'完成了，謝謝你！':MSG[ev]||'');}
+    if(C.changed)try{C.changed();}catch(e){}};
+  var bn=null;
+  function ads(force){if(!AB||!C)return;var v=[].find.call(document.querySelectorAll('main'),function(x){return !x.hidden;}),w=!!(C.ads&&!quiet()&&v&&C.ads.indexOf(v.id)>=0&&!document.getElementById('mny'));
+    if(w===bn&&!force)return;bn=w;try{AB.banner(w);}catch(e){}}
+  /* 自己選擇看一支短片換東西：看完才回 true。沒有短片、中途關掉都回 false（why：none 沒有短片｜skip 沒看完） */
+  var rw=null;
+  window.__reward=function(r){var f=rw;rw=null;if(f)f(r==='ok',r);};
+  window.Money={
+    init:function(c){C=c;read();var s=el('style');s.textContent=CSS+(c.css||'');document.head.appendChild(s);
+      if(c.card){var h=document.getElementById(c.card),k=el('div','card mny-card'),b=el('button','btn alt');b.type='button';b.id='mny-open';b.style.margin='0';
+        var t=function(){b.textContent='⭐ '+c.name+(S.owned?'（已購買）':S.on?'':'（現在全部免費）');};t();b.onclick=page;k.appendChild(b);h.parentNode.insertBefore(k,h);var oc=c.changed;c.changed=function(){t();if(oc)oc();};}
+      var bn2=c.bk||'__back',bk=window[bn2];window[bn2]=function(){if(close()){ads();return true;}return bk?bk():false;};
+      new MutationObserver(function(){clearTimeout(T);T=setTimeout(function(){deco();ads();},30);}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+      deco();ads();},
+    can:can,page:page,
+    gate:function(fn){if(can())fn();else page();},
+    rewardOn:function(){if(!AB||!AB.rewardOn)return false;try{return !!AB.rewardOn();}catch(e){return false;}},
+    canReward:function(){if(!AB||!AB.rewardReady)return false;try{return !!AB.rewardReady();}catch(e){return false;}},
+    reward:function(fn){rw=fn;try{AB.reward();}catch(e){window.__reward('none');}},
+    roundEnd:function(){if(AB&&!quiet())try{AB.roundEnd();}catch(e){}},
+    get state(){return S;}
+  };
+})();
+</script>
+<!-- money:end -->
+<script src="app.js"></script>
 </body>
 </html>
