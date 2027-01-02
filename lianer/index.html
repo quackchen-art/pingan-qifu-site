@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#14181D">
+<title>練耳小站</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--c:#0B67C2;--ink:#14181D;--pap:#F4F2EC;--tile:#E6E3DA;--dim:#555B63;--amb:#FFB930;--ok:#0A7F4F;--no:#C3182F;--disp:"SignEn","SignZh","Noto Sans TC","PingFang TC",system-ui,sans-serif}
+:root:lang(ja){--disp:"SignEn","SignJa",system-ui,sans-serif}:root:lang(ko){--disp:"SignEn","SignKo",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--pap);background-image:linear-gradient(var(--tile) 2px,transparent 2px),linear-gradient(90deg,var(--tile) 2px,transparent 2px);background-size:72px 36px;color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;min-height:48px;touch-action:manipulation;text-align:inherit}:focus-visible{outline:3px solid #14181D;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+h1,h2,h3,p{margin:0}h1,h2,h3,.btn,.d{font-family:var(--disp);font-weight:900}h1{font-size:26px;line-height:1.25}h2{font-size:21px;line-height:1.3}
+main{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));min-height:100%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px}.top h1{flex:1;min-width:0}
+.lnk{font:900 17px/1 var(--disp);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 14px;white-space:nowrap}.lnk:active{background:var(--amb)}
+.btn{display:block;width:100%;min-height:60px;border-radius:10px;background:var(--c);color:#fff;font-size:21px;line-height:1.25;text-align:center;padding:8px 14px}.btn:active{filter:brightness(.86)}
+.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}.alt:active{background:#eee}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.g{margin-top:12px}.g2{margin-top:26px}.sm{font-size:16px;color:var(--dim)}
+/* 發車看板 */
+#board{background:#14181D;color:#fff;border-radius:12px;padding:14px;margin-top:8px;box-shadow:inset 0 0 0 3px #2D343C}
+#board .k{display:flex;justify-content:space-between;font-size:16px;color:#AEB6C0;line-height:1.3}
+.flap{display:flex;flex-wrap:wrap;gap:3px;margin:9px 0 6px;min-height:50px;align-items:center}.flap i{font:900 27px/46px var(--disp);font-style:normal;min-width:36px;padding:0 4px;height:46px;text-align:center;color:var(--amb);background:linear-gradient(#262D35 49%,#0D1013 49% 51%,#20262D 51%);border-radius:5px}.flap i.sp{background:none;min-width:8px;padding:0}.flap .bu{margin-right:5px}
+#board .t{font-size:18px;line-height:1.4;margin-bottom:12px}#board .btn{background:var(--amb);color:#14181D}#board .rv{display:block;width:100%;text-align:center;margin-top:8px;border:2px solid #5B6570;border-radius:10px;font-size:17px;font-weight:700;min-height:50px;padding:4px 10px}#board .rv:active{background:#2D343C}
+@media (prefers-reduced-motion:no-preference){.flap.go i{animation:fl .34s both;transform-origin:50% 50%}@keyframes fl{0%{transform:rotateX(90deg);color:#7A5A14}60%{transform:rotateX(-18deg)}100%{transform:none}}}
+.bu{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--c);color:#fff;font:900 19px/1 var(--disp);flex:none;letter-spacing:-.5px}
+/* 路線圖 */
+.ln{background:#fff;border-radius:12px;margin-top:16px;padding:12px 12px 6px;box-shadow:0 2px 0 rgba(20,24,29,.16)}.ln h2{display:flex;align-items:center;gap:10px}.ln h2 small{margin-left:auto;font:700 16px/1 system-ui,sans-serif;color:var(--dim)}
+.st{display:flex;align-items:center;width:100%;min-height:68px;position:relative;padding:6px 0 6px 52px}.st::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:12px;background:var(--c)}.st:first-of-type::before{top:50%;border-radius:6px 6px 0 0}.st:last-of-type::before{bottom:50%;border-radius:0 0 6px 6px}
+.st::after{content:"";position:absolute;left:4px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:#fff;border:6px solid var(--ink)}.st.ok::after{background:var(--c)}.st.nx::after{background:var(--amb)}.st:active{background:#F4F2EC}
+.st b{display:block;font:900 19px/1.3 var(--disp)}.st span{display:block;font-size:16px;line-height:1.35;color:var(--dim)}.st>div{flex:1;min-width:0}.st .sp{width:58px;height:58px;flex:none;margin-left:6px}.st .pc{font:900 16px/1 var(--disp);color:var(--dim);margin-left:8px;flex:none}
+.stamp{display:block;width:100%;height:100%;overflow:visible}
+/* 先聽聽看 */
+.hd{background:var(--c);color:#fff;border-radius:12px;padding:14px;margin-top:8px}.hd .n{display:flex;align-items:center;gap:10px}.hd .bu{background:#fff;color:var(--c)}.hd p{margin-top:6px;font-size:18px;line-height:1.4}
+.ex{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border-radius:10px;padding:8px 12px;margin-top:8px;min-height:62px;box-shadow:0 2px 0 rgba(20,24,29,.16)}.ex:active{background:#EAF2FB}.ex .pl{width:42px;height:42px;border-radius:50%;background:var(--c);flex:none;display:flex;align-items:center;justify-content:center}.ex b{display:block;font:900 19px/1.3 var(--disp)}.ex span{display:block;font-size:16px;color:var(--dim);line-height:1.35}.pl::before,#ply::before,#ans .ch button::before{box-sizing:content-box}.pl::before{content:"";border:9px solid transparent;border-left:14px solid #fff;border-right:0;margin-left:3px}
+.stick{position:sticky;bottom:0;padding:12px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--pap) 26%);margin-top:6px}
+/* 車上 */
+.full{position:fixed;top:0;right:0;bottom:0;left:0;max-width:none;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden;background:var(--pap)}.in{width:100%;max-width:560px;margin:0 auto}
+#led{background:#14181D;color:#fff;padding:8px 14px 12px}#led .top{min-height:48px}#led .lnk{background:none;color:#fff;border-color:#6B7580}#led b{font:900 18px/1.3 var(--disp);color:var(--amb);text-align:center;flex:1;min-width:0}
+#trk{position:relative;height:30px;margin:8px 14px 0}#trk::before{content:"";position:absolute;left:0;right:0;top:12px;height:7px;border-radius:4px;background:var(--c)}#trk i{position:absolute;top:7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:3px solid #14181D;box-shadow:0 0 0 2px var(--c)}#trk i.y{background:#43D68A}#trk i.n{background:#FF6B7C}
+#trn{position:absolute;top:-5px;width:40px;height:34px;margin-left:-20px;transition:left .55s cubic-bezier(.5,0,.2,1)}
+#qa{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}#qa .in{padding:12px 14px;flex:1;display:flex;flex-direction:column;justify-content:center}
+#q-t{font-size:23px;text-align:center;line-height:1.3}#ply{width:104px;height:104px;border-radius:50%;background:var(--c);margin:14px auto;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 7px #fff,0 0 0 9px var(--c)}#ply::before{content:"";border:25px solid transparent;border-left:38px solid #fff;border-right:0;margin-left:9px}#ply:active{filter:brightness(.86)}#ply.on{animation:pu .5s ease-in-out infinite alternate}@keyframes pu{to{box-shadow:0 0 0 11px #fff,0 0 0 14px var(--c)}}
+#ply-t{text-align:center;font-size:16px;color:var(--dim);margin-top:2px}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ops.one{grid-template-columns:1fr}.ops.tri{grid-template-columns:repeat(3,1fr)}.ops button{background:#fff;border:3px solid var(--ink);border-radius:10px;min-height:60px;font:900 19px/1.25 var(--disp);text-align:center;padding:6px 6px;overflow-wrap:anywhere}.ops.tri button{font-size:17px;min-height:54px}.ops button:active{background:#EAF2FB}.ops svg{display:block;margin:2px auto;max-width:100%}
+.ops .y{background:var(--ok);border-color:var(--ok);color:#fff}.ops .n{background:#FBE4E7;border-color:var(--no);color:var(--no)}.ops .z{opacity:.42}.ops.done button{cursor:default}.ops.tri.done .z,.ops.one.rh.done .z{display:none}.ops.tri.done{grid-template-columns:1fr 1fr}
+.an #q-t,.an #ply-t{display:none}.an #ply{width:66px;height:66px;margin:10px auto}.an #ply::before{border-width:16px;border-left-width:25px;border-right:0;margin-left:6px}.an .ops{margin-top:8px}
+#ans{background:#fff;border-top:5px solid var(--ok);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}#ans.bad{border-color:var(--no)}#ans h2{color:var(--ok)}#ans.bad h2{color:var(--no)}#ans p{font-size:17px;line-height:1.4}#ans .ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#ans .ch button{border:2px solid var(--ink);border-radius:24px;padding:0 15px 0 10px;font-weight:700;font-size:16px;display:flex;align-items:center;gap:7px}#ans .ch button::before{content:"";border:7px solid transparent;border-left:11px solid var(--c);border-right:0}#ans .ch button:active{background:#EAF2FB}
+.kb{display:block;width:100%;height:auto;touch-action:none}#ans .kb{max-width:400px;margin:6px auto 0}
+#sl{display:flex;justify-content:center;gap:8px;margin:12px 0 4px}#sl i{font:900 18px/46px var(--disp);font-style:normal;width:52px;height:50px;border-radius:8px;border:3px dashed #8A9099;text-align:center;background:#fff}#sl i.f{border-style:solid;border-color:var(--ink)}#sl i.y{background:var(--ok);border-color:var(--ok);color:#fff;border-style:solid}#sl i.n{background:#FBE4E7;border-color:var(--no);color:var(--no);border-style:solid}
+#kbd{margin:8px 0 0}#kbd .kb{height:170px}
+/* 到站 */
+#v-end{text-align:center}#e-st{width:220px;height:220px;margin:16px auto 6px}#e-st.hit{animation:hit .42s cubic-bezier(.2,1.5,.4,1)}@keyframes hit{0%{transform:scale(2.3) rotate(-14deg);opacity:0}55%{transform:scale(.94);opacity:1}100%{transform:none}}
+#e-n{font-size:54px;line-height:1.1;color:var(--c)}.wk{background:#fff;border-radius:12px;padding:12px;margin-top:14px;text-align:left}
+.bar{display:flex;align-items:center;gap:10px;padding:6px 0}.bar b{flex:0 0 42%;font-size:17px;line-height:1.3}.bar div{flex:1;height:14px;background:#E3E0D8;border-radius:7px;overflow:hidden}.bar div i{display:block;height:100%;background:var(--ok);border-radius:7px}.bar.lo div i{background:var(--no)}.bar em{font:900 16px/1 var(--disp);font-style:normal;min-width:46px;text-align:right}
+/* 集章本 */
+.sts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;margin-top:12px}.sts button{text-align:center;font-size:16px;line-height:1.3;font-weight:700}.sts div{width:88px;height:88px;margin:0 auto 4px}.sts .em{border:3px dashed #A9ADB3;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 20px/1 var(--disp);color:#7C828A}
+.fig{display:flex;gap:8px;margin-top:10px}.fig div{flex:1;background:#14181D;color:#fff;border-radius:10px;text-align:center;padding:10px 4px;font-size:16px;line-height:1.3}.fig b{display:block;font:900 30px/1.15 var(--disp);color:var(--amb)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 15px;font-weight:700;font-size:17px}.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.veil{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(20,24,29,.72);z-index:9;display:flex;align-items:center;justify-content:center;padding:16px}.sheet{width:100%;max-width:420px;background:#fff;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;text-align:center}.sheet p{font:900 20px/1.4 var(--disp)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:var(--ink);color:#fff;border-radius:10px;padding:12px 16px;text-align:center;z-index:30;pointer-events:none}
+.try{font-size:15px;text-align:center;color:var(--dim);margin-top:22px}
+.ex svg,.ops svg{height:auto;max-width:100%}.ex>div{min-width:0;flex:1}
+@media (max-height:720px){.ops.rh svg{height:50px;width:auto}.ops.rh button{min-height:56px;padding:2px}.an .ops .z{display:none}.an #ply{width:48px;height:48px;margin:8px auto}.an #ply::before{border-width:12px;border-left-width:18px;border-right:0;margin-left:5px}.an .kb{max-width:300px!important}.an #kbd .kb{height:104px;max-width:none!important}#qa .in{padding:8px 12px}}
+@media (max-height:620px){.an #ply{display:none}#sl{margin:6px 0 2px}#sl i{height:44px;line-height:40px}.an #kbd .kb{height:84px}.ops.rh svg{height:42px}.ops.rh button{min-height:50px}#ply{width:78px;height:78px;margin:12px auto}#ply::before{border-width:19px;border-left-width:29px;border-right:0}#q-t{font-size:20px}.ops{gap:8px}.ops button{min-height:52px}.ops.tri button{min-height:48px}#kbd .kb{height:140px}}
+:root:not(:lang(zh)) .ops button{font-size:17px}:root:not(:lang(zh)) .ops.tri button{font-size:15px}:root:not(:lang(zh)) .flap i{font-size:21px;min-width:22px;padding:0 3px}:root:not(:lang(zh)) h1{font-size:20px}:root:not(:lang(zh)) #ply-t,:root:not(:lang(zh)) .lnk{font-size:15px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main id="v-home" data-v>
+  <div class="top"><h1>練耳小站</h1><button class="lnk" id="h-bk">集章本</button><button class="lnk" id="h-set">設定</button></div>
+  <section id="board"><div class="k"><span>下一站</span><span id="b-d"></span></div><div class="flap" id="b-f"></div><p class="t" id="b-t"></p><button class="btn" id="b-go">出發</button><button class="rv" id="b-rv"></button></section>
+  <div id="map"></div>
+  <button class="btn alt g2" id="h-own"><span data-pro>自己選要練什麼</span></button>
+  <p class="try" id="tryit"><b>網頁試玩版</b> <span id="ver" data-raw></span>，進度只存在這台手機</p>
+</main>
+
+<main id="v-intro" data-v hidden>
+  <div class="top"><button class="lnk" data-x>‹ 路線圖</button></div>
+  <div class="hd"><div class="n"><span class="bu" id="i-b" data-raw></span><h1 id="i-n"></h1></div><p id="i-t"></p></div>
+  <h2 class="g2" id="i-h">先聽聽看，點一下就有聲音</h2><div id="i-x"></div>
+  <p class="sm g">聽不到聲音？把手機的媒體音量調大。</p>
+  <div class="stick"><button class="btn" id="i-go">開始，10 題對 8 題就蓋章</button></div>
+</main>
+
+<main class="full" id="v-ride" data-v hidden>
+  <div id="led"><div class="in"><div class="top"><button class="lnk" id="r-x">下車</button><b id="r-n"></b><span style="width:52px"></span></div><div id="trk"></div></div></div>
+  <div id="qa"><div class="in"><h2 id="q-t"></h2><button id="ply" aria-label="再聽一次"></button><p id="ply-t">再聽一次</p><div id="sl" hidden></div><div class="ops" id="ops"></div><div id="kbd" hidden></div></div></div>
+  <div id="ans" hidden><div class="in"><h2 id="a-h" role="status"></h2><p id="a-t"></p><div id="a-k"></div><div class="ch" id="a-c"></div><button class="btn" id="a-go">下一題</button></div></div>
+</main>
+
+<main id="v-end" data-v hidden>
+  <div id="e-st"></div><p class="d" id="e-n" data-raw></p><h1 class="g" id="e-h"></h1><p class="g" id="e-t"></p>
+  <div class="wk" id="e-w" hidden><h2>再多聽幾次就會的</h2><div id="e-l"></div></div>
+  <button class="btn g2" id="e-go"></button><div class="row g"><button class="btn alt" id="e-re">再坐一次</button><button class="btn alt" data-x>路線圖</button></div>
+</main>
+
+<main id="v-book" data-v hidden>
+  <div class="top"><button class="lnk" data-x>‹ 路線圖</button><h1>集章本</h1></div>
+  <div class="fig" id="k-f"></div><div class="wk" id="k-w" hidden><h2>最容易聽錯的</h2><div id="k-l"></div></div><div id="k-s"></div>
+</main>
+
+<main id="v-own" data-v hidden>
+  <div class="top"><button class="lnk" data-x>‹ 路線圖</button></div><h1 class="g">自己選要練什麼</h1>
+  <h2 class="g2">練哪一種</h2><div class="chips" id="o-k"><button data-o="iv">音程</button><button data-o="ch">和弦</button><button data-o="dg">唱名</button></div>
+  <h2 class="g2">練這些</h2><div class="chips" id="o-i"></div>
+  <div id="o-ds"><h2 class="g2">怎麼彈</h2><div class="chips" id="o-d"></div></div>
+  <div class="stick"><button class="btn" id="o-go">開始練 20 題</button></div>
+</main>
+
+<main id="v-set" data-v hidden>
+  <div class="top"><button class="lnk" data-x>‹ 路線圖</button><h1>設定</h1></div>
+  <h2 class="g">語言</h2><div class="chips" id="lgs"></div>
+  <h2 class="g2">聲音</h2><div class="chips" data-set="ins"><button data-o="piano">鋼琴</button><button data-o="box">音樂盒</button><button data-o="flute">笛子</button></div>
+  <h2 class="g2">音的名字</h2><div class="chips" data-set="nm"><button data-o="do" data-raw>Do Re Mi</button><button data-o="c" data-raw>C D E</button></div>
+  <h2 class="g2">彈的速度</h2><div class="chips" data-set="sp"><button data-o="1">一般</button><button data-o="1.45">慢一點</button></div>
+  <h2 class="g2">答對以後</h2><div class="chips" data-set="au"><button data-o="1">自動到下一題</button><button data-o="0">等我按</button></div>
+  <button class="btn alt g2" id="s-del">全部重新開始</button>
+  <p class="sm g2">鋼琴聲：<span data-raw>Salamander Grand Piano V3, Alexander Holm, CC BY 3.0</span></p>
+</main>
+
+<div class="veil" id="ask" hidden><div class="sheet" role="alertdialog" aria-modal="true"><p id="k-t"></p><button class="btn" id="k-y"></button><button class="btn alt" id="k-n"></button></div></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="lang.js"></script><script src="i18n.js"></script><script src="data.js"></script><script src="piano.js"></script>
+<!-- money:start（由 shared/sync.js 產生，不要直接改） -->
+<script>
+/* 加購＋廣告共用模組（factory 共用，改這裡再跑 node shared/sync.js）。
+   原生沒有放進收費元件時（PayBridge 不存在）＝全部免費，只標示「加購功能・現在免費」。
+   收費打開後：沒買的人進不去加購功能，但已經存的資料一律還看得到、刪得掉。 */
+(function(){
+  var PB=window.PayBridge||null,AB=window.AdsBridge||null,C=null,S={on:false,owned:false,noads:false,pending:false,price:'',price2:'',ready:false},T=0;
+  var CSS='.mny-chip{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#FFF1C9;color:#6B4A00;font-size:15px;font-weight:800;line-height:1.5;vertical-align:middle;white-space:nowrap}'+
+    '#mny{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;overflow:auto;background:#FFFDF8;color:#2B2A26}#mny .in{max-width:600px;margin:0 auto;padding:12px 16px 40px}'+
+    '#mny ul{list-style:none;margin:12px 0;padding:0}#mny li{padding:12px 0;border-bottom:1px solid #EFE7D6;font-weight:700}#mny li:before{content:"✔ ";color:#1E6E4E;font-weight:900}'+
+    '#mny .pr{font-size:1.5em;font-weight:900;margin:10px 0 2px}#mny .fr{background:#E9F5EE;color:#14513A;border-radius:14px;padding:12px 14px;font-weight:800;margin:12px 0}';
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function read(){if(!PB)return;try{var o=JSON.parse(PB.state());['on','owned','noads','pending','ready'].forEach(function(k){S[k]=!!o[k];});S.price=o.price||'';S.price2=o.price2||'';}catch(e){}}
+  function can(){return !S.on||S.owned;}
+  /* 沒廣告：買了完整的，或只買了「去廣告」（C.lite，第二個商品） */
+  function quiet(){return S.owned||S.noads;}
+  /* 還沒問到 Google Play 的價格時：中文寫台幣參考價，外語不寫（各國幣別不同） */
+  function cost(p,f){return p||(/^zh/i.test(document.documentElement.lang||'zh')?f:'');}
+  function chip(){var s=el('span','mny-chip');s.dataset.mnyChip='1';return s;}
+  function paint(s){var h=S.owned||(!S.on&&s.parentNode&&s.parentNode.dataset.pro==='lock'),t=S.on?'🔒 '+C.name:C.name+'・現在免費';if(s.hidden!==h)s.hidden=h;if(s.textContent!==t)s.textContent=t;}
+  /* 在有 data-pro 的元素後面加標示；重畫過的畫面也會補上 */
+  function deco(){if(!C)return;document.querySelectorAll('[data-pro]').forEach(function(e){if(!e.querySelector('[data-mny-chip]'))e.appendChild(chip());});
+    document.querySelectorAll('[data-mny-chip]').forEach(paint);}
+  function close(){var m=document.getElementById('mny');if(!m)return false;m.remove();clearTimeout(T);return true;}
+  function msg(t){var p=document.getElementById('mny-msg');if(p){p.textContent=t;p.hidden=!t;}}
+  function page(){
+    close();read();var m=el('div');m.id='mny';m.setAttribute('role','dialog');m.setAttribute('aria-label',C.name);var i=el('div','in');m.appendChild(i);
+    var b=el('button',C.back||'back','‹ 返回');b.type='button';b.onclick=close;i.appendChild(b);i.appendChild(el('h2','','⭐ '+C.name));
+    var st=S.owned?'你已經買了'+C.name+'，謝謝你！全部都可以用。':!S.on?'現在全部免費，直接用就好。以後如果要收費，會先在這裡告訴你；你已經存的資料都會留著。':'';
+    if(st)i.appendChild(el('div','fr',st));
+    i.appendChild(el('p','',S.owned?'包含：':C.name+'有這些：'));
+    var u=el('ul');C.feats.concat(C.ads?['沒有廣告']:[]).forEach(function(f){u.appendChild(el('li','',f));});i.appendChild(u);
+    if(S.on&&!S.owned){
+      var pz=cost(S.price,C.price);if(pz)i.appendChild(el('div','pr',pz));i.appendChild(el('p','note','付一次，永久使用，沒有月費。由 Google Play 收款。'));
+      if(S.pending)i.appendChild(el('div','fr','付款還在處理中，完成後會自動打開，不用再買一次。'));
+      var y=el('button','btn','購買'+C.name);y.type='button';y.disabled=S.pending;y.onclick=function(){msg('正在打開 Google Play…');try{PB.buy();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};i.appendChild(y);
+      var r=el('button','btn alt','以前買過，恢復購買');r.type='button';r.onclick=function(){msg('正在檢查…');try{PB.restore();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};i.appendChild(r);
+      if(C.lite){var lb=el('div','lite');lb.appendChild(el('h3','',C.lite.title));
+        if(S.noads)lb.appendChild(el('div','fr','你已經買了'+C.lite.name+'，不會再出現廣告。'));
+        else{lb.appendChild(el('p','note',C.lite.note));var p2=cost(S.price2,C.lite.price);if(p2)lb.appendChild(el('div','pr',p2));
+          var y2=el('button','btn alt','只買'+C.lite.name);y2.type='button';y2.id='mny-lite';y2.disabled=S.pending;y2.onclick=function(){msg('正在打開 Google Play…');try{PB.buyLite();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};lb.appendChild(y2);}
+        i.appendChild(lb);}
+      i.appendChild(el('p','note','不買也沒關係，其他功能照常免費使用。'));
+    }
+    var g=el('p','note');g.id='mny-msg';g.hidden=true;g.setAttribute('role','status');i.appendChild(g);document.body.appendChild(m);b.focus();
+  }
+  var MSG={ok:'',cancel:'沒有購買，沒有扣款。',pending:'付款還在處理中，完成後會自動打開。',none:'這個 Google 帳號沒有買過。請確認手機登入的是當時購買的帳號。',offline:'現在連不上 Google Play，請檢查網路後再試。',error:'沒有完成，沒有扣款。請稍後再試。'};
+  window.__money=function(ev){var was=S.owned+'|'+S.noads;read();deco();ads(true);var o=document.getElementById('mny');
+    if(o){if(S.owned+'|'+S.noads!==was||ev==='pending')page();msg(ev==='ok'&&quiet()?'完成了，謝謝你！':MSG[ev]||'');}
+    if(C.changed)try{C.changed();}catch(e){}};
+  var bn=null;
+  function ads(force){if(!AB||!C)return;var v=[].find.call(document.querySelectorAll('main'),function(x){return !x.hidden;}),w=!!(C.ads&&!quiet()&&v&&C.ads.indexOf(v.id)>=0&&!document.getElementById('mny'));
+    if(w===bn&&!force)return;bn=w;try{AB.banner(w);}catch(e){}}
+  /* 自己選擇看一支短片換東西：看完才回 true。沒有短片、中途關掉都回 false（why：none 沒有短片｜skip 沒看完） */
+  var rw=null;
+  window.__reward=function(r){var f=rw;rw=null;if(f)f(r==='ok',r);};
+  window.Money={
+    init:function(c){C=c;read();var s=el('style');s.textContent=CSS+(c.css||'');document.head.appendChild(s);
+      if(c.card){var h=document.getElementById(c.card),k=el('div','card mny-card'),b=el('button','btn alt');b.type='button';b.id='mny-open';b.style.margin='0';
+        var t=function(){b.textContent='⭐ '+c.name+(S.owned?'（已購買）':S.on?'':'（現在全部免費）');};t();b.onclick=page;k.appendChild(b);h.parentNode.insertBefore(k,h);var oc=c.changed;c.changed=function(){t();if(oc)oc();};}
+      var bn2=c.bk||'__back',bk=window[bn2];window[bn2]=function(){if(close()){ads();return true;}return bk?bk():false;};
+      new MutationObserver(function(){clearTimeout(T);T=setTimeout(function(){deco();ads();},30);}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+      deco();ads();},
+    can:can,page:page,
+    gate:function(fn){if(can())fn();else page();},
+    rewardOn:function(){if(!AB||!AB.rewardOn)return false;try{return !!AB.rewardOn();}catch(e){return false;}},
+    canReward:function(){if(!AB||!AB.rewardReady)return false;try{return !!AB.rewardReady();}catch(e){return false;}},
+    reward:function(fn){rw=fn;try{AB.reward();}catch(e){window.__reward('none');}},
+    roundEnd:function(){if(AB&&!quiet())try{AB.roundEnd();}catch(e){}},
+    get state(){return S;}
+  };
+})();
+</script>
+<!-- money:end -->
+<script src="app.js"></script>
+</body>
+</html>
