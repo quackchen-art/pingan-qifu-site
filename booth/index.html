@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#C4265E">
+<title>復古大頭貼機</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--a:#FF5C93;--b:#FFD1E0;--c:#FFF6EA;--d:#C4265E;--e:#FFE15A;--ink:#3A1830;--pap:#FFFDF8;--dim:#6E4A62;--bad:#B3163F;--disp:"BoothEn","BoothZh",system-ui,sans-serif}
+:root:lang(ja){--disp:"BoothEn","BoothJa",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--b);color:var(--ink);font:18px/1.5 "BoothZh",system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overscroll-behavior-y:none}
+:root:not(:lang(zh)) body{font-family:system-ui,-apple-system,"Noto Sans JP","Noto Sans KR",sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;min-height:48px;touch-action:manipulation}:focus-visible{outline:3px solid #2454E6;outline-offset:2px}
+h1,h2,p{margin:0}h1,h2,.btn,.big{font-family:var(--disp);font-weight:400}h1{font-size:25px;line-height:1.25}h2{font-size:21px;line-height:1.3}
+.full{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.col{width:100%;max-width:520px;margin:0 auto}
+.btn{display:block;width:100%;min-height:58px;border-radius:30px;background:var(--e);color:var(--ink);font-size:22px;line-height:1.2;padding:8px 18px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);margin-bottom:5px}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}.btn:disabled{opacity:.5}
+.alt{background:#fff;font-size:19px;min-height:54px}.red{background:#fff;color:var(--bad)}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.lnk{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:0 15px;font-size:17px;white-space:nowrap;min-height:48px;font-family:var(--disp)}.lnk:active{background:var(--e)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 6px}.bar h1,.bar h2{flex:1;min-width:0;text-align:center;overflow-wrap:anywhere}
+/* ── 外面：看到整台機器 ── */
+#v-home{background:linear-gradient(#FFF9EF,var(--b) 72%)}
+#v-home::after{content:"";position:absolute;left:0;right:0;bottom:0;height:27%;background:conic-gradient(var(--a) 25%,#fff 0 50%,var(--a) 0 75%,#fff 0) 0 0/56px 56px;transform:perspective(260px) rotateX(38deg) scale(1.7);transform-origin:50% 0;opacity:.5;z-index:0}
+#v-home>*{position:relative;z-index:1}
+#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#mac{height:100%;max-height:640px;max-width:100%;aspect-ratio:360/480;position:relative;padding:0;min-height:0;display:block}
+#mac svg{display:block;width:100%;height:100%}
+#who{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 10px}
+#who .ar{width:52px;height:52px;border-radius:50%;background:#fff;border:3px solid var(--ink);font-size:24px;line-height:1;flex:none}#who .ar:active{background:var(--e)}
+#who div{flex:1;text-align:center;min-width:0}#who .big{display:block;font-size:22px;line-height:1.25}
+#who .mny-chip{margin:2px 0 0}
+.foot{padding:4px 16px 12px}.try{font-size:15px;text-align:center;line-height:1.4;background:rgba(255,255,255,.82);border-radius:12px;padding:3px 8px;margin-top:8px}
+@keyframes blink{50%{opacity:.25}}@keyframes sway{50%{transform:skewX(1.2deg)}}
+.bl1{animation:blink 1s steps(1) infinite}.bl2{animation:blink 1s steps(1) -.5s infinite}.cur{animation:sway 4s ease-in-out infinite;transform-origin:252px 112px;transition:transform .5s}
+#coin{opacity:0}.in #coin{animation:coin .75s cubic-bezier(.5,0,.8,.6) forwards}@keyframes coin{0%{opacity:1;transform:translate(70px,150px) scale(2.2)}70%{opacity:1;transform:translate(0,-4px) scale(1)}100%{opacity:0;transform:translate(0,0) scaleX(.12)}}
+.in .cur{animation:none;transform:scaleX(.2);transition-delay:.75s}
+.in #mac{transition:transform .45s .95s ease-in,opacity .45s .95s;transform:scale(2.6) translate(-16%,-2%);opacity:0}
+/* ── 機器裡面 ── */
+.booth{background:var(--d);background-image:radial-gradient(rgba(255,255,255,.13) 2.5px,transparent 3px);background-size:22px 22px}
+.booth h1,.booth h2,.booth .say{color:#fff}.say{text-align:center;padding:0 16px 8px;font-size:18px;line-height:1.4}
+.scr{background:var(--pap);border:4px solid var(--ink);border-radius:22px;box-shadow:inset 0 0 0 5px var(--b)}
+#v-pick .scr{flex:1;min-height:0;overflow:hidden;margin:0 12px;padding:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-content:center}
+.fr{position:relative;min-height:0;border-radius:10px;background:#DDD2DA}
+.fr canvas{width:100%;height:100%;display:block;border-radius:8px}.fr[aria-pressed=true]{outline:5px solid var(--a);outline-offset:1px}
+.fr b{position:absolute;right:-9px;top:-9px;width:34px;height:34px;border-radius:50%;background:var(--a);color:#fff;border:3px solid #fff;font:400 19px/28px var(--disp);text-align:center}
+.pad{padding:12px 14px 12px}
+/* 拍 */
+#cam{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 14px}
+.view{position:relative;box-sizing:content-box;flex:none;border:6px solid #fff;border-radius:16px;background:#1A0E18;overflow:hidden;box-shadow:0 0 0 4px var(--ink)}
+.view video,.view canvas{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}.view video{filter:brightness(1.14) contrast(1.06) saturate(1.12)}.view video.mir{transform:scaleX(-1)}
+#cnt{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;font:400 150px/1 var(--disp);color:#fff;-webkit-text-stroke:5px var(--d);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink);pointer-events:none}
+#cnt.pop{animation:pop .3s ease-out}@keyframes pop{0%{transform:scale(1.7);opacity:0}}
+#fl{position:fixed;top:0;right:0;bottom:0;left:0;background:#fff;opacity:0;pointer-events:none;z-index:20}#fl.on{animation:fl .5s ease-out}@keyframes fl{0%,25%{opacity:1}100%{opacity:0}}
+#nocam{position:absolute;top:0;right:0;bottom:0;left:0;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:18px;text-align:center;background:#2A1526;font-size:17px;line-height:1.45}
+#dots{display:flex;justify-content:center;gap:10px;padding:8px}#dots i{width:16px;height:16px;border-radius:50%;border:3px solid #fff}#dots i.on{background:var(--e)}
+/* 看四張 */
+#four{flex:1;min-height:0;margin:0 12px;padding:14px;display:flex;flex-wrap:wrap;overflow:hidden;gap:12px;justify-content:center;align-content:center}
+#four button{position:relative;min-height:0}#four canvas{width:100%;height:100%;display:block;border-radius:8px}
+#four span{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#fff;border:2px solid var(--ink);border-radius:20px;padding:2px 12px;font-size:16px;white-space:nowrap}
+/* 塗鴉 */
+#clk{font:400 24px/1 var(--disp);background:#1A0E18;color:#8CFF9E;border-radius:10px;padding:9px 10px;min-width:74px;text-align:center}#clk.lo{color:#FF8D8D}
+#pad{flex:1;min-height:0;display:flex;justify-content:center;gap:8px;padding:2px 8px}
+#pw{position:relative;box-sizing:content-box;flex:none;align-self:center;border:4px solid #fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 3px var(--ink);touch-action:none}#pc{width:100%;height:100%;display:block;touch-action:none}
+#th{width:56px;flex:none;display:flex;flex-direction:column;gap:6px;justify-content:center}#th button{width:56px;min-height:0;height:72px;flex:0 1 72px;border-radius:8px;border:3px solid transparent;overflow:hidden;opacity:.75}#th button[aria-pressed=true]{border-color:var(--e);opacity:1}#th canvas{width:100%;height:100%;display:block;object-fit:cover}
+#tl{background:var(--pap);border-top:4px solid var(--ink);padding:6px 0 8px;margin-top:8px}
+.tabs{display:flex;gap:6px;padding:0 8px 4px}.tabs button{flex:1;border-radius:16px;border:3px solid var(--ink);background:#fff;font:400 18px/1 var(--disp);padding:0 4px;min-width:0}.tabs button[aria-pressed=true]{background:var(--a);color:#fff}.tabs .un{flex:0 0 auto;padding:0 12px;background:var(--e)}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:4px 8px;scrollbar-width:none;touch-action:pan-x}.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;min-width:48px;height:48px;border-radius:14px;border:3px solid transparent;background:#F3E6EE}.strip button[aria-pressed=true]{border-color:var(--ink);background:var(--e)}
+.strip .cl{border-radius:50%;width:48px;border:5px solid #fff;box-shadow:0 0 0 2px #CDB9C6}.strip .cl[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink);border-color:#fff}
+.strip img,.strip canvas{width:42px;height:42px;display:block;margin:0 auto}.strip .wd{padding:0 14px;font:400 18px/1 var(--disp);white-space:nowrap}
+.strip .sz{font:400 17px/1 var(--disp)}.strip .sz i{display:block;margin:0 auto;border-radius:50%;background:var(--ink)}
+/* 選排法、印出來 */
+#shp{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 12px}#shp canvas{max-width:100%;max-height:100%;aspect-ratio:2/3;border-radius:6px;box-shadow:0 4px 0 var(--ink)}
+.lays{display:flex;gap:8px;padding:10px 12px 2px}.lays button{flex:1;background:#fff;border:3px solid var(--ink);border-radius:16px;font-size:17px;line-height:1.2;padding:6px 4px;min-height:54px;font-family:var(--disp)}.lays button[aria-pressed=true]{background:var(--a);color:#fff}
+#slot{height:30px;width:calc(100% - 44px);margin:10px auto 0;border-radius:15px;background:#1A0E18;border:5px solid var(--a);position:relative;z-index:2;flex:none}
+#out{flex:1;min-height:0;overflow:hidden;display:flex;justify-content:center;margin-top:-15px;padding:0 20px 8px}#out img{height:100%;max-width:100%;object-fit:contain;object-position:50% 0;display:block;filter:drop-shadow(0 5px 0 rgba(0,0,0,.35))}
+#out.ok{margin-top:8px}#out.go img{animation:prt 4.6s linear forwards}@keyframes prt{0%{transform:translateY(-101%)}12%{transform:translateY(-88%)}16%{transform:translateY(-88%)}34%{transform:translateY(-62%)}38%{transform:translateY(-62%)}58%{transform:translateY(-36%)}62%{transform:translateY(-36%)}82%{transform:translateY(-11%)}86%{transform:translateY(-11%)}96%,100%{transform:none}}
+/* 貼紙本、設定 */
+.page{min-height:100%;background:#FFF9EF;background-image:linear-gradient(rgba(120,160,220,.22) 2px,transparent 2px);background-size:100% 34px}.page .col{padding:calc(6px + env(safe-area-inset-top)) 14px 40px}.page .bar{padding:4px 0 10px}
+#bk{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;padding-top:6px}#bk button{text-align:center;font-size:16px;line-height:1.3}#bk img{display:block;width:100%;border-radius:4px;box-shadow:0 2px 7px rgba(58,24,48,.4);margin-bottom:6px}#bk button:nth-child(odd) img{transform:rotate(-1.6deg)}#bk button:nth-child(4n+2) img{transform:rotate(1.4deg)}
+.emp{text-align:center;padding:40px 10px}.emp img{width:130px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:0 16px;font-size:17px}.chips button[aria-pressed=true]{background:var(--a);color:#fff}.g{margin-top:26px}.sm{font-size:16px;color:var(--dim)}
+.veil{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(38,12,30,.82);z-index:12;display:flex;align-items:center;justify-content:center;padding:14px}
+.sheet{width:100%;max-width:430px;max-height:100%;background:var(--pap);border:4px solid var(--ink);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px}.sheet p{text-align:center}.sheet .big{font-size:22px;line-height:1.3}
+#one .pic{flex:0 1 auto;min-height:0;display:flex;justify-content:center}#one img{max-width:100%;max-height:56vh;min-height:0;object-fit:contain;cursor:pointer}
+#typ input{font:inherit;font-size:20px;width:100%;min-height:54px;border:3px solid var(--ink);border-radius:14px;padding:0 12px;background:#fff;color:var(--ink)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:var(--ink);color:#fff;border-radius:18px;padding:12px 16px;text-align:center;z-index:30;pointer-events:none}
+@media (max-height:620px){.btn{min-height:52px;font-size:20px}.try{display:none}#cnt{font-size:120px}.strip{padding:3px 8px}}
+:root:not(:lang(zh)) .lnk{font-size:15px;padding:0 11px}:root:not(:lang(zh)) .btn{font-size:19px}:root:not(:lang(zh)) .alt{font-size:17px}:root:not(:lang(zh)) .tabs button,:root:not(:lang(zh)) .lays button{font-size:15px}:root:not(:lang(zh)) h1{font-size:21px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main class="full" id="v-home" data-v>
+  <div class="col bar"><button class="lnk" id="h-book">貼紙本</button><button class="lnk" id="h-set">設定</button></div>
+  <div id="stage"><button id="mac" aria-label="投一枚代幣"></button></div>
+  <div class="col" id="who"><button class="ar" id="h-l" aria-label="上一台">◀</button><div><span class="big" id="h-n"></span><span id="h-pro"></span></div><button class="ar" id="h-r" aria-label="下一台">▶</button></div>
+  <div class="col foot"><button class="btn" id="h-go">投一枚代幣</button><p class="try" id="tryit"><b>網頁試玩版</b> <span id="ver" data-raw></span>，照片只留在這台手機</p></div>
+</main>
+
+<main class="full booth" id="v-pick" data-v hidden>
+  <div class="col bar"><button class="lnk" data-x>離開</button><h1>選相框</h1><button class="lnk" id="k-mix">幫我選</button></div>
+  <p class="say">等一下連拍四張，這是四張的相框</p>
+  <div class="col scr" id="k-g" style="width:calc(100% - 24px);margin:0 auto"></div>
+  <div class="col pad"><button class="btn" id="k-go">進去拍</button></div>
+</main>
+
+<main class="full booth" id="v-shoot" data-v hidden>
+  <div class="col bar"><button class="lnk" data-x>離開</button><h1 id="s-t"></h1><button class="lnk" id="s-flip">換鏡頭</button></div>
+  <div id="cam"><div class="view"><video id="vd" playsinline muted autoplay></video><canvas id="s-fr" width="450" height="600"></canvas><div id="cnt" data-raw aria-live="assertive"></div>
+    <div id="nocam" hidden><p id="nc-t"></p><button class="btn" id="nc-re">再開一次相機</button><button class="btn alt" id="nc-pick">用手機裡的照片</button></div></div></div>
+  <div id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="col pad" style="padding-top:2px"><button class="btn" id="s-go">準備好了，開始拍</button></div>
+</main>
+
+<main class="full booth" id="v-look" data-v hidden>
+  <div class="col bar"><button class="lnk" data-x>離開</button><h1>拍好了</h1><button class="lnk" id="l-all">全部重拍</button></div>
+  <p class="say">不喜歡哪一張，點它重拍</p>
+  <div class="col scr" id="four" style="width:calc(100% - 24px);margin:0 auto"></div>
+  <div class="col pad"><button class="btn" id="l-go">去塗鴉</button></div>
+</main>
+
+<main class="full booth" id="v-draw" data-v hidden>
+  <div class="col bar"><button class="lnk" id="d-x">上一步</button><span id="clk" data-raw role="timer"></span><button class="lnk" id="d-ok" style="background:var(--e)">畫好了</button></div>
+  <div id="pad"><div id="pw"><canvas id="pc" width="600" height="800"></canvas></div><div id="th"></div></div>
+  <div id="tl"><div class="col">
+    <div class="tabs" id="d-tabs"><button data-t="pen">筆</button><button data-t="st">印章</button><button data-t="wd">寫字</button><button class="un" id="d-un">退一步</button></div>
+    <div class="strip" id="d-a"></div>
+    <div class="strip" id="d-b"></div>
+  </div></div>
+</main>
+
+<main class="full booth" id="v-sheet" data-v hidden>
+  <div class="col bar"><button class="lnk" id="e-x">上一步</button><h1>要印哪一種</h1><span style="width:64px"></span></div>
+  <div id="shp"><canvas id="e-c" width="600" height="900"></canvas></div>
+  <div class="col lays" id="e-l"><button data-l="16">16 張小的</button><button data-l="4">4 張大的</button><button data-l="13">1 大 12 小</button></div>
+  <div class="col pad"><button class="btn" id="e-go">印出來</button></div>
+</main>
+
+<main class="full booth" id="v-print" data-v hidden>
+  <div class="col bar" style="justify-content:center;min-height:56px"><h1 id="r-t"></h1></div>
+  <div class="col" id="slot"></div>
+  <div id="out"></div>
+  <p class="say" id="r-s" hidden>點一張小貼紙，可以剪下來</p>
+  <div class="col pad" id="r-b" hidden><div class="row"><button class="btn" id="r-save">存到相簿</button><button class="btn" id="r-share">分享</button></div><div class="row" style="margin-top:8px"><button class="btn alt" id="r-re">再拍一次</button><button class="btn alt" id="r-home">回大廳</button></div></div>
+</main>
+
+<main class="page" id="v-book" data-v hidden><div class="col">
+  <div class="bar"><button class="lnk" data-x>回大廳</button><h1>貼紙本</h1><span style="width:64px"></span></div>
+  <div id="bk"></div>
+  <div class="emp" id="bk-e" hidden><img id="bk-i" alt=""><p>還沒有貼紙。拍完一次，就會自動貼進來。</p><button class="btn g" id="bk-go">去拍大頭貼</button></div>
+</div></main>
+
+<main class="page" id="v-set" data-v hidden><div class="col">
+  <div class="bar"><button class="lnk" data-x>回大廳</button><h1>設定</h1><span style="width:64px"></span></div>
+  <h2>語言</h2><div class="chips" id="lgs"></div>
+  <h2 class="g">照片的樣子</h2><div class="chips" data-set="old"><button data-o="1">像當年，白白糊糊的</button><button data-o="0">清楚一點</button></div>
+  <h2 class="g">塗鴉要不要倒數</h2><div class="chips" data-set="tm"><button data-o="1">倒數 90 秒</button><button data-o="0">慢慢畫</button></div>
+  <h2 class="g">音樂</h2><div class="chips" data-set="bgm"><button data-o="1">開</button><button data-o="0">關</button></div>
+  <h2 class="g">機器的聲音</h2><div class="chips" data-set="snd"><button data-o="1">開</button><button data-o="0">關</button></div>
+  <p class="sm g" id="set-n"></p>
+</div></main>
+
+<div class="veil" id="one" hidden><div class="sheet" role="dialog" aria-modal="true"><p class="big" id="o-t"></p><div class="pic"><img id="o-i" alt=""></div><p class="sm" id="o-s"></p><div class="row"><button class="btn" id="o-save">存到相簿</button><button class="btn" id="o-share">分享</button></div><div class="row"><button class="btn red" id="o-del">丟掉</button><button class="btn alt" id="o-x">關掉</button></div></div></div>
+<div class="veil" id="typ" hidden><div class="sheet" role="dialog" aria-modal="true"><p class="big">想寫什麼？</p><input id="t-i" maxlength="12" autocomplete="off"><button class="btn" id="t-ok">好</button><button class="btn alt" id="t-x">不寫了</button></div></div>
+<div class="veil" id="ask" hidden><div class="sheet" role="alertdialog" aria-modal="true"><p class="big" id="a-t"></p><button class="btn" id="a-y"></button><button class="btn alt" id="a-n"></button></div></div>
+<div id="fl"></div><div id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="fi" accept="image/*" multiple hidden>
+<script>window.__ft=CanvasRenderingContext2D.prototype.fillText;</script>
+<script src="lang.js"></script><script src="i18n.js"></script><script src="art.js"></script>
+<!-- money:start（由 shared/sync.js 產生，不要直接改） -->
+<script>
+/* 加購＋廣告共用模組（factory 共用，改這裡再跑 node shared/sync.js）。
+   原生沒有放進收費元件時（PayBridge 不存在）＝全部免費，只標示「加購功能・現在免費」。
+   收費打開後：沒買的人進不去加購功能，但已經存的資料一律還看得到、刪得掉。 */
+(function(){
+  var PB=window.PayBridge||null,AB=window.AdsBridge||null,C=null,S={on:false,owned:false,noads:false,pending:false,price:'',price2:'',ready:false},T=0;
+  var CSS='.mny-chip{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#FFF1C9;color:#6B4A00;font-size:15px;font-weight:800;line-height:1.5;vertical-align:middle;white-space:nowrap}'+
+    '#mny{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;overflow:auto;background:#FFFDF8;color:#2B2A26}#mny .in{max-width:600px;margin:0 auto;padding:12px 16px 40px}'+
+    '#mny ul{list-style:none;margin:12px 0;padding:0}#mny li{padding:12px 0;border-bottom:1px solid #EFE7D6;font-weight:700}#mny li:before{content:"✔ ";color:#1E6E4E;font-weight:900}'+
+    '#mny .pr{font-size:1.5em;font-weight:900;margin:10px 0 2px}#mny .fr{background:#E9F5EE;color:#14513A;border-radius:14px;padding:12px 14px;font-weight:800;margin:12px 0}';
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function read(){if(!PB)return;try{var o=JSON.parse(PB.state());['on','owned','noads','pending','ready'].forEach(function(k){S[k]=!!o[k];});S.price=o.price||'';S.price2=o.price2||'';}catch(e){}}
+  function can(){return !S.on||S.owned;}
+  /* 沒廣告：買了完整的，或只買了「去廣告」（C.lite，第二個商品） */
+  function quiet(){return S.owned||S.noads;}
+  /* 還沒問到 Google Play 的價格時：中文寫台幣參考價，外語不寫（各國幣別不同） */
+  function cost(p,f){return p||(/^zh/i.test(document.documentElement.lang||'zh')?f:'');}
+  function chip(){var s=el('span','mny-chip');s.dataset.mnyChip='1';return s;}
+  function paint(s){var h=S.owned||(!S.on&&s.parentNode&&s.parentNode.dataset.pro==='lock'),t=S.on?'🔒 '+C.name:C.name+'・現在免費';if(s.hidden!==h)s.hidden=h;if(s.textContent!==t)s.textContent=t;}
+  /* 在有 data-pro 的元素後面加標示；重畫過的畫面也會補上 */
+  function deco(){if(!C)return;document.querySelectorAll('[data-pro]').forEach(function(e){if(!e.querySelector('[data-mny-chip]'))e.appendChild(chip());});
+    document.querySelectorAll('[data-mny-chip]').forEach(paint);}
+  function close(){var m=document.getElementById('mny');if(!m)return false;m.remove();clearTimeout(T);return true;}
+  function msg(t){var p=document.getElementById('mny-msg');if(p){p.textContent=t;p.hidden=!t;}}
+  function page(){
+    close();read();var m=el('div');m.id='mny';m.setAttribute('role','dialog');m.setAttribute('aria-label',C.name);var i=el('div','in');m.appendChild(i);
+    var b=el('button',C.back||'back','‹ 返回');b.type='button';b.onclick=close;i.appendChild(b);i.appendChild(el('h2','','⭐ '+C.name));
+    var st=S.owned?'你已經買了'+C.name+'，謝謝你！全部都可以用。':!S.on?'現在全部免費，直接用就好。以後如果要收費，會先在這裡告訴你；你已經存的資料都會留著。':'';
+    if(st)i.appendChild(el('div','fr',st));
+    i.appendChild(el('p','',S.owned?'包含：':C.name+'有這些：'));
+    var u=el('ul');C.feats.concat(C.ads?['沒有廣告']:[]).forEach(function(f){u.appendChild(el('li','',f));});i.appendChild(u);
+    if(S.on&&!S.owned){
+      var pz=cost(S.price,C.price);if(pz)i.appendChild(el('div','pr',pz));i.appendChild(el('p','note','付一次，永久使用，沒有月費。由 Google Play 收款。'));
+      if(S.pending)i.appendChild(el('div','fr','付款還在處理中，完成後會自動打開，不用再買一次。'));
+      var y=el('button','btn','購買'+C.name);y.type='button';y.disabled=S.pending;y.onclick=function(){msg('正在打開 Google Play…');try{PB.buy();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};i.appendChild(y);
+      var r=el('button','btn alt','以前買過，恢復購買');r.type='button';r.onclick=function(){msg('正在檢查…');try{PB.restore();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};i.appendChild(r);
+      if(C.lite){var lb=el('div','lite');lb.appendChild(el('h3','',C.lite.title));
+        if(S.noads)lb.appendChild(el('div','fr','你已經買了'+C.lite.name+'，不會再出現廣告。'));
+        else{lb.appendChild(el('p','note',C.lite.note));var p2=cost(S.price2,C.lite.price);if(p2)lb.appendChild(el('div','pr',p2));
+          var y2=el('button','btn alt','只買'+C.lite.name);y2.type='button';y2.id='mny-lite';y2.disabled=S.pending;y2.onclick=function(){msg('正在打開 Google Play…');try{PB.buyLite();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};lb.appendChild(y2);}
+        i.appendChild(lb);}
+      i.appendChild(el('p','note','不買也沒關係，其他功能照常免費使用。'));
+    }
+    var g=el('p','note');g.id='mny-msg';g.hidden=true;g.setAttribute('role','status');i.appendChild(g);document.body.appendChild(m);b.focus();
+  }
+  var MSG={ok:'',cancel:'沒有購買，沒有扣款。',pending:'付款還在處理中，完成後會自動打開。',none:'這個 Google 帳號沒有買過。請確認手機登入的是當時購買的帳號。',offline:'現在連不上 Google Play，請檢查網路後再試。',error:'沒有完成，沒有扣款。請稍後再試。'};
+  window.__money=function(ev){var was=S.owned+'|'+S.noads;read();deco();ads(true);var o=document.getElementById('mny');
+    if(o){if(S.owned+'|'+S.noads!==was||ev==='pending')page();msg(ev==='ok'&&quiet()?'完成了，謝謝你！':MSG[ev]||'');}
+    if(C.changed)try{C.changed();}catch(e){}};
+  var bn=null;
+  function ads(force){if(!AB||!C)return;var v=[].find.call(document.querySelectorAll('main'),function(x){return !x.hidden;}),w=!!(C.ads&&!quiet()&&v&&C.ads.indexOf(v.id)>=0&&!document.getElementById('mny'));
+    if(w===bn&&!force)return;bn=w;try{AB.banner(w);}catch(e){}}
+  /* 自己選擇看一支短片換東西：看完才回 true。沒有短片、中途關掉都回 false（why：none 沒有短片｜skip 沒看完） */
+  var rw=null;
+  window.__reward=function(r){var f=rw;rw=null;if(f)f(r==='ok',r);};
+  window.Money={
+    init:function(c){C=c;read();var s=el('style');s.textContent=CSS+(c.css||'');document.head.appendChild(s);
+      if(c.card){var h=document.getElementById(c.card),k=el('div','card mny-card'),b=el('button','btn alt');b.type='button';b.id='mny-open';b.style.margin='0';
+        var t=function(){b.textContent='⭐ '+c.name+(S.owned?'（已購買）':S.on?'':'（現在全部免費）');};t();b.onclick=page;k.appendChild(b);h.parentNode.insertBefore(k,h);var oc=c.changed;c.changed=function(){t();if(oc)oc();};}
+      var bn2=c.bk||'__back',bk=window[bn2];window[bn2]=function(){if(close()){ads();return true;}return bk?bk():false;};
+      new MutationObserver(function(){clearTimeout(T);T=setTimeout(function(){deco();ads();},30);}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+      deco();ads();},
+    can:can,page:page,
+    gate:function(fn){if(can())fn();else page();},
+    rewardOn:function(){if(!AB||!AB.rewardOn)return false;try{return !!AB.rewardOn();}catch(e){return false;}},
+    canReward:function(){if(!AB||!AB.rewardReady)return false;try{return !!AB.rewardReady();}catch(e){return false;}},
+    reward:function(fn){rw=fn;try{AB.reward();}catch(e){window.__reward('none');}},
+    roundEnd:function(){if(AB&&!quiet())try{AB.roundEnd();}catch(e){}},
+    get state(){return S;}
+  };
+})();
+</script>
+<!-- money:end -->
+<script src="app.js"></script>
+</body>
+</html>
