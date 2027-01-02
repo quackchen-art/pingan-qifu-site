@@ -1,5 +1,5 @@
 (function(){'use strict';
-var VER='0.5.0',$=function(q){return document.querySelector(q)},W=window.FLOW,DR=window.DRAW,O={},SZ=900,BL='#E5007D';$('#ver').textContent=VER;
+var VER='0.6.0',AB=window.AndroidBridge,NAT=!!(AB&&AB.camOk),M=window.Money,LG=window.L10?L10.lang:'zh',FREE=2,$=function(q){return document.querySelector(q)},W=window.FLOW,DR=window.DRAW,O={},SZ=900,BL='#E5007D';$('#ver').textContent=VER;
 function show(v){document.querySelectorAll('main').forEach(function(m){m.hidden=m.id!=='v-'+v});$('#go').hidden=v!=='go';scrollTo(0,0)}
 function push(){try{history.pushState({p:1},'')}catch(e){}}
 window.onpopstate=function(){stop();show('home')};
@@ -9,10 +9,14 @@ function paths(d,k){var h='';d.s.forEach(function(s,i){if(k<0?s[1]:i>k)return;va
 DR.forEach(function(d){var t=document.createElement('div');t.style.cssText='position:absolute;visibility:hidden;width:300px';t.innerHTML='<svg viewBox="0 0 300 300" width="300" height="300"><g>'+d.s.map(function(s){return '<path d="'+s[2]+'"/>'}).join('')+'</g></svg>';document.body.appendChild(t);var b=t.querySelector('g').getBBox(),m=Math.max(b.width,b.height)+12;d.v=[b.x+b.width/2-m/2,b.y+b.height/2-m/2,m,m].map(function(x){return Math.round(x*10)/10}).join(' ');t.remove()});
 /* 首頁：先選分類，再選圖 */
 var CT=window.CATS||[],cat=CT.length?CT[0][0]:'';
-function home(){$('#h-c').innerHTML=CT.map(function(c){return '<button data-c="'+c[0]+'" aria-pressed="'+(c[0]===cat)+'">'+c[1]+'</button>'}).join('');$('#h-g').innerHTML=DR.map(function(d,i){return !cat||d.c===cat?'<button data-i="'+i+'">'+paths(d,-1)+d.n+'</button>':''}).join('');
+function home(){$('#h-c').innerHTML=CT.map(function(c){return '<button data-c="'+c[0]+'" aria-pressed="'+(c[0]===cat)+'">'+c[1]+'</button>'}).join('');$('#h-g').innerHTML=DR.map(function(d,i){return !cat||d.c===cat?'<button data-i="'+i+'"'+(lock(d)?' class="lk"':'')+'>'+paths(d,-1)+d.n+'</button>':''}).join('');
  $('#h-c').querySelectorAll('button').forEach(function(b){b.onclick=function(){cat=b.dataset.c;home()}});
- $('#h-g').querySelectorAll('button').forEach(function(b){b.onclick=function(){O={d:DR[b.dataset.i],k:0};how(O.d.n)}})}
+ $('#h-g').querySelectorAll('button').forEach(function(b){b.onclick=function(){var d=DR[b.dataset.i];if(lock(d)){M.page();return}O={d:d,k:0};how(d.n)}})}
+/* 收費打開以後，每一類前兩張免費；開關沒開就全部都能畫 */
+function lock(d){return !!(M&&!M.can()&&DR.filter(function(x){return x.c===d.c}).indexOf(d)>=FREE)}
 home();if(window.L10)L10.picker($('#lgs'));
+var MORE=[{p:'com.pinganqifu.app',n:'平安祈福',t:'每天一張祝福圖，傳給家人報平安',l:['zh']}];   /* 只放已經正式上架、這個語言用得到的 */
+(function(){var l=MORE.filter(function(x){return x.l.indexOf(LG)>=0}),e=$('#more');e.hidden=!l.length;e.innerHTML='<h2 class="gap2">我們的其他 App</h2>'+l.map(function(x){return '<a class="mo" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id='+x.p+'&amp;referrer=utm_source%3Dzhaohua%26utm_medium%3Dapp"><b>'+x.n+'</b><span>'+x.t+'</span></a>'}).join('');$('#h-tr').hidden=NAT;$('#h-nt').hidden=!NAT})();
 function how(t){$('#w-t').textContent=t;$('#w-e').textContent='';push();show('how')}
 
 /* ---- 自己的照片：變成線條 ---- */
@@ -38,14 +42,19 @@ function blur(g,w,h,r){var o=new Float32Array(w*h),t=new Float32Array(w*h),x,y,s
 
 /* ---- 畫：先把圖移到紙上（put），再一步一步畫（draw），最後看作品（done） ---- */
 var st=null,trk=null,raf=0,wl=null,G=null,V=$('#vid'),cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
-$('#w-c').onclick=function(){var e=$('#w-e');if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){e.textContent='這個瀏覽器不能用鏡頭，請用 Chrome 打開。';return}e.textContent='正在打開鏡頭…';
- navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false}).then(function(s){if($('#v-how').hidden){s.getTracks().forEach(function(t){t.stop()});return}st=s;trk=s.getVideoTracks()[0];V.srcObject=s;return V.play().then(function(){e.textContent='';begin(false)})}).catch(function(x){e.textContent=x&&x.name==='NotAllowedError'?'沒有允許用鏡頭。按網址左邊的圖示，把相機打開，再試一次。':'鏡頭打不開。關掉別的相機 App，再試一次。'})};
+function lens(){return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false})}
+$('#w-set').onclick=function(){AB.openSettings()};
+$('#w-c').onclick=function(){var e=$('#w-e');$('#w-set').hidden=true;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){e.textContent='這個瀏覽器不能用鏡頭，請用 Chrome 打開。';return}e.textContent='正在打開鏡頭…';
+ lens().then(function(s){if($('#v-how').hidden){s.getTracks().forEach(function(t){t.stop()});return}use(s);return V.play().then(function(){e.textContent='';begin(false)})}).catch(function(x){var no=x&&x.name==='NotAllowedError';if(no&&NAT){var b=AB.camBlocked();$('#w-set').hidden=!b;e.textContent=b?'手機現在不讓這個 App 用鏡頭。按下面的按鈕，把相機打開，再回來試一次。':'沒有允許用鏡頭。再按一次「打開鏡頭」，跳出來問的時候選允許。';return}e.textContent=no?'沒有允許用鏡頭。按網址左邊的圖示，把相機打開，再試一次。':'鏡頭打不開。關掉別的相機 App，再試一次。'})};
+function use(s){st=s;trk=s.getVideoTracks()[0];V.srcObject=s}
+/* 接個電話回來，手機可能已經把鏡頭收走：自己再打開，圖的位置和第幾步都不變 */
+function back(){if(!G||G.pad||document.hidden)return;if(trk&&trk.readyState==='live'){V.play().catch(function(){});return}if(G.re)return;G.re=1;var g=G;lens().then(function(s){if(G!==g){s.getTracks().forEach(function(t){t.stop()});return}use(s);g.re=0;if(g.msg2){g.msg2='';ui()}return V.play()}).catch(function(){g.re=0;if(G===g){g.msg2='鏡頭打不開。按「離開」再進來一次。';ui()}})}
 $('#w-p').onclick=function(){begin(true)};
 function begin(pad){G={pad:pad,at:'put',x:innerWidth/2,y:innerHeight*.42,s:Math.min(innerWidth,innerHeight*.6)*.86/SZ,r:0,hide:false};O.k=0;$('#go').className=pad?'pad':'';V.hidden=pad;$('#ask').hidden=true;
- var c=trk&&trk.getCapabilities?trk.getCapabilities():{},l=$('#g-l');l.hidden=pad||!c.torch;l.setAttribute('aria-pressed',false);l.textContent='開燈';$('#ov').innerHTML='';show('go');ui();place();wake();if(!pad)loop()}
-function stop(){cancelAnimationFrame(raf);raf=0;if(st)st.getTracks().forEach(function(t){t.stop()});st=trk=null;V.srcObject=null;G=null;if(wl){try{wl.release()}catch(e){}wl=null}}
+ var c=trk&&trk.getCapabilities?trk.getCapabilities():{},l=$('#g-l');l.hidden=pad||!c.torch;l.setAttribute('aria-pressed',false);l.textContent='開燈';$('#ov').innerHTML='';show('go');ui();place();wake();if(NAT)AB.awake(true,!pad);if(!pad)loop()}
+function stop(){cancelAnimationFrame(raf);raf=0;if(st)st.getTracks().forEach(function(t){t.stop()});st=trk=null;V.srcObject=null;if(G&&NAT)AB.awake(false,false);G=null;if(wl){try{wl.release()}catch(e){}wl=null}}
 function wake(){if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){wl=w}).catch(function(){})}
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&G){wake();if(!G.pad)V.play().catch(function(){})}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&G){wake();back()}});setInterval(function(){if(G&&!G.pad&&trk&&trk.readyState==='ended')back()},1500);
 function steps(){return O.d?O.d.s.length:1}
 /* 畫面上有什麼，全部由這裡決定：只看現在在哪一段，不留舊狀態 */
 function ui(){var a=G.at,put=a==='put',done=a==='done',end=O.k===steps()-1,o=$('#ov'),t,s='';
@@ -53,7 +62,7 @@ function ui(){var a=G.at,put=a==='put',done=a==='done',end=O.k===steps()-1,o=$('
  o.style.opacity=O.d||O.use==='ln'?.92:G.pad?1:O.use==='bg'?.8:.6;o.style.visibility=done||G.hide&&!put?'hidden':'';
  if(put){t='用手指把圖移到紙上';s='兩指可以放大、縮小';if(G.pad){t='用兩指把圖放大到剛好';s='好了再把紙蓋上來'}}
  else if(done){t='畫好了！';s='看看你的作品'}
- else{t=O.d?O.d.s[O.k][0]:'照著線描就好';s=O.d?'第 '+(O.k+1)+' 步，共 '+steps()+' 步':''}
+ else{t=O.d?O.d.s[O.k][0]:'照著線描就好';s=O.d?'第 '+(O.k+1)+' 步，共 '+steps()+' 步':''}if(G.msg2)s=G.msg2;
  $('#g-say').innerHTML='<span></span><small></small>';$('#g-say').firstChild.textContent=t;$('#g-say').lastChild.textContent=s;
  $('#g-s').hidden=!(done&&!G.pad&&st);$('#shot').hidden=!G.shot;if(G.shot&&$('#s-im').src!==G.shot)$('#s-im').src=G.shot;$('#s-sh').hidden=!CAN;$('#s-msg').textContent=G.msg||'';
  $('#g-m').hidden=a!=='draw';$('#g-h').hidden=a!=='draw'||G.pad;$('#g-h').textContent=G.hide?'把圖拿回來':'把圖藏起來';
@@ -66,13 +75,13 @@ $('#g-x').onclick=function(){if(G.at==='draw')$('#ask').hidden=false;else leave(
 function leave(){$('#ask').hidden=true;if(history.state&&history.state.p)history.back();else{stop();show('home')}}
 $('#g-l').onclick=function(){var on=this.getAttribute('aria-pressed')!=='true',b=this;trk.applyConstraints({advanced:[{torch:on}]}).then(function(){b.setAttribute('aria-pressed',on);b.textContent=on?'關燈':'開燈'}).catch(function(){b.hidden=true})};
 /* ---- 畫好以後：把紙上的畫拍下來，存起來或傳出去 ---- */
-var CAN=false;try{CAN=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([''],'a.jpg',{type:'image/jpeg'})]}))}catch(e){}
+var CAN=false;try{CAN=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([''],'a.jpg',{type:'image/jpeg'})]}))}catch(e){}if(NAT)CAN=true;
 function snap(){var w=V.videoWidth,h=V.videoHeight;if(!w||!h)return;var k=Math.min(1,1280/Math.max(w,h)),a=Math.round(w*k),b=Math.round(h*k),f=Math.round(Math.min(a,b)*.11),c=document.createElement('canvas');c.width=a;c.height=b+f;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,a,b+f);x.drawImage(V,0,0,a,b);x.textBaseline='middle';x.fillStyle='#1C2233';x.font='700 '+Math.round(f*.4)+'px system-ui,"Noto Sans TC","PingFang TC",sans-serif';x.fillText(O.d?'我畫的'+O.d.n:'我照著畫的',Math.round(a*.04),b+f/2);x.textAlign='right';x.fillStyle='#545D73';x.font='500 '+Math.round(f*.3)+'px system-ui,"Noto Sans TC","PingFang TC",sans-serif';x.fillText('照著畫',a-Math.round(a*.04),b+f/2);return c.toDataURL('image/jpeg',.9)}
 function fname(){var d=new Date(),z=function(n){return(n<10?'0':'')+n};return '照著畫-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.jpg'}
 $('#g-s').onclick=function(){var u=snap();if(!u)return;G.shot=u;G.msg='';ui()};
 $('#s-x').onclick=function(){G.shot=null;G.msg='';ui()};
 $('#s-sv').onclick=function(){if(!G||!G.shot)return;if(window.AndroidBridge&&AndroidBridge.saveImage){G.msg=AndroidBridge.saveImage(G.shot,fname())?'存好了，在相簿裡。':'存不進去，再按一次試試。'}else{var a=document.createElement('a');a.href=G.shot;a.download=fname();document.body.appendChild(a);a.click();a.remove();G.msg='存好了，在「下載」裡。'}ui()};
-$('#s-sh').onclick=function(){if(!G||!G.shot)return;fetch(G.shot).then(function(r){return r.blob()}).then(function(b){return navigator.share({files:[new File([b],fname(),{type:'image/jpeg'})],text:window.L10?L10.t('我用「照著畫」畫的'):'我用「照著畫」畫的'})}).catch(function(){})};
+$('#s-sh').onclick=function(){if(!G||!G.shot)return;if(NAT){if(!AB.shareImage(G.shot,fname())){G.msg='沒有傳出去，請再試一次';ui()}return}fetch(G.shot).then(function(r){return r.blob()}).then(function(b){return navigator.share({files:[new File([b],fname(),{type:'image/jpeg'})],text:window.L10?L10.t('我用「照著畫」畫的'):'我用「照著畫」畫的'})}).catch(function(){})};
 $('#go').addEventListener('contextmenu',function(e){e.preventDefault()});
 
 /* 圖的位置。put：手指決定。draw：記成「在鏡頭畫面上的哪裡」（B），再乘上後來歪了多少（H）。 */
@@ -102,5 +111,8 @@ function loop(){raf=requestAnimationFrame(loop);if(!G||G.at==='put'||!G.R||V.rea
  var c=W.ap(G.B,SZ/2,SZ/2),d=0;[[0,0],[60,40],[-60,40]].forEach(function(q){var a=W.ap(G.H,c[0]+q[0],c[1]+q[1]),b=W.ap(r.H,c[0]+q[0],c[1]+q[1]);d=Math.max(d,Math.hypot(a[0]-b[0],a[1]-b[1]))});
  /* 小抖動吃掉，真的歪了才跟 */if(d<.35)return;var k=d<1?.3:d<3?.6:1;G.H=G.H.map(function(v,i){return v+(r.H[i]-v)*k});place()}
 window.addEventListener('resize',function(){if(G)place()});
-window.__zh={get G(){return G},O:function(){return O},where:where};
+/* 手機的返回鍵：先關掉最上面那一層 */
+window.onBack=function(){if(!$('#v-home').hidden)return false;if(!$('#go').hidden){if(!$('#shot').hidden)$('#s-x').click();else if(!$('#ask').hidden)$('#ask').hidden=true;else $('#g-x').click();return true}var b=$('main:not([hidden]) [data-back]');if(b)b.click();return true};
+if(M)M.init({name:'完整版',price:'',bk:'onBack',ads:null,feats:['全部 54 張圖（免費的每一類有 2 張）','以後新加的圖','自己的圖和照片本來就免費'],changed:function(){home();fullT()}});home();$('#h-full').hidden=!M;if(M)$('#h-full').onclick=function(){M.page()};function fullT(){if(M)$('#h-full').textContent=M.state.owned?'⭐ 完整版（已購買）':M.state.on?'⭐ 完整版':'⭐ 完整版（現在全部免費）'}fullT();
+window.__zh={home:home,get G(){return G},O:function(){return O},where:where};
 show('home')})();

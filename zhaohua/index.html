@@ -36,22 +36,97 @@ h2{font-size:21px;font-weight:800}.chips{display:flex;flex-wrap:wrap;gap:8px}.ch
 /* 外語的字比較長：可以折行，字小一點 */
 :root:not(:lang(zh)) #go .k{white-space:normal;line-height:1.15;font-size:16px;padding:4px 10px}:root:not(:lang(zh)) #go .go{font-size:18px}:root:not(:lang(zh)) .md button{font-size:16px;line-height:1.2}:root:not(:lang(zh)) .gr button{line-height:1.25}:root:not(:lang(zh)) h1{font-size:24px;line-height:1.2}
 @media(orientation:landscape) and (max-height:520px){#g-b{left:auto;width:248px;padding-right:calc(10px + env(safe-area-inset-right))}#go .kr .k{flex:auto}#g-say{font-size:17px;padding:7px 10px}}
+.mo{display:block;padding:12px 16px;border-radius:14px;background:var(--card);border:2px solid var(--line);margin-top:10px;text-decoration:none;color:var(--ink)}.mo b,.mo span{display:block}.mo span{color:var(--dim);font-size:16px}.gr .lk{opacity:.55}.gr .lk:after{content:" 🔒"}#mny .back{color:var(--pri);font-weight:700}
 </style>
 </head>
 <body>
-<main id="v-home"><div class="top"><h1>照著畫</h1></div><p class="dim">圖浮在你的紙上，照著描。一步一步來，不會畫也畫得出來。</p><button class="btn gap" id="h-my">用我自己的圖或照片</button><h2 class="gap2">選一張來畫</h2><div class="chips gap" id="h-c"></div><div class="gr gap" id="h-g"></div><p class="trial gap2"><span>網頁試玩版</span> <span id="ver" data-raw></span><br>照片和鏡頭畫面都留在手機裡，不會傳出去。</p><div class="chips gap2" id="lgs"></div></main>
+<main id="v-home"><div class="top"><h1>照著畫</h1></div><p class="dim">圖浮在你的紙上，照著描。一步一步來，不會畫也畫得出來。</p><button class="btn gap" id="h-my">用我自己的圖或照片</button><h2 class="gap2">選一張來畫</h2><div class="chips gap" id="h-c"></div><div class="gr gap" id="h-g"></div><p class="trial gap2" id="h-tr">網頁試玩版</p><p class="gap2 dim" id="h-nt">不用註冊，不連網路。</p><p class="dim sm">照片和鏡頭畫面都留在手機裡，不會傳出去。</p><div id="more"></div><div class="chips gap2" id="lgs"></div><button class="btn alt gap2" id="h-full">⭐ 完整版（現在全部免費）</button><p class="gap2 sm dim"><a target="_blank" rel="noopener" style="color:var(--pri);display:inline-block;padding:12px 0" href="https://quackchen-art.github.io/pingan-qifu-site/zhaohua-privacy.html">隱私權政策</a> <span id="ver" data-raw></span></p></main>
 <input type="file" id="fi" accept="image/*" hidden>
 <main id="v-pic" hidden><div class="top"><h1>要怎麼描？</h1><button class="lnk" data-back>換一張</button></div><img class="ph" id="p-im" alt="你的照片"><p class="gap sm dim">底下米色的地方是你的紙。</p><div class="md gap"><button id="p-l" aria-pressed="false">只留線條</button><button id="p-b" aria-pressed="false">去掉背景</button><button id="p-p" aria-pressed="false">整張照片</button></div><p id="p-n" class="gap sm" role="status"></p><button class="btn gap" id="p-go">下一步</button></main>
 <main id="v-how" hidden><div class="top"><h1 id="w-t"></h1><button class="lnk" data-back>換一張</button></div>
 <svg id="how" viewBox="0 0 320 140" role="img" aria-label="手機平放在兩疊書上，鏡頭朝下看紙"><g transform="translate(40 -12) scale(.75 .82)"><rect x="14" y="150" width="292" height="8" rx="4" fill="#CDB594"/><g fill="#E2725B"><rect x="26" y="122" width="62" height="13" rx="2"/><rect x="232" y="122" width="62" height="13" rx="2"/></g><g fill="#3D6FB6"><rect x="30" y="109" width="58" height="13" rx="2"/><rect x="232" y="109" width="58" height="13" rx="2"/></g><g fill="#E9B949"><rect x="26" y="96" width="62" height="13" rx="2"/><rect x="232" y="96" width="62" height="13" rx="2"/></g><g fill="#5A9E78"><rect x="28" y="83" width="58" height="13" rx="2"/><rect x="234" y="83" width="58" height="13" rx="2"/><rect x="26" y="135" width="62" height="15" rx="2"/><rect x="232" y="135" width="62" height="15" rx="2"/></g><rect x="70" y="72" width="180" height="11" rx="5" fill="#1C2233"/><circle cx="160" cy="84" r="4" fill="#1C2233"/><path d="M158 88L112 146H208L162 88Z" fill="#0A4FD6" opacity=".13"/><rect x="104" y="145" width="112" height="5" fill="#fff" stroke="#8892A6"/></g><text x="160" y="24" font-size="15" text-anchor="middle" fill="#545D73" font-family="system-ui,sans-serif">手機平放，鏡頭朝下</text></svg>
 <ol class="gap" style="padding-left:1.3em;margin-bottom:0"><li>手機平放在兩疊書上，鏡頭那一頭露出來。</li><li>紙放在鏡頭下面。</li></ol>
-<button class="btn gap2" id="w-c">打開鏡頭</button><button class="btn alt gap" id="w-p">不想架手機<small>把紙蓋在螢幕上，透著光描</small></button><p id="w-e" class="gap" role="alert"></p></main>
+<button class="btn gap2" id="w-c">打開鏡頭</button><button class="btn alt gap" id="w-p">不想架手機<small>把紙蓋在螢幕上，透著光描</small></button><p id="w-e" class="gap" role="alert"></p><button class="btn alt gap" id="w-set" hidden>打開手機設定</button></main>
 <div id="go" hidden><video id="vid" playsinline muted></video><div id="ov"></div>
 <div id="g-t"><button class="k" id="g-x">離開</button><span><button class="k" id="g-l" aria-pressed="false" hidden>開燈</button><button class="k" id="g-m">移動圖</button></span></div>
 <div id="g-b"><div id="g-say" aria-live="polite"></div><button class="k go" id="g-s">拍下我的畫</button><button class="k" id="g-h">把圖藏起來</button><div class="kr"><button class="k" id="g-p">上一步</button><button class="k go" id="g-n">下一步</button></div></div>
 <div id="shot" hidden><div><img id="s-im" alt="你的畫"><button class="btn" id="s-sv">存到手機</button><button class="btn alt" id="s-sh">傳給家人看</button><button class="btn alt" id="s-x">關掉</button><p id="s-msg" class="sm" aria-live="polite"></p></div></div>
 <div id="ask" hidden><div><p>不畫了嗎？</p><button class="btn" id="q-n">繼續畫</button><button class="btn alt" id="q-y">離開</button></div></div></div>
-<script src="lang.js?v=5"></script><script src="i18n.js?v=5"></script>
-<script src="flow.js?v=5"></script><script src="draw.js?v=5"></script><script src="draw2.js?v=5"></script><script src="app.js?v=5"></script>
+<script src="lang.js?v=6"></script><script src="i18n.js?v=6"></script>
+<!-- money:start（由 shared/sync.js 產生，不要直接改） -->
+<script>
+/* 加購＋廣告共用模組（factory 共用，改這裡再跑 node shared/sync.js）。
+   原生沒有放進收費元件時（PayBridge 不存在）＝全部免費，只標示「加購功能・現在免費」。
+   收費打開後：沒買的人進不去加購功能，但已經存的資料一律還看得到、刪得掉。 */
+(function(){
+  var PB=window.PayBridge||null,AB=window.AdsBridge||null,C=null,S={on:false,owned:false,noads:false,pending:false,price:'',price2:'',ready:false},T=0;
+  var CSS='.mny-chip{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#FFF1C9;color:#6B4A00;font-size:15px;font-weight:800;line-height:1.5;vertical-align:middle;white-space:nowrap}'+
+    '#mny{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;overflow:auto;background:#FFFDF8;color:#2B2A26}#mny .in{max-width:600px;margin:0 auto;padding:12px 16px 40px}'+
+    '#mny ul{list-style:none;margin:12px 0;padding:0}#mny li{padding:12px 0;border-bottom:1px solid #EFE7D6;font-weight:700}#mny li:before{content:"✔ ";color:#1E6E4E;font-weight:900}'+
+    '#mny .pr{font-size:1.5em;font-weight:900;margin:10px 0 2px}#mny .fr{background:#E9F5EE;color:#14513A;border-radius:14px;padding:12px 14px;font-weight:800;margin:12px 0}';
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function read(){if(!PB)return;try{var o=JSON.parse(PB.state());['on','owned','noads','pending','ready'].forEach(function(k){S[k]=!!o[k];});S.price=o.price||'';S.price2=o.price2||'';}catch(e){}}
+  function can(){return !S.on||S.owned;}
+  /* 沒廣告：買了完整的，或只買了「去廣告」（C.lite，第二個商品） */
+  function quiet(){return S.owned||S.noads;}
+  /* 還沒問到 Google Play 的價格時：中文寫台幣參考價，外語不寫（各國幣別不同） */
+  function cost(p,f){return p||(/^zh/i.test(document.documentElement.lang||'zh')?f:'');}
+  function chip(){var s=el('span','mny-chip');s.dataset.mnyChip='1';return s;}
+  function paint(s){var h=S.owned||(!S.on&&s.parentNode&&s.parentNode.dataset.pro==='lock'),t=S.on?'🔒 '+C.name:C.name+'・現在免費';if(s.hidden!==h)s.hidden=h;if(s.textContent!==t)s.textContent=t;}
+  /* 在有 data-pro 的元素後面加標示；重畫過的畫面也會補上 */
+  function deco(){if(!C)return;document.querySelectorAll('[data-pro]').forEach(function(e){if(!e.querySelector('[data-mny-chip]'))e.appendChild(chip());});
+    document.querySelectorAll('[data-mny-chip]').forEach(paint);}
+  function close(){var m=document.getElementById('mny');if(!m)return false;m.remove();clearTimeout(T);return true;}
+  function msg(t){var p=document.getElementById('mny-msg');if(p){p.textContent=t;p.hidden=!t;}}
+  function page(){
+    close();read();var m=el('div');m.id='mny';m.setAttribute('role','dialog');m.setAttribute('aria-label',C.name);var i=el('div','in');m.appendChild(i);
+    var b=el('button',C.back||'back','‹ 返回');b.type='button';b.onclick=close;i.appendChild(b);i.appendChild(el('h2','','⭐ '+C.name));
+    var st=S.owned?'你已經買了'+C.name+'，謝謝你！全部都可以用。':!S.on?'現在全部免費，直接用就好。以後如果要收費，會先在這裡告訴你；你已經存的資料都會留著。':'';
+    if(st)i.appendChild(el('div','fr',st));
+    i.appendChild(el('p','',S.owned?'包含：':C.name+'有這些：'));
+    var u=el('ul');C.feats.concat(C.ads?['沒有廣告']:[]).forEach(function(f){u.appendChild(el('li','',f));});i.appendChild(u);
+    if(S.on&&!S.owned){
+      var pz=cost(S.price,C.price);if(pz)i.appendChild(el('div','pr',pz));i.appendChild(el('p','note','付一次，永久使用，沒有月費。由 Google Play 收款。'));
+      if(S.pending)i.appendChild(el('div','fr','付款還在處理中，完成後會自動打開，不用再買一次。'));
+      var y=el('button','btn','購買'+C.name);y.type='button';y.disabled=S.pending;y.onclick=function(){msg('正在打開 Google Play…');try{PB.buy();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};i.appendChild(y);
+      var r=el('button','btn alt','以前買過，恢復購買');r.type='button';r.onclick=function(){msg('正在檢查…');try{PB.restore();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};i.appendChild(r);
+      if(C.lite){var lb=el('div','lite');lb.appendChild(el('h3','',C.lite.title));
+        if(S.noads)lb.appendChild(el('div','fr','你已經買了'+C.lite.name+'，不會再出現廣告。'));
+        else{lb.appendChild(el('p','note',C.lite.note));var p2=cost(S.price2,C.lite.price);if(p2)lb.appendChild(el('div','pr',p2));
+          var y2=el('button','btn alt','只買'+C.lite.name);y2.type='button';y2.id='mny-lite';y2.disabled=S.pending;y2.onclick=function(){msg('正在打開 Google Play…');try{PB.buyLite();}catch(e){msg('現在連不上 Google Play，請稍後再試。');}};lb.appendChild(y2);}
+        i.appendChild(lb);}
+      i.appendChild(el('p','note','不買也沒關係，其他功能照常免費使用。'));
+    }
+    var g=el('p','note');g.id='mny-msg';g.hidden=true;g.setAttribute('role','status');i.appendChild(g);document.body.appendChild(m);b.focus();
+  }
+  var MSG={ok:'',cancel:'沒有購買，沒有扣款。',pending:'付款還在處理中，完成後會自動打開。',none:'這個 Google 帳號沒有買過。請確認手機登入的是當時購買的帳號。',offline:'現在連不上 Google Play，請檢查網路後再試。',error:'沒有完成，沒有扣款。請稍後再試。'};
+  window.__money=function(ev){var was=S.owned+'|'+S.noads;read();deco();ads(true);var o=document.getElementById('mny');
+    if(o){if(S.owned+'|'+S.noads!==was||ev==='pending')page();msg(ev==='ok'&&quiet()?'完成了，謝謝你！':MSG[ev]||'');}
+    if(C.changed)try{C.changed();}catch(e){}};
+  var bn=null;
+  function ads(force){if(!AB||!C)return;var v=[].find.call(document.querySelectorAll('main'),function(x){return !x.hidden;}),w=!!(C.ads&&!quiet()&&v&&C.ads.indexOf(v.id)>=0&&!document.getElementById('mny'));
+    if(w===bn&&!force)return;bn=w;try{AB.banner(w);}catch(e){}}
+  /* 自己選擇看一支短片換東西：看完才回 true。沒有短片、中途關掉都回 false（why：none 沒有短片｜skip 沒看完） */
+  var rw=null;
+  window.__reward=function(r){var f=rw;rw=null;if(f)f(r==='ok',r);};
+  window.Money={
+    init:function(c){C=c;read();var s=el('style');s.textContent=CSS+(c.css||'');document.head.appendChild(s);
+      if(c.card){var h=document.getElementById(c.card),k=el('div','card mny-card'),b=el('button','btn alt');b.type='button';b.id='mny-open';b.style.margin='0';
+        var t=function(){b.textContent='⭐ '+c.name+(S.owned?'（已購買）':S.on?'':'（現在全部免費）');};t();b.onclick=page;k.appendChild(b);h.parentNode.insertBefore(k,h);var oc=c.changed;c.changed=function(){t();if(oc)oc();};}
+      var bn2=c.bk||'__back',bk=window[bn2];window[bn2]=function(){if(close()){ads();return true;}return bk?bk():false;};
+      new MutationObserver(function(){clearTimeout(T);T=setTimeout(function(){deco();ads();},30);}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+      deco();ads();},
+    can:can,page:page,
+    gate:function(fn){if(can())fn();else page();},
+    rewardOn:function(){if(!AB||!AB.rewardOn)return false;try{return !!AB.rewardOn();}catch(e){return false;}},
+    canReward:function(){if(!AB||!AB.rewardReady)return false;try{return !!AB.rewardReady();}catch(e){return false;}},
+    reward:function(fn){rw=fn;try{AB.reward();}catch(e){window.__reward('none');}},
+    roundEnd:function(){if(AB&&!quiet())try{AB.roundEnd();}catch(e){}},
+    get state(){return S;}
+  };
+})();
+</script>
+<!-- money:end -->
+<script src="flow.js?v=6"></script><script src="draw.js?v=6"></script><script src="draw2.js?v=6"></script><script src="app.js?v=6"></script>
 </body>
 </html>
