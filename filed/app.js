@@ -1,5 +1,5 @@
 (function(){'use strict';
-var VER='0.1.0',C=window.CORE,LV=window.LEVELS,$=function(i){return document.getElementById(i)},NB=window.AndroidBridge,mem={};
+var VER='0.2.0',C=window.CORE,LV=window.LEVELS,$=function(i){return document.getElementById(i)},NB=window.AndroidBridge,mem={};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
 function get(k,d){try{var v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch(e){return k in mem?mem[k]:d}}
 function put(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -8,13 +8,13 @@ var EN={sub:'Four cards. One thing in common.',en:'Classic',tw:'Taiwan postcards
   start:'Only the front card in each stack can move.',no:'Those don’t belong together.',alt:function(w,l){return 'Good thinking! But '+w+' is needed somewhere else.'},dup:'One of your open drawers already fits that card.',nod:'The desk is taken.',
   shut:function(l){return l+'!'},stuck:'No move left from here. Undo and try another way.',feel:'Going in circles? Tap Hint and I’ll show you the way out.',goback:function(n){return n===1?'Go back 1 move':'Go back '+n+' moves'},stay:'Keep looking',blocked:'This one leads to a dead end',blocked2:'No harm done. You can step back to where it still works.',h1:function(w){return 'Look at '+w+'.'},
   win:['Filed away!','Neatly done!','All in order!'],m0:'No mistakes, no hints.',m1:function(m,h){var o=[];if(m)o.push(m+(m===1?' mistake':' mistakes'));if(h)o.push(h+(h===1?' hint':' hints'));return o.join(', ')+'.'},next:'Next level',again:'Play again',share:'Share result',home:'All levels',copied:'Copied. Paste it anywhere.',end:'That was the last level in this set.',
-  rules:['Every card belongs to a group of four, but nobody tells you what the groups are.','Start a group in an empty drawer, then add the other three. When it’s complete, the drawer shows its label and closes, ready for the next group.','You can also stack a card on another card from the same group, or put any card in an empty column or on the desk.','All cards are face up. No timer, no move limit, and undo as much as you like.'],ok:'Got it',restart:'Start this level over'};
+  rules:['Every card belongs to a group of four, but nobody tells you what the groups are.','Start a group in an empty drawer, then add the other three. When it’s complete, the drawer shows its label and closes, ready for the next group.','You can also stack a card on another card from the same group, or put any card in an empty column or on the desk.','All cards are face up. No timer, no move limit, and undo as much as you like.'],ok:'Got it',restart:'Start this level over',priv:'Privacy policy',ver:'Version',more:'Our other apps',reset:'Clear all progress',resetQ:'All stars and the game in progress will be erased. This can’t be undone.',resetY:'Erase everything',resetN:'Keep my progress',cleared:'Progress cleared.'};
 var ZH={sub:'四張牌，找出一個共同點。',en:'English',tw:'Taiwan postcards',zh:'台灣中文版',lvl:'第',filed:function(a,b){return '收好 '+a+' 組，共 '+b+' 組'},undo:'上一步',hint:'提示',desk:'桌面<br>放 1 張',back:'返回',how:'怎麼玩',snd1:'關掉聲音',snd0:'打開聲音',
   empty:'空抽屜',s1:'哪幾張是同一類？先點一張，再點空抽屜。',s2:'再找一張跟它同類的。',s3:'湊滿四張，抽屜會關起來，告訴你答案。',
   start:'每一疊只有最前面那張可以動。',no:'這兩個不是同一類。',alt:function(w){return '想得不錯！不過「'+w+'」要留給別組。'},dup:'已經有一個開著的抽屜適合這張。',nod:'桌面已經有牌了。',
   shut:function(l){return l+'！'},stuck:'這裡沒有路了。退回幾步，換個方法。',feel:'好像在繞圈子？按「提示」，告訴你怎麼回到對的路。',goback:function(n){return '退回 '+n+' 步'},stay:'我再想想',blocked:'這樣走下去會卡住',blocked2:'沒關係，可以退回還走得通的地方。',h1:function(w){return '看看「'+w+'」。'},
   win:['全部收好了！','收得真整齊！','一張都沒漏！'],m0:'沒有放錯，也沒有用提示。',m1:function(m,h){var o=[];if(m)o.push('放錯 '+m+' 次');if(h)o.push('提示 '+h+' 次');return o.join('，')+'。'},next:'下一關',again:'再玩一次',share:'分享成績',home:'回到關卡',copied:'複製好了，可以貼到 LINE。',end:'這一組關卡全部玩完了。',
-  rules:['每張牌都屬於某一類，一類四張，但不會先告訴你是哪一類。','先在空抽屜放一張，再把同類的另外三張放進去。湊滿四張，抽屜會說出答案並關起來，空出來給下一類。','同一類的牌也可以疊在一起；空的欄位和桌面，什麼牌都能放。','所有牌都看得到。不計時、不限步數，想退回幾步都可以。'],ok:'知道了',restart:'這一關重來'};
+  rules:['每張牌都屬於某一類，一類四張，但不會先告訴你是哪一類。','先在空抽屜放一張，再把同類的另外三張放進去。湊滿四張，抽屜會說出答案並關起來，空出來給下一類。','同一類的牌也可以疊在一起；空的欄位和桌面，什麼牌都能放。','所有牌都看得到。不計時、不限步數，想退回幾步都可以。'],ok:'知道了',restart:'這一關重來',priv:'隱私權政策',ver:'版本',more:'我們的其他 App',reset:'清除全部進度',resetQ:'所有星星和玩到一半的關卡都會清掉，找不回來。',resetY:'全部清掉',resetN:'留著',cleared:'進度清好了。'};
 var S=Object.assign({deck:'en',snd:1},get('fa.set',{})),P=get('fa.done',{}),T=function(){return S.deck==='zh'?ZH:EN};if(!LV[S.deck])S.deck='en';
 var L=null,G=null,sel=null,els={},box={},busy=0,hintT=0;
 
@@ -24,7 +24,7 @@ var AC=null;function snd(k){if(!S.snd)return;try{AC=AC||new (window.AudioContext
 
 /* ── 首頁 ── */
 function show(v){['v-home','v-game'].forEach(function(x){$(x).hidden=x!==v})}
-function sndIcon(){$('h-snd').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>'+(S.snd?'<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>')+'</svg>';$('h-snd').setAttribute('aria-label',S.snd?T().snd1:T().snd0)}
+function sndIcon(){$('h-snd').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>'+(S.snd?'<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>')+'</svg>';$('h-snd').setAttribute('aria-label',S.snd?T().snd1:T().snd0);$('h-how').setAttribute('aria-label',T().how)}
 function home(){L=null;show('v-home');var t=T();document.documentElement.lang=S.deck==='zh'?'zh-Hant':'en';$('h-s').textContent=t.sub;sndIcon();
   $('decks').innerHTML='';['en','tw','zh'].forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=t[k];b.setAttribute('aria-pressed',String(S.deck===k));b.onclick=function(){S.deck=k;put('fa.set',S);home()};$('decks').append(b)});
   var c=$('cab');c.textContent='';var D=LV[S.deck],mx=-1;D.forEach(function(_,i){if(P[S.deck+i])mx=i});var nx=-1;
@@ -110,8 +110,14 @@ function win(){var st=G.miss===0&&G.hint===0?3:G.miss<=2&&G.hint<=2?2:1,k=S.deck
 var lastF=null;
 function dlg(h){lastF=document.activeElement;$('dlg-b').innerHTML=h;$('dlg').hidden=false;$('dlg-b').scrollTop=0;var b=$('dlg-b').querySelector('button');b&&b.focus({preventScroll:true})}
 function undlg(){$('dlg').hidden=true;$('dlg-b').textContent='';if(lastF&&document.contains(lastF))lastF.focus({preventScroll:true})}
-function how(){put('fa.how',1);var t=T();dlg('<h2>'+t.how+'</h2><div class="how">'+t.rules.map(function(r){return '<p>'+r+'</p>'}).join('')+'</div><button class="btn" id="o-k">'+t.ok+'</button>'+(G&&G.his.length?'<button class="btn alt" id="o-r">'+t.restart+'</button>':''));$('o-k').onclick=undlg;if($('o-r'))$('o-r').onclick=function(){undlg();start(L.i,true)}}
-$('g-how').onclick=function(){if(!busy)how()};$('g-back').onclick=home;
+/* 我們的其他 App：只放已經正式上架、這個語言用得到的（FACTORY.md「App 之間互相引流」） */
+var MORE=[{p:'com.pinganqifu.app',n:'平安祈福',t:'每天一張祝福圖，傳給家人報平安',l:['zh']}];
+function about(t){var lg=S.deck==='zh'?'zh':'en',m=MORE.filter(function(x){return x.l.indexOf(lg)>=0});
+  return '<div class="about">'+(m.length?'<p>'+t.more+'</p>'+m.map(function(x){return '<a class="mo" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id='+x.p+'&amp;referrer=utm_source%3Dfiled%26utm_medium%3Dapp"><b>'+esc(x.n)+'</b>'+esc(x.t)+'</a>'}).join(''):'')+
+  '<a target="_blank" rel="noopener" href="https://quackchen-art.github.io/pingan-qifu-site/filed-privacy.html">'+t.priv+'</a><p>'+t.ver+' '+VER+' · 平安祈福工作室</p><button class="btn alt" id="o-x">'+t.reset+'</button></div>'}
+function how(){put('fa.how',1);var t=T(),inG=!!L;dlg('<h2>'+t.how+'</h2><div class="how">'+t.rules.map(function(r){return '<p>'+r+'</p>'}).join('')+'</div><button class="btn" id="o-k">'+t.ok+'</button>'+(inG&&G&&G.his.length?'<button class="btn alt" id="o-r">'+t.restart+'</button>':'')+(inG?'':about(t)));$('o-k').onclick=undlg;if($('o-r'))$('o-r').onclick=function(){undlg();start(L.i,true)};
+  if($('o-x'))$('o-x').onclick=function(){dlg('<h2>'+t.reset+'</h2><p>'+t.resetQ+'</p><button class="btn" id="x-n">'+t.resetN+'</button><button class="btn alt" id="x-y">'+t.resetY+'</button>');$('x-n').onclick=undlg;$('x-y').onclick=function(){Object.keys(P).forEach(function(k){delete P[k]});put('fa.done',P);put('fa.now',null);undlg();home();say('');$('h-s').textContent=t.cleared}}}
+$('g-how').onclick=function(){if(!busy)how()};$('h-how').onclick=function(){how()};$('g-back').onclick=home;
 $('dlg').onclick=function(e){if(e.target===this&&!$('w-n'))undlg()};
 window.__back=function(){if(!$('dlg').hidden){if($('w-n')){undlg();home()}else undlg();return true}if(L){home();return true}return false};
 addEventListener('resize',function(){lay(true)});
